@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLUTCH — prototype</title>
+<style>
+  :root { --bg:#0b0f17; --panel:#141b28; --p1:#35d0ff; --p2:#ff8a3d; --danger:#ff3b4e; --gold:#ffc24a; --txt:#e9eef6; --dim:#8a96a8; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--txt); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow:hidden; user-select:none; }
+  #app { position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  #vignette { position:fixed; inset:0; pointer-events:none; box-shadow: inset 0 0 0 rgba(255,59,78,0); transition: box-shadow .08s; }
+  h1 { font-size: clamp(48px, 9vw, 120px); letter-spacing: .12em; margin: 0; font-weight: 900; }
+  h1 span { color: var(--danger); }
+  .sub { color: var(--dim); font-size: clamp(16px, 2vw, 22px); margin-top: 8px; text-align:center; }
+  .row { display:flex; gap: 28px; margin-top: 36px; flex-wrap: wrap; justify-content:center; }
+  .card { background:var(--panel); border-radius:18px; padding:22px 28px; min-width: 260px; text-align:center; cursor:pointer; border:2px solid transparent; }
+  .card:hover { border-color:#2a3446; }
+  .key { display:inline-block; min-width:48px; padding:8px 12px; border-radius:10px; background:#e9eef6; color:#0b0f17; font-weight:900; font-size:24px; box-shadow: 0 4px 0 #9aa6b8; margin: 0 4px; }
+  .big { font-size: clamp(28px, 4vw, 48px); font-weight: 900; }
+  .hint { color: var(--dim); margin-top: 10px; font-size: 16px; }
+  /* arena */
+  #arena { width:min(1100px, 94vw); display:none; flex-direction:column; align-items:center; gap: 22px; }
+  #top { width:100%; display:flex; justify-content:space-between; align-items:center; color:var(--dim); font-size:18px; }
+  #status { font-size: clamp(26px, 4vw, 44px); font-weight: 900; text-align:center; min-height: 1.3em; }
+  #track { position:relative; width:100%; height:120px; background:var(--panel); border-radius:16px; overflow:hidden; }
+  #corridor { position:absolute; left:0; top:0; bottom:0; width:100%; background: repeating-linear-gradient(90deg, #182131 0 60px, #141b28 60px 120px); }
+  #guard { position:absolute; top:22px; width:76px; height:76px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #ff7a86, var(--danger)); box-shadow: 0 0 30px rgba(255,59,78,.6); display:flex; align-items:center; justify-content:center; font-size:38px; }
+  #ghost { position:absolute; top:22px; width:76px; height:76px; border-radius:50%; border: 3px dashed #ffffff55; display:none; }
+  #you { position:absolute; right:18px; top:30px; width:60px; height:60px; border-radius:12px; background:#2a3446; display:flex; align-items:center; justify-content:center; font-size:30px; }
+  .steps { position:absolute; bottom:8px; font-size:18px; opacity:.0; transition: opacity .5s; }
+  #players { width:100%; display:flex; gap: 26px; justify-content:center; }
+  .pl { flex:1; max-width: 460px; background:var(--panel); border-radius:18px; padding: 18px 22px; border: 3px solid #222c3d; transition: border-color .1s, transform .1s; }
+  .pl.holding { transform: translateY(-2px); }
+  .pl .name { font-weight:900; font-size: 24px; display:flex; justify-content:space-between; align-items:center; }
+  .pl .bar { height: 26px; background:#0e1420; border-radius: 9px; margin-top: 14px; overflow:hidden; }
+  .pl .fill { height:100%; width:0%; border-radius: 9px; }
+  .pl .info { margin-top: 10px; font-size: 20px; min-height: 1.4em; font-weight: 700; }
+  .pl .pts { font-size: 28px; font-weight: 900; }
+  #reveal { color: var(--dim); font-size: 18px; min-height: 1.2em; }
+  /* results */
+  #results { display:none; flex-direction:column; align-items:center; gap: 14px; }
+  table { border-collapse: collapse; font-size: 20px; margin-top: 8px; }
+  td { padding: 6px 16px; }
+  tr.me td { color: var(--gold); font-weight: 900; }
+  #tag { font-size: 44px; letter-spacing: .3em; font-weight:900; color: var(--gold); min-height: 1.2em; }
+  .flash { animation: flash .35s; }
+  @keyframes flash { 0% { background:#ff3b4e; } 100% { background: var(--bg);} }
+  #touch { position:fixed; bottom: 14px; left:0; right:0; display:flex; justify-content:center; gap: 16px; }
+  #touch button { font-size: 18px; padding: 16px 22px; border-radius: 14px; border:0; font-weight:900; display:none; }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="app">
+
+  <section id="title">
+    <h1>CLUTCH<span>.</span></h1>
+    <div class="sub">Hold to steal the data. The guard is coming.<br>Let go at the last possible moment.</div>
+    <div class="row">
+      <div class="card" id="pickSolo">
+        <div class="big">1 PLAYER</div>
+        <div class="hint">Press <span class="key">SPACE</span></div>
+        <div class="hint">Today's leaderboard</div>
+      </div>
+      <div class="card" id="pickDuel">
+        <div class="big">2 PLAYERS</div>
+        <div class="hint">Press <span class="key">A</span> and <span class="key">L</span> together</div>
+        <div class="hint">Last to let go wins the round</div>
+      </div>
+    </div>
+    <div class="row" id="board"></div>
+  </section>
+
+  <section id="arena">
+    <div id="top"><div id="roundTxt">Round 1 / 5</div><div id="modeTxt"></div></div>
+    <div id="status">HOLD</div>
+    <div id="track">
+      <div id="corridor"></div>
+      <div id="ghost"></div>
+      <div id="guard">👁</div>
+      <div id="you">💾</div>
+    </div>
+    <div id="reveal"></div>
+    <div id="players"></div>
+  </section>
+
+  <section id="results">
+    <div class="big" id="resTitle"></div>
+    <div id="resSub" class="sub"></div>
+    <div id="tagBox" style="display:none; text-align:center">
+      <div class="hint">Type your 3-letter tag, then ENTER</div>
+      <div id="tag">___</div>
+    </div>
+    <table id="resTable"></table>
+    <div class="hint" id="resHint"></div>
+  </section>
+</div>
+
+<script>
+/* ===== Prototype CLUTCH — single file, no network, local leaderboard ===== */
+const ROUNDS = 5;
+const T_MIN = 3.2, T_MAX = 8.5;           // guard arrival window (seconds)
+const IDLE_RESET_MS = 25000;               // booth auto-reset
+const $ = (id) => document.getElementById(id);
+
+let audio = null;
+function ac() { if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} } return audio; }
+function tone(freq, dur, type='sine', vol=0.2, slide=0) {
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, a.currentTime);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), a.currentTime + dur);
+  g.gain.setValueAtTime(vol, a.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
+  o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + dur);
+}
+const sfx = {
+  step: (v) => tone(90 + Math.random()*20, 0.09, 'square', 0.08 + v*0.18, -40),
+  tick: () => tone(880, 0.05, 'sine', 0.08),
+  go: () => tone(520, 0.15, 'triangle', 0.25, 300),
+  safe: () => tone(660, 0.12, 'triangle', 0.2, 400),
+  caught: () => { tone(200, 0.5, 'sawtooth', 0.3, -150); tone(140, 0.6, 'square', 0.15, -80); },
+  win: () => { tone(523, 0.12, 'triangle', .2); setTimeout(()=>tone(659,.12,'triangle',.2),120); setTimeout(()=>tone(784,.25,'triangle',.22),240); },
+};
+
+/* ---------- state ---------- */
+let mode = null;            // 'solo' | 'duel'
+let players = [];           // {key, label, color, held, releasedAt, caught, total, wins}
+let round = 0, phase = 'title';
+let T = 0, t0 = 0, raf = 0, nextStep = 0, countdownTimer = null, roundSeed = 0, guardPos = 0, replayRaf = 0;
+let lastInput = performance.now();
+const down = new Set();
+
+function makePlayers(m) {
+  if (m === 'solo') return [{ key:' ', label:'YOU', keyLabel:'SPACE', color:'var(--p1)' }];
+  return [
+    { key:'a', label:'PLAYER 1', keyLabel:'A', color:'var(--p1)' },
+    { key:'l', label:'PLAYER 2', keyLabel:'L', color:'var(--p2)' },
+  ];
+}
+
+/* ---------- screens ---------- */
+function show(id) {
+  for (const s of ['title','arena','results']) $(s).style.display = (s === id ? 'flex' : 'none');
+  $('title').style.flexDirection = 'column'; $('title').style.alignItems = 'center';
+}
+function toTitle() {
+  cancelAnimationFrame(raf); clearTimeout(countdownTimer);
+  phase = 'title'; mode = null; tagging = false;
+  renderBoard(); show('title'); vignette(0);
+}
+
+/* ---------- leaderboard (localStorage, per day, no network) ---------- */
+function today() { return new Date().toISOString().slice(0,10); }
+function loadBoard() { try { return JSON.parse(localStorage.getItem('clutch:' + today()) || '[]'); } catch(e) { return []; } }
+function saveBoard(b) { try { localStorage.setItem('clutch:' + today(), JSON.stringify(b)); } catch(e) {} }
+function renderBoard(highlight) {
+  const b = loadBoard().slice(0, 10);
+  if (!b.length) { $('board').innerHTML = '<div class="hint">No scores yet today. Be the first.</div>'; return; }
+  $('board').innerHTML = '<div style="text-align:center"><div class="hint">TODAY\'S TOP 10</div><table>' +
+    b.map((e,i) => `<tr class="${highlight===e.id?'me':''}"><td>${i+1}</td><td>${e.tag}</td><td>${e.score.toLocaleString('en-US')}</td></tr>`).join('') + '</table></div>';
+}
+
+/* ---------- game flow ---------- */
+function start(m) {
+  ac();
+  mode = m; players = makePlayers(m).map(p => ({...p, total:0, wins:0}));
+  round = 0; show('arena');
+  $('modeTxt').textContent = m === 'solo' ? 'SOLO · score for today\'s board' : 'DUEL · last to let go wins';
+  $('players').innerHTML = players.map((p,i) => `
+    <div class="pl" id="pl${i}" style="border-color:${p.color}33">
+      <div class="name"><span style="color:${p.color}">${p.label}</span><span class="key">${p.keyLabel}</span></div>
+      <div class="bar"><div class="fill" id="fill${i}" style="background:${p.color}"></div></div>
+      <div class="info" id="info${i}"></div>
+      <div class="pts" id="pts${i}">0</div>
+    </div>`).join('');
+  nextRound();
+}
+
+function nextRound() {
+  round++;
+  if (round > ROUNDS) return finish();
+  $('roundTxt').textContent = `Round ${round} / ${ROUNDS}`;
+  players.forEach((p,i) => { p.releasedAt = null; p.caught = false; $('info'+i).textContent = ''; $('fill'+i).style.width = '0%'; });
+  $('reveal').textContent = '';
+  cancelAnimationFrame(replayRaf); $('ghost').style.display = 'none';
+  setGuard(0); vignette(0);
+  phase = 'arming';
+  $('status').textContent = players.length === 1 ? 'Press and HOLD to start' : 'Both players: press and HOLD';
+  checkArming();
+}
+
+function allHeld() { return players.every(p => down.has(p.key)); }
+
+function checkArming() {
+  if (phase !== 'arming') return;
+  if (allHeld()) {
+    phase = 'countdown';
+    let n = 3;
+    const tickDown = () => {
+      if (phase !== 'countdown') return;
+      if (!allHeld()) { phase = 'arming'; $('status').textContent = 'Keep holding!'; return; }
+      if (n === 0) return goLive();
+      $('status').textContent = n; sfx.tick(); n--;
+      countdownTimer = setTimeout(tickDown, 600);
+    };
+    tickDown();
+  }
+}
+
+function goLive() {
+  phase = 'live';
+  // later rounds: wider, nastier window
+  const spread = Math.min(1, 0.55 + round * 0.12);
+  T = T_MIN + Math.random() * (T_MAX - T_MIN) * spread;
+  t0 = performance.now(); nextStep = 0.4; roundSeed = Math.random() * 10; guardPos = 0;
+  $('ghost').style.display = 'none';
+  $('status').textContent = 'STEALING DATA…'; sfx.go();
+  raf = requestAnimationFrame(loop);
+}
+
+function loop(now) {
+  if (phase !== 'live') return;
+  const e = (now - t0) / 1000, R = T - e;
+  // cues: footsteps get faster and louder; guard moves with noise. Never exact.
+  const prox = Math.min(1, Math.max(0, 1 - R / 7));
+  // slow, smooth blur on the guard's position (no per-frame jitter)
+  const drift = Math.sin(e * 1.7 + roundSeed) * 0.025 + Math.sin(e * 0.6 + roundSeed * 2) * 0.02;
+  guardPos = Math.min(0.97, Math.max(0, prox + drift));
+  setGuard(guardPos);
+  vignette(prox);
+  if (e >= nextStep) {
+    sfx.step(prox);
+    const interval = Math.max(0.16, 0.14 + R * 0.16) * (0.85 + Math.random() * 0.3);
+    nextStep = e + interval;
+  }
+  players.forEach((p,i) => {
+    if (p.releasedAt === null) {
+      $('fill'+i).style.width = Math.min(100, e / T_MAX * 100) + '%';
+      $('info'+i).textContent = e.toFixed(2) + ' s';
+    }
+  });
+  if (R <= 0) return endRound();
+  raf = requestAnimationFrame(loop);
+}
+
+function release(p, i) {
+  if (phase !== 'live' || p.releasedAt !== null) return;
+  p.releasedAt = (performance.now() - t0) / 1000;
+  sfx.safe();
+  $('info'+i).textContent = 'Out at ' + p.releasedAt.toFixed(2) + ' s';
+  if (players.every(q => q.releasedAt !== null)) endRound();
+}
+
+function points(r) {
+  // closer to the guard = exponentially better. Max 1000 at a perfect release.
+  const margin = T - r;
+  return Math.max(0, Math.round(1000 * Math.exp(-margin * 0.9)));
+}
+
+function endRound() {
+  if (phase !== 'live') return;
+  phase = 'reveal'; cancelAnimationFrame(raf);
+  const frozenAt = guardPos;
+  let anyCaught = false;
+  players.forEach((p,i) => {
+    if (p.releasedAt === null) { p.caught = true; anyCaught = true; p.releasedAt = T; }
+  });
+  if (anyCaught) {
+    setGuard(1);
+    sfx.caught(); document.body.classList.remove('flash'); void document.body.offsetWidth; document.body.classList.add('flash');
+  } else {
+    // guard freezes where it was; after a beat, it walks (fast) to where it would have caught you
+    setGuard(frozenAt);
+    const g = $('ghost'); g.style.left = $('guard').style.left; g.style.display = 'block';
+    setTimeout(() => {
+      const from = frozenAt, start = performance.now(), dur = 700;
+      const step = (now) => {
+        const k = Math.min(1, (now - start) / dur);
+        setGuard(from + (1 - from) * k * k);
+        if (k < 1) replayRaf = requestAnimationFrame(step);
+      };
+      replayRaf = requestAnimationFrame(step);
+    }, 450);
+  }
+
+  players.forEach((p,i) => {
+    if (p.caught) { $('info'+i).innerHTML = '<span style="color:var(--danger)">CAUGHT · 0</span>'; }
+    else {
+      const pts = points(p.releasedAt); p.total += pts;
+      $('info'+i).innerHTML = `Safe · <b>${(T - p.releasedAt).toFixed(2)} s</b> before the guard · +${pts}`;
+    }
+    $('pts'+i).textContent = p.total.toLocaleString('en-US');
+  });
+
+  if (mode === 'duel') {
+    const safe = players.filter(p => !p.caught);
+    let msg;
+    if (!safe.length) msg = 'BOTH CAUGHT!';
+    else {
+      const best = safe.reduce((a,b) => (b.releasedAt > a.releasedAt ? b : a));
+      if (safe.length === 2 && Math.abs(safe[0].releasedAt - safe[1].releasedAt) < 0.005) msg = 'DEAD EVEN';
+      else { best.wins++; msg = best.label + ' WINS THE ROUND'; sfx.win(); }
+    }
+    $('status').textContent = msg;
+    $('roundTxt').textContent = `Round ${round} / ${ROUNDS} · ${players[0].wins} – ${players[1].wins}`;
+  } else {
+    $('status').textContent = players[0].caught ? 'CAUGHT!' : 'CLEAN ESCAPE';
+  }
+  $('reveal').textContent = `The guard arrived at ${T.toFixed(2)} s`;
+  setTimeout(nextRound, 2600);
+}
+
+/* ---------- results ---------- */
+let tagging = false, tagBuf = '', lastEntryId = null;
+function finish() {
+  phase = 'results'; show('results'); vignette(0);
+  $('resTable').innerHTML = ''; $('tagBox').style.display = 'none';
+  if (mode === 'duel') {
+    const [a,b] = players;
+    const w = a.wins === b.wins ? (a.total === b.total ? null : (a.total > b.total ? a : b)) : (a.wins > b.wins ? a : b);
+    $('resTitle').innerHTML = w ? `<span style="color:${w.color}">${w.label} WINS</span>` : 'DRAW';
+    $('resSub').textContent = `Rounds ${a.wins} – ${b.wins} · points ${a.total.toLocaleString('en-US')} – ${b.total.toLocaleString('en-US')}`;
+    $('resHint').textContent = 'Press SPACE to go back · rematch: A + L';
+    sfx.win();
+  } else {
+    const s = players[0].total;
+    $('resTitle').textContent = s.toLocaleString('en-US') + ' points';
+    const b = loadBoard(); const rank = b.filter(e => e.score > s).length + 1;
+    $('resSub').textContent = rank <= 10 ? `That's #${rank} today!` : `Rank #${rank} today. Top 10 needs ${b[9].score.toLocaleString('en-US')}.`;
+    if (rank <= 10) { tagging = true; tagBuf = ''; $('tag').textContent = '___'; $('tagBox').style.display = 'block'; $('resHint').textContent = ''; }
+    else { $('resHint').textContent = 'Press SPACE to go back'; }
+  }
+}
+function commitTag() {
+  const tag = (tagBuf + '___').slice(0,3);
+  const id = Date.now();
+  const b = loadBoard(); b.push({ id, tag, score: players[0].total }); b.sort((x,y) => y.score - x.score); saveBoard(b.slice(0, 50));
+  tagging = false; lastEntryId = id; $('tagBox').style.display = 'none';
+  $('resHint').textContent = 'Saved! Press SPACE to go back';
+  renderBoard(id);
+}
+
+/* ---------- visuals ---------- */
+function setGuard(f) {
+  const track = $('track').clientWidth, gw = 76, you = 96;
+  $('guard').style.left = (12 + f * (track - gw - you - 12)) + 'px';
+}
+function vignette(p) {
+  const a = Math.max(0, (p - 0.35) / 0.65);
+  $('vignette').style.boxShadow = `inset 0 0 ${60 + a*160}px rgba(255,59,78,${a*0.55})`;
+}
+
+/* ---------- input ---------- */
+function keyName(e) { return e.key === ' ' || e.code === 'Space' ? ' ' : e.key.toLowerCase(); }
+window.addEventListener('keydown', (e) => {
+  lastInput = performance.now();
+  const k = keyName(e);
+  if (k === ' ' ) e.preventDefault();
+  if (e.repeat) return;
+  down.add(k);
+
+  if (phase === 'title') {
+    if (k === ' ') return start('solo');
+    if (down.has('a') && down.has('l')) return start('duel');
+    return;
+  }
+  if (phase === 'results') {
+    if (tagging) {
+      if (/^[a-z0-9]$/.test(k) && tagBuf.length < 3) { tagBuf += k.toUpperCase(); $('tag').textContent = (tagBuf + '___').slice(0,3); }
+      else if (e.key === 'Backspace') { tagBuf = tagBuf.slice(0,-1); $('tag').textContent = (tagBuf + '___').slice(0,3); }
+      else if (e.key === 'Enter' && tagBuf.length) commitTag();
+      return;
+    }
+    if (k === ' ') return toTitle();
+    if (mode === 'duel' && down.has('a') && down.has('l')) return start('duel');
+    return;
+  }
+  if (e.key === 'Escape') return toTitle();
+  if (phase === 'arming') checkArming();
+});
+window.addEventListener('keyup', (e) => {
+  lastInput = performance.now();
+  const k = keyName(e); down.delete(k);
+  players.forEach((p,i) => { if (p.key === k) release(p, i); });
+});
+window.addEventListener('blur', () => { down.clear(); players.forEach((p,i) => release(p,i)); });
+$('pickSolo').onclick = () => start('solo');
+
+/* booth: auto-reset after inactivity outside a live round */
+setInterval(() => {
+  if (phase !== 'title' && phase !== 'live' && phase !== 'countdown' && performance.now() - lastInput > IDLE_RESET_MS) toTitle();
+}, 1000);
+
+toTitle();
+</script>
+</body>
+</html>

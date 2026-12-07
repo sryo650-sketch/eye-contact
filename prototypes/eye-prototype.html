@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE EYE — prototype</title>
+<style>
+  :root { --bg:#07090d; --panel:#121823; --p1:#35d0ff; --p2:#ff8a3d; --red:#ff2d48; --gold:#ffc24a; --txt:#e9eef6; --dim:#7f8a9c; --go:#3dff8a; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--txt); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow:hidden; user-select:none; }
+  section { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; }
+  h1 { font-size: clamp(48px, 9vw, 120px); letter-spacing:.14em; margin:0; font-weight:900; }
+  h1 b { color:var(--red); }
+  .sub { color:var(--dim); font-size: clamp(16px,2vw,22px); text-align:center; margin-top:8px; }
+  .row { display:flex; gap:28px; margin-top:32px; flex-wrap:wrap; justify-content:center; }
+  .card { background:var(--panel); border-radius:18px; padding:22px 28px; min-width:260px; text-align:center; cursor:pointer; }
+  .key { display:inline-block; min-width:46px; padding:8px 12px; border-radius:10px; background:#e9eef6; color:#07090d; font-weight:900; font-size:22px; box-shadow:0 4px 0 #9aa6b8; margin:0 3px; }
+  .big { font-size: clamp(26px,4vw,46px); font-weight:900; }
+  .hint { color:var(--dim); margin-top:10px; font-size:16px; }
+  table { border-collapse:collapse; font-size:20px; margin-top:6px; }
+  td { padding:5px 14px; }
+  tr.me td { color:var(--gold); font-weight:900; }
+  /* game */
+  #game { justify-content:flex-start; padding-top: 2vh; }
+  #hud { width:min(1100px,94vw); display:flex; justify-content:space-between; color:var(--dim); font-size:18px; }
+  #eyeWrap { position:relative; width:min(560px,70vw); aspect-ratio: 2.1 / 1; margin-top: 1vh; }
+  #eyeWrap svg { width:100%; height:100%; overflow:visible; }
+  #state { font-size: clamp(30px,5vw,58px); font-weight:900; letter-spacing:.08em; height:1.25em; margin-top:4px; }
+  #field { position:relative; width:min(1100px,94vw); margin-top: 2vh; }
+  .lane { position:relative; height:74px; background:var(--panel); border-radius:14px; margin-bottom:14px; overflow:hidden; }
+  .lane .goal { position:absolute; right:0; top:0; bottom:0; width:64px; background: repeating-linear-gradient(45deg,#e9eef6 0 10px,#07090d 10px 20px); opacity:.85; }
+  .lane .tag { position:absolute; left:12px; top:8px; font-weight:900; font-size:14px; letter-spacing:.1em; }
+  .pawn { position:absolute; top:22px; width:34px; height:34px; border-radius:50%; transform: translateX(-50%); box-shadow: 0 0 18px currentColor; }
+  .pawn.caught { animation: shake .4s; background: var(--red) !important; }
+  @keyframes shake { 0%,100%{margin-left:0} 25%{margin-left:-8px} 75%{margin-left:8px} }
+  #msg { margin-top: 6px; font-size: 20px; color: var(--dim); height:1.4em; }
+  #flash { position:fixed; inset:0; background:var(--red); opacity:0; pointer-events:none; transition: opacity .35s; }
+  #tagBig { font-size:44px; letter-spacing:.3em; font-weight:900; color:var(--gold); }
+  /* jumpscare */
+  #scare { position:fixed; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; background: radial-gradient(circle, #2a0006 0%, #000 70%); z-index:10; }
+  #scare svg { width: 160vmin; max-width: 240vw; transform: scale(.25); }
+  #scare.on { display:flex; }
+  #scare.on svg { animation: lunge .22s cubic-bezier(.2,1.6,.4,1) forwards, quake .09s linear .22s 10; }
+  #scare .txt { position:absolute; bottom: 9vh; font-size: clamp(40px, 8vw, 110px); font-weight: 900; letter-spacing: .18em; color: #ff2d48; text-shadow: 0 0 40px #ff2d48; opacity:0; }
+  #scare.on .txt { animation: txtIn .3s ease-out .35s forwards; }
+  @keyframes lunge { from { transform: scale(.25); } to { transform: scale(1); } }
+  @keyframes quake { 0%{ translate: 0 0 } 25%{ translate: -14px 9px } 50%{ translate: 12px -10px } 75%{ translate: -9px -6px } 100%{ translate: 0 0 } }
+  @keyframes txtIn { from { opacity:0; transform: scale(1.4); } to { opacity:1; transform: scale(1); } }
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<div id="scare">
+  <svg viewBox="-210 -100 420 200">
+    <defs>
+      <radialGradient id="sclera2" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffe9dc"/><stop offset=".6" stop-color="#e0b3a3"/><stop offset="1" stop-color="#7a1f22"/></radialGradient>
+      <radialGradient id="iris2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd23a"/><stop offset=".4" stop-color="#ff1d3a"/><stop offset="1" stop-color="#200004"/></radialGradient>
+      <clipPath id="almond2"><path d="M-200 0 Q 0 -110 200 0 Q 0 110 -200 0 Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#almond2)">
+      <rect x="-210" y="-110" width="420" height="220" fill="url(#sclera2)"/>
+      <g stroke="#b3122c" stroke-width="2" fill="none" opacity=".8">
+        <path d="M-200 2 q 40 -8 70 -24 q 12 -5 24 -2"/><path d="M-196 -10 q 32 6 54 22 q 16 6 34 2"/><path d="M-200 14 q 30 -2 52 8"/>
+        <path d="M200 -4 q -45 10 -78 26 q -12 5 -24 0"/><path d="M196 10 q -38 -8 -58 -22"/><path d="M200 -16 q -30 4 -50 -6"/>
+      </g>
+      <circle r="70" fill="url(#iris2)"/>
+      <ellipse id="scarePupil" rx="8" ry="40" fill="#000"/>
+      <circle cx="-22" cy="-24" r="10" fill="#fff" opacity=".85"/>
+    </g>
+    <path d="M-200 0 Q 0 -110 200 0 Q 0 110 -200 0 Z" fill="none" stroke="#2a0a0e" stroke-width="7"/>
+  </svg>
+  <div class="txt">IT SAW YOU</div>
+</div>
+
+<section id="title">
+  <h1>THE <b>EYE</b></h1>
+  <div class="sub">Move only while it sleeps. Freeze when it opens.</div>
+  <div class="row">
+    <div class="card" id="pickSolo"><div class="big">1 PLAYER</div><div class="hint">Hold <span class="key">SPACE</span> to move</div><div class="hint">How many levels can you clear?</div></div>
+    <div class="card"><div class="big">2 PLAYERS</div><div class="hint">Press <span class="key">A</span> and <span class="key">L</span> together</div><div class="hint">First to the finish wins</div></div>
+  </div>
+  <div class="row" id="board"></div>
+</section>
+
+<section id="game">
+  <div id="hud"><div id="lvl">LEVEL 1</div><div id="score"></div></div>
+  <div id="eyeWrap">
+    <svg viewBox="-210 -100 420 200">
+      <defs>
+        <radialGradient id="sclera" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff6ec"/><stop offset=".75" stop-color="#e9d7c8"/><stop offset="1" stop-color="#b98b7d"/></radialGradient>
+        <radialGradient id="iris" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffde59"/><stop offset=".45" stop-color="#ff2d48"/><stop offset="1" stop-color="#3a0008"/></radialGradient>
+        <clipPath id="almond"><path id="almondPath" d="M-200 0 Q 0 -95 200 0 Q 0 95 -200 0 Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#almond)">
+        <rect x="-210" y="-100" width="420" height="200" fill="url(#sclera)"/>
+        <g stroke="#c0394b" stroke-width="1.4" fill="none" opacity=".55">
+          <path d="M-195 4 q 40 -6 70 -20 q 10 -4 20 -2"/><path d="M-190 -6 q 30 4 50 18 q 15 6 30 2"/>
+          <path d="M195 -4 q -45 8 -75 22 q -12 4 -22 0"/><path d="M188 8 q -35 -6 -55 -18"/>
+        </g>
+        <g id="irisG"><circle r="62" fill="url(#iris)"/><circle id="pupil" r="24" fill="#050505"/><circle cx="-18" cy="-20" r="9" fill="#fff" opacity=".8"/></g>
+        <!-- lids -->
+        <rect id="lidTop" x="-210" y="-100" width="420" height="100" fill="#1b0d10"/>
+        <rect id="lidBot" x="-210" y="0" width="420" height="100" fill="#1b0d10"/>
+      </g>
+      <path d="M-200 0 Q 0 -95 200 0 Q 0 95 -200 0 Z" fill="none" stroke="#3a1a1f" stroke-width="6"/>
+    </svg>
+  </div>
+  <div id="state">MOVE</div>
+  <div id="field"></div>
+  <div id="msg"></div>
+</section>
+
+<section id="results">
+  <div class="big" id="resTitle"></div>
+  <div class="sub" id="resSub"></div>
+  <div id="tagBox" style="display:none;text-align:center"><div class="hint">Type your 3-letter tag, then ENTER</div><div id="tagBig">___</div></div>
+  <div id="resBoard"></div>
+  <div class="hint" id="resHint"></div>
+</section>
+
+<script>
+/* ===== THE EYE — prototype. Single file, offline, local daily leaderboard. ===== */
+const $ = (id) => document.getElementById(id);
+const SPEED = 0.16;          // track fraction per second while holding
+const IDLE_RESET_MS = 25000;
+
+/* ---- audio ---- */
+let actx = null;
+function ac(){ if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return actx; }
+function tone(f, d, type='sine', v=.2, slide=0){ const a=ac(); if(!a) return; const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f,a.currentTime); if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide), a.currentTime+d); g.gain.setValueAtTime(v,a.currentTime); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime+d); }
+const sfx = {
+  creak: (d) => tone(70, d, 'sawtooth', .12, 90),
+  open:  () => { tone(55,.5,'square',.18,-10); tone(1800,.18,'sine',.06,-900); },
+  close: () => tone(160,.15,'triangle',.12,-80),
+  caught:() => { tone(180,.6,'sawtooth',.3,-140); tone(95,.7,'square',.18,-50); },
+  level: () => { tone(523,.1,'triangle',.2); setTimeout(()=>tone(784,.2,'triangle',.22),110); },
+  step:  () => tone(240+Math.random()*40,.03,'square',.03),
+  scare: () => {
+    const a = ac(); if(!a) return;
+    // noise burst (scream texture) through a resonant band-pass that sweeps down
+    const len = a.sampleRate * 1.1, buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 1.5);
+    const src = a.createBufferSource(); src.buffer = buf;
+    const bp = a.createBiquadFilter(); bp.type='bandpass'; bp.Q.value = 6;
+    bp.frequency.setValueAtTime(2600, a.currentTime); bp.frequency.exponentialRampToValueAtTime(700, a.currentTime+1.0);
+    const g = a.createGain(); g.gain.setValueAtTime(0.9, a.currentTime); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime+1.1);
+    src.connect(bp).connect(g).connect(a.destination); src.start();
+    // dissonant shriek + sub drop
+    tone(1480, .7, 'sawtooth', .12, -500); tone(1567, .7, 'sawtooth', .1, -540);
+    tone(65, 1.2, 'sine', .5, -30); tone(48, 1.2, 'square', .15, -10);
+  },
+};
+function jumpscare(ms){
+  return new Promise(res => {
+    const s = $('scare'), pup = $('scarePupil');
+    s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
+    sfx.scare();
+    pup.setAttribute('rx', 8); pup.setAttribute('ry', 40);
+    const t0 = performance.now();
+    const anim = (now) => {
+      const k = Math.min(1, (now - t0) / 500);
+      // slit pupil snaps open and stares
+      pup.setAttribute('rx', 8 + k*k*34); pup.setAttribute('ry', 40 + k*k*6);
+      if(k < 1) requestAnimationFrame(anim);
+    };
+    requestAnimationFrame(anim);
+    setTimeout(() => { s.classList.remove('on'); res(); }, ms);
+  });
+}
+
+/* ---- eye rendering ---- */
+let lid = 0;  // 0 closed, 1 open
+function drawEye(open, lookX){
+  lid = open;
+  $('lidTop').setAttribute('y', -100 - open*100);
+  $('lidBot').setAttribute('y', 0 + open*100);
+  $('irisG').setAttribute('transform', `translate(${lookX||0},0)`);
+  $('pupil').setAttribute('r', 14 + (1-open)*14);
+}
+
+/* ---- level design: each level gets nastier ---- */
+function levelParams(L){
+  return {
+    sleep: [Math.max(0.7, 2.4 - L*0.15), Math.max(1.4, 3.6 - L*0.18)],   // eye closed (s)
+    warn:  Math.max(0.22, 0.75 - L*0.06),                                // opening animation (s)
+    stare: [1.1, Math.min(2.6, 1.4 + L*0.12)],                           // eye open (s)
+    grace: Math.max(0.09, 0.22 - L*0.015),                               // allowed movement after fully open (s)
+    fakes: L >= 3 ? Math.min(0.45, 0.12 + (L-3)*0.07) : 0,               // chance of a fake twitch
+  };
+}
+const rnd = (a,b) => a + Math.random()*(b-a);
+
+/* ---- state ---- */
+let mode=null, players=[], level=1, phase='title', eye='closed', eyeT=0, eyeDur=0, openAt=0, P=null, last=0, raf=0, lastInput=performance.now();
+const down = new Set();
+
+function show(id){ for(const s of ['title','game','results']) $(s).style.display = s===id?'flex':'none'; }
+
+function toTitle(){ cancelAnimationFrame(raf); phase='title'; mode=null; tagging=false; renderBoard($('board')); show('title'); }
+
+function start(m){
+  ac(); mode=m; level=1;
+  const base = m==='solo' ? [{key:' ', label:'YOU', color:'var(--p1)'}] : [{key:'a',label:'P1 · A',color:'var(--p1)'},{key:'l',label:'P2 · L',color:'var(--p2)'}];
+  players = base.map(p => ({...p, x:0, caught:false, meters:0, levels:0}));
+  $('field').innerHTML = players.map((p,i)=>`<div class="lane"><div class="goal"></div><div class="tag" style="color:${p.color}">${p.label}</div><div class="pawn" id="pawn${i}" style="background:${p.color};color:${p.color}"></div></div>`).join('');
+  show('game'); startLevel();
+}
+
+function startLevel(){
+  P = levelParams(level);
+  players.forEach((p,i)=>{ p.x=0; p.caught=false; p.mustRelease=false; $('pawn'+i).style.left='20px'; });
+  $('lvl').textContent = mode==='solo' ? `LEVEL ${level}` : `ROUND ${level}`;
+  updateHud(); $('msg').textContent = mode==='solo' ? 'Hold SPACE to move. Freeze when the eye opens.' : 'Hold your key to move. Freeze when the eye opens.';
+  setEye('closed', rnd(1.2,1.8));
+  phase='play'; last=performance.now(); raf=requestAnimationFrame(loop);
+}
+
+function setEye(s, dur){ eye=s; eyeT=0; eyeDur=dur; if(s==='opening') sfx.creak(dur); if(s==='open'){ sfx.open(); openAt=performance.now(); } if(s==='closing') sfx.close(); }
+
+function nextEye(){
+  if(eye==='closed'){
+    if(Math.random() < P.fakes) return setEye('fake', rnd(0.25,0.45));
+    return setEye('opening', P.warn);
+  }
+  if(eye==='fake') return setEye('closed', rnd(0.4, 1.2));
+  if(eye==='opening') return setEye('open', rnd(P.stare[0], P.stare[1]));
+  if(eye==='open') return setEye('closing', 0.25);
+  if(eye==='closing') return setEye('closed', rnd(P.sleep[0], P.sleep[1]));
+}
+
+let stepAcc = 0;
+function loop(now){
+  if(phase!=='play') return;
+  const dt = Math.min(0.05, (now-last)/1000); last=now;
+  eyeT += dt; if(eyeT >= eyeDur) nextEye();
+
+  // eye openness
+  let open = 0;
+  if(eye==='opening') open = Math.pow(eyeT/eyeDur, 1.6);
+  else if(eye==='open') open = 1;
+  else if(eye==='closing') open = 1 - eyeT/eyeDur;
+  else if(eye==='fake') open = Math.sin(Math.min(1,eyeT/eyeDur)*Math.PI) * 0.22;   // twitch, never fully opens
+  const mover = players.findIndex(p=>down.has(p.key) && !p.caught);
+  const look = mover<0 ? 0 : (players.length===1 ? 0 : (mover===0 ? -60 : 60));
+  drawEye(open, look*open);
+
+  const st = $('state');
+  if(eye==='open'){ st.textContent='FREEZE'; st.style.color='var(--red)'; }
+  else if(eye==='opening'){ st.textContent='…'; st.style.color='var(--gold)'; }
+  else { st.textContent='MOVE'; st.style.color='var(--go)'; }
+
+  // movement & detection
+  const watching = eye==='open' && (now - openAt)/1000 > P.grace;
+  let moved = false;
+  players.forEach((p,i)=>{
+    if(p.caught) return;
+    if(p.mustRelease){ if(!down.has(p.key)) p.mustRelease=false; else return; }
+    if(down.has(p.key)){
+      if(watching){ return caught(p,i); }
+      p.x = Math.min(1, p.x + SPEED*dt); p.meters += SPEED*dt*100; moved = true;
+      if(p.x>=1) return reached(p,i);
+    }
+    $('pawn'+i).style.left = `calc(20px + ${p.x} * (100% - 84px))`;
+  });
+  if(moved){ stepAcc += dt; if(stepAcc>0.18){ stepAcc=0; sfx.step(); } }
+  updateHud();
+  if(phase==='play') raf=requestAnimationFrame(loop);
+}
+
+function updateHud(){
+  if(mode==='solo') $('score').textContent = `${Math.floor(players[0].meters)} m`;
+  else $('score').textContent = players.map(p=>`${p.label.split(' ')[0]} ${p.levels}`).join('  –  ');
+}
+
+function flash(){ const f=$('flash'); f.style.transition='none'; f.style.opacity=.6; requestAnimationFrame(()=>{ f.style.transition='opacity .45s'; f.style.opacity=0; }); }
+
+function caught(p,i){
+  const pawn=$('pawn'+i); pawn.classList.remove('caught'); void pawn.offsetWidth; pawn.classList.add('caught'); setTimeout(()=>pawn.classList.remove('caught'), 700);
+  cancelAnimationFrame(raf);
+  if(mode==='solo'){
+    p.caught=true; phase='over';
+    $('state').textContent='CAUGHT'; $('state').style.color='var(--red)';
+    $('msg').textContent='You moved while it was watching.';
+    jumpscare(1700).then(finish);
+  } else {
+    // duel: the round freezes for the scare, then the caught player restarts from zero
+    phase='scare';
+    p.x = 0; p.mustRelease = true; $('pawn'+i).style.left = '20px';
+    $('msg').innerHTML = `<span style="color:${p.color}">${p.label.split(' ')[0]}</span> was seen — back to the start!`;
+    players.forEach(q => { if(q !== p && down.has(q.key)) q.mustRelease = true; });  // nobody gains ground during the scare
+    jumpscare(1100).then(() => { setEye('closing', 0.3); phase='play'; last=performance.now(); raf=requestAnimationFrame(loop); });
+  }
+}
+
+function reached(p,i){
+  sfx.level();
+  if(mode==='solo'){
+    p.levels++; phase='between'; cancelAnimationFrame(raf);
+    $('state').textContent=`LEVEL ${level} CLEARED`; $('state').style.color='var(--go)';
+    $('msg').textContent='It is getting faster…';
+    level++; setTimeout(startLevel, 1500);
+  } else {
+    p.levels++; phase='between'; cancelAnimationFrame(raf);
+    $('state').textContent=`${p.label.split(' ')[0]} WINS ROUND ${level}`; $('state').style.color=p.color;
+    updateHud();
+    if(p.levels>=2 || level>=3){ setTimeout(finish, 1700); }
+    else { level++; setTimeout(startLevel, 1800); }
+  }
+}
+
+/* ---- results & leaderboard ---- */
+function today(){ return new Date().toISOString().slice(0,10); }
+function loadBoard(){ try{ return JSON.parse(localStorage.getItem('eye:'+today())||'[]'); }catch(e){ return []; } }
+function saveBoard(b){ try{ localStorage.setItem('eye:'+today(), JSON.stringify(b)); }catch(e){} }
+function scoreOf(p){ return p.levels*1000 + Math.floor(p.meters); }
+function renderBoard(el, hl){
+  const b=loadBoard().slice(0,10);
+  el.innerHTML = b.length ? '<div style="text-align:center"><div class="hint">TODAY\'S TOP 10</div><table>'+b.map((e,i)=>`<tr class="${hl===e.id?'me':''}"><td>${i+1}</td><td>${e.tag}</td><td>Level ${e.levels+1}</td><td>${e.score.toLocaleString('en-US')}</td></tr>`).join('')+'</table></div>' : '<div class="hint">No scores yet today. Be the first.</div>';
+}
+let tagging=false, tagBuf='';
+function finish(){
+  phase='results'; show('results'); $('tagBox').style.display='none'; $('resBoard').innerHTML='';
+  if(mode==='duel'){
+    const [a,b]=players; const w = a.levels===b.levels ? null : (a.levels>b.levels?a:b);
+    $('resTitle').innerHTML = w ? `<span style="color:${w.color}">${w.label.split(' ')[0]} WINS</span>` : 'DRAW';
+    $('resSub').textContent = `Rounds ${a.levels} – ${b.levels}`;
+    $('resHint').textContent = 'SPACE: back · A + L: rematch';
+  } else {
+    const p=players[0], s=scoreOf(p), b=loadBoard(), rank=b.filter(e=>e.score>s).length+1;
+    $('resTitle').textContent = `Level ${level} · ${s.toLocaleString('en-US')} pts`;
+    $('resSub').textContent = rank<=10 ? `#${rank} today!` : `#${rank} today`;
+    if(rank<=10){ tagging=true; tagBuf=''; $('tagBig').textContent='___'; $('tagBox').style.display='block'; $('resHint').textContent=''; }
+    else { renderBoard($('resBoard')); $('resHint').textContent='SPACE: back'; }
+  }
+}
+function commitTag(){
+  const p=players[0], id=Date.now(), b=loadBoard();
+  b.push({id, tag:(tagBuf+'___').slice(0,3), score:scoreOf(p), levels:p.levels}); b.sort((x,y)=>y.score-x.score); saveBoard(b.slice(0,50));
+  tagging=false; $('tagBox').style.display='none'; renderBoard($('resBoard'), id); $('resHint').textContent='SPACE: back';
+}
+
+/* ---- input ---- */
+function keyName(e){ return (e.key===' '||e.code==='Space') ? ' ' : e.key.toLowerCase(); }
+addEventListener('keydown', e=>{
+  lastInput=performance.now(); const k=keyName(e); if(k===' ') e.preventDefault(); if(e.repeat) return; down.add(k);
+  if(phase==='title'){ if(k===' ') return start('solo'); if(down.has('a')&&down.has('l')) return start('duel'); return; }
+  if(phase==='results'){
+    if(tagging){ if(/^[a-z0-9]$/.test(k)&&tagBuf.length<3){ tagBuf+=k.toUpperCase(); } else if(e.key==='Backspace'){ tagBuf=tagBuf.slice(0,-1);} else if(e.key==='Enter'&&tagBuf.length){ return commitTag(); } $('tagBig').textContent=(tagBuf+'___').slice(0,3); return; }
+    if(k===' ') return toTitle(); if(mode==='duel'&&down.has('a')&&down.has('l')) return start('duel'); return;
+  }
+  if(e.key==='Escape') toTitle();
+});
+addEventListener('keyup', e=>{ lastInput=performance.now(); down.delete(keyName(e)); });
+addEventListener('blur', ()=>down.clear());
+$('pickSolo').onclick = ()=>start('solo');
+setInterval(()=>{ if(phase!=='title' && !tagging && performance.now()-lastInput>IDLE_RESET_MS) toTitle(); }, 1000);
+
+drawEye(0,0); toTitle();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+import { eye, firstEye, nextEye, type Eye, type Random } from './eye'
+import { AFTER_SCARE, BETWEEN, SCARE, SPEED, STEP, TRACK, levelParams } from './settings'
+
+export type Mode = 'solo' | 'duel'
+export type Cue = 'opening' | 'open' | 'closing' | 'step' | 'scare' | 'level'
+interface Player { key: string; distance: number; wins: number; blocked: boolean }
+export interface Game {
+  mode: Mode
+  stage: 'play' | 'scare' | 'between' | 'result'
+  level: number
+  players: Player[]
+  eye: Eye
+  pause: number
+  winner: number
+  seen: number[]
+  stepTime: number
+}
+
+export function start(mode: Mode, random: Random): Game {
+  const keys = mode === 'solo' ? [' '] : ['a', 'l']
+  return { mode, stage: 'play', level: 1, eye: firstEye(random), pause: 0,
+    players: keys.map(key => ({ key, distance: 0, wins: 0, blocked: false })),
+    winner: -1, seen: [], stepTime: 0 }
+}
+
+export function meters(g: Game) { return (g.level - 1) * TRACK + Math.floor(g.players[0].distance) }
+export function score(g: Game) { return g.players[0].wins * 1000 + meters(g) }
+
+export function release(g: Game, key?: string): Game {
+  return { ...g, players: g.players.map(p => key === undefined || p.key === key ? { ...p, blocked: false } : p) }
+}
+
+function endPause(g: Game, random: Random) {
+  if (g.stage === 'scare') {
+    g.stage = g.mode === 'solo' ? 'result' : 'play'
+    g.eye = eye('closing', AFTER_SCARE)
+  } else if (g.mode === 'duel' && g.players[g.winner].wins >= 2) {
+    g.stage = 'result'
+  } else {
+    g.level++
+    g.stage = 'play'
+    g.eye = firstEye(random)
+    g.seen = []
+    for (const p of g.players) { p.distance = 0; p.blocked = false }
+  }
+}
+
+function catchPlayers(g: Game, moving: Player[]) {
+  g.stage = 'scare'
+  g.pause = SCARE[g.mode]
+  g.seen = moving.map(p => g.players.indexOf(p))
+  if (g.mode === 'duel') {
+    for (const p of moving) { p.distance = 0; p.blocked = true }
+  }
+}
+
+function win(g: Game, index: number) {
+  const p = g.players[index]
+  p.distance = TRACK
+  p.wins++
+  g.winner = index
+  g.stage = 'between'
+  g.pause = g.mode === 'duel' && p.wins === 2 ? BETWEEN.victory : BETWEEN[g.mode]
+}
+
+// Le temps écoulé et le hasard sont fournis par l'appelant. Chaque segment
+// s'arrête à la prochaine frontière de règle, même entre deux images.
+export function advance(previous: Game, delta: number, down: ReadonlySet<string>, random: Random) {
+  const g: Game = { ...previous, players: previous.players.map(p => ({ ...p })), eye: { ...previous.eye } }
+  const cues: Cue[] = []
+  let left = delta
+  while (left > 0 && g.stage !== 'result') {
+    if (g.stage !== 'play') {
+      const dt = Math.min(left, g.pause)
+      g.pause -= dt
+      left -= dt
+      if (g.pause === 0) endPause(g, random)
+      continue
+    }
+
+    const moving = g.players.filter(p => down.has(p.key) && !p.blocked)
+    let dt = Math.min(left, g.eye.duration - g.eye.elapsed)
+    if (g.eye.lid === 'open' && moving.length) {
+      const safe = levelParams(g.level).grace - g.eye.elapsed
+      if (safe <= 0) {
+        catchPlayers(g, moving)
+        cues.push('scare')
+        continue
+      }
+      dt = Math.min(dt, safe)
+    }
+    const finishIn = moving.map(p => (TRACK - p.distance) / SPEED)
+    const first = Math.min(...finishIn)
+    dt = Math.min(dt, first)
+    for (const p of moving) p.distance += SPEED * dt
+    if (moving.length) {
+      g.stepTime += dt
+      if (g.stepTime >= STEP) { cues.push('step'); g.stepTime %= STEP }
+    }
+    left -= dt
+    g.eye.elapsed += dt
+    if (dt === first) {
+      win(g, g.players.indexOf(moving[finishIn.indexOf(first)]))
+      cues.push('level')
+    } else if (g.eye.elapsed >= g.eye.duration) {
+      g.eye = nextEye(g.eye.lid, g.level, random)
+      const lid = g.eye.lid
+      if (lid === 'opening' || lid === 'open' || lid === 'closing') cues.push(lid)
+    }
+  }
+  return { game: g, cues }
+}
