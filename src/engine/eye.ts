@@ -2,12 +2,25 @@ import { AFTER_TWITCH, CLOSING, FIRST_SLEEP, TWITCH, levelParams, pupilCueParams
 
 export type Random = () => number
 type Lid = 'closed' | 'opening' | 'open' | 'closing' | 'fake'
+const sides = ['left', 'right', 'up', 'down'] as const
+export interface Turn { side: typeof sides[number]; tilt: number }
+
+export function chooseTurn(previous: Turn | undefined, random: Random): Turn {
+  const choices = sides.filter(side => side !== previous?.side)
+  const draw = Math.min(random(), 1 - Number.EPSILON) * choices.length
+  const index = Math.floor(draw)
+  // La fraction restante donne une obliquité indépendante du côté choisi.
+  const fraction = draw - index
+  const degrees = fraction < .5 ? -13 + 16 * fraction : 5 + 16 * (fraction - .5)
+  return { side: choices[index], tilt: degrees * Math.PI / 180 }
+}
 export interface Eye {
   lid: Lid
   elapsed: number
   duration: number
   plan?: { fake: boolean; showCue: boolean }
   afterFake?: Eye
+  turn?: Turn
 }
 
 function range([min, max]: readonly [number, number], random: Random) {
@@ -22,7 +35,7 @@ function away(duration: number, level: number, random: Random): Eye {
   return { ...eye('closed', duration), plan: { fake, showCue: !fake || (chance > 0 && random() < chance) } }
 }
 
-export const firstEye = (random: Random, level = 1) => away(range(FIRST_SLEEP, random), level, random)
+export const firstEye = (random: Random, level = 1, turn?: Turn): Eye => ({ ...away(range(FIRST_SLEEP, random), level, random), turn })
 
 export function pupilCue(e: Eye, level: number) {
   const awayPhase = e.afterFake ?? e
@@ -39,15 +52,17 @@ export function nextEye(current: Eye, level: number, random: Random): Eye {
   const p = levelParams(level)
   switch (current.lid) {
     case 'closed': {
-      if (!current.plan?.fake) return eye('opening', p.warn)
+      const turn = chooseTurn(current.turn, random)
+      if (!current.plan?.fake) return { ...eye('opening', p.warn), turn }
       const twitch = eye('fake', range(TWITCH, random))
-      twitch.afterFake = away(range(AFTER_TWITCH, random), level, random)
+      twitch.turn = turn
+      twitch.afterFake = { ...away(range(AFTER_TWITCH, random), level, random), turn }
       return twitch
     }
     case 'fake': return current.afterFake!
-    case 'opening': return eye('open', range(p.stare, random))
-    case 'open': return eye('closing', CLOSING)
-    case 'closing': return away(range(p.sleep, random), level, random)
+    case 'opening': return { ...eye('open', range(p.stare, random)), turn: current.turn }
+    case 'open': return { ...eye('closing', CLOSING), turn: current.turn }
+    case 'closing': return { ...away(range(p.sleep, random), level, random), turn: current.turn }
   }
 }
 

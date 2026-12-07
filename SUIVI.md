@@ -2,6 +2,70 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E3.1 — 7 décembre 2026
+
+Les vaisseaux du dos annoncent le retournement par des battements de plus en plus rapprochés. Le globe frissonne, puis pivote suivant l’un des quatre axes obliques. La [planche de continuité](preuves/E3.1/continuite.png) réunit les 14 vues demandées, de 0° à 180° par pas de 30°, en rendu normal et en peur.
+
+### Vérifié
+
+1. **Indice.** L’assombrissement et le léger épaississement suivent les ramifications. Le frisson est plafonné à 1,8°. Les tests vérifient l’accélération des battements, la borne angulaire et la pupille de face. Le moteur conserve l’avance, l’atténuation par niveau et les 30 % de feintes annoncées à partir du niveau 5. L’indice a également été déclenché dans Chrome avec WebGL désactivé.
+2. **Rotations.** Le moteur choisit un côté parmi les trois autres après chaque pivot, vrai ou feint. Les tests couvrent les quatre directions, la reprise après une prise en duel et le passage au niveau suivant. Les quatre captures successives viennent d’une même partie jouée au clavier sur le build, avec une horloge et des tirages contrôlés pour reproduire la séquence gauche, droite, haut, bas. Cet ordre est propre à la preuve.
+3. **Taille.** À 1 920 × 1 080, le diamètre visible, mesuré au seuil de 50 % d’opacité au centre du globe, atteint 609,2 px en solo et 608,9 px en duel, soit **56,4 % de la hauteur**. Les deux couloirs, le signal et les indications restent visibles. Le contrôle de disposition passe aussi en duel à 1 366 × 768 et à 1 280 × 720. Pendant la peur, le diamètre atteint 1 488 px pour une fenêtre de 1 080 px de haut.
+4. **Continuité.** Pour chaque ligne de la planche, le test a conservé le matériau du build et imposé les sept angles à éclairage fixe. La ligne « Peur » utilise la pupille dilatée et les vaisseaux de la prise. Les deux positions extrêmes utilisent désormais une orientation commune aux quatre axes. Aucune couture visible sur la planche. Sur 130 321 pixels comparés sur GPU, les quatre raccords présentent au plus 28 pixels différents de face et 10 de dos. Les témoins redessinés sans changement d’angle en présentent respectivement 32 et 13.
+5. **Build et cadence.** TypeScript et Vite ont compilé le projet. En 1 920 × 1 080, sur le circuit intégré AMD Radeon Graphics, Chrome a soumis **144 images/s en jeu**, 142,99 à l’accueil et 139,20 à 144,02 pendant la peur. Comptage des appels WebGL sur horloge réelle dans un onglet actif de Chrome 159 sans fenêtre visible, durant 10 s à l’accueil, 10 s en jeu et trois séquences de 1,25 s pendant la peur. [Mesures brutes](preuves/E3.1/mesure.json)
+
+### Sortie complète de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  6 passed (6)
+      Tests  41 passed (41)
+   Start at  23:33:36
+   Duration  234ms (import 39%, transform 32%, worker 15%, tests 15%)
+```
+
+### Captures du build
+
+| Vérification | Preuve |
+|---|---|
+| Continuité avant / arrière | [Sept angles en vue normale et en peur](preuves/E3.1/continuite.png) |
+| Indice pendant les 650 ms du niveau 1 | [Début](preuves/E3.1/indice-debut.png) · [Milieu](preuves/E3.1/indice-milieu.png) · [Fin](preuves/E3.1/indice-fin.png) |
+| Sens des rotations | [Quatre retournements consécutifs](preuves/E3.1/quatre-pivots.png) |
+| Taille en jeu | [Solo](preuves/E3.1/01-taille-solo.png) · [Duel](preuves/E3.1/02-taille-duel.png) |
+
+### Non vérifié
+
+La lisibilité des battements et du frisson à distance de file, ainsi que la cadence physiquement affichée sur le moniteur du stand, restent à valider sur place.
+
+Prochaine action attendue — recette du jalon E3.1 sur le stand.
+
+## Audit du superviseur — E3 accepté avec réserves ; jalon E3.1 — 7 décembre 2026
+
+**E3 est accepté sur le fond** (commit `0ffd1d0`) : globe WebGL en jeu, à l'accueil et pendant la peur ; repli SVG prouvé ; 37 tests ; plus de 140 images/s en 1080p sur un circuit graphique intégré.
+
+**Réserves, dont deux constatées par Laïd en recette :**
+1. **L'indice ressemble à une tache.** L'ombre de la pupille qui s'élargit sous l'arrière du globe se lit comme une salissure, pas comme un signe vivant.
+2. **Le globe se retourne toujours du même côté.** C'est prévisible, et ça casse la surprise.
+3. **La planche de continuité avant / arrière n'a pas été livrée** (7 captures de 0° à 180°). Elle était exigée.
+4. **Le globe est trop petit** : environ 324 pixels de haut sur un écran 1080p. Sur un stand, il doit dominer l'écran.
+
+### E3.1 — corrections, sans autre changement
+
+1. **Nouvel indice, lisible de dos et organique**, qui remplace l'ombre de pupille : pendant `cueLead`, les **vaisseaux se gorgent de sang et palpitent** (assombrissement et léger épaississement, battements qui accélèrent), accompagnés d'un **frisson** du globe (micro-oscillation, de 1 à 2° au maximum). Même avance, même amplitude décroissante, même règle des 30 % de feintes à partir du niveau 5. Le moteur ne change pas : seul le rendu de `cue` change. Quand le globe fait face, la pupille garde son comportement actuel.
+2. **Sens de rotation aléatoire** à chaque retournement : par la gauche, par la droite, par le haut ou par le bas, avec des axes légèrement obliques. Il ne doit jamais y avoir deux fois de suite le même sens. Les feintes aussi. Le sens est tiré par le moteur (hasard injecté et testé), le rendu l'applique.
+3. **Taille** : en jeu, le globe occupe au moins 55 % de la hauteur de l'écran, en solo comme en duel, sans masquer les couloirs ni les textes. Pendant la peur, il dépasse l'écran.
+4. **Planche de continuité** : 7 captures de 0° à 180°, en vue normale et en peur, assemblées en une image dans `preuves/E3.1/`. Corrige toute couture ou tout changement brusque constaté.
+
+### Preuves
+
+`npm test` ; planche de continuité ; captures de l'indice (début, milieu, fin) ; 4 retournements successifs montrant des sens différents ; capture de la taille en solo et en duel ; nouvelle mesure de cadence. Commit, puis arrêt.
+
 ## Livraison Codex — E3 — 7 décembre 2026
 
 Le globe WebGL remplace l’œil du jeu, de l’accueil et de la peur. Pour que le joueur puisse lire la dilatation quand l’iris est de l’autre côté, son ombre s’élargit sous la surface veinée. Le texte de l’accueil et le README décrivent le retournement. Les deux maquettes sont conservées dans [prototypes/](prototypes/). `eyeball-prototype.html` a servi de référence.

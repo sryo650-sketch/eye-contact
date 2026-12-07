@@ -1,6 +1,6 @@
 # THE EYE
 
-A local keyboard game for one or two players. Hold your key to move while the globe looks away. Release it as it turns toward you. Its pupil dilates just before a turn. In later levels, some feints give the same cue. Getting caught triggers a full-screen eye and a synthesized scream.
+A local keyboard game for one or two players. Hold your key to move while the globe looks away. Release it as it turns toward you. Its veins pulse faster and the globe shivers just before a turn. In later levels, some feints give the same cue. Getting caught triggers a full-screen eye and a synthesized scream.
 
 ## Run locally
 

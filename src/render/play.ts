@@ -41,6 +41,6 @@ export class PlayView {
     byId('scare').hidden = g.stage !== 'scare'
     const time = performance.now()
     if (g.stage === 'scare') this.renderer.draw(byId('scare-eye'), fearPose(SCARE[g.mode] - g.pause, time))
-    else this.renderer.draw(byId('game-eye'), eyePose(openness(g.eye), direction, pupilCue(g.eye, g.level), time))
+    else this.renderer.draw(byId('game-eye'), eyePose(openness(g.eye), direction, pupilCue(g.eye, g.level), time, g.eye.turn, g.level))
   }
 }

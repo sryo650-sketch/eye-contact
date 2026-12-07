@@ -1,4 +1,4 @@
-import { eye, firstEye, nextEye, type Eye, type Random } from './eye'
+import { eye, firstEye, nextEye, type Eye, type Random, type Turn } from './eye'
 import { AFTER_SCARE, BETWEEN, SCARE, SPEED, STEP, TRACK, levelParams } from './settings'
 
 export type Mode = 'solo' | 'duel'
@@ -23,9 +23,9 @@ export interface Game {
   }
 }
 
-export function start(mode: Mode, random: Random): Game {
+export function start(mode: Mode, random: Random, previousTurn?: Turn): Game {
   const keys = mode === 'solo' ? [' '] : ['a', 'l']
-  return { mode, stage: 'play', level: 1, eye: firstEye(random), pause: 0,
+  return { mode, stage: 'play', level: 1, eye: firstEye(random, 1, previousTurn), pause: 0,
     players: keys.map(key => ({ key, distance: 0, wins: 0, blocked: false })),
     winner: -1, seen: [], stepTime: 0,
     nerve: { safeMs: 0, movingMs: 0, clearedSafeMs: 0, clearedMovingMs: 0, clearedPoints: 0 } }
@@ -52,13 +52,13 @@ export function release(g: Game, key?: string): Game {
 function endPause(g: Game, random: Random) {
   if (g.stage === 'scare') {
     g.stage = g.mode === 'solo' ? 'result' : 'play'
-    g.eye = eye('closing', AFTER_SCARE)
+    g.eye = { ...eye('closing', AFTER_SCARE), turn: g.eye.turn }
   } else if (g.mode === 'duel' && g.players[g.winner].wins >= 2) {
     g.stage = 'result'
   } else {
     g.level++
     g.stage = 'play'
-    g.eye = firstEye(random, g.level)
+    g.eye = firstEye(random, g.level, g.eye.turn)
     g.seen = []
     for (const p of g.players) { p.distance = 0; p.blocked = false }
   }

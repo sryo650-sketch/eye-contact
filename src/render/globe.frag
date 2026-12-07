@@ -2,6 +2,7 @@ precision highp float;
 varying vec2 plane;
 uniform sampler2D vessels;
 uniform vec2 rotation;
+uniform vec3 turn;
 uniform float pupil, cue, fear, pixel;
 
 float hash(vec3 p) {
@@ -16,6 +17,10 @@ float grain(vec3 p) {
   return mix(mix(mix(hash(b),hash(b+k.yxx),f.x),mix(hash(b+k.xyx),hash(b+k.yyx),f.x),f.y),
              mix(mix(hash(b+k.xxy),hash(b+k.yxy),f.x),mix(hash(b+k.xyy),hash(b+1.),f.x),f.y),f.z);
 }
+mat2 inverseRotation(float a) {
+  float c=cos(a), s=sin(a);
+  return mat2(c,-s,s,c);
+}
 void main() {
   vec2 xy = plane * 1.045;
   float d = dot(xy,xy);
@@ -24,6 +29,15 @@ void main() {
   float cy=cos(rotation.x), sy=sin(rotation.x), cx=cos(rotation.y), sx=sin(rotation.y);
   vec3 o = vec3(cy*n.x-sy*n.z,n.y,sy*n.x+cy*n.z);
   o.yz = mat2(cx,-sx,sx,cx)*o.yz;
+  // Aux deux butées, prendre la même pose exacte pour tous les axes.
+  // Les petites erreurs trigonométriques se verraient dans les fibres fines.
+  if (abs(turn.y) >= 3.1415925) {
+    o.xz = -o.xz;
+  } else if (turn.y != 0.) {
+    o.xy = inverseRotation(turn.x)*o.xy;
+    o.xz = inverseRotation(-turn.y)*o.xz;
+    o.xy = inverseRotation(turn.z)*o.xy;
+  }
   float phi = acos(clamp(o.z,-1.,1.));
   vec2 radial = o.xy / max(.0001,length(o.xy));
   vec2 atlas = .5 + .495 * (1.-phi/3.141593) * radial;
@@ -32,13 +46,15 @@ void main() {
   float back = smoothstep(-.2,.95,-o.z);
   vec3 ivory = mix(vec3(.86,.82,.755),vec3(.795,.63,.595),back*.60);
   vec3 col = ivory * (.86+.19*tissue);
-  // Par translucidité, la dilatation reste lisible sur la face détournée.
-  float shadow = length((o.xy-vec2(.12,-.07))*vec2(.97,1.08));
-  float transmitted = (1.-smoothstep(.055+cue*.24,.27+cue*.29,shadow))*back;
-  col = mix(col,vec3(.47,.27,.25),transmitted*(.16+.42*cue));
+  // Élargir uniquement les lignes de la carte vasculaire, dans son repère.
+  if (cue > 0.) {
+    vec2 spread=vec2(1.5*cue/1024.,0.);
+    tree=max(tree,max(texture2D(vessels,atlas+spread).rg,texture2D(vessels,atlas-spread).rg));
+    tree=max(tree,max(texture2D(vessels,atlas+spread.yx).rg,texture2D(vessels,atlas-spread.yx).rg));
+  }
   float invasion = smoothstep(0.,.32, fear - (1.-phi/3.141593)*.48);
-  float veins = max(tree.r*(.79+.18*fear),tree.g*(.18+.82*invasion));
-  col = mix(col,vec3(.45,.16,.17),veins);
+  float veins = max(tree.r*(.79+.18*fear+.28*cue),tree.g*(.18+.82*invasion+.54*cue));
+  col = mix(col,mix(vec3(.45,.16,.17),vec3(.23,.042,.065),cue),min(1.,veins));
   col *= 1.-.095*invasion;
   float r = phi/.55;
   if (r < 1.055) {

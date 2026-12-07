@@ -1,0 +1,120 @@
+{
+  "navigateur": "Chrome 159.0.8154.34",
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "methode": "Appels drawArrays sur horloge réelle, Chrome headless, onglet actif, DPR 1",
+  "attente": {
+    "dessins": 1430,
+    "ms": 10000.5,
+    "ips": 142.99,
+    "p95ms": 7.1,
+    "tailleInterne": [
+      324
+    ]
+  },
+  "jeu": {
+    "dessins": 1440,
+    "ms": 10000.3,
+    "ips": 144,
+    "p95ms": 7.1,
+    "tailleInterne": [
+      637
+    ]
+  },
+  "peur": [
+    {
+      "dessins": 180,
+      "ms": 1250.1,
+      "ips": 143.99,
+      "p95ms": 7.1,
+      "tailleInterne": [
+        960
+      ]
+    },
+    {
+      "dessins": 174,
+      "ms": 1250,
+      "ips": 139.2,
+      "p95ms": 7.1,
+      "tailleInterne": [
+        960
+      ]
+    },
+    {
+      "dessins": 181,
+      "ms": 1256.8,
+      "ips": 144.02,
+      "p95ms": 7.1,
+      "tailleInterne": [
+        960
+      ]
+    }
+  ],
+  "geometrie": {
+    "solo": {
+      "hauteur": 1080,
+      "diametrePx": 609.2,
+      "couloirs": 1,
+      "sansRecouvrement": true
+    },
+    "duel": {
+      "hauteur": 1080,
+      "diametrePx": 608.9,
+      "couloirs": 2,
+      "sansRecouvrement": true
+    },
+    "duel768": {
+      "hauteur": 768,
+      "diametrePx": 431.9,
+      "couloirs": 2,
+      "sansRecouvrement": true
+    },
+    "duel720": {
+      "hauteur": 720,
+      "diametrePx": 406,
+      "couloirs": 2,
+      "sansRecouvrement": true
+    }
+  },
+  "diametrePeur": 1488.2,
+  "sens": [
+    "Gauche",
+    "Droite",
+    "Haut",
+    "Bas"
+  ],
+  "indice": [
+    0.1646905243396759,
+    0.6604418754577637,
+    0.6262072920799255
+  ],
+  "raccords": [
+    {
+      "away": 0,
+      "pixels": 130321,
+      "controleDecale": 91308,
+      "pixelsDifferentsTemoinPuis4Axes": [
+        32,
+        22,
+        24,
+        28,
+        20
+      ]
+    },
+    {
+      "away": 1,
+      "pixels": 130321,
+      "controleDecale": 93289,
+      "pixelsDifferentsTemoinPuis4Axes": [
+        13,
+        6,
+        7,
+        10,
+        9
+      ]
+    }
+  ]
+}

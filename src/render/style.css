@@ -45,7 +45,17 @@ table{border-collapse:collapse;width:100%;font-family:Consolas,monospace;font-va
 td{padding:7px 12px;border-bottom:1px solid #222831}td:first-child{width:8%;color:var(--muted)}td:nth-child(2){font-weight:800;letter-spacing:.14em}td:nth-child(3){color:var(--muted)}td:last-child{text-align:right}.current td{color:var(--gold)}
 .hud{margin-top:24px;display:flex;align-items:center;justify-content:space-between}.hud h2,.hud strong{font-size:1.05rem}
 .watch{display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:clamp(185px,39vh,460px)}
-#game-eye{width:min(34vh,54vw);aspect-ratio:1;display:grid;align-items:center}
+#game-eye{width:min(59vh,100%);aspect-ratio:1;display:grid;align-items:center}
+.shell:has(#game:not([hidden])) .bar{height:clamp(34px,4.7vh,54px)}
+#game .hud{margin-top:clamp(2px,.7vh,9px)}
+#game .watch{min-height:0}
+#game #signal{font-size:clamp(24px,5.1vh,60px)}
+#game #field{margin-top:.7vh;gap:.7vh}
+#game .lane{padding-top:.45vh}
+#game .track{height:clamp(29px,3.8vh,44px)}
+#game .pawn{top:0}
+#game #message{margin:.65vh 0}
+#game:not([hidden])~footer{margin-top:.5vh}
 #signal{font-size:clamp(30px,5.1vw,76px);letter-spacing:.025em;color:var(--green)}
 #signal[data-lid="open"]{color:var(--red)}#signal[data-lid="opening"]{color:var(--gold)}
 #field{margin-top:20px;display:grid;gap:14px}

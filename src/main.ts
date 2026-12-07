@@ -1,6 +1,7 @@
 import './render/style.css'
 import { advance, nervePercent, release, score, start, type Game, type Mode } from './engine/game'
 import { Keyboard } from './engine/keyboard'
+import type { Turn } from './engine/eye'
 import { levelParams } from './engine/settings'
 import { Sound } from './audio/sound'
 import { liveBoard, rank, type Solo } from './booth/leaderboard'
@@ -23,6 +24,7 @@ const tag = byId<HTMLInputElement>('tag')
 const form = byId<HTMLFormElement>('tag-form')
 const now = () => performance.now()
 let game: Game | undefined
+let previousTurn: Turn | undefined
 let pending: Solo | undefined
 let gameDay = board.today()
 let lastFrame = now()
@@ -41,6 +43,7 @@ function clearKeys() {
 function home() {
   if (dialog.open) dialog.close('cancel')
   sound.silence()
+  previousTurn = game?.eye.turn ?? previousTurn
   game = undefined
   pending = undefined
   clearKeys()
@@ -54,7 +57,7 @@ function home() {
 function begin(mode: Mode) {
   sound.unlock()
   pending = undefined
-  game = start(mode, Math.random)
+  game = start(mode, Math.random, game?.eye.turn ?? previousTurn)
   lastFrame = now()
   screen('game')
   play.setup(game)

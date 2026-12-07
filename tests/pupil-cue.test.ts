@@ -27,7 +27,7 @@ describe('Indice de retournement', () => {
     }
   })
   it('donne 550 ms entières avant un vrai pivot après un repos de 400 ms', () => {
-    const draws = [0, 0, .9]
+    const draws = [.5, 0, 0, .9]
     const twitch = nextEye(plannedFake(3, 0), 3, () => draws.shift()!)
     expect(twitch.duration).toBe(250)
     expect(pupilCue({ ...twitch, elapsed: 100 }, 3)).toBe(0)

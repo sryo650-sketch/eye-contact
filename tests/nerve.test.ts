@@ -45,7 +45,7 @@ describe('Score Nerve', () => {
       g = run(g, g.pause)
     }
     // La première feinte est déjà planifiée ; choisir le repos qui la suit.
-    const draws = [0, 1, 1]
+    const draws = [.5, 0, 1, 1]
     g = advance(g, 1200, new Set([' ']), () => draws.shift()!).game
     const still = new Set<string>()
     g = advance(g, 250 + 1200 + 570 + 200, still, () => 1).game
