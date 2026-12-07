@@ -58,7 +58,7 @@ function endPause(g: Game, random: Random) {
   } else {
     g.level++
     g.stage = 'play'
-    g.eye = firstEye(random)
+    g.eye = firstEye(random, g.level)
     g.seen = []
     for (const p of g.players) { p.distance = 0; p.blocked = false }
   }
@@ -134,7 +134,7 @@ export function advance(previous: Game, delta: number, down: ReadonlySet<string>
       win(g, g.players.indexOf(moving[finishIn.indexOf(first)]))
       cues.push('level')
     } else if (g.eye.elapsed >= g.eye.duration) {
-      g.eye = nextEye(g.eye.lid, g.level, random)
+      g.eye = nextEye(g.eye, g.level, random)
       const lid = g.eye.lid
       if (lid === 'opening' || lid === 'open' || lid === 'closing') cues.push(lid)
     }

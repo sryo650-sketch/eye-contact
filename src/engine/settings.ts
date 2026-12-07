@@ -11,6 +11,14 @@ export const BETWEEN = { solo: 1500, duel: 1800, victory: 1700 }
 export const STEP = 180
 export const IDLE = 25_000
 
+export function pupilCueParams(level: number) {
+  return {
+    cueLead: Math.max(250, 700 - 50 * level),
+    cueStrength: Math.max(0.3, 1 - 0.1 * (level - 1)),
+    fakeCueChance: level >= 5 ? 0.30 : 0,
+  }
+}
+
 export function levelParams(level: number) {
   return {
     sleep: [Math.max(700, 2400 - level * 150), Math.max(1400, 3600 - level * 180)] as const,

@@ -61,6 +61,6 @@ Sources : https://cloud9.devpost.com/, /rules et /details/submission-specifics, 
 |---|---|---|
 | E1 | Projet, moteur testé, solo et duel jouables, classement du jour, `board.html`, remise à zéro de stand | 13 décembre |
 | E2 | Score Nerve, écran d'attente du stand, plein écran, README d'installation | 11 décembre |
-| E3 | Œil final (vidéo de l'œil de Laïd), identité visuelle, sons définitifs, jumpscare final | 22 décembre |
-| E4 | Solidité de stand : tests d'endurance, clavier testé à 2, réglage de la difficulté | 3 janvier |
+| E3 | Œil final : globe calculé qui se retourne (voir SUIVI, décision du 7 décembre), indice de la pupille, peur adaptée | 15 décembre |
+| E4 | Sons définitifs, solidité de stand : tests d'endurance, clavier testé à 2, réglage de la difficulté | 3 janvier |
 | E5 | Dépôt public, build en ligne, vidéo de moins de 3 minutes, textes Devpost | 10 janvier |

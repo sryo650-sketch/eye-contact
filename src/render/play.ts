@@ -1,14 +1,13 @@
 import type { Game } from '../engine/game'
 import { meters } from '../engine/game'
-import { openness } from '../engine/eye'
+import { openness, pupilCue } from '../engine/eye'
 import { SCARE } from '../engine/settings'
-import { svgEye } from './eye'
+import { eyePose, fearPose, type EyeRenderer } from './eye'
 
 export const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 
 export class PlayView {
-  private eye = svgEye(byId('game-eye'))
-  private fear = svgEye(byId('scare-eye'), true)
+  constructor(private renderer: EyeRenderer) {}
   private pawns: HTMLElement[] = []
   setup(g: Game) {
     const field = byId('field')
@@ -27,7 +26,7 @@ export class PlayView {
     byId('level').textContent = (solo ? 'Level ' : 'Round ') + g.level
     byId('points').textContent = solo ? meters(g) + ' m' : 'P1  ' + g.players[0].wins + '  –  ' + g.players[1].wins + '  P2'
     const mover = g.players.findIndex(p => held.has(p.key) && !p.blocked)
-    this.eye.draw(openness(g.eye), solo || mover < 0 ? 0 : mover === 0 ? -60 : 60)
+    const direction = solo || mover < 0 ? 0 : mover === 0 ? -.38 : .38
     const signal = byId('signal')
     signal.dataset.lid = g.eye.lid
     signal.textContent = g.eye.lid === 'open' ? 'Freeze' : g.eye.lid === 'opening' ? '…' : 'Move'
@@ -40,6 +39,8 @@ export class PlayView {
     byId('message').textContent = hint
     g.players.forEach((p, i) => { this.pawns[i].style.left = p.distance + '%' })
     byId('scare').hidden = g.stage !== 'scare'
-    if (g.stage === 'scare') this.fear.jumpscare((SCARE[g.mode] - g.pause) / 500)
+    const time = performance.now()
+    if (g.stage === 'scare') this.renderer.draw(byId('scare-eye'), fearPose(SCARE[g.mode] - g.pause, time))
+    else this.renderer.draw(byId('game-eye'), eyePose(openness(g.eye), direction, pupilCue(g.eye, g.level), time))
   }
 }

@@ -1,10 +1,57 @@
-export interface EyeRenderer {
-  draw(open: number, direction: number): void
-  jumpscare(progress: number): void
+import { webglGlobe } from './globe'
+
+export interface EyePose {
+  facing: number
+  yaw: number
+  pitch: number
+  pupil: number
+  cue: number
+  blood: number
+  time: number
+}
+export interface EyeRenderer { draw(host: HTMLElement, pose: EyePose): void }
+
+export function eyePose(facing: number, gaze: number, cue: number, time: number): EyePose {
+  const away = 1 - facing
+  const breath = Math.sin(time / 1250)
+  const lock = Math.max(0, (facing - .91) / .09)
+  return { facing, time, cue, blood: 0,
+    yaw: away * (Math.PI - .12 + .075 * breath) + gaze * facing,
+    pitch: away * .09 * Math.sin(time / 1800),
+    pupil: .61 - .17 * facing - .23 * lock + .025 * breath + .21 * cue }
+}
+
+export function fearPose(elapsed: number, time: number): EyePose {
+  const dilation = Math.min(1, Math.max(0, (elapsed - 145) / 360))
+  return { facing: 1, yaw: 0, pitch: 0, pupil: .055 + .79 * dilation * dilation,
+    blood: Math.min(1, elapsed / 730), cue: 0, time }
+}
+
+// Un seul contexte et une seule texture suivent le globe entre les trois écrans.
+export function createEyeRenderer(): EyeRenderer {
+  const canvas = document.createElement('canvas')
+  canvas.setAttribute('aria-hidden', 'true')
+  let paint: ReturnType<typeof webglGlobe> = null
+  try { paint = webglGlobe(canvas) } catch { /* Compilation ou contexte indisponible. */ }
+  canvas.addEventListener('webglcontextlost', () => { paint = null })
+  const fallbacks = new WeakMap<HTMLElement, ReturnType<typeof svgEye>>()
+  return { draw(host, pose) {
+    if (paint) {
+      if (canvas.parentElement !== host) host.replaceChildren(canvas)
+      paint(pose, host.clientWidth)
+    } else {
+      let render = fallbacks.get(host)
+      if (!render) {
+        render = svgEye(host, host.id === 'scare-eye')
+        fallbacks.set(host, render)
+      }
+      render(pose)
+    }
+  } }
 }
 
 // Chaque instance a ses propres dégradés et son propre masque SVG.
-export function svgEye(host: HTMLElement, scare = false): EyeRenderer {
+function svgEye(host: HTMLElement, scare: boolean) {
   const id = host.id
   const rim = scare ? 110 : 95
   const shape = 'M-200 0 Q0 -' + rim + ' 200 0 Q0 ' + rim + ' -200 0Z'
@@ -23,18 +70,13 @@ export function svgEye(host: HTMLElement, scare = false): EyeRenderer {
   const lower = host.querySelector('.lower')!
   const iris = host.querySelector('.iris')!
   const pupil = host.querySelector('.pupil')!
-  function draw(open: number, direction: number) {
+  return (pose: EyePose) => {
+    const open = Math.max(pose.facing, .19 * pose.cue)
     upper.setAttribute('y', String(-100 - open * 100))
     lower.setAttribute('y', String(open * 100))
-    iris.setAttribute('transform', 'translate(' + direction * open + ' 0)')
-    const radius = String(14 + (1 - open) * 14)
+    iris.setAttribute('transform', 'translate(' + Math.sin(pose.yaw) * 64 * open + ' 0)')
+    const radius = String(pose.pupil * (scare ? 70 : 62))
     pupil.setAttribute('rx', radius)
     pupil.setAttribute('ry', radius)
   }
-  draw(scare ? 1 : 0, 0)
-  return { draw, jumpscare(progress) {
-    const k = Math.min(1, progress) ** 2
-    pupil.setAttribute('rx', String(8 + 34 * k))
-    pupil.setAttribute('ry', String(40 + 6 * k))
-  } }
 }

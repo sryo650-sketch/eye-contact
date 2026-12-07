@@ -2,6 +2,110 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E3 — 7 décembre 2026
+
+Le globe WebGL remplace l’œil du jeu, de l’accueil et de la peur. Pour que le joueur puisse lire la dilatation quand l’iris est de l’autre côté, son ombre s’élargit sous la surface veinée. Le texte de l’accueil et le README décrivent le retournement. Les deux maquettes sont conservées dans [prototypes/](prototypes/). `eyeball-prototype.html` a servi de référence.
+
+### Vérifié
+
+1. **Cycle et indice.** Les tests à horloge simulée vérifient le délai, l’intensité, leurs bornes et le seuil de 30 % sur 100 tirages répartis régulièrement aux niveaux 5 et 9. Aux niveaux 3 et 4, les feintes n’annoncent pas leur propre départ. Si un vrai pivot suit une feinte après seulement 400 ms de repos, son indice peut commencer pendant le retour du globe pour respecter toute l’avance prescrite. La tolérance de prise, les fenêtres de Nerve et les manches de duel passent leurs tests.
+2. **Jeu et attente.** Playwright a joué au clavier sur le build statique dans Chrome, avec les accès externes bloqués. En solo, le parcours a franchi deux niveaux et atteint la demi-rotation du niveau 3. Le tirage a été fixé pour reproduire la feinte. En duel, les angles transmis à WebGL ont confirmé que le regard suivait successivement A puis L pendant que le globe faisait face. L’accueil anime le même globe sur une horloge indépendante.
+3. **Aspect et peur.** Les captures montrent l’arrière veiné, l’iris de face et le grossissement avec « IT SAW YOU ». La texture des vaisseaux est générée localement. L’éclairage reste fixe pendant le pivot et le reflet principal est diffus. Les tests de pose vérifient la contraction du regard, la respiration, la tête d’épingle puis la dilatation, et la progression des vaisseaux pendant la peur.
+4. **Repli.** La perte du contexte WebGL a été provoquée après le duel. L’accueil est repassé en SVG. Dans un autre onglet où la création de WebGL était refusée dès le chargement, l’accueil, le solo, la prise et l’affichage SVG de la peur ont été exécutés.
+5. **Build.** `npm run build` a passé TypeScript et Vite. Les six fichiers statiques totalisent **35 703 octets**. Les sons et les réglages de difficulté d’E2 sont conservés, avec pour seul ajout de réglage l’indice arbitré pour E3.
+
+### Cadence à 1 920 × 1 080
+
+Chrome 159.0.8154.34, onglet actif en mode automatisé sans fenêtre visible, échelle de pixels 1. WebGL a identifié le circuit intégré **AMD Radeon(TM) Graphics (0x13C0)** via ANGLE / Direct3D 11. Une deuxième page du build, sans gel de capture ni horloge simulée, a compté les appels de dessin du globe par seconde et chronométré les intervalles entre rappels d’animation. La résolution interne indiquée est celle du globe, dans une page de 1 920 × 1 080.
+
+| Séquence | Durée observée | Globe (pixels) | Images soumises/s | Intervalle au 95e centile |
+|---|---:|---:|---:|---:|
+| Attente | 10,00 s | 324 × 324 | 143,39 | 7,1 ms |
+| Jeu | 10,00 s | 367 × 367 | 144,00 | 7,1 ms |
+| Peur | 3 prises de 1,25 s | 960 × 960 | 143,99 à 144,00 | 7,1 ms |
+
+Sur ces séquences, la cadence de soumission dépasse la cible de 60 images/s. Le nombre de dessins WebGL a correspondu au nombre d’intervalles mesurés. [Mesures brutes](preuves/E3/mesure.json)
+
+### Sortie complète de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  5 passed (5)
+      Tests  37 passed (37)
+   Start at  23:21:44
+   Duration  244ms (transform 41%, import 34%, tests 13%, worker 13%)
+```
+
+### Captures du build
+
+| Écran | Preuve |
+|---|---|
+| Attente | [Globe à l’accueil](preuves/E3/01-attente.png) |
+| Approche du retournement | [Arrière veiné](preuves/E3/02-retourne.png) · [Dilatation visible au dos](preuves/E3/03-indice.png) |
+| Regard et feinte | [Globe de face](preuves/E3/04-face.png) · [Demi-rotation au niveau 3](preuves/E3/05-feinte.png) |
+| Prise | [Peur et dilatation](preuves/E3/06-peur.png) |
+| Repli forcé | [Solo en SVG](preuves/E3/07-repli-svg.png) |
+
+### Non vérifié
+
+La cadence de présentation physique sur l’écran du stand, la lisibilité de l’indice depuis la file et l’effet de peur sur les joueurs restent à valider sur place. Codex n’a pas utilisé WebStorm pour E3.
+
+Prochaine action attendue — audit du jalon E3 par le superviseur.
+
+## Ouverture du superviseur — jalon E3 : le globe qui se retourne — 7 décembre 2026
+
+**Audit E2 : accepté** (commit `c66a839`). Le score Nerve est conforme à la décision, avec des tests aux cas limites. L'écran d'attente, le plein écran et l'installation hors ligne sont prouvés. Node.js 22.12 minimum est noté. WebStorm n'a toujours pas servi côté Codex : c'est Laïd qui l'utilise.
+
+À lire d'abord : l'entrée « Décision de Laïd — direction artistique et mécanique de l'œil » ci-dessus. Référence visuelle : `prototypes/eyeball-prototype.html`. Commite aussi les deux nouveaux prototypes présents dans `prototypes/`.
+
+### À livrer
+
+1. **Rendu WebGL du globe** (`src/render/`), derrière `EyeRenderer`, en remplacement de l'œil SVG en jeu, à l'écran d'attente et pendant la peur. Le SVG reste en **repli automatique** si WebGL est indisponible.
+   - Correspondance avec le moteur, inchangé : fermé = **retourné** ; ouverture = **pivote vers le joueur** ; ouvert = **fait face** ; fermeture = **se détourne** ; tressaillement = **demi-rotation puis retour**.
+   - En duel, quand il fait face, le regard se porte vers le joueur qui bouge (comme le prototype SVG).
+   - Corrections demandées par Laïd : arrière plus organique ; lumières sobres (un reflet principal doux, aucun reflet carré, pas de tache brûlée sur l'arrière, éclairage cohérent pendant la rotation).
+   - **Continuité avant / arrière (exigence de Laïd)** : pendant la rotation, rien ne doit jurer entre la face et l'arrière. Un seul matériau de sclère, dont la teinte, la marbrure et la densité des vaisseaux varient **progressivement** avec l'angle par rapport à l'iris, sans couture, sans changement de couleur brusque et sans zone de vaisseaux qui s'arrête net. Les vaisseaux forment un réseau continu qui part de l'arrière et s'amincit vers l'iris. Pas de « pincement » visible au point de convergence à l'arrière (singularité des coordonnées polaires : utiliser un bruit 3D ou masquer le pôle). L'éclairage reste fixe par rapport à la caméra pendant que le globe tourne.
+   - Preuve : une **planche de 7 captures** de la rotation (0°, 30°, 60°, 90°, 120°, 150°, 180°) sous le même éclairage, en vue normale et en peur.
+2. **Pupille** : comportement automatique du prototype (large quand il est retourné, contraction quand il fixe, respiration) et **indice de retournement**, un nouveau réglage arbitré ici, regroupé dans `settings.ts` :
+   - avant un vrai retournement, la pupille se dilate pendant `cueLead` = max(250, 700 − 50 × niveau) ms, avec une amplitude `cueStrength` = max(0,3 ; 1 − 0,1 × (niveau − 1)) ;
+   - à partir du niveau 5, 30 % des fausses alertes montrent aussi l'indice ;
+   - le moteur expose l'état « indice » ; le rendu se contente de l'afficher. Tests du moteur pour ces règles.
+3. **Peur** adaptée au globe : grossissement, tremblement, pupille en tête d'épingle puis dilatation, vaisseaux qui envahissent le blanc, « IT SAW YOU ». Aucun flash stroboscopique.
+4. **Écran d'attente** : le globe tourne lentement et jette des regards vers la file, sans peur ni son fort.
+5. **Performance** : 60 images/s visées en 1080p sur une carte graphique intégrée ordinaire ; résolution de rendu adaptative si nécessaire. Mesure à indiquer.
+
+### Hors périmètre
+
+Nouveaux sons (prévus en E4), changement des autres réglages de difficulté, manette, réseau.
+
+### Preuves
+
+`npm test` complet ; captures du globe retourné, de face, en fausse alerte, avec l'indice, pendant la peur et à l'écran d'attente ; repli SVG forcé ; mesure d'images par seconde. Sépare « vérifié (comment) » et « non vérifié ». Commit, puis arrêt.
+
+## Décision de Laïd — direction artistique et mécanique de l'œil (pour E3) — 7 décembre 2026
+
+Référence : `prototypes/eyeball-prototype.html` (globe calculé en WebGL, aucune image). Les prototypes `eye3d-prototype.html` (œil dans un visage) et la vidéo de l'œil de Laïd sont **abandonnés**.
+
+**Mécanique** : l'œil ne s'ouvre plus, **il se retourne**.
+- Retourné, on voit l'arrière du globe, veiné : on avance.
+- Il pivote vers le joueur : se figer. La tolérance démarre quand l'iris fait face.
+- Fausse alerte : il commence à pivoter, puis repart.
+- **Indice de la pupille** : juste avant un vrai retournement, la pupille se dilate légèrement. Aux niveaux élevés, l'indice s'affaiblit, puis il apparaît aussi pendant certaines fausses alertes (à régler par simulation, arbitrage du superviseur).
+- Pupille automatique : large quand il est retourné, contraction brutale quand il fixe le joueur, légère respiration.
+- Peur : grossissement, tremblement, pupille en tête d'épingle puis dilatation maximale, vaisseaux qui envahissent le blanc. Aucun flash stroboscopique.
+
+**À retravailler, selon Laïd** :
+- **l'arrière du globe** : vaisseaux plus organiques, moins de motifs en boucle ou en pointillés ;
+- **les lumières** : supprimer les reflets de fenêtre carrés, qui font artificiel ; un seul reflet principal doux et crédible, un éclairage cohérent quand le globe tourne, pas de tache brûlée sur l'arrière.
+
+**Contraintes** : repli SVG si WebGL est indisponible ; fluide sur un PC de stand ordinaire ; tout passe par `EyeRenderer`, le moteur ne change pas.
+
 ## Livraison Codex — E2 — 7 décembre 2026
 
 Le solo attribue le bonus Nerve à chaque niveau franchi. Le résultat et le classement affichent le Nerve de toute la partie, y compris le niveau où le joueur a été pris. L’accueil alterne les commandes et le top 3. La touche F bascule le plein écran du jeu ou du classement. Le [README en anglais](README.md) décrit la préparation, le transfert et le lancement sur le PC hors ligne.

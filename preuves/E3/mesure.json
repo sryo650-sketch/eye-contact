@@ -1,0 +1,62 @@
+{
+  "navigateur": "Chrome 159.0.8154.34",
+  "adaptateur": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "dpr": 1,
+  "methode": "Appels WebGL drawArrays par seconde et intervalles requestAnimationFrame, Chrome headless, onglet actif, horloge réelle, build statique. Rendu interne carré limité au globe.",
+  "attente": {
+    "images": 1434,
+    "dessinsWebGL": 1434,
+    "mesureMs": 10000.4,
+    "ips": 143.39,
+    "p95Ms": 7.1,
+    "renduPx": [
+      324
+    ]
+  },
+  "jeu": {
+    "images": 1440,
+    "dessinsWebGL": 1440,
+    "mesureMs": 10000.3,
+    "ips": 144,
+    "p95Ms": 7.1,
+    "renduPx": [
+      367
+    ]
+  },
+  "peur": [
+    {
+      "images": 180,
+      "dessinsWebGL": 180,
+      "mesureMs": 1250.1,
+      "ips": 143.99,
+      "p95Ms": 7.1,
+      "renduPx": [
+        960
+      ]
+    },
+    {
+      "images": 180,
+      "dessinsWebGL": 180,
+      "mesureMs": 1250.1,
+      "ips": 143.99,
+      "p95Ms": 7.1,
+      "renduPx": [
+        960
+      ]
+    },
+    {
+      "images": 180,
+      "dessinsWebGL": 180,
+      "mesureMs": 1250,
+      "ips": 144,
+      "p95Ms": 7.1,
+      "renduPx": [
+        960
+      ]
+    }
+  ]
+}

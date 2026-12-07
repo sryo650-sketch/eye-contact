@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE EYE — procedural eye test</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif;color:#cfd6e2}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #ui{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.75;line-height:1.6;background:#000a;padding:8px 12px;border-radius:8px}
+  #ui b{color:#fff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <b>Procedural eye test</b> · no image, no video, everything is computed<br>
+  Mouse: the eye follows · <b>SPACE</b>: open / close · <b>S</b>: scare · <b>R</b>: bloodshot · <b>1/2/3</b>: iris colour
+</div>
+<script>
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: false });
+if (!gl) { document.body.innerHTML = '<p style="color:#fff;padding:20px">WebGL unavailable</p>'; }
+
+const VS = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+const FS = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime, uOpen, uPupil, uRed, uScare;
+uniform vec2 uGaze; uniform vec3 uIrisA, uIrisB;
+
+float h21(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
+float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<6;i++){ v+=a*noise(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return v; }
+float ridge(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ float n=1.-abs(noise(p)*2.-1.); v+=a*n*n; p=p*2.1+vec2(3.1,1.7); a*=.5; } return v; }
+
+// almond-shaped lids. returns signed distance-like value: >0 inside aperture
+float lidTop(float x, float open){ float w = 1.-pow(abs(x+.04)/.82, 2.3); return mix(-0.02, 0.40, open) * max(w,0.) - 0.015*(1.-open) + .02*x; }
+float lidBot(float x, float open){ float w = 1.-pow(abs(x-.03)/.82, 1.9); return -mix(0.02, 0.26, open) * max(w,0.) + 0.01 - .015*x; }
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - .5*uRes) / (min(uRes.x*0.62, uRes.y*1.05));
+  float shake = uScare * 0.008;
+  uv += shake * vec2(sin(uTime*90.), cos(uTime*77.));
+  float x = uv.x, y = uv.y;
+
+  // ---------- skin around the eye ----------
+  float sk = fbm(uv*9.) ; float pores = noise(uv*180.);
+  vec3 skin = vec3(.62,.42,.36) * (.82 + .25*sk) - .03*pores;
+  // crease above upper lid, shadow below lower lid, darker toward the edges (socket)
+  float tTop = lidTop(x, 1.), crease = smoothstep(.06,.0,abs(y - (tTop + .12*max(1.-x*x,0.)) )) ;
+  skin *= 1. - .18*crease*smoothstep(1.,.3,abs(x));
+  skin *= .55 + .45*smoothstep(1.4, .3, length(uv*vec2(.8,1.6)));
+  skin = mix(skin, vec3(.45,.12,.12), uScare*.25);
+
+  float top = lidTop(x, uOpen), bot = lidBot(x, uOpen);
+  float inside = smoothstep(-0.004, 0.004, top - y) * smoothstep(-0.004, 0.004, y - bot);
+
+  // ---------- eyeball (sphere) ----------
+  float R = 0.62;
+  vec3 col = skin;
+  if (inside > 0.0) {
+    vec2 q = uv; float z = sqrt(max(R*R - dot(q,q), 0.0));
+    vec3 n = normalize(vec3(q, z));
+    // gaze: rotate the eye's forward axis
+    vec3 fwd = normalize(vec3(uGaze*0.45, 1.0));
+    float cosA = dot(n, fwd);
+    float irisAng = 0.42;                // angular radius of the iris
+    float ang = acos(clamp(cosA, -1., 1.));
+    // local frame on the iris for polar coords
+    vec3 up = normalize(cross(vec3(1,0,0), fwd)); vec3 rt = normalize(cross(fwd, up));
+    vec3 d = n - fwd*cosA; float th = atan(dot(d,up), dot(d,rt));
+    float r = ang / irisAng;             // 0 centre, 1 limbus
+
+    // sclera: off-white, pinker near corners, veins
+    vec3 scl = vec3(.93,.89,.86);
+    float edge = smoothstep(.15, .95, abs(x));
+    scl = mix(scl, vec3(.88,.68,.66), edge*.6);
+    float vein = ridge(vec2(th*1.6, ang*4.5));
+    vein = smoothstep(.80 - uRed*.22, .97, vein) * smoothstep(1.1, 2.2, r);
+    scl = mix(scl, vec3(.70,.08,.10), vein*(.55 + uRed*.45));
+    scl = mix(scl, vec3(.95,.62,.62), uRed*.25*edge);
+    // ambient occlusion toward the lids
+    float ao = smoothstep(0.0, 0.10, top - y) * smoothstep(0.0, 0.06, y - bot);
+    col = scl * (.55 + .45*ao) * (.75 + .25*n.z);
+
+    // iris
+    if (r < 1.06) {
+      float pup = mix(.22, .62, uPupil);
+      float fib = fbm(vec2(th*18.0, r*3.0)) * .6 + fbm(vec2(th*55.0, r*7.0))*.4;
+      float coll = smoothstep(.06, .0, abs(r - (pup + .22)));          // collarette ring
+      vec3 iris = mix(uIrisB, uIrisA, smoothstep(pup, 1.0, r) + (fib-.5)*.6);
+      iris *= .55 + .7*fib;
+      iris = mix(iris, uIrisA*1.25, coll*.5);
+      float limbus = smoothstep(.72, 1.02, r);
+      iris *= 1. - .85*limbus;                                         // dark limbal ring
+      float crypt = smoothstep(.62, .75, fbm(vec2(th*9., r*5.)+3.)) * smoothstep(pup, pup+.3, r);
+      iris *= 1. - .35*crypt;
+      vec3 c = iris;
+      // pupil
+      c = mix(vec3(.01), c, smoothstep(pup - .015, pup + .02, r));
+      col = mix(col, c * (.6 + .4*ao), smoothstep(1.06, .98, r));
+    }
+
+    // cornea specular: soft key light + window reflection (wet look)
+    vec3 L = normalize(vec3(-.55, .55, 1.0));
+    vec3 H = normalize(L + vec3(0,0,1));
+    float spec = pow(max(dot(n, H), 0.), 900.) * 2.2;
+    vec2 win = (n.xy - vec2(-.16, .17)) / vec2(.045, .03);
+    float window = smoothstep(1.0, .75, max(abs(win.x), abs(win.y))) * step(.08, abs(win.x)) * step(.08, abs(win.y)) * .45;
+    float cornea = smoothstep(1.25, .9, ang/irisAng);
+    col += (spec + window * cornea) * vec3(1.0, .98, .95);
+    // upper lid shadow + lash shadow on the ball
+    col *= mix(.35, 1., smoothstep(0.0, 0.09, top - y));
+    // wet line along the lower lid
+    col += vec3(.9,.8,.8) * smoothstep(.012, .0, abs(y - bot - .008)) * .25;
+  }
+
+  // ---------- lid rims & lashes ----------
+  float rimT = smoothstep(.018, .0, abs(y - top)), rimB = smoothstep(.014, .0, abs(y - bot));
+  vec3 rimCol = vec3(.55,.25,.25);
+  col = mix(col, rimCol, max(rimT, rimB) * .65);
+  // upper lashes: strands sprouting above the top lid
+  float above = y - top;
+  if (above > 0. && above < .11) {
+    float strands = noise(vec2(x*420., above*6.)) * noise(vec2(x*160. + above*40., 2.));
+    float lash = smoothstep(.35, .7, strands) * smoothstep(.10, .0, above) * smoothstep(.85, .4, abs(x));
+    col = mix(col, vec3(.02), lash*.9);
+  }
+  // closed eye: a dark seam
+  col = mix(col, vec3(.15,.06,.06), smoothstep(.5,.0,uOpen) * smoothstep(.012,.0,abs(y - (top+bot)*.5)) * smoothstep(.85,.5,abs(x)) );
+
+  // vignette + scare red
+  float vig = smoothstep(1.4, .35, length(uv*vec2(.75,1.25)));
+  col *= .25 + .75*vig;
+  col = mix(col, col*vec3(1.25,.55,.55), uScare*.5);
+  col = pow(col, vec3(.95));
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if(!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n);
+const u = { res:U('uRes'), time:U('uTime'), open:U('uOpen'), pupil:U('uPupil'), red:U('uRed'), scare:U('uScare'), gaze:U('uGaze'), a:U('uIrisA'), b:U('uIrisB') };
+
+const irises = [ [[.55,.36,.12],[.20,.42,.18]], [[.25,.45,.70],[.10,.22,.38]], [[.95,.75,.20],[.70,.05,.05]] ];
+let irisIdx = 0, targetOpen = 1, open = 0, gaze = [0,0], target = [0,0], red = 0, scareT = -10, pupil = .35;
+addEventListener('mousemove', e => { target = [ (e.clientX/innerWidth*2-1), -(e.clientY/innerHeight*2-1) ]; });
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { targetOpen = targetOpen ? 0 : 1; e.preventDefault(); }
+  if (e.key === 's') { scareT = performance.now()/1000; targetOpen = 1; }
+  if (e.key === 'r') red = red ? 0 : 1;
+  if ('123'.includes(e.key)) irisIdx = +e.key - 1;
+});
+function resize(){ const d = Math.min(devicePixelRatio||1, 2); cv.width = innerWidth*d; cv.height = innerHeight*d; gl.viewport(0,0,cv.width,cv.height); }
+addEventListener('resize', resize); resize();
+
+let blinkAt = 3;
+function frame(ms){
+  const t = ms/1000;
+  // natural blinks when open
+  if (targetOpen && t > blinkAt) { blinkAt = t + 2.5 + Math.random()*4; open = 0.15; }
+  open += (targetOpen - open) * 0.12;
+  // saccades: gaze jumps quickly toward target with micro-tremor
+  gaze[0] += (target[0] - gaze[0]) * 0.25; gaze[1] += (target[1] - gaze[1]) * 0.25;
+  const micro = [ (Math.random()-.5)*.01, (Math.random()-.5)*.01 ];
+  const st = t - scareT, scare = st >= 0 && st < 1.4 ? Math.max(0, 1 - st/1.4) : 0;
+  // pupil: contracts to a pinpoint on scare then blows wide; otherwise breathes
+  const targetPupil = scare > 0 ? (st < .15 ? .02 : 1.0) : .35 + .06*Math.sin(t*.7);
+  pupil += (targetPupil - pupil) * (scare > 0 ? .3 : .05);
+  gl.uniform2f(u.res, cv.width, cv.height); gl.uniform1f(u.time, t);
+  gl.uniform1f(u.open, Math.max(0, Math.min(1, open))); gl.uniform1f(u.pupil, pupil);
+  gl.uniform1f(u.red, Math.max(red, scare)); gl.uniform1f(u.scare, scare);
+  gl.uniform2f(u.gaze, gaze[0] + micro[0], gaze[1] + micro[1]);
+  gl.uniform3fv(u.a, irises[irisIdx][0]); gl.uniform3fv(u.b, irises[irisIdx][1]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

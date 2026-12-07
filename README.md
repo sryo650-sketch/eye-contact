@@ -1,6 +1,6 @@
 # THE EYE
 
-A local keyboard game for one or two players. Hold your key to move while the eye sleeps. Release it when the eyelids start to open. Getting caught triggers a full-screen eye and a synthesized scream.
+A local keyboard game for one or two players. Hold your key to move while the globe looks away. Release it as it turns toward you. Its pupil dilates just before a turn. In later levels, some feints give the same cue. Getting caught triggers a full-screen eye and a synthesized scream.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Open the local URL printed by Vite. Run `npm test` for the deterministic rules a
 
 ## Solo score and Nerve
 
-Nerve measures how much of the safe time you spent moving. Safe time includes a closed eye and a twitch. Each cleared level earns 1,000 points plus 500 times that level’s Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
+Nerve measures how much of the safe time you spent moving. Safe time includes the turned-away phase and the feint. Each cleared level earns 1,000 points plus 500 times that level’s Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
 
 ## Install on an offline booth PC
 

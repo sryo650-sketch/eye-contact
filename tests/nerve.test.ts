@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { advance, nervePercent, score, start, type Game } from '../src/engine/game'
 import { nerveLabel } from '../src/render/ranking'
+import { firstEye } from '../src/engine/eye'
 
 const min = () => 0
 const solo = () => start('solo', min)
@@ -26,7 +27,7 @@ describe('Score Nerve', () => {
   })
 
   it('compte le tressaillement au numérateur et au dénominateur', () => {
-    const g = run({ ...solo(), level: 3 }, 1200)
+    const g = run({ ...solo(), level: 3, eye: firstEye(min, 3) }, 1200)
     expect(g.eye.lid).toBe('fake')
     const next = run(run(g, 100), 150, true)
     expect(next.nerve).toMatchObject({ safeMs: 1450, movingMs: 150 })
@@ -43,9 +44,9 @@ describe('Score Nerve', () => {
       expect(nervePercent(g)).toBe(33)
       g = run(g, g.pause)
     }
-    g = run(g, 1200, true)
-    // Au niveau 3, le tirage minimal provoque un tressaillement ; forcer le
-    // tirage suivant vers une ouverture réelle pour arriver à la prise.
+    // La première feinte est déjà planifiée ; choisir le repos qui la suit.
+    const draws = [0, 1, 1]
+    g = advance(g, 1200, new Set([' ']), () => draws.shift()!).game
     const still = new Set<string>()
     g = advance(g, 250 + 1200 + 570 + 200, still, () => 1).game
     expect(g.eye.lid).toBe('open')

@@ -7,14 +7,16 @@ import { liveBoard, rank, type Solo } from './booth/leaderboard'
 import { installStand } from './booth/stand'
 import { installFullscreen } from './booth/fullscreen'
 import { attractView } from './render/attract'
+import { createEyeRenderer } from './render/eye'
 import { byId, PlayView } from './render/play'
 import { nerveLabel, showRanks } from './render/ranking'
 
 const keyboard = new Keyboard()
 const sound = new Sound()
 const board = liveBoard()
-const play = new PlayView()
-const attract = attractView(byId('cover-eye'), byId('attract-controls'), byId('attract-leaders'))
+const eyeRenderer = createEyeRenderer()
+const play = new PlayView(eyeRenderer)
+const attract = attractView(byId('cover-eye'), byId('attract-controls'), byId('attract-leaders'), eyeRenderer)
 installFullscreen()
 const dialog = byId<HTMLDialogElement>('reset')
 const tag = byId<HTMLInputElement>('tag')

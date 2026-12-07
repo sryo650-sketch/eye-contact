@@ -24,7 +24,7 @@ describe('Cycle et réglages du prototype', () => {
     g = run(g, 1100)
     expect(g.eye.lid).toBe('closing')
     g = run(g, 250)
-    expect(g.eye).toEqual({ lid: 'closed', duration: 2250, elapsed: 0 })
+    expect(g.eye).toMatchObject({ lid: 'closed', duration: 2250, elapsed: 0 })
   })
   it('respecte les plages et les bornes de difficulté', () => {
     expect(firstEye(max).duration).toBe(1800)
@@ -32,14 +32,14 @@ describe('Cycle et réglages du prototype', () => {
     expect(levelParams(99)).toEqual({ sleep: [700, 1400], warn: 220, stare: [1100, 2600], grace: 90, fakes: 0.45 })
   })
   it('réserve le tressaillement au niveau 3 et aux tirages éligibles', () => {
-    expect(nextEye('closed', 2, min).lid).toBe('opening')
-    expect(nextEye('closed', 3, () => 0.12).lid).toBe('opening')
-    const g = { ...solo(), level: 3 }
+    expect(nextEye(firstEye(min, 2), 2, min).lid).toBe('opening')
+    expect(nextEye(firstEye(() => 0.12, 3), 3, min).lid).toBe('opening')
+    const g = { ...solo(), level: 3, eye: firstEye(min, 3) }
     const fake = run(g, 1325, ' ')
     expect(fake.eye.lid).toBe('fake')
-    expect(openness(fake.eye)).toBeCloseTo(0.22)
+    expect(openness(fake.eye)).toBeCloseTo(0.5)
     const closed = run(fake, 125, ' ')
-    expect(closed.eye).toEqual({ lid: 'closed', elapsed: 0, duration: 400 })
+    expect(closed.eye).toMatchObject({ lid: 'closed', elapsed: 0, duration: 400 })
     expect(closed.players[0].distance).toBeCloseTo(23.2)
   })
 })
