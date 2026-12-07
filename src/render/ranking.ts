@@ -4,7 +4,11 @@ function cell(row: HTMLTableRowElement, text: string) {
   row.insertCell().textContent = text
 }
 
-export function showRanks(host: HTMLElement, board: Leaderboard, current = '') {
+export function nerveLabel(nerve?: number) {
+  return typeof nerve === 'number' && Number.isInteger(nerve) && nerve >= 0 && nerve <= 100 ? nerve + '%' : '—'
+}
+
+export function showRanks(host: HTMLElement, board: Leaderboard, current = '', limit = 10) {
   const { top } = board.read()
   host.replaceChildren()
   if (!top.length) {
@@ -15,13 +19,22 @@ export function showRanks(host: HTMLElement, board: Leaderboard, current = '') {
     return
   }
   const table = document.createElement('table')
-  table.setAttribute('aria-label', "Today's top 10")
-  for (const [i, entry] of top.entries()) {
-    const row = table.insertRow()
+  table.setAttribute('aria-label', "Today's top " + limit)
+  const header = table.createTHead().insertRow()
+  for (const label of ['Rank', 'Tag', 'Level', 'Nerve', 'Score']) {
+    const th = document.createElement('th')
+    th.scope = 'col'
+    th.textContent = label
+    header.append(th)
+  }
+  const body = table.createTBody()
+  for (const [i, entry] of top.slice(0, limit).entries()) {
+    const row = body.insertRow()
     if (entry.id === current) row.className = 'current'
     cell(row, String(i + 1).padStart(2, '0'))
     cell(row, entry.tag)
-    cell(row, 'LVL ' + entry.level)
+    cell(row, String(entry.level))
+    cell(row, nerveLabel(entry.nerve))
     cell(row, entry.score.toLocaleString('en-US') + ' pts')
   }
   host.append(table)

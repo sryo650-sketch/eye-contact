@@ -1,8 +1,10 @@
 import '../render/style.css'
 import { liveBoard } from './leaderboard'
+import { installFullscreen } from './fullscreen'
 import { showRanks } from '../render/ranking'
 
 const board = liveBoard()
+installFullscreen()
 let previous = ''
 let shownDay = ''
 function refresh() {

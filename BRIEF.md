@@ -60,7 +60,7 @@ Sources : https://cloud9.devpost.com/, /rules et /details/submission-specifics, 
 | Jalon | Contenu | Visé |
 |---|---|---|
 | E1 | Projet, moteur testé, solo et duel jouables, classement du jour, `board.html`, remise à zéro de stand | 13 décembre |
-| E2 | Œil final (vidéo de l'œil de Laïd ou rendu 3D), identité visuelle | 20 décembre |
-| E3 | Sons définitifs, jumpscare final, réglage de la difficulté | 27 décembre |
-| E4 | Solidité de stand : mode attente, tests d'endurance, plein écran, clavier testé à 2 | 3 janvier |
+| E2 | Score Nerve, écran d'attente du stand, plein écran, README d'installation | 11 décembre |
+| E3 | Œil final (vidéo de l'œil de Laïd), identité visuelle, sons définitifs, jumpscare final | 22 décembre |
+| E4 | Solidité de stand : tests d'endurance, clavier testé à 2, réglage de la difficulté | 3 janvier |
 | E5 | Dépôt public, build en ligne, vidéo de moins de 3 minutes, textes Devpost | 10 janvier |

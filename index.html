@@ -2,13 +2,16 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090b10"><title>THE EYE</title><link rel="icon" href="data:,"></head>
 <body><main class="shell">
 <header class="bar"><span class="brand"><i aria-hidden="true"></i> THE EYE</span><button id="sound" class="utility"><kbd>M</kbd> <span>Sound on</span></button></header>
+<output id="fullscreen-status"></output>
 <section id="title">
   <div class="hero"><div><h1>THE <em>EYE</em></h1><p class="lead">Move while it sleeps.<br>Freeze when it opens.</p></div><div id="cover-eye" aria-hidden="true"></div></div>
   <div class="modes">
-    <button id="solo" class="mode"><span class="mode-name">Solo</span><span class="keys"><kbd>SPACE</kbd></span><span class="mode-copy">Hold to move. Clear as many levels as you can.</span></button>
-    <button id="duel" class="mode"><span class="mode-name">Duel</span><span class="keys"><kbd>A</kbd> + <kbd>L</kbd></span><span class="mode-copy">Press together to start. First to two rounds wins.</span></button>
+    <button id="solo" class="mode"><span class="mode-name">Solo</span><span class="keys"><kbd>SPACE</kbd></span><span class="mode-copy">Clear as many levels as you can.</span></button>
+    <button id="duel" class="mode"><span class="mode-name">Duel</span><span class="keys"><kbd>A</kbd> + <kbd>L</kbd></span><span class="mode-copy">First to two rounds wins.</span></button>
   </div>
-  <div class="rank-section"><h2>Today’s top 10</h2><div id="home-board"></div></div>
+  <div id="attract-controls" class="rank-section"><h2>How to start</h2>
+    <p class="start-line">Hold <kbd>SPACE</kbd>: 1 player <span>·</span> Hold <kbd>A</kbd> + <kbd>L</kbd>: 2 players</p></div>
+  <div id="attract-leaders" class="rank-section" hidden><h2>Today’s top 3</h2><div id="home-board"></div></div>
 </section>
 <section id="game" hidden>
   <div class="hud"><h2 id="level"></h2><strong id="points"></strong></div>

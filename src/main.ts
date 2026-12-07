@@ -1,18 +1,21 @@
 import './render/style.css'
-import { advance, release, score, start, type Game, type Mode } from './engine/game'
+import { advance, nervePercent, release, score, start, type Game, type Mode } from './engine/game'
 import { Keyboard } from './engine/keyboard'
 import { levelParams } from './engine/settings'
 import { Sound } from './audio/sound'
 import { liveBoard, rank, type Solo } from './booth/leaderboard'
 import { installStand } from './booth/stand'
-import { svgEye } from './render/eye'
+import { installFullscreen } from './booth/fullscreen'
+import { attractView } from './render/attract'
 import { byId, PlayView } from './render/play'
-import { showRanks } from './render/ranking'
+import { nerveLabel, showRanks } from './render/ranking'
 
 const keyboard = new Keyboard()
 const sound = new Sound()
 const board = liveBoard()
 const play = new PlayView()
+const attract = attractView(byId('cover-eye'), byId('attract-controls'), byId('attract-leaders'))
+installFullscreen()
 const dialog = byId<HTMLDialogElement>('reset')
 const tag = byId<HTMLInputElement>('tag')
 const form = byId<HTMLFormElement>('tag-form')
@@ -42,7 +45,8 @@ function home() {
   form.hidden = true
   tag.blur()
   screen('title')
-  showRanks(byId('home-board'), board)
+  attract.reset(now())
+  refreshRanks()
 }
 
 function begin(mode: Mode) {
@@ -63,11 +67,12 @@ function result(g: Game) {
   form.hidden = true
   byId('result-keys').textContent = 'SPACE  Back to title'
   if (g.mode === 'solo') {
-    const run: Solo = { mode: 'solo', id, tag: '', score: score(g), level: g.level }
+    const run: Solo = { mode: 'solo', id, tag: '', score: score(g), level: g.level, nerve: nervePercent(g) }
     const position = rank(board.read().top, run.score)
     board.record(run, gameDay)
     byId('result-title').textContent = run.score.toLocaleString('en-US') + ' pts'
-    byId('result-detail').textContent = 'Level ' + g.level + (position <= 10 ? ' · #' + position + ' today' : ' · Outside today’s top 10')
+    byId('result-detail').textContent = 'Level ' + g.level + ' · Nerve ' + nerveLabel(run.nerve)
+      + (position <= 10 ? ' · #' + position + ' today' : ' · Outside today’s top 10')
     if (position <= 10) {
       pending = run
       form.hidden = false
@@ -97,7 +102,9 @@ function tick(t: number) {
   else play.draw(game, keyboard.down)
 }
 function frame() {
-  tick(now())
+  const t = now()
+  if (!game && !dialog.open && !document.hidden) attract.draw(t)
+  else tick(t)
   requestAnimationFrame(frame)
 }
 
@@ -110,6 +117,7 @@ function toggleSound() {
 
 function keyName(e: KeyboardEvent) { return e.code === 'Space' ? ' ' : e.key.toLowerCase() }
 window.addEventListener('keydown', e => {
+  if (e.defaultPrevented) return
   const key = keyName(e)
   if (e.repeat) { e.preventDefault(); return }
   if (dialog.open) return
@@ -159,7 +167,7 @@ form.addEventListener('submit', e => {
 })
 
 function refreshRanks() {
-  if (!game) showRanks(byId('home-board'), board)
+  if (!game) showRanks(byId('home-board'), board, '', 3)
   else if (game.stage === 'result') showRanks(byId('result-board'), board)
 }
 function checkDay() {
@@ -172,6 +180,5 @@ function checkDay() {
 }
 window.addEventListener('storage', refreshRanks)
 setInterval(checkDay, 1000)
-svgEye(byId('cover-eye')).draw(1, -22)
 home()
 requestAnimationFrame(frame)

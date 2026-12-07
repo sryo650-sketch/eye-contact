@@ -75,7 +75,7 @@ describe('Déplacement, tolérance et niveaux', () => {
     g = run(g, 1500)
     expect(g.level).toBe(2)
     expect(g.players[0].distance).toBe(0)
-    expect(score(run(g, 750, ' '))).toBe(1112)
+    expect(score(run(g, 750, ' '))).toBe(1512)
   })
   it('ignore les répétitions et relâche les touches à la perte de focus', () => {
     const keys = new Keyboard()

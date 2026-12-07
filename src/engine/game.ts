@@ -14,17 +14,36 @@ export interface Game {
   winner: number
   seen: number[]
   stepTime: number
+  nerve: {
+    safeMs: number
+    movingMs: number
+    clearedSafeMs: number
+    clearedMovingMs: number
+    clearedPoints: number
+  }
 }
 
 export function start(mode: Mode, random: Random): Game {
   const keys = mode === 'solo' ? [' '] : ['a', 'l']
   return { mode, stage: 'play', level: 1, eye: firstEye(random), pause: 0,
     players: keys.map(key => ({ key, distance: 0, wins: 0, blocked: false })),
-    winner: -1, seen: [], stepTime: 0 }
+    winner: -1, seen: [], stepTime: 0,
+    nerve: { safeMs: 0, movingMs: 0, clearedSafeMs: 0, clearedMovingMs: 0, clearedPoints: 0 } }
 }
 
 export function meters(g: Game) { return (g.level - 1) * TRACK + Math.floor(g.players[0].distance) }
-export function score(g: Game) { return g.players[0].wins * 1000 + meters(g) }
+function ratio(movingMs: number, safeMs: number) {
+  return safeMs > 0 ? movingMs / safeMs : 0
+}
+
+export function nervePercent(g: Game) {
+  const n = g.nerve
+  return Math.round(100 * ratio(n.clearedMovingMs + n.movingMs, n.clearedSafeMs + n.safeMs))
+}
+
+export function score(g: Game) {
+  return g.nerve.clearedPoints + (g.stage === 'between' ? 0 : Math.floor(g.players[0].distance))
+}
 
 export function release(g: Game, key?: string): Game {
   return { ...g, players: g.players.map(p => key === undefined || p.key === key ? { ...p, blocked: false } : p) }
@@ -55,6 +74,14 @@ function catchPlayers(g: Game, moving: Player[]) {
 }
 
 function win(g: Game, index: number) {
+  if (g.mode === 'solo') {
+    const n = g.nerve
+    n.clearedPoints += 1000 + Math.round(500 * ratio(n.movingMs, n.safeMs))
+    n.clearedMovingMs += n.movingMs
+    n.clearedSafeMs += n.safeMs
+    n.movingMs = 0
+    n.safeMs = 0
+  }
   const p = g.players[index]
   p.distance = TRACK
   p.wins++
@@ -66,7 +93,7 @@ function win(g: Game, index: number) {
 // Le temps écoulé et le hasard sont fournis par l'appelant. Chaque segment
 // s'arrête à la prochaine frontière de règle, même entre deux images.
 export function advance(previous: Game, delta: number, down: ReadonlySet<string>, random: Random) {
-  const g: Game = { ...previous, players: previous.players.map(p => ({ ...p })), eye: { ...previous.eye } }
+  const g: Game = { ...previous, players: previous.players.map(p => ({ ...p })), eye: { ...previous.eye }, nerve: { ...previous.nerve } }
   const cues: Cue[] = []
   let left = delta
   while (left > 0 && g.stage !== 'result') {
@@ -92,6 +119,10 @@ export function advance(previous: Game, delta: number, down: ReadonlySet<string>
     const finishIn = moving.map(p => (TRACK - p.distance) / SPEED)
     const first = Math.min(...finishIn)
     dt = Math.min(dt, first)
+    if (g.mode === 'solo' && (g.eye.lid === 'closed' || g.eye.lid === 'fake')) {
+      g.nerve.safeMs += dt
+      if (moving.length) g.nerve.movingMs += dt
+    }
     for (const p of moving) p.distance += SPEED * dt
     if (moving.length) {
       g.stepTime += dt

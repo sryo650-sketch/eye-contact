@@ -2,6 +2,93 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E2 — 7 décembre 2026
+
+Le solo attribue le bonus Nerve à chaque niveau franchi. Le résultat et le classement affichent le Nerve de toute la partie, y compris le niveau où le joueur a été pris. L’accueil alterne les commandes et le top 3. La touche F bascule le plein écran du jeu ou du classement. Le [README en anglais](README.md) décrit la préparation, le transfert et le lancement sur le PC hors ligne.
+
+### Vérifié
+
+1. **Calcul.** Vitest impose la durée de chaque phase et des pressions. Les cas à 0 %, 25 % et 100 %, le tressaillement, les phases exclues et la prise passent. Un parcours sur trois niveaux vérifie deux bonus arrondis séparément à 167 points, puis l’ajout des 19 mètres du dernier niveau. Le test vérifie aussi la pondération par la durée sûre totale. Les tests de duel passent. Les fichiers de réglages et de cycle de l’œil sont identiques à E1.
+2. **Attente.** Dans Chrome, l’accueil montre les commandes pendant six secondes, puis le top 3 pendant six secondes. L’œil respire et entrouvre les paupières pour regarder autour de lui. Aucun nœud Web Audio créé pendant l’attente. Espace a lancé le solo depuis le top 3. Après retour à l’accueil, A + L a lancé le duel.
+3. **Résultat et second écran.** Playwright a joué au clavier sur le build statique. La partie `FIR` a atteint le niveau 2 avec **86 % de Nerve et 1 491 points**. Après validation du tag, la page `board.html`, déjà ouverte, a affiché les mêmes valeurs. Les dix lignes tenaient dans la fenêtre de 1 366 × 768. Pour cette preuve, neuf scores témoins ont été insérés dans un profil temporaire, dont une entrée au format E1 qui affiche un tiret dans la colonne Nerve.
+4. **Plein écran.** F a activé puis quitté le plein écran sur chacune des deux pages. Le test a contrôlé l’état natif du navigateur. Dans le champ du tag, la lettre F de `FIR` a été saisie normalement.
+5. **Installation hors ligne.** `npm run build` a produit six fichiers de 28 712 octets au total. Un dossier temporaire contenant uniquement `dist/`, `scripts/stand.mjs` et `package.json` a démarré avec `npm run stand`, npm en mode hors ligne, sous Node.js 24.18.0. Chrome 159.0.8154.34 a chargé les deux pages sur la boucle locale, puis a exécuté le parcours en mode hors connexion. Aucune erreur JavaScript ni requête vers un hôte externe observée.
+
+### Sortie complète de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+   Start at  22:59:14
+   Duration  206ms (transform 53%, import 30%, tests 8%, worker 8%)
+```
+
+### Captures du build
+
+| Écran | Preuve |
+|---|---|
+| Attente | [Œil endormi et commandes](preuves/E2/01-attente-commandes.png) · [Œil entrouvert et top 3](preuves/E2/02-attente-top3.png) |
+| Fin de partie | [Niveau 2, Nerve et score](preuves/E2/03-resultat-nerve.png) |
+| Second écran | [Top 10 et colonne Nerve](preuves/E2/04-board-nerve.png) |
+
+### Non vérifié
+
+L’installation par clé USB sur le PC physique du stand et le plein écran sur deux moniteurs réels restent à essayer. Node.js 22.12.0 est le minimum indiqué d’après les dépendances du projet sur Windows x64. Le parcours a été exécuté sous 24.18.0. Codex n’a pas utilisé WebStorm pour E2.
+
+Prochaine action attendue — audit du jalon E2 par le superviseur.
+
+## Ouverture du superviseur — jalon E2 : score Nerve et vitrine de stand — 7 décembre 2026
+
+Laïd a validé E1 en recette. Le jalon « œil définitif » attend la vidéo de son œil ; il devient E3. Le plan est décalé d'un cran.
+
+### À livrer
+
+1. **Score Nerve** : exactement selon l'entrée « Décision de Laïd — score Nerve » ci-dessous (mesure, score, affichage, tests).
+2. **Écran d'attente (attract mode)**, pour attirer la file :
+   - à l'accueil, l'œil dort, respire doucement et entrouvre parfois la paupière pour regarder autour de lui, sans peur ni son fort ;
+   - le top 3 du jour s'affiche en alternance avec les commandes (« Hold SPACE: 1 player · Hold A + L: 2 players ») ;
+   - tout se fait hors réseau ; le jeu démarre comme aujourd'hui.
+3. **Plein écran** : touche F (plein écran du navigateur), rappelée dans le README.
+4. **README** : prérequis du PC de stand (Node.js, version minimale), procédure d'installation hors ligne pas à pas, deux fenêtres (jeu et `board.html`) et raccourcis opérateur.
+
+### Hors périmètre
+
+Œil réaliste, nouveaux sons, manette, réseau, changement des réglages de difficulté.
+
+### Preuves
+
+`npm test` complet ; captures de l'écran d'attente (deux états), de la fin de partie avec Nerve, du top 10 avec Nerve ; sépare « vérifié (comment) » et « non vérifié ». Commit, puis arrêt.
+
+## Décision de Laïd — score « Nerve » (option 3) — 7 décembre 2026
+
+À intégrer au **prochain jalon de Codex**, pas avant la fin de la recette de E1 par Laïd.
+
+- **But** : départager finement les joueurs sur ce qu'ils contrôlent, sans récompenser le hasard du rythme de l'œil.
+- **Mesure « Nerve » par niveau** = temps passé à avancer pendant les fenêtres sûres ÷ durée totale des fenêtres sûres de ce niveau. Les fenêtres sûres sont l'œil **fermé** et le **tressaillement** (fausse ouverture). L'ouverture, l'œil ouvert et la fermeture n'entrent ni au numérateur ni au dénominateur.
+- **Score solo** = somme, sur chaque niveau franchi, de **1 000 + round(500 × Nerve du niveau)**, plus la distance parcourue (0 à 100) dans le niveau où le joueur est pris.
+- **Affichage** : écran de fin « Level N · Nerve X % · score » (Nerve moyen pondéré par la durée des fenêtres sûres). Colonne Nerve dans le top 10 de `board.html`.
+- **Duel inchangé** : course, 2 manches gagnantes.
+- **Tests attendus** : Nerve à 100 %, à 0 % et intermédiaire, avec horloge simulée ; fausse ouverture comptée comme fenêtre sûre ; score cumulé ; affichage.
+
+## Audit du superviseur — E1 accepté — 7 décembre 2026
+
+**E1 est accepté** (commit `f525486`).
+- Le moteur est pur : aucune dépendance au navigateur dans `src/engine/`. Les réglages sont regroupés dans `settings.ts`, et l'interface `EyeRenderer` est en place pour l'œil définitif.
+- 19 tests, un build de 26 Ko, des preuves de parcours solo, duel, peur, classement et second écran.
+
+**Point accepté : `npm run stand`** (petit serveur Node local) garantit que le jeu et `board.html` partagent le même stockage. Il faudra Node.js sur le PC du stand. À rappeler dans le README et dans la fiche Devpost.
+
+**Point à corriger par Laïd, pas par Codex : WebStorm n'a pas encore servi.** Avant E2, Laïd ouvre le projet dans WebStorm, lance `npm test` et `npm run dev` depuis l'IDE (fenêtre npm ou icônes de lancement de `package.json`), et joue en solo et en duel. C'est l'usage réel d'un outil JetBrains exigé par le règlement.
+
+**Suite** : E2 (œil définitif) attend la vidéo de l'œil de Laïd. Le prochain jalon sera fixé après sa recette.
+
 ## Livraison Codex — E1 — 7 décembre 2026
 
 THE EYE se lance avec `npm run dev`. Pour le stand, `npm run build` puis `npm run stand` servent le jeu et `board.html` sur le même ordinateur. Le [README en anglais](README.md) décrit les commandes, les touches et l’installation hors ligne. La licence MIT figure à la racine.

@@ -20,6 +20,14 @@ em{font-style:normal;color:var(--red)}
 .lead{font-size:clamp(17px,1.7vw,24px);line-height:1.35;color:#c2c7d0;margin:18px 0 0}
 #cover-eye{filter:drop-shadow(0 0 40px #d925451a);transform:rotate(-4deg)}
 svg{width:100%;display:block}
+#cover-eye svg{animation:breathe 4.8s ease-in-out infinite;transform-origin:center}
+@keyframes breathe{50%{transform:translateY(-3px) scale(1.015,1.055)}}
+.start-line{font-size:clamp(17px,2.1vw,27px);color:var(--text);margin:18px 0}
+.start-line span{color:var(--muted);padding:0 .4em}
+th{text-align:left;font:700 .75rem Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line)}
+th:last-child{text-align:right}
+.board-page td{padding-block:4px}
+@media(prefers-reduced-motion:reduce){#cover-eye svg{animation:none}}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .mode{--player:var(--blue);text-align:left;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--player);border-radius:8px;padding:24px 26px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
 #duel{--player:var(--orange)}
