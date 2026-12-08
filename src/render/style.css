@@ -41,7 +41,7 @@ td{padding:7px 12px;border-bottom:1px solid #222831}td:first-child{width:8%;colo
 #scene{z-index:0}
 .crypt-surface,.crypt-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 32% 26% at 2% 94%,#04080eb8,transparent),linear-gradient(to bottom,#04080e45,transparent 19%)}
-.ground-mist{position:absolute;inset:auto 0 0;width:100%;height:58%;pointer-events:none}
+.ground-mist{opacity:.54;position:absolute;inset:auto 0 0;width:100%;height:58%;pointer-events:none}
 .crypt-dust{animation:drifting-dust 21s ease-in-out infinite alternate}
 @keyframes drifting-dust{from{transform:translate(-.6%,.5%)}to{transform:translate(.65%,-.8%)}}
 @media(prefers-reduced-motion:reduce){.crypt-dust{animation:none}}

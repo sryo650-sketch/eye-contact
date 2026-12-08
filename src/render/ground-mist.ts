@@ -1,4 +1,5 @@
-import type { ChaseCamera } from './chase'
+import { projectWorld, type ChaseCamera } from './chase'
+import { project } from './corridor'
 import { stoneMaterial } from './crypt-material'
 import { mistBanks } from './mist-banks'
 import { wakeCells } from './mist-wake'
@@ -36,7 +37,7 @@ export function groundMist(host: HTMLCanvasElement) {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
   const loc=(name:string)=>gl.getUniformLocation(program,name)
   const camera=loc('camera'),horizon=loc('horizon'),lamps=loc('lamps'),lit=loc('lit'),time=loc('time')
-  const lanes=loc('lanes')
+  const lanes=loc('lanes'),finishBand=loc('finishBand')
   gl.activeTexture(gl.TEXTURE1)
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,wakeCells,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
@@ -54,6 +55,9 @@ export function groundMist(host: HTMLCanvasElement) {
       gl.viewport(0,0,W,H)
       gl.uniform3f(camera,cam?.follow ?? 0,cam?.back ?? .4,(cam?.bob ?? 0)/h)
       gl.uniform2f(horizon,cam ? .5 : .47,cam ? .425 : .47)
+      // Préserver le repère et les dalles voisines, quelle que soit la distance de la caméra.
+      const floorY=(z:number)=>(cam ? projectWorld(w,h,0,0,z,cam) : project(w,h,0,0,z)).y/h
+      gl.uniform3f(finishBand,floorY(1.04),floorY(.96),.58/H)
       gl.uniform2f(lanes,duel ? -.48 : 0,.48)
       gl.uniform4f(lamps,x1,z1,x2,z2)
       gl.uniform2f(lit,Number(!dark[0]),Number(!dark[1]))

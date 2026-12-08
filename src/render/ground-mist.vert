@@ -23,7 +23,8 @@ void main() {
   strength=variation.y*smoothstep(0.,.16,phase)*(1.-smoothstep(.80,1.,phase));
   float lift=bank.w*(.91+.09*sin(roll));
   ground=center+vec2((uv.x-.5)*bank.z, (uv.y-.30)*bank.w*.39);
-  float height=(uv.y-.12)*lift;
+  // Aplatir surtout les gros volumes. La crête la plus haute reste sous le genou.
+  float height=(uv.y-.12)*lift*.14/(.20+bank.w);
   float w=camera.y+ground.y-camera.x;
   float screenY=horizon.x+camera.z;
   gl_Position=vec4((ground.x*1.32)*camera.y,

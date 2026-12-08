@@ -2,6 +2,74 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E7.4 — dosage de la brume et lisibilité de l’arrivée — 9 décembre 2026
+
+### Vérifié — même instant, mêmes positions
+
+Le scénario E7.3 a été rejoué dans Chrome en 1 280 × 720, avec la même graine et les mêmes entrées clavier. À **1,40 s**, P1 se trouve à **16 m** et P2 au départ. Les bancs restent visibles contre les banquettes. Leur base est gris bleuté, leur crête plus claire, et les dalles se distinguent à travers les amas. [Capture E7.3](docs/proofs/E7.3/bancs.png) · [Capture E7.4](docs/proofs/E7.4/bancs.png)
+
+| Opacité à cet instant | E7.3 | E7.4 |
+|---|---:|---:|
+| Maximum dans la zone de sol relevée en E7.3 | 98,82 % | 49,98 % |
+| 99ᵉ percentile dans cette zone | 90,59 % | 37,48 % |
+| 95ᵉ percentile dans cette zone | 73,73 % | 22,02 % |
+| Maximum dans le cinquième inférieur de l’écran | 68,63 % | 2,75 % |
+
+Les valeurs incluent l’opacité finale du calque. La hauteur maximale possible d’une crête représente **25,6 % de la hauteur du personnage**, sous le pli du genou situé au moins à **26,9 %**. Le réglage porte sur la hauteur dessinée, la couleur et l’opacité. La dérive, les trouées dans chaque banc et la trace laissée par les deux voies conservent les calculs d’E7.3. [Relevé E7.3](docs/proofs/E7.4/capture-e73.json) · [Relevé E7.4](docs/proofs/E7.4/capture.json)
+
+### Vérifié — contraste de la ligne d’arrivée
+
+En 1080p, le contrôle a suivi la course de **0 à 100 m**, avec 101 positions par mode et trois phases de dérive par position. Pour chaque pixel de la bande projetée, sur toute sa largeur à l’écran, il compare la luminance de la ligne à celle de la dalle de part et d’autre. Le rapport de contraste est mesuré sur le décor seul, puis avec la brume au même instant. La plus forte perte observée est de **1,86 %**, pour un plafond de 20 %. [Méthode](scripts/check-mist-finish.mjs) · [Relevé par distance](docs/proofs/E7.4/contraste.json)
+
+| Mode | Comparaisons | Distance de la pire mesure | Contraste sans / avec brume | Contraste conservé |
+|---|---:|---:|---:|---:|
+| Solo | 9 983 376 | 53,07 m | 2,419:1 / 2,375:1 | 98,19 % |
+| Duel | 6 445 116 | 58,13 m | 1,975:1 / 1,939:1 | 98,14 % |
+
+### Vérifié — cadence
+
+Quatre passes de dix secondes après échauffement, en 1 920 × 1 080 sur le GPU AMD Radeon intégré, avec marche et arrêts au clavier dans Chrome 159. [Mesures de cadence](docs/proofs/E7.4/cadence.json)
+
+| CPU | Mode | Moyenne (images/s) | Pendant la marche | Seconde la plus lente |
+|---|---|---:|---:|---:|
+| Normal | Solo | 140,39 | 140,49 | 132,00 |
+| Normal | Duel | 140,20 | 138,77 | 123,99 |
+| Ralenti 4× | Solo | 141,59 | 140,06 | 127,00 |
+| Ralenti 4× | Duel | 140,00 | 137,54 | 135,00 |
+
+### Vérifié — npm test
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+ Test Files  11 passed (11)
+      Tests  66 passed (66)
+   Start at  00:29:14
+   Duration  306ms (import 34%, transform 29%, tests 24%, worker 13%)
+```
+
+### Non vérifié
+
+La lisibilité depuis la file d’attente et la cadence sur le matériel physique du stand restent à vérifier sur place.
+
+## Audit E7.3 — ouverture d'E7.4 : doser la brume — 9 décembre 2026
+
+**E7.3 est accepté sur le principe** : bancs, trouées, dérive, sillage qui se referme en 1,13 s, 66 tests, 122 images/s au plus lent. Mais sur la capture fixe, la brume est passée d'un extrême à l'autre. Elle ressemble à des **nuages de ciel**, blancs, opaques et bombés, et non plus à une brume de crypte. Surtout, **elle masque en partie la ligne d'arrivée**, qui est une information de jeu.
+
+### E7.4 — réglage seul, sans nouvelle technique
+
+1. **Opacité** : diviser par deux environ celle des amas les plus denses. On doit deviner les dalles à travers presque partout.
+2. **Hauteur** : la nappe reste basse, sous le genou des personnages. Pas de dômes qui montent jusqu'aux hanches.
+3. **Teinte** : un gris bleuté pris dans le contre-jour, plus sombre que le blanc actuel. Le haut des bancs, éclairé par le fond, est plus clair que leur base. Les teintes de lanterne et d'arrivée restent.
+4. **Ligne d'arrivée toujours lisible** : aucune portion masquée à plus de 20 % de son contraste, à toute distance.
+5. **Premier plan dégagé** : pas d'amas épais dans le dernier cinquième bas de l'écran, pour ne pas voiler MOVE/FREEZE ni le bas des personnages proches.
+6. Le mouvement, les trouées et le sillage d'E7.3 restent tels quels.
+
+Preuves : la capture fixe d'E7.3 refaite au même instant, la mesure de contraste de la ligne d'arrivée, la cadence et `npm test`. Commit, puis arrêt.
+
 ## Livraison E7.3 — bancs de brume et sillage des personnages — 8 décembre 2026
 
 ### Vérifié — bancs et trouées
