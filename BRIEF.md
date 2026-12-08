@@ -2,7 +2,7 @@
 
 ## 0. État
 
-**Concept choisi par Laïd le 7 décembre 2026 : THE EYE** (nom provisoire). Référence de sensation : `prototypes/eye-prototype.html`. CLUTCH est abandonné.
+**Concept choisi par Laïd le 7 décembre 2026.** **Nom définitif (8 décembre) : EYE CONTACT**, accroche « Move while it sleeps. » (ex-THE EYE). **Direction graphique (8 décembre)** : crypte de pierre sombre, brumeuse et humide, d'après `docs/style-ref/corridor-mood.png` (référence locale non versionnée, jamais intégrée au jeu). Gel graphique prévu le 28 décembre. Référence de sensation : `prototypes/eye-prototype.html`. CLUTCH est abandonné.
 
 - **Principe** : un œil géant dort ; tant qu'il dort, on avance en maintenant sa touche ; quand il s'ouvre, il faut se figer. Bouger pendant qu'il regarde, c'est être pris.
 - **Solo** : niveaux successifs jusqu'à se faire prendre ; l'œil accélère, prévient moins et, dès le niveau 3, fait de fausses ouvertures. Classement du jour.

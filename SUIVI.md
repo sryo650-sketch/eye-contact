@@ -2,6 +2,47 @@
 
 Entrées les plus récentes en haut.
 
+## Audit E6.1 — ouverture d'E6.2 (nom) puis d'E7 (habillage du couloir) — 8 décembre 2026
+
+**E6.1 est accepté.** Les pas partent du contact de la botte (écart maximal de 2,042 ms au premier échantillon, seuil de 20 ms), le duel est en stéréo, le retour automatique prévient 5 s avant et toute touche l'annule. 63 tests verts. Les huit séquences de `docs/video-raw/` sont désormais **provisoires** : elles seront refaites une seule fois, après le gel graphique. **Ne pas les réenregistrer pendant E6.2 et E7.**
+
+Le superviseur a ajouté `docs/style-ref/` à `.gitignore` et y a déposé `corridor-mood.png`, la planche d'ambiance validée par Laïd. **Cette image est une référence de lecture seule : elle ne doit jamais être copiée, découpée, recalquée ni intégrée au jeu ou au dépôt.**
+
+### E6.2 — le jeu s'appelle EYE CONTACT (commit séparé, avant E7)
+
+Décision de Laïd du 8 décembre. Accroche : **« Move while it sleeps. »**
+
+- Titre affiché partout où apparaît `THE EYE` : barre du jeu, écran titre, `board.html`, balises `<title>`, workflow Pages (`name:`). Graphie à l'écran : `EYE CONTACT`.
+- `package.json` et `package-lock.json` : nom `eye-contact`. Chemin Pages : `/eye-contact/` (workflow, configuration Vite, README, scripts de vérification).
+- README : titre, accroche et liens au nouveau nom.
+- **Ne pas changer** les clés `localStorage` (`the-eye:day:`, `the-eye:duel-layout`) : ce sont des identifiants internes, les renommer effacerait le classement sans bénéfice. Ne pas toucher aux prototypes ni aux preuves déjà versées.
+- Preuves : recherche de `THE EYE` et `the-eye` dans les fichiers suivis (seules restent les clés de stockage, les prototypes et les preuves anciennes), build sous `/eye-contact/`, `npm test`. Commit.
+
+### E7 — habillage du couloir d'après la planche d'ambiance
+
+Objectif : rapprocher le couloir de `docs/style-ref/corridor-mood.png` **en le dessinant**, sans rien changer aux règles, aux réglages, à la caméra ni au personnage (hors bord de cape). Le rendu actuel (arches en bandes plates, sol uniforme, lumière égale) devient une crypte de pierre sombre, brumeuse et humide.
+
+1. **Pierre** : arches et piliers maçonnés (blocs irréguliers, joints, arêtes éclairées par le haut), socles et banquettes au pied des piliers, voûte en pierre au-dessus de l'œil. Textures procédurales de préférence. Si une texture externe sert, elle doit être **CC0** (Poly Haven ou ambientCG), notée ici avec son adresse et sa licence, et l'ensemble des fichiers ajoutés reste **sous 2 Mo**.
+2. **Lumière et air** :
+   - ambiance générale plus sombre, avec un vignettage sur les bords ;
+   - une lumière froide qui tombe de la voûte derrière l'œil, et un léger halo de brume autour du globe, **sans toucher au rendu du globe ni recréer de liseré** ;
+   - un brouillard qui s'épaissit avec la profondeur ;
+   - des poussières en suspension qui dérivent lentement, sans aucun clignotement.
+3. **Sol** : dalles irrégulières, fissures, quelques débris au pied des piliers, flaques. **La lanterne éclaire le sol autour du personnage** (cyan pour P1, orange pour P2) et se reflète dans les flaques. La ligne d'arrivée luit et se reflète aussi sur la dalle.
+4. **Mouvement** : arches, dalles, flaques et débris défilent avec la caméra de poursuite. Le joueur doit sentir qu'il avance, et rien ne doit glisser à une autre vitesse que le sol (pas de parallaxe incohérente).
+5. **Personnage** : seul changement admis, le bas de la cape devient effiloché, à la manière de la planche. Démarche, pli, lanterne et pétrification restent tels quels.
+6. **Lisibilité** : FREEZE, MOVE et les textes du HUD gardent un contraste d'au moins 4,5:1 sur leur fond réel. L'état de l'œil (fermé, frisson, ouvert) se lit au premier coup d'œil. En duel, les deux personnages et leurs lumières restent distincts. La peur (« IT SAW YOU ») n'est pas modifiée.
+7. **Performances** : les couches statiques sont dessinées une fois dans des canvas hors écran et redessinées seulement au redimensionnement ou quand la caméra l'exige. 60 images/s tenues en 1080p sur le poste de Laïd, et au moins 50 images/s dans Chrome avec le processeur ralenti 4×. Relancer le test d'endurance d'E4.
+8. **Interdits** : aucune image générée par IA dans le dépôt, aucune modification de `src/engine/` ni de `settings.ts`, aucun flash, aucune référence à une œuvre existante.
+
+### Preuves d'E7
+
+- Captures avant/après aux mêmes instants : solo au départ, solo à mi-parcours, duel, HARD, œil ouvert, prise.
+- Mesures d'images/s (normal et ralenti 4×) et résultat de l'endurance.
+- Contrastes relevés pour FREEZE, MOVE et le HUD.
+- Liste des ressources ajoutées avec leur licence (ou « aucune »).
+- `npm test`. Commit, puis arrêt.
+
 ## Livraison Codex — E6.1, pas synchronisés et retour du stand — 8 décembre 2026
 
 ### Vérifié — contacts et son sur cinq secondes
