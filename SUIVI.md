@@ -2,6 +2,76 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E5, le couloir — 8 décembre 2026
+
+Le solo, le HARD et le duel se jouent dans le couloir à caméra fixe. Les deux voies du duel partagent les mêmes joints et la dalle fendue à mi-parcours. La lumière de chaque lanterne suit les joints sous les pieds du personnage. Le globe E4 garde son pivot et son indice vasculaire. Le [prototype de composition](prototypes/corridor-prototype.html) accompagne la livraison.
+
+### Vérifié
+
+1. **Progression et arrivée.** Traversée du premier niveau au clavier sur le build de production. Le globe occupe environ 30 % de la hauteur au départ et 54 % à 95 m. À 100 m, il recule dans le noir et ses vaisseaux pâlissent. Au niveau 2, le personnage revient à 0 m et l’œil retrouve sa taille de départ. [Départ](preuves/E5/01-solo-depart.png) · [49 m](preuves/E5/02-solo-milieu.png) · [95 m](preuves/E5/03-solo-arrivee.png) · [Recul](preuves/E5/04-recul.png)
+2. **Duel sans son.** Les deux joueurs ont atteint ensemble le joint précédant la dalle fendue. Après relâchement de A, la lanterne cyan est restée à 50,25 m tandis que la silhouette orange, penchée en avant, a franchi le joint et dépassé 60 m. Le son était coupé avec M pendant tout le duel. [Repères communs](preuves/E5/05-duel-reperes.png) · [Cyan arrêté, orange en marche](preuves/E5/05-duel-sans-son.png)
+3. **Prise.** Le personnage pris devient gris et craquelé, sa lanterne s’éteint. En duel, **397,5 ms** ont séparé la première pose de pierre de l’apparition de la peur plein écran. Après la peur, le joueur pris était à 0 m et l’autre toujours à 50,25 m. La capture rapprochée provient d’une deuxième prise, à l’entrée du couloir. [Pétrification](preuves/E5/06-petrification.png)
+4. **Attente et HARD.** Les six séquences d’attente ont été observées dans le navigateur. Les tests vérifient l’exclusion du geste précédent, la variation de durée et l’immobilité de la pause. En HARD, l’empreinte d’une zone de brume de 96 × 64 px est identique de dos, pendant le pivot et de face. Seuls le titre, le niveau et les mètres apparaissent comme texte pendant le jeu. [Pause](preuves/E5/attente-rest.png) · [Coup d’œil](preuves/E5/attente-glance.png) · [Rotation](preuves/E5/attente-turn.png)
+5. **Règles et exécution hors ligne.** Comparaison Git avec E4 (`02753fd`) sur tout `src/engine/` : fichiers identiques. Le build TypeScript/Vite passe. Chrome a chargé le jeu depuis le serveur de boucle locale, avec les requêtes externes bloquées. Aucune erreur de page ni tentative d’accès externe pendant la recette principale. [Relevé de recette](preuves/E5/recette.json)
+
+### Cadence en jeu
+
+Chrome 159, WebGL ANGLE/D3D11 sur AMD Radeon intégré, fenêtre de **1 920 × 1 080**, facteur de pixels 1. Le relevé compte les rappels d’animation du navigateur pendant le déplacement, captures comprises.
+
+| Parcours | Durée | Images d’animation | Cadence moyenne |
+|---|---:|---:|---:|
+| Solo, du départ à 95 m | 10,65 s | 1 533 | **144,0 images/s** |
+| Duel sans son, jusqu’au passage de la dalle fendue | 8,53 s | 875 | **102,5 images/s** |
+
+### Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  8 passed (8)
+      Tests  48 passed (48)
+   Start at  08:31:53
+   Duration  318ms (import 42%, transform 28%, worker 15%, tests 14%)
+```
+
+### Non vérifié
+
+La cadence sur le PC physique du stand et la capacité d’un spectateur dans la file à reconnaître, sans son, le joueur arrêté restent à vérifier sur place. Les mesures de cadence portent sur les deux parcours ci-dessus.
+
+## Audit E4 accepté — ouverture du jalon E5 : le couloir — 8 décembre 2026
+
+**E4 est accepté** (commit `02753fd`). Tolérance arbitrée appliquée ; les trois critères de simulation sont atteints (débutant audacieux : 26 s et niveau 3 ; joueur moyen : 66 s ; 0,05 % de parties au-delà de 180 s). Endurance de 2 h et 123 cycles sans erreur. Tas JavaScript stable (2,9 Mo), nœuds DOM et écouteurs stables : aucune fuite. La cadence passe de 144 à 131 images/s vers la première heure, puis se stabilise ; ça reste très au-dessus de 60. À surveiller sur le PC du stand.
+
+### E5 — à livrer
+
+Lis l'entrée « Décisions de Laïd pour le jalon E5 » (plus bas) et les propositions « Slow Roads ». Référence de composition : `prototypes/corridor-prototype.html` (à commiter avec ce jalon). Le globe reste celui d'E3.1 et E4.
+
+1. **Couloir en perspective.**
+   - Caméra fixe, point de fuite sous l'œil. Sol de dalles avec des joints transversaux, murs latéraux, brume vers le fond.
+   - **Lisibilité** (propositions Slow Roads retenues) :
+     - joints nets au premier plan, contraste qui s'estompe vers le fond ; seuls l'œil et la ligne d'arrivée gardent des contours nets au loin ;
+     - **la lanterne éclaire les joints** autour du personnage, pour voir qui avance et qui s'est arrêté ;
+     - **repères communs aux deux couloirs** en duel : quelques joints remarquables qui traversent les deux voies, dont une dalle fendue à mi-parcours.
+   - **Ligne d'arrivée** lumineuse sous l'œil.
+   - En HARD, la brume garde une teinte constante pendant le retournement, pour ne pas donner d'indice supplémentaire.
+2. **L'œil dans le couloir** : sa taille grandit avec la progression du joueur de tête (de 30 % à 55 % de la hauteur de l'écran environ). Quand un joueur franchit l'arrivée, l'œil **recule, blessé** (il rapetisse dans le noir, veines qui pâlissent), puis revient au niveau suivant.
+3. **Personnage calculé** : silhouette encapuchonnée avec une lanterne (cyan pour P1, orange pour P2).
+   - Marche procédurale courbée quand il avance, immobile quand il s'arrête, la lanterne vacille.
+   - Taille selon la perspective ; même éclairage que le globe ; la lanterne éclaire le sol.
+   - **Pris : il se pétrifie** (gris, craquelures, lanterne éteinte) pendant environ 400 ms, puis la peur se déclenche. Ce délai ne change pas la règle de prise du moteur.
+   - En duel, le joueur pris repart de l'entrée de son couloir après la peur.
+4. **Écran d'attente varié** : bibliothèque d'au moins 6 séquences (regard lent vers la file, coup d'œil brusque, faux retournement, pause immobile, rotation par un côté au hasard, tremblement d'impatience), avec des durées tirées au hasard ; jamais deux fois la même séquence de suite. Le couloir, vide, est visible à l'accueil.
+5. **Aucune règle de jeu ni aucun réglage de difficulté ne change.** Le moteur fournit déjà la position de chaque joueur : le couloir n'est qu'un nouveau rendu.
+
+### Preuves
+
+`npm test` ; captures en 1080p (solo au départ, à mi-parcours, près de l'arrivée ; duel avec les repères communs ; pétrification ; recul de l'œil ; trois séquences d'attente différentes) ; mesure de cadence en jeu ; test sans son d'un duel : capture où l'on voit clairement qu'un joueur avance et que l'autre est arrêté. Sépare « vérifié (comment) » et « non vérifié ». Commit, puis arrêt.
+
 ## Clôture E4 — 8 décembre 2026
 
 La tolérance après ouverture complète suit désormais `max(90, 420 − 45 × niveau)` ms en solo, HARD et duel. Elle vaut 375 ms au niveau 1, 105 ms au niveau 7 et 90 ms dès le niveau 8. La vitesse reste de 16 m/s.
@@ -74,6 +144,24 @@ L’endurance engagée avant l’arbitrage a exercé le build `index-R8q8g4T6.js
 
 **Pour clore E4** : appliquer la tolérance retenue dans `settings.ts` (et mettre à jour les tests), relancer la simulation, attendre la fin de l'endurance de 2 heures, coller le rapport final, puis **commiter**.
 
+**Propositions « Slow Roads »** : notées pour l'ouverture d'E5. Les pistes 2 (effacer les détails vers le fond) et 3 (repère commun en duel) sont pressenties ; la piste 1 (lanterne qui révèle les joints) sera essayée.
+
+## Propositions — Slow Roads et le couloir E5 — 8 décembre 2026
+
+**Vérifié avec REA.** Le [parcours partagé](https://slowroads.io/#A2-5c67e1ab@0) s’est arrêté à la vérification humaine de Cloudflare (preuve REA `ev_8fd7620c39412fad6a5ed6d19954d45c8b3fe0dff5a3f11df1833d0d1bbce46b`). Deux images publiées par l’auteur ont pu être examinées. Sur la première, les herbes et les marquages proches se détachent devant des collines peu détaillées. Sur la seconde, le phare éclaire une petite zone de chaussée tandis que les collines se superposent dans la brume. [Galerie officielle](https://topographinteractive.itch.io/slow-roads) · [Explications de l’auteur sur le sol et la brume](https://www.reddit.com/r/threejs/comments/1iekc71/slow_roads_20_endless_procedurallygenerated/)
+
+**Pistes pour arbitrage E5.** La maquette possède déjà les dalles, la brume et le halo des lanternes. Trois essais de rendu pourraient en améliorer la lecture au stand.
+
+1. **Révéler les joints sous chaque lanterne.** À chaque pas, la tache cyan ou orange découvre le bord de la dalle suivante. Au relâchement, elle reste sur le même joint. En duel, la lumière permettrait de voir qui continue à avancer même en regardant l’œil.
+2. **Effacer les détails vers le fond.** Garder quelques joints nets au premier plan, puis fondre progressivement leur contraste et celui des murs. Réserver les contours nets du fond à l’œil et à la ligne d’arrivée. En HARD, garder la brume de teinte constante pendant le retournement pour préserver la lecture des vaisseaux.
+3. **Donner une échelle commune au duel.** Faire traverser les deux voies par quelques joints de dalle reconnaissables, par exemple une dalle fendue à mi-parcours. Depuis la file, on pourrait comparer les deux lanternes à ce même repère, même quand les silhouettes se rapprochent à l’écran.
+
+**Complément vérifié sur le jeu en mouvement.** La fenêtre Chrome installée affichait le monde HILLS, la route NORMAL et le code `A2-5c67e1ab`. Les captures Windows montrent le passage de 1,5 à 2,1 km. À 2,1 km, sur deux vues successives à 86,6 puis 87,9 km/h, l’arrière de la voiture reste près du centre. Le marquage blanc glisse à sa droite tandis que la crête lointaine se décale peu. REA a comparé deux zones fixes de ces vues (180 × 75 px, ramenées à 72 × 30). L’écart absolu moyen par canal sur 255 atteint 13,34 dans la zone de route proche et 6,25 sur les collines lointaines. Ces valeurs décrivent la variation de couleur sur cet intervalle. Preuves REA : `ev_5f3840282962fb18699b99f2f3ebe5f6a88e21239c155d5d43243806fbb64d2f` (route) et `ev_604475e9c59f9f94baa0bf4938145ce4c82aba7105ce77caed21b2e63deb89a0` (collines).
+
+**Essai proposé pour E5.** Garder la caméra du duel fixe et faire passer les deux lanternes sur les mêmes joints transversaux. Un joueur qui relâche reste sur son joint pendant que l’autre franchit le suivant. L’observation en conduite suggère qu’un repère proche suffit à rendre ce déplacement lisible tout en laissant l’œil visible au fond.
+
+**Non vérifié.** L’effet sur les joueurs de The Eye. Montrer un duel sans son depuis la file et demander quelle silhouette vient de s’arrêter pendant que l’autre continue.
+
 ## Livraison intermédiaire Codex — E4 avant arbitrage — 8 décembre 2026
 
 Le solo HARD démarre avec **H**, qui sert aussi à avancer. Le niveau, les mètres et la piste restent visibles. Le joueur lit le retournement dans l’œil et ses vaisseaux. En HARD, seuls les pas et le cri sont audibles. Le multiplicateur s’applique une fois à la somme des niveaux terminés et de leurs bonus Nerve. L’arrondi précède l’ajout des mètres entiers du dernier niveau.
@@ -127,6 +215,17 @@ Pour représenter le joueur moyen, les deux stratégies à 250 ms ont été pond
 ### Non vérifié
 
 La matrice du clavier physique du stand, le volume sur ses enceintes dans un hall occupé et la lisibilité du signal auprès de joueurs humains restent à vérifier sur place. L’endurance porte sur Chrome et le GPU indiqués dans le rapport. Le tas JavaScript et les compteurs DOM ne mesurent pas toute la mémoire native ou vidéo.
+
+## Décisions de Laïd pour le jalon E5 (après E4) — 7 décembre 2026
+
+À ne pas mélanger avec E4 en cours. Ces décisions seront détaillées par le superviseur à l'ouverture d'E5.
+
+1. **Couloir en perspective (option A)**. Référence de composition : `prototypes/corridor-prototype.html` (maquette de mise en scène ; le globe du jeu reste celui d'E3.1).
+   - Long couloir sombre vu en profondeur, avec l'œil au fond. Plus le joueur de tête avance, plus l'œil grossit.
+   - Ligne d'arrivée lumineuse au sol, sous l'œil. Quand un joueur la franchit, l'œil recule, blessé, puis revient plus vif au niveau suivant.
+   - Duel : deux couloirs côte à côte qui convergent vers le même œil.
+   - Personnage : silhouette encapuchonnée avec une lanterne (cyan pour P1, orange pour P2), courbée quand elle avance, immobile quand elle s'arrête, **pétrifiée** (grise et craquelée) quand elle est prise, juste avant la peur. **Personnage calculé** (décision de Laïd du 7 décembre) : silhouette générée par le code, cohérente avec le globe (même éclairage, lanterne qui éclaire le sol, animation de marche procédurale), aucune image externe.
+2. **Écran d'attente moins répétitif** (remarque de Laïd : « le mouvement de l'œil est toujours le même »). Varier les séquences : regards lents vers la file, coups d'œil brusques, faux retournements, pauses immobiles, rotations dans des sens différents, durées tirées au hasard, jamais deux fois la même séquence de suite.
 
 ## Ouverture du superviseur — jalon E4 : mode HARD, sons, solidité de stand, difficulté — 7 décembre 2026
 

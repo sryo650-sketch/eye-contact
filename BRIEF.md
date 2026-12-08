@@ -63,4 +63,5 @@ Sources : https://cloud9.devpost.com/, /rules et /details/submission-specifics, 
 | E2 | Score Nerve, écran d'attente du stand, plein écran, README d'installation | 11 décembre |
 | E3 | Œil final : globe calculé qui se retourne (voir SUIVI, décision du 7 décembre), indice de la pupille, peur adaptée | 15 décembre |
 | E4 | Mode HARD, sons définitifs, solidité de stand (endurance, clavier à 2), réglage de la difficulté par simulation, iris à 90° | 20 décembre |
-| E5 | Dépôt public, build en ligne, vidéo de moins de 3 minutes, textes Devpost | 10 janvier |
+| E5 | Couloir en perspective, personnages, écran d'attente varié | 31 décembre |
+| E6 | Dépôt public, build en ligne, vidéo de moins de 3 minutes, textes Devpost | 10 janvier |

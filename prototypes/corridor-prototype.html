@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE EYE — corridor test (option A)</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif;color:#cfd6e2}
+  #floor{position:fixed;inset:0;width:100%;height:100%}
+  #eye{position:fixed;pointer-events:none}
+  #ui{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.75;line-height:1.6;background:#000a;padding:8px 12px;border-radius:8px}
+  #ui b{color:#fff}
+  #msg{position:fixed;top:5vh;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(28px,5vw,56px);letter-spacing:.1em}
+</style>
+</head>
+<body>
+<canvas id="floor"></canvas>
+<canvas id="eye"></canvas>
+<div id="msg"></div>
+<div id="ui"><b>Corridor test</b> · hold <b>SPACE</b> (solo) or <b>A</b> + <b>L</b> (duel) to walk toward the eye · freeze when it faces you · <b>D</b>: switch solo / duel</div>
+<script>
+/* ---------- eye (WebGL, same shader as eyeball-prototype) ---------- */
+const ec = document.getElementById('eye');
+const gl = ec.getContext('webgl', { antialias: true, premultipliedAlpha: false, alpha: true });
+const VS = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+const FS = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime, uYaw, uPitch, uPupil, uScare, uBlood;
+
+float h21(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
+float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<6;i++){ v+=a*noise(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return v; }
+// 3D value noise for veins on the sphere surface
+float h31(vec3 p){ p = fract(p*.3183099 + .1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+  return mix(mix(mix(h31(i+vec3(0,0,0)),h31(i+vec3(1,0,0)),f.x), mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x), mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y), f.z); }
+// blood vessels: thin warped meridian lines running from the back toward the iris, random lengths
+float vessel(vec3 o, float N, float seed, float blood){
+  float th = atan(o.y, o.x), ph = acos(clamp(o.z, -1., 1.));
+  float warp = (n3(o*2.6 + seed) - .5)*2.4 + (n3(o*7.3 + seed*2.) - .5)*.9 + (n3(o*16. + seed*3.) - .5)*.35;
+  float x = (th + warp*.42) * N / 6.2831;
+  float id = floor(x);
+  float d = abs(fract(x) - .5);
+  float width = (.018 + .022*h31(vec3(id, seed, 1.))) * (1. + blood*.8);
+  float line = smoothstep(width, width*.25, d);
+  float reach = .52 + 1.6*pow(h31(vec3(id, seed, 7.)), 1.4) - blood*.4;   // how far toward the iris this vessel goes
+  line *= smoothstep(reach - .05, reach + .35, ph);
+  return line;
+}
+float veins(vec3 o, float blood){
+  return max(max(vessel(o, 11., 1.3, blood), vessel(o, 23., 5.1, blood)*.8), vessel(o, 47., 9.7, blood)*.55);
+}
+mat3 rotY(float a){ float c=cos(a), s=sin(a); return mat3(c,0,-s, 0,1,0, s,0,c); }
+mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1,0,0, 0,c,s, 0,-s,c); }
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - .5*uRes) / uRes.y;
+  uv += uScare*0.006*vec2(sin(uTime*93.), cos(uTime*71.));
+  float R = 0.33 + uScare*0.10;
+  float d2 = dot(uv,uv);
+  // background: black with a faint red haze around the eye
+  vec3 bg = vec3(.035,.0,.005) * smoothstep(.9, .2, length(uv)) * (1. + uScare*3.);
+  if (d2 > R*R*1.02) { gl_FragColor = vec4(0.); return; }
+
+  float z = sqrt(max(R*R - d2, 0.0));
+  vec3 n = normalize(vec3(uv, z));                     // view-space normal
+  vec3 o = rotX(uPitch) * rotY(uYaw) * n;              // object-space direction (eye's own frame, +z = iris)
+
+  // ---- sclera ----
+  vec3 scl = vec3(.90,.86,.80);
+  float mott = fbm(o.xy*6. + o.z*3.);
+  scl *= .88 + .18*mott;
+  scl = mix(scl, vec3(.86,.62,.55), smoothstep(.1, -.6, o.z)*.55);           // pinker toward the back
+  float v = veins(o, uBlood);
+  vec3 veinCol = mix(vec3(.78,.12,.10), vec3(.50,.03,.04), fbm(o.xy*20.));
+  scl = mix(scl, veinCol, clamp(v * (.9 + uBlood*.3), 0., 1.));
+  // soft pink blush (irritation)
+  scl = mix(scl, vec3(.85,.45,.42), (.12 + uBlood*.25) * smoothstep(.3,-.8,o.z) * fbm(o.yz*4.));
+  vec3 col = scl;
+
+  // ---- iris on the front (+z) ----
+  float ang = acos(clamp(o.z, -1., 1.));
+  float irisA = 0.50;
+  float r = ang / irisA;
+  if (r < 1.08) {
+    float th = atan(o.y, o.x);
+    float pup = mix(.20, .70, uPupil);
+    float fib = fbm(vec2(th*34., r*2.5))*.5 + fbm(vec2(th*95., r*6.))*.5; fib = pow(fib, 1.6)*1.6;
+    vec3 blue = vec3(.30,.46,.58), dark = vec3(.10,.16,.22), gold = vec3(.72,.58,.28);
+    vec3 iris = mix(blue, dark, smoothstep(.55, 1.0, r));
+    iris *= .55 + .75*fib;
+    // golden collarette around the pupil with spiky edge
+    float spikes = .08 * fbm(vec2(th*12., 2.));
+    float coll = smoothstep(pup + .26 + spikes, pup + .02, r);
+    iris = mix(iris, gold * (.6 + .6*fib), coll * .85);
+    iris *= 1. - .9*smoothstep(.80, 1.04, r);                                  // limbal ring
+    vec3 c = mix(vec3(.004), iris, smoothstep(pup - .01, pup + .025, r));      // pupil
+    col = mix(col, c, smoothstep(1.06, 1.0, r));
+  }
+
+  // ---- lighting: diffuse + rim darkening + wet specular & window reflections ----
+  vec3 L = normalize(vec3(-.5, .6, .8));
+  float diff = .55 + .55*max(dot(n, L), 0.);
+  float rim = smoothstep(.0, .55, n.z);                // edges fall off into shadow
+  col *= diff * (.35 + .65*rim);
+  vec3 H = normalize(L + vec3(0,0,1));
+  float spec = pow(max(dot(n,H),0.), 700.) * 2.0 + pow(max(dot(n,H),0.), 60.) * .12;
+  // two small window highlights + a long smeared reflection (wet look)
+  vec2 w1 = (n.xy - vec2(-.33, .10)) / vec2(.03,.02);
+  vec2 w2 = (n.xy - vec2(-.20, .11)) / vec2(.02,.015);
+  float win = smoothstep(1.,.6,max(abs(w1.x),abs(w1.y))) + smoothstep(1.,.6,max(abs(w2.x),abs(w2.y)));
+  float smear = 0.;
+  col += (spec + win*.8 + smear) * vec3(1., .98, .95);
+  // anti-aliased silhouette
+  float edge = smoothstep(R, R - 2.0/uRes.y, sqrt(d2));
+  gl_FragColor = vec4(pow(col*(1.)+0., vec3(.95)), edge); return;
+  col = mix(col, col*vec3(1.2,.75,.75), uScare*.35);
+  gl_FragColor = vec4(pow(col, vec3(.95)), 1.);
+}`;
+function sh(t, s){ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);
+const u={res:U('uRes'),time:U('uTime'),yaw:U('uYaw'),pitch:U('uPitch'),pupil:U('uPupil'),scare:U('uScare'),blood:U('uBlood')};
+
+/* ---------- floor (2D) ---------- */
+const fc = document.getElementById('floor'), g = fc.getContext('2d');
+let W=0, H=0, DPR=1;
+function resize(){ DPR=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; fc.width=W*DPR; fc.height=H*DPR; g.setTransform(DPR,0,0,DPR,0,0); }
+addEventListener('resize', resize); resize();
+
+const HORIZON = () => H*0.50, BOTTOM = () => H*1.02, DEPTH = 7;
+// z in [0,1]: 0 = near camera (start), 1 = finish line under the eye
+const dOf = z => 1 + z*DEPTH;
+const yOf = z => HORIZON() + (BOTTOM()-HORIZON()) / dOf(z);
+const sOf = z => 1 / dOf(z);
+function laneX(lane, lanes, z){ const half = W*0.42*sOf(z); const off = lanes===1 ? 0 : (lane===0 ? -0.5 : 0.5); return W/2 + off*half; }
+
+function drawCorridor(t, eyeFacing){
+  const hz = HORIZON();
+  g.fillStyle = '#050304'; g.fillRect(0,0,W,H);
+  // floor trapezoid
+  const zFar = 1.08;
+  const xl0 = W/2 - W*0.55*sOf(0), xr0 = W/2 + W*0.55*sOf(0), y0 = yOf(0);
+  const xl1 = W/2 - W*0.55*sOf(zFar), xr1 = W/2 + W*0.55*sOf(zFar), y1 = yOf(zFar);
+  const grd = g.createLinearGradient(0, y1, 0, y0);
+  grd.addColorStop(0, '#0a0607'); grd.addColorStop(1, '#1d1416');
+  g.fillStyle = grd; g.beginPath(); g.moveTo(xl0,y0); g.lineTo(xr0,y0); g.lineTo(xr1,y1); g.lineTo(xl1,y1); g.closePath(); g.fill();
+  // side walls
+  g.fillStyle = '#0c0809';
+  g.beginPath(); g.moveTo(0,H); g.lineTo(xl0,y0); g.lineTo(xl1,y1); g.lineTo(xl1, y1 - H*0.5*sOf(zFar)); g.lineTo(0, 0); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(W,H); g.lineTo(xr0,y0); g.lineTo(xr1,y1); g.lineTo(xr1, y1 - H*0.5*sOf(zFar)); g.lineTo(W, 0); g.closePath(); g.fill();
+  // floor slabs (depth lines) scrolling slightly with time for life
+  g.strokeStyle = 'rgba(120,70,70,.18)'; g.lineWidth = 1;
+  for (let i=0;i<=18;i++){ const z = i/18*zFar; const y = yOf(z), hw = W*0.55*sOf(z); g.beginPath(); g.moveTo(W/2-hw,y); g.lineTo(W/2+hw,y); g.stroke(); }
+  for (let k=-4;k<=4;k++){ g.beginPath(); g.moveTo(W/2 + k/4*W*0.55*sOf(0), y0); g.lineTo(W/2 + k/4*W*0.55*sOf(zFar), y1); g.stroke(); }
+  // lane divider for duel
+  if (lanes===2){ g.strokeStyle='rgba(255,255,255,.08)'; g.setLineDash([6,10]); g.beginPath(); g.moveTo(W/2,y0); g.lineTo(W/2,y1); g.stroke(); g.setLineDash([]); }
+  // finish line (z = 1): glowing red, pulses
+  const yF = yOf(1), hwF = W*0.55*sOf(1);
+  g.save(); g.shadowColor = '#ff2d48'; g.shadowBlur = 18 + 8*Math.sin(t*4);
+  g.strokeStyle = '#ff2d48'; g.lineWidth = 3; g.beginPath(); g.moveTo(W/2-hwF, yF); g.lineTo(W/2+hwF, yF); g.stroke(); g.restore();
+  // fog toward the eye, red tint when it faces you
+  const fog = g.createLinearGradient(0, hz - H*0.1, 0, H*0.75);
+  fog.addColorStop(0, `rgba(${eyeFacing?60:20},0,4,.9)`); fog.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = fog; g.fillRect(0,0,W,H);
+}
+
+function drawFigure(p, lanes, t){
+  const z = p.z, s = sOf(z), x = laneX(p.lane, lanes, z), y = yOf(z);
+  const h = H*0.55*s, w = h*0.42;
+  const bob = p.moving ? Math.sin(t*12 + p.lane)*h*0.02 : 0;
+  // lantern glow on the floor
+  const glow = g.createRadialGradient(x + w*0.55, y - h*0.35, 2, x + w*0.55, y - h*0.35, h*0.9);
+  const flick = 0.75 + 0.25*Math.sin(t*17 + p.lane*3)*Math.sin(t*7.3);
+  glow.addColorStop(0, p.stone ? 'rgba(120,120,120,.0)' : p.color.replace('A', String(0.45*flick)));
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = glow; g.fillRect(x - h, y - h*1.4, h*2.2, h*1.8);
+  // body: hooded cloak, leaning forward when walking
+  const lean = p.moving ? -0.12 : 0;
+  g.save(); g.translate(x, y + bob); g.rotate(lean*0.3);
+  const body = p.stone ? '#6d6a66' : '#0d0b10', edge = p.stone ? '#8b8782' : p.color.replace('A','0.9');
+  g.fillStyle = body; g.strokeStyle = edge; g.lineWidth = Math.max(1, 2*s*3);
+  g.beginPath();
+  g.moveTo(-w*0.5, 0); g.quadraticCurveTo(-w*0.6, -h*0.5, -w*0.28, -h*0.78);   // left side of cloak
+  g.quadraticCurveTo(0, -h*1.02, w*0.28, -h*0.78);                            // hood top
+  g.quadraticCurveTo(w*0.6, -h*0.5, w*0.5, 0); g.closePath(); g.fill(); g.stroke();
+  // hood opening (dark face)
+  g.fillStyle = p.stone ? '#55524e' : '#000'; g.beginPath(); g.ellipse(-w*0.02, -h*0.74, w*0.17, h*0.09, 0, 0, 7); g.fill();
+  // lantern
+  if (!p.stone){ g.fillStyle = p.color.replace('A', String(0.95*flick)); g.beginPath(); g.arc(w*0.55, -h*0.35, Math.max(2, w*0.12), 0, 7); g.fill(); }
+  // petrified cracks
+  if (p.stone){ g.strokeStyle='#2c2a28'; g.lineWidth=Math.max(1,s*4); g.beginPath();
+    g.moveTo(-w*0.1,-h*0.6); g.lineTo(w*0.05,-h*0.4); g.lineTo(-w*0.08,-h*0.2); g.lineTo(w*0.1,-h*0.05);
+    g.moveTo(w*0.2,-h*0.7); g.lineTo(w*0.3,-h*0.5); g.stroke(); }
+  g.restore();
+}
+
+/* ---------- tiny game loop to feel it ---------- */
+let lanes = 1, players = [];
+function reset(n){ lanes = n; players = n===1 ? [{key:' ', lane:0, z:0, color:'rgba(53,208,255,A)'}] : [{key:'a',lane:0,z:0,color:'rgba(53,208,255,A)'},{key:'l',lane:1,z:0,color:'rgba(255,138,61,A)'}]; players.forEach(p=>{p.moving=false;p.stone=false;}); recoil=0; }
+const down = new Set();
+addEventListener('keydown', e=>{ if(e.code==='Space') e.preventDefault(); if(e.repeat) return; const k=e.code==='Space'?' ':e.key.toLowerCase(); down.add(k); if(k==='d') reset(lanes===1?2:1); });
+addEventListener('keyup', e=>{ down.delete(e.code==='Space'?' ':e.key.toLowerCase()); });
+addEventListener('blur', ()=>down.clear());
+
+// eye cycle: away (walk) -> turning -> facing (freeze) -> turning back
+let phase='away', phaseT=0, phaseDur=2, yaw=Math.PI, pitch=0, yawTarget=Math.PI, dir=1, recoil=0, scareT=-10, pupil=.5, lastT=0, freezeAt=0;
+reset(1);
+function nextPhase(){
+  if(phase==='away'){ phase='turning'; phaseDur=.55; dir = Math.random()<.5?-1:1; }
+  else if(phase==='turning'){ phase='facing'; phaseDur=1.2+Math.random()*1.2; freezeAt = lastT; }
+  else if(phase==='facing'){ phase='back'; phaseDur=.4; }
+  else { phase='away'; phaseDur=1.4+Math.random()*1.6; }
+  phaseT=0;
+}
+function frame(ms){
+  const t=ms/1000, dt=Math.min(.05, t-lastT); lastT=t;
+  phaseT+=dt; if(phaseT>=phaseDur) nextPhase();
+  const k = phase==='turning' ? Math.min(1, phaseT/phaseDur) : phase==='facing' ? 1 : phase==='back' ? 1-Math.min(1,phaseT/phaseDur) : 0;
+  yaw = Math.PI*(1-k)*dir; pitch = .05*Math.sin(t*.5);
+  const watching = phase==='facing' && (t - freezeAt) > .2;
+  const st = t - scareT, scare = st>=0 && st<1.2 ? 1-st/1.2 : 0;
+  players.forEach(p=>{
+    p.moving = !p.stone && down.has(p.key) && scare===0;
+    if (p.moving){ if (watching){ p.stone = true; scareT = t; setTimeout(()=>{ p.stone=false; p.z=0; }, 1600); } else p.z = Math.min(1, p.z + dt*0.09); }
+    if (p.z>=1 && recoil===0){ recoil = 1; setTimeout(()=>{ reset(lanes); }, 1800); }
+  });
+  if (recoil>0) recoil = Math.max(0.001, recoil - dt*0.4);
+  const msg = document.getElementById('msg');
+  if (recoil>0){ msg.textContent='LEVEL CLEARED'; msg.style.color='#3dff8a'; }
+  else if (scare>0){ msg.textContent='TURNED TO STONE'; msg.style.color='#ff2d48'; }
+  else { msg.textContent=''; }
+
+  drawCorridor(t, phase==='facing');
+  // draw far players first
+  [...players].sort((a,b)=>b.z-a.z).forEach(p=>drawFigure(p, lanes, t));
+
+  // eye: grows as the leading player gets closer; recoils (shrinks, closes into the dark) when someone crosses the line
+  const zmax = Math.max(...players.map(p=>p.z));
+  const base = H*0.12*(1 + zmax*1.3) * (recoil>0 ? 0.55 + 0.45*(1-recoil)*(1-recoil) : 1) * (1 + scare*0.5);
+  const size = Math.round(base*2.4);
+  ec.style.width = ec.style.height = size+'px';
+  ec.style.left = (W/2 - size/2)+'px'; ec.style.top = (HORIZON() - size*0.86)+'px';
+  const d = Math.min(devicePixelRatio||1, 2);
+  if (ec.width !== Math.round(size*d)) { ec.width = ec.height = Math.round(size*d); gl.viewport(0,0,ec.width,ec.height); }
+  const targetPupil = scare>0 ? (st<.15?0:1) : (phase==='facing' ? .22 : .55);
+  pupil += (targetPupil-pupil)*.12;
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform2f(u.res, ec.width, ec.height); gl.uniform1f(u.time, t);
+  gl.uniform1f(u.yaw, yaw); gl.uniform1f(u.pitch, pitch); gl.uniform1f(u.pupil, pupil);
+  gl.uniform1f(u.scare, scare); gl.uniform1f(u.blood, Math.max(scare, recoil*.8));
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

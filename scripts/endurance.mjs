@@ -33,7 +33,7 @@ try {
   await page.goto('http://127.0.0.1:4173/')
   await page.locator('#cover-eye canvas').waitFor()
   report.entry = await page.locator('script[type=module]').getAttribute('src')
-  report.gpu = await page.locator('canvas').evaluate(canvas => {
+  report.gpu = await page.locator('#cover-eye canvas').evaluate(canvas => {
     const gl = canvas.getContext('webgl')
     const ext = gl.getExtension('WEBGL_debug_renderer_info')
     return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)
@@ -56,7 +56,7 @@ try {
     await key.down('l')
     await key.down('x')
     await sleep(220)
-    const both = await page.locator('.pawn').evaluateAll(nodes => nodes.map(n => parseFloat(n.style.left)))
+    const both = await page.locator('.walker').evaluateAll(nodes => nodes.map(n => Number(n.dataset.distance)))
     assert.equal(both.length, 2)
     assert(both.every(d => d > 0))
     await key.up('x')
@@ -90,13 +90,13 @@ try {
     async function cadence() {
       const initial = await page.evaluate(() => [performance.now(), window.draws])
       await sleep(5000)
-      const final = await page.evaluate(() => [performance.now(), window.draws, document.querySelector('canvas').width])
+      const final = await page.evaluate(() => [performance.now(), window.draws, document.querySelector('#cover-eye canvas, #game-eye canvas').width])
       const fps = (final[1] - initial[1]) * 1000 / (final[0] - initial[0])
       return { drawsPerSecond: +fps.toFixed(2), canvasWidth: final[2] }
     }
     const attract = await cadence()
     await key.press('Space')
-    await page.locator('#game canvas').waitFor()
+    await page.locator('#game-eye canvas').waitFor()
     const play = await cadence()
     await key.press('Escape')
     const elapsed = Math.round((performance.now() - start) / 1000)

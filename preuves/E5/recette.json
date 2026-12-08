@@ -1,0 +1,185 @@
+{
+  "errors": [],
+  "external": [],
+  "captures": {
+    "01-solo-depart": {
+      "distance": [
+        0.4
+      ],
+      "pose": [
+        "still"
+      ],
+      "level": "LEVEL 1",
+      "lid": "closed",
+      "eyeHeight": 339.85638427734375,
+      "opacity": "1"
+    },
+    "02-solo-milieu": {
+      "distance": [
+        49.12
+      ],
+      "pose": [
+        "still"
+      ],
+      "level": "LEVEL 1",
+      "lid": "closed",
+      "eyeHeight": 477.3705749511719,
+      "opacity": "1"
+    },
+    "03-solo-arrivee": {
+      "distance": [
+        95.17
+      ],
+      "pose": [
+        "still"
+      ],
+      "level": "LEVEL 1",
+      "lid": "closed",
+      "eyeHeight": 607.378662109375,
+      "opacity": "1"
+    },
+    "04-recul": {
+      "distance": [
+        100
+      ],
+      "pose": [
+        "still"
+      ],
+      "level": "LEVEL 1",
+      "lid": "closing",
+      "eyeHeight": 192.510009765625,
+      "opacity": "0.16"
+    },
+    "05-duel-reperes": {
+      "distance": [
+        43.2,
+        43.2
+      ],
+      "pose": [
+        "walking",
+        "walking"
+      ],
+      "level": "ROUND 1",
+      "lid": "closed",
+      "eyeHeight": 460.6826477050781,
+      "opacity": "1"
+    },
+    "05-duel-sans-son": {
+      "distance": [
+        50.25,
+        60.76
+      ],
+      "pose": [
+        "still",
+        "walking"
+      ],
+      "level": "ROUND 1",
+      "lid": "closed",
+      "eyeHeight": 510.231689453125,
+      "opacity": "1"
+    },
+    "06-petrification": {
+      "distance": [
+        1.65,
+        1.62
+      ],
+      "pose": [
+        "stone",
+        "still"
+      ],
+      "scareHidden": true,
+      "level": "ROUND 1",
+      "lid": "open",
+      "eyeHeight": 343.3791198730469,
+      "opacity": "1"
+    }
+  },
+  "gestures": [
+    "rest",
+    "glance",
+    "shiver",
+    "feint",
+    "shiver",
+    "turn",
+    "scan"
+  ],
+  "browser": "159.0.8154.34",
+  "entry": "./assets/index-C_6oRc4g.js",
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "cadenceSolo": {
+    "seconds": 10.646800000071526,
+    "frames": 1533,
+    "draws": 1541,
+    "fps": 143.98692564805398
+  },
+  "niveauSuivant": {
+    "distance": [
+      0
+    ],
+    "pose": [
+      "still"
+    ],
+    "level": "LEVEL 2",
+    "lid": "closed",
+    "eyeHeight": 338.727294921875,
+    "opacity": "1"
+  },
+  "duel": {
+    "muted": true,
+    "before": {
+      "distance": [
+        50.25,
+        50.76
+      ],
+      "pose": [
+        "still",
+        "walking"
+      ],
+      "level": "ROUND 1",
+      "lid": "closed",
+      "eyeHeight": 481.9998779296875,
+      "opacity": "1"
+    },
+    "after": {
+      "distance": [
+        50.25,
+        60.76
+      ],
+      "pose": [
+        "still",
+        "walking"
+      ],
+      "level": "ROUND 1",
+      "lid": "closed",
+      "eyeHeight": 510.231689453125,
+      "opacity": "1"
+    }
+  },
+  "cadenceDuel": {
+    "seconds": 8.533400000095368,
+    "frames": 875,
+    "draws": 880,
+    "fps": 102.53826141868672
+  },
+  "retourDuel": {
+    "distance": [
+      50.25,
+      0
+    ],
+    "pose": [
+      "still",
+      "still"
+    ],
+    "level": "ROUND 1",
+    "lid": "closed",
+    "eyeHeight": 480.5591735839844,
+    "opacity": "1"
+  },
+  "petrificationMs": 397.5,
+  "hardText": "THE EYE\nLEVEL 1\n0 M",
+  "brumeHard": {
+    "dos": 1335667217,
+    "pivot": 1335667217,
+    "face": 1335667217
+  }
+}

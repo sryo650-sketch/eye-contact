@@ -32,7 +32,7 @@ export function webglGlobe(canvas: HTMLCanvasElement) {
   const uniform = (key: string) => gl.getUniformLocation(program, key)
   const rotation = uniform('rotation'), pupil = uniform('pupil'), cue = uniform('cue')
   const fear = uniform('fear'), pixel = uniform('pixel')
-  const turn = uniform('turn')
+  const turn = uniform('turn'), wound = uniform('wound')
   let scale = 1, samples = 0, total = 0, last = 0
   return (pose: EyePose, width: number) => {
     const dt = pose.time - last
@@ -54,6 +54,7 @@ export function webglGlobe(canvas: HTMLCanvasElement) {
     gl.uniform3f(turn, pose.bearing, pose.orbit, pose.twist)
     gl.uniform1f(pupil, pose.pupil)
     gl.uniform1f(cue, pose.cue)
+    gl.uniform1f(wound, pose.wound ?? 0)
     gl.uniform1f(fear, pose.blood)
     gl.uniform1f(pixel, 4 / size)
     gl.drawArrays(gl.TRIANGLES, 0, 3)

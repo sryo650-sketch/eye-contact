@@ -3,7 +3,7 @@ varying vec2 plane;
 uniform sampler2D vessels;
 uniform vec2 rotation;
 uniform vec3 turn;
-uniform float pupil, cue, fear, pixel;
+uniform float pupil, cue, fear, pixel, wound;
 
 float hash(vec3 p) {
   p = fract(p * .1031);
@@ -58,7 +58,7 @@ void main() {
   }
   float invasion = smoothstep(0.,.32, fear - (1.-phi/3.141593)*.48);
   float veins = max(tree.r*(.79+.18*fear+.28*cue),tree.g*(.18+.82*invasion+.54*cue));
-  col = mix(col,mix(vec3(.45,.16,.17),vec3(.23,.042,.065),cue),min(1.,veins));
+  col = mix(col,mix(vec3(.45,.16,.17),vec3(.23,.042,.065),cue),min(1.,veins)*(1.-.94*wound));
   col *= 1.-.095*invasion;
   // Le disque sous la cornée se projette en ellipse. À l'horizon son aire tend vers zéro.
   vec3 ray = objectSpace(vec3(0.,0.,1.));

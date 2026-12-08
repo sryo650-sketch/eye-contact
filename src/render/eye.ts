@@ -12,6 +12,7 @@ export interface EyePose {
   pupil: number
   cue: number
   shiver: number
+  wound?: number
   blood: number
   time: number
 }

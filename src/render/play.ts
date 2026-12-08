@@ -1,32 +1,40 @@
 import type { Game } from '../engine/game'
 import { meters } from '../engine/game'
 import { openness, pupilCue } from '../engine/eye'
-import { SCARE } from '../engine/settings'
+import { BETWEEN, SCARE } from '../engine/settings'
 import { eyePose, fearPose, type EyeRenderer } from './eye'
+import { drawCorridor, type Floor } from './corridor'
+import { createWalker } from './walker'
 
 export const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
+const petrificationMs = 400
 
 export class PlayView {
   constructor(private renderer: EyeRenderer) {}
-  private pawns: HTMLElement[] = []
+  private walkers: ReturnType<typeof createWalker>[] = []
+  private positions: number[] = []
+  private floor?: Floor
+  private lastLevel = 1
+  private returnStart = -Infinity
+  private fearShown = false
+
   setup(g: Game) {
-    const field = byId('field')
-    field.replaceChildren()
-    byId('signal').hidden = g.hard
-    byId('message').hidden = g.hard
-    byId('foot').hidden = g.hard
-    byId('sound').hidden = g.hard
-    this.pawns = g.players.map((p, i) => {
-      const lane = document.createElement('div')
-      lane.className = 'lane p' + (i + 1)
-      lane.innerHTML = '<div class="lane-tag"></div><div class="track"><div class="finish"></div><div class="runway"><i class="pawn"></i></div></div>'
-      lane.firstElementChild!.textContent = g.hard ? 'YOU' : g.mode === 'solo' ? 'YOU  /  SPACE' : 'P' + (i + 1) + '  /  ' + p.key.toUpperCase()
-      field.append(lane)
-      return lane.querySelector<HTMLElement>('.pawn')!
-    })
+    this.walkers = g.players.map((_, i) => createWalker(i))
+    byId('field').replaceChildren(...this.walkers.map(w => w.canvas))
+    this.positions = g.players.map(p => p.distance)
+    this.lastLevel = g.level
+    this.returnStart = -Infinity
+    this.floor = undefined
+    this.fearShown = false
+    for (const id of ['signal','message','foot','sound']) byId(id).hidden = g.hard
   }
+
   draw(g: Game, held: ReadonlySet<string>) {
     const solo = g.mode === 'solo'
+    const canvas = byId<HTMLCanvasElement>('floor')
+    if (!this.floor || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight)
+      this.floor = drawCorridor(canvas, !solo)
+    const floor = this.floor
     byId('level').textContent = (solo ? 'Level ' : 'Round ') + g.level
     byId('points').textContent = solo ? meters(g) + ' m' : 'P1  ' + g.players[0].wins + '  –  ' + g.players[1].wins + '  P2'
     const mover = g.players.findIndex(p => held.has(p.key) && !p.blocked)
@@ -34,17 +42,47 @@ export class PlayView {
     const signal = byId('signal')
     signal.dataset.lid = g.eye.lid
     signal.textContent = g.eye.lid === 'open' ? 'Freeze' : g.eye.lid === 'opening' ? '…' : 'Move'
-    let hint = solo ? 'Hold SPACE to move.' : 'Hold ' + g.players.map(p => p.key.toUpperCase()).join(' or ') + ' to move.'
-    if (g.seen.length) hint = g.seen.map(i => 'P' + (i + 1)).join(' & ') + ' seen. Release your key to restart.'
+    let hint = solo ? 'Hold SPACE to move.' : 'P1 · ' + g.players[0].key.toUpperCase() + '     /     P2 · ' + g.players[1].key.toUpperCase()
+    if (g.seen.length && !solo) hint = g.seen.map(i => 'P' + (i + 1)).join(' & ') + ' seen. Release your key to restart.'
     if (g.stage === 'between') {
       signal.textContent = solo ? 'Level cleared' : 'P' + (g.winner + 1) + ' wins round ' + g.level
       hint = solo ? 'It is getting faster…' : 'First to two rounds wins.'
     }
     byId('message').textContent = hint
-    g.players.forEach((p, i) => { this.pawns[i].style.left = p.distance + '%' })
-    byId('scare').hidden = g.stage !== 'scare'
     const time = performance.now()
-    if (g.stage === 'scare') this.renderer.draw(byId('scare-eye'), fearPose(SCARE[g.mode] - g.pause, time))
-    else this.renderer.draw(byId('game-eye'), eyePose(openness(g.eye), direction, pupilCue(g.eye, g.level), time, g.eye.turn, g.level))
+    const scareAge = SCARE[g.mode] - g.pause
+    const fear = g.stage === 'scare' && scareAge >= petrificationMs
+    const startCry = fear && !this.fearShown
+    this.fearShown = fear
+    byId('scare').hidden = !fear
+    if (fear) {
+      this.renderer.draw(byId('scare-eye'), fearPose(scareAge - petrificationMs, time))
+      return startCry
+    }
+    g.players.forEach((p,i) => {
+      const stone = g.stage === 'scare' && g.seen.includes(i)
+      // En duel le moteur a déjà renvoyé le joueur à zéro. Garder à l’écran sa
+      // dernière position visible pendant la pétrification, puis révéler le départ.
+      if (!(stone && !solo)) this.positions[i] = p.distance
+      const moving = g.stage === 'play' && held.has(p.key) && !p.blocked
+      this.walkers[i].draw(floor, this.positions[i], !solo, stone ? 'stone' : moving ? 'walking' : 'still', time)
+    })
+    const lead = Math.max(...this.positions) / 100
+    const pause = !solo && g.players[g.winner]?.wins === 2 ? BETWEEN.victory : BETWEEN[g.mode]
+    if (g.level !== this.lastLevel) {
+      this.lastLevel = g.level
+      this.returnStart = time
+    }
+    const returning = Math.max(0, 1 - (time-this.returnStart)/370)**2
+    const retreat = g.stage === 'between' ? Math.min(1, (pause - g.pause) / 720) : 0
+    const wound = Math.max(retreat,returning)
+    const diameter = (.30+.25*lead)*(1-.69*retreat) - .1295*returning
+    byId('scene').style.setProperty('--wound',String(wound))
+    const eye = byId('game-eye')
+    eye.style.transform = 'translate(-50%,' + (-18*wound) + '%) scale(' + diameter/.55 + ')'
+    eye.style.opacity = String(1-.84*wound)
+    const pose = eyePose(openness(g.eye), direction, pupilCue(g.eye, g.level), time, g.eye.turn, g.level)
+    this.renderer.draw(eye, { ...pose, wound })
+    return false
   }
 }

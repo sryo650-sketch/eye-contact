@@ -116,9 +116,9 @@ function tick(t: number) {
   const next = advance(game, dt, keyboard.down, Math.random)
   game = next.game
   sound.update(game, vascularCue(pupilCue(game.eye, game.level), game.level).pulse)
-  for (const cue of next.cues) sound.play(cue)
+  for (const cue of next.cues) if (cue !== 'scare') sound.play(cue)
   if (game.stage === 'result') result(game)
-  else play.draw(game, keyboard.down)
+  else if (play.draw(game, keyboard.down)) sound.play('scare')
 }
 function frame() {
   const t = now()
