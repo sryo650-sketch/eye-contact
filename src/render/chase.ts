@@ -1,13 +1,13 @@
 import { CAMERA_BOB_PERIOD, SPEED, TRACK } from '../engine/settings'
 
 export function chaseCamera(distances: readonly number[]) {
-  const follow = Math.min(...distances) / TRACK
-  const gap = Math.max(...distances) / TRACK - follow
-  // Au-delà de 45 m d’écart, reculer et resserrer le champ progressivement.
-  // Le retardataire garde son cadrage et la perspective du meneur s’aplatit.
-  const t = Math.max(0, Math.min(1, (gap - .45) / .55))
-  const back = .4 + .20 * t*t*(3-2*t)
-  const bob = 1.4 * Math.sin(2*Math.PI * follow*TRACK / (CAMERA_BOB_PERIOD*SPEED))
+  const rear = Math.min(...distances) / TRACK
+  const duel = distances.length === 2
+  // En duel, la caméra reste à 80 m du retardataire. La focale projette
+  // sa silhouette à 80 % de sa taille solo, quel que soit l'écart de course.
+  const back = duel ? .64 : .4
+  const follow = duel ? rear - .16 : rear
+  const bob = 1.4 * Math.sin(2*Math.PI * rear*TRACK / (CAMERA_BOB_PERIOD*SPEED))
   return {follow, back, bob}
 }
 export type ChaseCamera = ReturnType<typeof chaseCamera>

@@ -4,8 +4,8 @@ import {createRequire} from 'node:module'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {preview} from 'vite'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const before=process.argv.includes('--before'), base=before?'/eye-contact/':'/'
-const output='docs/proofs/E7', label=before?'avant':'apres'
+const before=process.argv.includes('--before'), base=process.env.CRYPT_BASE || (before?'/eye-contact/':'/')
+const output=process.env.CRYPT_PROOFS || 'docs/proofs/E7', label=before?'avant':'apres'
 const server=await preview({base,build:{outDir:process.env.E7_DIST || 'dist'},preview:{host:'127.0.0.1',port:0}})
 let browser
 try {
@@ -152,6 +152,31 @@ try {
       assert(fog.P1.opacity<fog.far.opacity && fog.P2.opacity<fog.pillar.opacity)
       assert(fog.P1.rgb[2]>fog.P1.rgb[0] && fog.P2.rgb[0]>fog.P2.rgb[2])
       await writeFile(output+'/brume.json',JSON.stringify(fog,null,2)+'\n')
+    }
+    if(name==='duel' && process.argv.includes('--trajectory')){
+      await page.setViewportSize({width:1920,height:1080})
+      await page.reload()
+      const positions=await page.evaluate(()=>{
+        function key(value,down){
+          window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{key:value,code:'Key'+value.toUpperCase(),bubbles:true}))
+        }
+        key('a',true);key('l',true);key('l',false)
+        const rows=[]
+        for(let frame=0;frame<=120;frame++){
+          if(frame)window.advanceFrame()
+          if(frame%15)continue
+          const players=[...document.querySelectorAll('#field .walker')].map(el=>{
+            const b=el.getBoundingClientRect()
+            return {m:Number(el.dataset.distance),x:b.x+b.width/2,y:b.y+b.height*122/153}
+          })
+          rows.push({ms:Math.round(performance.now()),players})
+        }
+        return rows
+      })
+      assert.equal(positions.length,9)
+      assert.equal(positions.at(-1).players[0].m,32)
+      assert(positions.every(r=>r.players[1].m===0 && r.players[1].y<1080))
+      await writeFile(output+'/trajectoire-'+label+'.json',JSON.stringify(positions,null,2)+'\n')
     }
     states[name]=state
     await page.close()

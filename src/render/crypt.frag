@@ -9,10 +9,10 @@ uniform vec3 camera;
 uniform vec4 lamps;
 uniform float duel;
 
-vec3 poolLight(vec2 pos, vec3 tint, float wet) {
+vec3 poolLight(vec2 pos, vec3 tint, float wet, float ripple) {
   vec2 d = vec2(world.x-pos.x, (world.z-pos.y)*3.9);
-  float reflection = exp(-abs(d.x)*35.0 - abs(d.y+.048)*12.0);
-  return tint*(.17*exp(-dot(d,d)*80.0)+wet*reflection*.78);
+  float reflection=exp(-abs(d.x+.010*(ripple-.5))*67.-abs(d.y+.092)*6.5);
+  return tint*(.14*exp(-dot(d,d)*80.)+wet*reflection*(.62+.45*ripple));
 }
 void main() {
   vec3 t=texture2D(stone,uv*1.14).rgb;
@@ -26,12 +26,14 @@ void main() {
   vec3 col=vec3(.69,.73,.75)*shade*grain*(.77+.85*skylight)*occlusion;
   col+=vec3(.038,.024,.01)*(t.g-.45)*3.0;
   col*=.83+.17*t.b;
-  if(material>1.5) {
+  if(material>1.5 && material<2.5) {
     vec2 blocks=uv*vec2(4.,7.);
     blocks.x+=.5*mod(floor(blocks.y),2.);
     vec2 border=min(fract(blocks),1.-fract(blocks));
     col*=.58+.42*smoothstep(0.,.042,min(border.x,border.y)+.015*(t.r-.5));
   }
+  // Le mortier partage le grain des dalles. Sa valeur varie avec l'usure du joint.
+  if(material>2.5)col=vec3(.72,.72,.69)*shade*grain*(.62+.32*center)*(.73+.34*t.g);
   if(material>.5 && material<1.5) {
     vec2 floorUV=vec2(world.x,world.z*3.1);
     float moisture=texture2D(stone,floorUV*.65).g;
@@ -39,18 +41,21 @@ void main() {
     float wet=smoothstep(.47,.481,shore);
     float lip=(1.-smoothstep(.001,.012,abs(shore-.474)))*smoothstep(.39,.65,fine.r);
     float crack=(1.-smoothstep(.0,.13,t.b))*smoothstep(.34,.66,fine.g);
-    col=shade*vec3(.75,.79,.80)*grain*(.58+.45*center)*(1.-.55*crack);
-    float sky=exp(-abs(world.x+.055+.08*(t.r-.5))*6.0);
-    col=mix(col,col*.28+vec3(.042,.065,.078)*(1.+sky*2.7),wet);
-    col+=vec3(.11,.14,.15)*lip;
-    float glint=smoothstep(.42,.68,fine.r)*(.16+.48*wet);
-    col+=vec3(.11,.145,.16)*glint*center;
+    col=shade*vec3(.75,.79,.80)*grain*(.58+.45*center)*(1.-(.10+.22*t.g)*crack);
+    // Eau sombre au repos. Les éclats et les traînées répondent aux sources locales.
+    col*=1.-wet*(.50+.10*t.g);
+    col+=vec3(.058,.068,.071)*lip;
+    float glint=smoothstep(.50,.72,fine.r);
+    col+=vec3(.026,.034,.038)*glint*center;
+    float ripples=texture2D(stone,floorUV*vec2(.83,4.7)).r;
+    float gleam=smoothstep(.55,.75,ripples)*exp(-abs(world.x+.03)*3.2);
+    col+=wet*gleam*vec3(.16,.18,.19);
     float line=abs(world.z-1.);
-    col+=vec3(.95,.48,.19)*exp(-line*32.)*(.14+.88*wet*glint);
+    col+=vec3(.95,.48,.19)*(exp(-line*35.)*.12+wet*exp(-line*13.)*(.24+.52*glint));
     col=mix(col,vec3(.98,.70,.40),1.-smoothstep(.006,.014,line));
     if(duel>.5)col+=vec3(.10,.12,.13)*(1.-smoothstep(.001,.004,abs(abs(world.x)-.012)));
-    if(lamps.y>-2.)col+=poolLight(lamps.xy,vec3(.14,.79,1.),wet);
-    if(lamps.w>-2.)col+=poolLight(lamps.zw,vec3(1.,.51,.19),wet);
+    if(lamps.y>-2.)col+=poolLight(lamps.xy,vec3(.14,.79,1.),wet,fine.r);
+    if(lamps.w>-2.)col+=poolLight(lamps.zw,vec3(1.,.51,.19),wet,fine.r);
   }
   vec2 screen=gl_FragCoord.xy/size;
   float offset=(screen.x-.49-.045*(screen.y-.5))/(.072+.06*(1.-screen.y));
@@ -59,9 +64,13 @@ void main() {
   float scale=camera.y/(camera.y+1.8-camera.x);
   vec2 lightPos=vec2(.5,.5+.665*scale-camera.z*.5);
   vec2 delta=(screen-lightPos)*vec2(size.x/size.y,1.);
-  float halo=exp(-dot(delta,delta)/(.018+.17*scale*scale));
+  // Contre-jour diffus dans l'air du chevet, plus large que le globe.
+  vec2 spread=delta/vec2(.23+.65*scale,.19+.50*scale);
+  float halo=exp(-dot(spread,spread)*1.3);
+  float recess=1.-smoothstep(.16,.76,abs(world.x));
+  col*=1.-.23*(1.-recess)-.17*smoothstep(.79,1.30,world.y);
   col=mix(col,vec3(.115,.151,.164)+vec3(.047,.063,.071)*shaft,haze);
-  col+=vec3(.047,.068,.075)*halo*haze;
+  col+=vec3(.31,.41,.47)*halo*smoothstep(.40,2.4,distance)*(.72+.28*recess);
   col+=vec3(.075,.097,.107)*shaft*(.36+.64*fog)*smoothstep(.23,.98,screen.y);
   float edge=smoothstep(.18,.75,length((screen-vec2(.5,.53))*vec2(1.,.74)));
   gl_FragColor=vec4(col*(1.-.65*edge),1.);

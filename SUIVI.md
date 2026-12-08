@@ -2,6 +2,86 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E7.1 — cadrage du duel et retouches de la crypte — 8 décembre 2026
+
+### Vérifié — trajectoire du meneur
+
+Dans Chrome en 1 920 × 1 080, P1 a maintenu A deux secondes et parcouru **32 m** dans les deux builds. P2 a relâché L au départ et est resté à 0 m. La caméra de duel garde désormais un recul de 80 m par rapport à P2 pendant cette course. La montée des pieds de P1 passe de **204,0 à 104,9 pixels**, soit **48,6 % de moins**. Les pieds de P2 restent au point (1 446,6 ; 907,2) pendant tout le relevé E7.1. Le test de projection couvre aussi les écarts jusqu’à 100 m et les deux voies. [Relevé E7](docs/proofs/E7.1/trajectoire-avant.json) · [Relevé E7.1](docs/proofs/E7.1/trajectoire-apres.json) · [Tests de cadrage](tests/corridor.test.ts)
+
+| Temps | Distance de P1 | Pieds de P1 dans E7 (x, y en px) | Pieds de P1 dans E7.1 (x, y en px) |
+|---:|---:|---:|---:|
+| 0 s | 0 m | 351,7 / 999,0 | 473,4 / 907,2 |
+| 0,5 s | 8 m | 453,1 / 922,5 | 517,6 / 873,8 |
+| 1 s | 16 m | 525,5 / 867,9 | 554,5 / 846,0 |
+| 1,5 s | 24 m | 579,8 / 826,9 | 585,7 / 822,5 |
+| 2 s | 32 m | 622,1 / 795,0 | 612,4 / 802,3 |
+
+### Vérifié — brume, contre-jour et sol
+
+Au fond, derrière l’arrivée, l’opacité moyenne de la nappe passe de **19,18 % à 50,89 %**. Au pied du pilier, elle passe de **18,15 % à 32,53 %**. Les prélèvements de 5 × 5 pixels portent sur les mêmes points du couloir, reprojetés avec chaque caméra. Près des bottes, l’opacité mesurée est de **1,55 % pour P1 et 2,59 % pour P2**. [Mesures E7](docs/proofs/E7/brume.json) · [Mesures E7.1](docs/proofs/E7.1/brume.json) · [Gros plan des bottes](docs/proofs/E7.1/bottes-brume.png)
+
+Le contre-jour froid éclaire le fond derrière le globe. Sur la capture de départ, la luminance relative médiane d’une zone du chevet passe de 0,027 à 0,082. Sur le mur latéral, elle descend de 0,012 à 0,008. Le mortier reprend la teinte de la pierre et les bords des dalles se rejoignent plus étroitement. Les flaques portent un reflet étiré et un bord discret. Sur trois zones de cette même image, la luminance médiane atteint 0,009 dans l’eau à l’écart de la lumière, 0,033 sur la dalle et 0,157 dans le reflet de la lanterne. [Coordonnées des prélèvements et luminances](docs/proofs/E7.1/luminance.json)
+
+### Vérifié — six paires aux instants d’E7
+
+Les captures ont été rejouées sur le build E7 `index-DOesTVKB.js` et sur le build E7.1 `index-DvXVaarW.js`. Les numéros d’image, les distances, les phases de l’œil et l’intensité du signal vasculaire correspondent au relevé E7 pour chaque paire. [États avant](docs/proofs/E7.1/avant.json) · [États après et contrastes](docs/proofs/E7.1/apres.json)
+
+| Situation | Instant | E7 | E7.1 |
+|---|---:|---|---|
+| Solo au départ | 33 ms | [Avant](docs/proofs/E7.1/avant-depart.jpg) | [Après](docs/proofs/E7.1/apres-depart.jpg) |
+| Solo à 50,13 m | 4 233 ms | [Avant](docs/proofs/E7.1/avant-milieu.jpg) | [Après](docs/proofs/E7.1/apres-milieu.jpg) |
+| Duel à 26,13 m et 9,07 m | 1 633 ms | [Avant](docs/proofs/E7.1/avant-duel.jpg) | [Après](docs/proofs/E7.1/apres-duel.jpg) |
+| HARD, frisson | 1 133 ms | [Avant](docs/proofs/E7.1/avant-hard.jpg) | [Après](docs/proofs/E7.1/apres-hard.jpg) |
+| Œil ouvert | 2 117 ms | [Avant](docs/proofs/E7.1/avant-ouvert.jpg) | [Après](docs/proofs/E7.1/apres-ouvert.jpg) |
+| Prise | 2 883 ms | [Avant](docs/proofs/E7.1/avant-prise.jpg) | [Après](docs/proofs/E7.1/apres-prise.jpg) |
+
+### Vérifié — cadence, contraste et tests
+
+Dans Chrome 159 sur le GPU AMD Radeon intégré, la fenêtre et le tampon du couloir font 1 920 × 1 080. Le scénario alterne marche et arrêts au clavier pendant dix secondes par mode. La seconde la plus lente mesurée atteint **135,99 images/s en CPU normal** et **122,00 images/s en CPU ralenti 4×**. [Relevé de cadence](docs/proofs/E7.1/cadence.json)
+
+| CPU | Mode | Moyenne (images/s) | Pendant la marche | Seconde la plus lente |
+|---|---|---:|---:|---:|
+| Normal | Solo | 139,80 | 139,19 | 135,99 |
+| Normal | Duel | 140,49 | 138,14 | 137,00 |
+| Ralenti 4× | Solo | 141,09 | 138,87 | 135,00 |
+| Ralenti 4× | Duel | 139,09 | 137,25 | 122,00 |
+
+Sur le fond réel, le contraste minimal atteint **12,12:1 pour MOVE** et **5,38:1 pour FREEZE**. Le minimum pour le niveau, la manche, les mètres ou les points est de 12,99:1. L’habillage utilise les ressources procédurales du projet sous licence MIT. Les huit séquences vidéo locales concordent avec les empreintes SHA-256 du manifeste E6.1.
+
+`npm run build` a compilé les deux pages. Sortie de `npm test` :
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 .
+
+ Test Files  10 passed (10)
+      Tests  64 passed (64)
+   Start at  23:31:10
+   Duration  335ms (import 34%, transform 28%, tests 25%, worker 13%)
+```
+
+### Non vérifié
+
+La lisibilité depuis la file d’attente et la sensation de vitesse au clavier restent à valider sur le stand. L’essai d’endurance de deux heures documenté plus bas porte sur E7.
+
+## Audit E7 — ouverture d'E7.1 (cadrage du duel et retouches du décor) — 8 décembre 2026
+
+**E7 est accepté.** La crypte est là : voûte maçonnée, piliers, dalles humides, flaques, lanternes qui éclairent le sol, cape effilochée. 63 tests, 107 images/s au plus lent, 68,52 en CPU ralenti 4×, endurance de 2 h sans erreur, aucune ressource externe. Le gain sur l'avant est net.
+
+Comparé à la planche d'ambiance, quatre écarts restent visibles sur les captures. Ils passent dans E7.1, avec le cadrage du duel, puisque ce sont les mêmes fichiers.
+
+### E7.1 — à livrer, et rien d'autre
+
+1. **Cadrage du duel** (voir l'additif ci-dessous) : reculer la caméra en duel pour que le meneur ne « file » plus quand l'autre est arrêté, sans que le retardataire sorte jamais du cadre. Preuve : la position à l'écran du meneur sur 2 s, avant et après, quand P2 est immobile.
+2. **La brume au sol ne se voit pas.** 1,7 à 3 % autour des joueurs, c'est voulu, mais au-delà de la ligne d'arrivée et au fond, la nappe doit être nettement visible sur un écran de stand, comme sur la planche. Visée : une bande laiteuse lisible au fond et le long des piliers, qui laisse toujours voir les bottes.
+3. **Le contre-jour derrière l'œil.** Le fond du couloir est gris uniforme. Sur la planche, une lumière froide et brumeuse derrière le globe le détache du décor. À ajouter **derrière** le globe, en lumière de décor, sans toucher au rendu du globe ni recréer de liseré. Renforcer aussi le clair-obscur : centre plus clair, côtés et voûte plus sombres.
+4. **Les joints des dalles sont trop noirs.** Ils ressemblent à des traits d'encre. Ce sont des joints et des fissures : moins de contraste, une épaisseur et une teinte qui varient, quelques-uns à peine visibles.
+5. **Les flaques sont des taches bleu clair.** Une flaque est plus sombre que la dalle et brillante : un reflet étiré de la lanterne ou de la ligne d'arrivée, un liseré clair discret, pas d'aplat clair.
+
+Les contraintes d'E7 restent valables : performances, contrastes, interdits, aucune image générée, pas de réenregistrement vidéo. Preuves : captures avant/après aux mêmes instants que pour E7, mesure de la brume au fond, cadence, `npm test`. Commit, puis arrêt.
+
 ## Livraison E7 — la crypte de pierre humide — 8 décembre 2026
 
 ### Vérifié — décor et captures comparées

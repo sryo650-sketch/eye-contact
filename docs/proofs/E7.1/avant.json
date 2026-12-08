@@ -1,0 +1,55 @@
+{
+  "depart": {
+    "frame": 2,
+    "time": 33.333333333333336,
+    "distance": [
+      0
+    ],
+    "phase": "closed",
+    "cue": 0
+  },
+  "milieu": {
+    "frame": 254,
+    "time": 4233.333333333321,
+    "distance": [
+      50.13
+    ],
+    "phase": "closed",
+    "cue": 0
+  },
+  "duel": {
+    "frame": 98,
+    "time": 1633.333333333335,
+    "distance": [
+      26.13,
+      9.07
+    ],
+    "phase": "opening",
+    "cue": 0
+  },
+  "hard": {
+    "frame": 68,
+    "time": 1133.3333333333328,
+    "distance": [
+      18.13
+    ],
+    "phase": "closed",
+    "cue": 0.7582845972051477
+  },
+  "ouvert": {
+    "frame": 127,
+    "time": 2116.6666666666697,
+    "distance": [
+      33.87
+    ],
+    "phase": "open",
+    "cue": 0
+  },
+  "prise": {
+    "frame": 173,
+    "time": 2883.3333333333294,
+    "distance": [],
+    "phase": "open",
+    "cue": 0
+  }
+}

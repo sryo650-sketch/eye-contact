@@ -9,11 +9,23 @@ describe('Mise en scène du couloir', () => {
     for (const m of [0,20,40,60,95,100]) {
       const cam=chaseCamera([100,m])
       const p=projectWorld(1920,1080,.48,0,m/100,cam)
-      expect(cam.follow).toBe(m/100)
-      expect(p.scale).toBeCloseTo(1)
-      expect(Math.abs(p.y-.925*1080)).toBeLessThanOrEqual(1.41)
+      expect(cam.follow).toBeCloseTo(m/100-.16)
+      expect(p.scale).toBeCloseTo(.8)
+      expect(Math.abs(p.y-.84*1080)).toBeLessThanOrEqual(1.41)
     }
-    expect(chaseCamera([0,100]).back).toBeGreaterThan(chaseCamera([0,20]).back)
+    expect(chaseCamera([0,100])).toEqual(chaseCamera([0,20]))
+    expect(chaseCamera([20])).toMatchObject({ follow:.2, back:.4 })
+  })
+  it('limite la montée du meneur à 110 pixels en deux secondes en 1080p', () => {
+    for(const lane of [-.48,.48]) {
+      const cam=chaseCamera([0,32])
+      const start=projectWorld(1920,1080,lane,0,0,cam)
+      const end=projectWorld(1920,1080,lane,0,.32,cam)
+      expect(start.y-end.y).toBeGreaterThan(0)
+      expect(start.y-end.y).toBeLessThan(110)
+      expect(start.x).toBeGreaterThan(150)
+      expect(start.x).toBeLessThan(1770)
+    }
   })
   it('garde le meneur lisible et le globe au-dessus du couloir à tout écart', () => {
     for (let rear=0;rear<=100;rear+=2) for (let front=rear;front<=100;front+=2) {

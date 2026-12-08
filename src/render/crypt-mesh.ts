@@ -84,17 +84,17 @@ export function cryptMesh() {
     }
   }
   // Joints en quinconce : les sommets communs déterminent les motifs jusqu'à l'horizon.
-  face([-1.13,-.003,-.5],[1.13,-.003,-.5],[1.13,-.003,4],[-1.13,-.003,4],.10)
+  face([-1.13,-.003,-.5],[1.13,-.003,-.5],[1.13,-.003,4],[-1.13,-.003,4],.235,3)
   for(let row=-5;row<41;row++) {
     const z=row*.096, edges=[-1.13]
     for(let x=-.94+(row%2)*.12;x<1.02;x+=.32)edges.push(x+(rand()-.5)*.073)
     edges.push(1.13)
     for(let i=1;i<edges.length;i++){
-      const x=edges[i-1]+.001,X=edges[i]-.001, depth=.095
-      const cut=.004+rand()*.009,shade=.24+rand()*.09
-      const a:P=[x+cut,0,z], b:P=[X-.003,0,z+.0008], c:P=[X,0,z+depth-.001], d:P=[x,0,z+depth]
+      const x=edges[i-1]+.0004,X=edges[i]-.0004, depth=.095
+      const cut=.0008+rand()*.0032,shade=.24+rand()*.09
+      const a:P=[x+cut,0,z], b:P=[X-.0007,0,z+.0005], c:P=[X,0,z+depth-.001], d:P=[x,0,z+depth]
       face(a,b,c,d,shade,1)
-      face(a,b,[b[0],-.002,z-.0005],[a[0],-.002,z-.0005],shade*1.23)
+      face(a,b,[b[0],-.002,z-.0005],[a[0],-.002,z-.0005],shade*.91,3)
     }
   }
   return new Float32Array(vertices)

@@ -56,5 +56,5 @@ try {
     assert(Math.min(data.movingFps,...data.oneSecondBins)>=(throttle===1?60:50))
     await page.close()
   }
-  await writeFile('docs/proofs/E7/cadence.json',JSON.stringify({browser:browser.version(),results},null,2)+'\n')
+  await writeFile((process.env.CRYPT_PROOFS || 'docs/proofs/E7')+'/cadence.json',JSON.stringify({browser:browser.version(),results},null,2)+'\n')
 }finally{await browser?.close();await server.close()}

@@ -1,0 +1,57 @@
+{
+  "rectangles": {
+    "chevet": [
+      490,
+      300,
+      518,
+      330
+    ],
+    "mur": [
+      90,
+      300,
+      118,
+      330
+    ],
+    "voute": [
+      245,
+      80,
+      273,
+      110
+    ],
+    "flaque": [
+      411,
+      580,
+      437,
+      595
+    ],
+    "dalle": [
+      410,
+      625,
+      436,
+      640
+    ],
+    "reflet_lanterne": [
+      679,
+      660,
+      698,
+      674
+    ]
+  },
+  "avant": {
+    "chevet": 0.02695,
+    "mur": 0.01157,
+    "voute": 0.01516,
+    "flaque": 0.02184,
+    "dalle": 0.03592,
+    "reflet_lanterne": 0.16861
+  },
+  "apres": {
+    "chevet": 0.08221,
+    "mur": 0.00799,
+    "voute": 0.00854,
+    "flaque": 0.0091,
+    "dalle": 0.03341,
+    "reflet_lanterne": 0.15729
+  },
+  "mesure": "Médiane de la luminance relative sRGB linéarisée (0 à 1). Rectangles en pixels des captures de départ de 1280 × 720, origine en haut à gauche, bornes droites et basses exclues."
+}
