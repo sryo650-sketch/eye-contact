@@ -3,7 +3,7 @@ import { meters } from '../engine/game'
 import { openness, pupilCue } from '../engine/eye'
 import { BETWEEN, SCARE } from '../engine/settings'
 import { eyePose, fearPose, type EyeRenderer } from './eye'
-import { drawCorridor, type Floor } from './corridor'
+import { drawCorridor, projectTrack, type Floor } from './corridor'
 import { createWalker } from './walker'
 
 export const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -33,7 +33,7 @@ export class PlayView {
     const solo = g.mode === 'solo'
     const canvas = byId<HTMLCanvasElement>('floor')
     if (!this.floor || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight)
-      this.floor = drawCorridor(canvas, !solo)
+      this.floor = drawCorridor(canvas, !solo, projectTrack)
     const floor = this.floor
     byId('level').textContent = (solo ? 'Level ' : 'Round ') + g.level
     byId('points').textContent = solo ? meters(g) + ' m' : 'P1  ' + g.players[0].wins + '  –  ' + g.players[1].wins + '  P2'

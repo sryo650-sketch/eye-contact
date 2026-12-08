@@ -2,6 +2,73 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E5.1, projection du couloir — 8 décembre 2026
+
+À **50 m**, les pieds du personnage sont à **50,1 %** du trajet vertical entre le départ et la ligne d’arrivée. La même projection place les silhouettes, les joints et la dalle fendue. Elle réserve **124 px** à la seconde moitié du parcours, dont **12,4 px** pour les cinq derniers mètres, en 1080p.
+
+### Vérifié — captures et mesures
+
+Build de production joué au clavier dans Chrome 159 en 1 920 × 1 080. L’horloge des images a été pilotée pour atteindre les distances indiquées par le moteur. L’ordonnée Y part du haut de l’écran. La hauteur va du sommet de la capuche au bas des bottes, par lecture des pixels opaques du corps. Le halo et l’ombre au sol sont exclus. L’écart mesure la distance verticale libre entre le bas visible du globe et la capuche. Valeurs arrondies au pixel. [Mesures détaillées](preuves/E5.1/mesures.json)
+
+| Capture | Personnage | Distance | Y des bottes | Hauteur visible | Écart sous l’œil |
+|---|---|---:|---:|---:|---:|
+| [Départ](preuves/E5.1/solo-00m.png) | Solo | 0 m | 1 038 px | 314 px | 92 px |
+| [Premier quart](preuves/E5.1/solo-25m.png) | Solo | 25 m | 976 px | 267 px | 78 px |
+| [Mi-parcours](preuves/E5.1/solo-50m.png) | Solo | 50 m | 913 px | 220 px | 65 px |
+| [Troisième quart](preuves/E5.1/solo-75m.png) | Solo | 75 m | 851 px | 173 px | 51 px |
+| [Approche de l’arrivée](preuves/E5.1/solo-95m.png) | Solo | 95 m | 801 px | 135 px | 40 px |
+| [Duel](preuves/E5.1/duel-40m-60m.png) | P1 cyan, arrêté | 40 m | 938 px | 239 px | 72 px |
+| Même capture | P2 orange, en marche | 60 m | 892 px | 171 px | 93 px |
+
+- **Taille minimale.** De 95 à 99,75 m, un relevé de marche tous les 25 cm, complété à 99,99 m, donne un minimum de **109,65 px** (10,15 % de l’écran). Le seuil demandé est de 97,2 px. À 100 m, la silhouette debout mesure 130 px.
+- **Dégagement.** Le diamètre visible du globe passe de 323 px à 593 px (29,95 % à 54,91 %). À 100 m, il reste 33 px entre le globe et la capuche et 164 px jusqu’à la ligne, située à Y = 789 px. Le test de projection vérifie également que le canevas entier de chaque silhouette passe sous l’enveloppe maximale du globe à chaque mètre du parcours, en formats paysage et portrait.
+- **Périmètre.** Le rendu de course utilise la nouvelle projection. L’accueil continue d’utiliser la projection E5. Les règles, les réglages de difficulté et les sons sont identiques au commit E5 `d330418`. Le build TypeScript/Vite passe.
+
+### Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  8 passed (8)
+      Tests  49 passed (49)
+   Start at  08:49:35
+   Duration  300ms (import 40%, transform 29%, worker 15%, tests 15%)
+```
+
+### Non vérifié
+
+La lisibilité depuis la file d’attente sur le matériel physique du stand reste à vérifier sur place.
+
+## Audit du superviseur — E5 accepté avec une correction (E5.1) — 8 décembre 2026
+
+**E5 est accepté sur le fond** (commit `d330418`). La qualité visuelle est nettement au-dessus du prototype : nef voûtée, lanternes qui éclairent les joints, pétrification très lisible, recul de l'œil. Moteur identique à E4, 48 tests, 144 images/s en solo et 102 en duel.
+
+**Un défaut de lisibilité, visible sur les captures** : la perspective écrase la seconde moitié du parcours.
+- À **49 m**, le personnage est déjà presque sur la ligne d'arrivée, et minuscule. De 50 à 100 m, il ne parcourt plus que quelques dizaines de pixels.
+- En duel, à 50 et à 60 m, les deux silhouettes sont toutes petites, juste sous la ligne : depuis la file, on ne voit pas qui mène, et l'essentiel de la course se joue dans une zone illisible.
+
+### E5.1 — correction de la projection, rien d'autre
+
+1. **Répartition de la distance à l'écran** : la moitié du parcours (50 m) doit tomber à peu près à mi-hauteur entre la position de départ et la ligne d'arrivée, à ±10 % près, et la progression doit rester visible jusqu'au bout. Pistes : caméra plus haute ou plus reculée, champ plus étroit, ligne d'arrivée plus basse à l'écran, ou projection adoucie (non strictement physique) pour la profondeur des personnages et des joints. Les joints restent cohérents avec la position des personnages.
+2. **Taille minimale des silhouettes** : même près de la ligne d'arrivée, une silhouette mesure au moins 9 % de la hauteur de l'écran, pour rester lisible depuis la file.
+3. L'œil garde son agrandissement (30 % → 55 %) ; vérifier qu'il ne masque jamais un personnage ni la ligne d'arrivée.
+4. **Marche du personnage (remarque de Laïd)** : en déplacement, les jambes paraissent **obliques**, comme figées en biais, au lieu de marcher. Corriger le cycle de marche :
+   - les jambes partent de sous le bassin et **alternent** (une en avant, une en arrière), avec un balancement de la cape synchronisé ;
+   - au contact du sol, la jambe d'appui est **verticale** sous le corps ; aucune pose fixe en biais, aucun effet de patin qui glisse ;
+   - la cadence des pas suit la vitesse d'avance ; l'inclinaison du buste reste légère ;
+   - à l'arrêt, les deux jambes reviennent sous le corps en moins de 150 ms.
+   - Preuve : une **bande de 8 images** d'un cycle de marche complet, plus une capture de l'arrêt.
+5. Aucun changement de règle, de réglage, de son ni d'écran d'attente.
+
+### Preuves
+
+Captures en 1080p : solo à 0, 25, 50, 75 et 95 m ; duel à 40 contre 60 m ; avec, pour chaque capture, la position verticale mesurée du personnage et sa hauteur en pixels. `npm test`. Commit, puis arrêt.
+
 ## Livraison Codex — E5, le couloir — 8 décembre 2026
 
 Le solo, le HARD et le duel se jouent dans le couloir à caméra fixe. Les deux voies du duel partagent les mêmes joints et la dalle fendue à mi-parcours. La lumière de chaque lanterne suit les joints sous les pieds du personnage. Le globe E4 garde son pivot et son indice vasculaire. Le [prototype de composition](prototypes/corridor-prototype.html) accompagne la livraison.

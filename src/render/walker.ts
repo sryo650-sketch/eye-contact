@@ -1,4 +1,4 @@
-import { project, type Floor } from './corridor'
+import { projectTrack, walkerHeight, type Floor } from './corridor'
 
 export type Stance = 'walking' | 'still' | 'stone'
 export function createWalker(index: number) {
@@ -25,8 +25,8 @@ export function createWalker(index: number) {
   }
   function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number) {
     const z=distance/100
-    const {x,y,scale}=project(floor.w,floor.h,duel ? (index===0 ? -.48 : .48) : 0,0,z)
-    const h=Math.min(floor.h*.29,floor.w*.43)*scale
+    const {x,y,scale}=projectTrack(floor.w,floor.h,duel ? (index===0 ? -.48 : .48) : 0,0,z)
+    const h=walkerHeight(floor.w,floor.h,scale)
     const unit=h/108
     const left=x-102*unit, top=y-122*unit
     canvas.style.width=204*unit+'px'

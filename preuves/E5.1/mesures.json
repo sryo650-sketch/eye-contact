@@ -1,0 +1,327 @@
+{
+  "captures": {
+    "solo-00m": {
+      "players": [
+        {
+          "metres": 0,
+          "stance": "still",
+          "feetY": 1037.95,
+          "headY": 723.67,
+          "height": 314.28,
+          "groundY": 1036.79,
+          "clearanceEye": 91.93
+        }
+      ],
+      "finishY": 789,
+      "eyeHeight": 323.45,
+      "eyeBottom": 631.74,
+      "clearanceLine": 157.26
+    },
+    "solo-25m": {
+      "players": [
+        {
+          "metres": 25,
+          "stance": "still",
+          "feetY": 975.68,
+          "headY": 708.54,
+          "height": 267.14,
+          "groundY": 974.7,
+          "clearanceEye": 78.39
+        }
+      ],
+      "finishY": 789,
+      "eyeHeight": 390.84,
+      "eyeBottom": 630.15,
+      "clearanceLine": 158.85
+    },
+    "solo-50m": {
+      "players": [
+        {
+          "metres": 50,
+          "stance": "still",
+          "feetY": 913.4,
+          "headY": 693.41,
+          "height": 219.99,
+          "groundY": 912.59,
+          "clearanceEye": 64.85
+        }
+      ],
+      "finishY": 789,
+      "eyeHeight": 458.23,
+      "eyeBottom": 628.56,
+      "clearanceLine": 160.44
+    },
+    "solo-75m": {
+      "players": [
+        {
+          "metres": 75,
+          "stance": "still",
+          "feetY": 851.13,
+          "headY": 678.28,
+          "height": 172.86,
+          "groundY": 850.5,
+          "clearanceEye": 51.31
+        }
+      ],
+      "finishY": 789,
+      "eyeHeight": 525.61,
+      "eyeBottom": 626.97,
+      "clearanceLine": 162.03
+    },
+    "solo-95m": {
+      "players": [
+        {
+          "metres": 95,
+          "stance": "still",
+          "feetY": 801.31,
+          "headY": 666.17,
+          "height": 135.14,
+          "groundY": 800.81,
+          "clearanceEye": 40.48
+        }
+      ],
+      "finishY": 789,
+      "eyeHeight": 579.52,
+      "eyeBottom": 625.69,
+      "clearanceLine": 163.31
+    },
+    "duel-40m-60m": {
+      "players": [
+        {
+          "metres": 40,
+          "stance": "still",
+          "feetY": 938.31,
+          "headY": 699.46,
+          "height": 238.85,
+          "groundY": 937.43,
+          "clearanceEye": 71.54
+        },
+        {
+          "metres": 60,
+          "stance": "walking",
+          "feetY": 892.43,
+          "headY": 721.27,
+          "height": 171.16,
+          "groundY": 887.75,
+          "clearanceEye": 93.35
+        }
+      ],
+      "finishY": 789,
+      "eyeHeight": 485.18,
+      "eyeBottom": 627.92,
+      "clearanceLine": 161.08
+    }
+  },
+  "endWalking": [
+    {
+      "metres": 95,
+      "stance": "walking",
+      "feetY": 803.43,
+      "headY": 688.96,
+      "height": 114.47,
+      "groundY": 800.81,
+      "clearanceEye": 63.27
+    },
+    {
+      "metres": 95.25,
+      "stance": "walking",
+      "feetY": 803.86,
+      "headY": 688.73,
+      "height": 115.13,
+      "groundY": 800.2,
+      "clearanceEye": 63.06
+    },
+    {
+      "metres": 95.5,
+      "stance": "walking",
+      "feetY": 803.75,
+      "headY": 689.03,
+      "height": 114.72,
+      "groundY": 799.57,
+      "clearanceEye": 63.37
+    },
+    {
+      "metres": 95.75,
+      "stance": "walking",
+      "feetY": 803.11,
+      "headY": 688.79,
+      "height": 114.32,
+      "groundY": 798.95,
+      "clearanceEye": 63.15
+    },
+    {
+      "metres": 96,
+      "stance": "walking",
+      "feetY": 801.96,
+      "headY": 688.56,
+      "height": 113.4,
+      "groundY": 798.33,
+      "clearanceEye": 62.93
+    },
+    {
+      "metres": 96.25,
+      "stance": "walking",
+      "feetY": 800.8,
+      "headY": 687.81,
+      "height": 112.99,
+      "groundY": 797.71,
+      "clearanceEye": 62.19
+    },
+    {
+      "metres": 96.5,
+      "stance": "walking",
+      "feetY": 799.14,
+      "headY": 687.06,
+      "height": 112.08,
+      "groundY": 797.09,
+      "clearanceEye": 61.46
+    },
+    {
+      "metres": 96.75,
+      "stance": "walking",
+      "feetY": 797.47,
+      "headY": 686.31,
+      "height": 111.16,
+      "groundY": 796.47,
+      "clearanceEye": 60.73
+    },
+    {
+      "metres": 97,
+      "stance": "walking",
+      "feetY": 796.33,
+      "headY": 685.57,
+      "height": 110.76,
+      "groundY": 795.84,
+      "clearanceEye": 60
+    },
+    {
+      "metres": 97.25,
+      "stance": "walking",
+      "feetY": 795.71,
+      "headY": 685.35,
+      "height": 110.36,
+      "groundY": 795.23,
+      "clearanceEye": 59.8
+    },
+    {
+      "metres": 97.5,
+      "stance": "walking",
+      "feetY": 795.59,
+      "headY": 685.63,
+      "height": 109.96,
+      "groundY": 794.6,
+      "clearanceEye": 60.1
+    },
+    {
+      "metres": 97.75,
+      "stance": "walking",
+      "feetY": 795.99,
+      "headY": 685.84,
+      "height": 110.16,
+      "groundY": 793.98,
+      "clearanceEye": 60.32
+    },
+    {
+      "metres": 98,
+      "stance": "walking",
+      "feetY": 796.39,
+      "headY": 685.73,
+      "height": 110.67,
+      "groundY": 793.36,
+      "clearanceEye": 60.22
+    },
+    {
+      "metres": 98.25,
+      "stance": "walking",
+      "feetY": 796.79,
+      "headY": 685.62,
+      "height": 111.18,
+      "groundY": 792.74,
+      "clearanceEye": 60.13
+    },
+    {
+      "metres": 98.5,
+      "stance": "walking",
+      "feetY": 796.17,
+      "headY": 684.99,
+      "height": 111.18,
+      "groundY": 792.12,
+      "clearanceEye": 59.52
+    },
+    {
+      "metres": 98.75,
+      "stance": "walking",
+      "feetY": 795.55,
+      "headY": 684.37,
+      "height": 111.18,
+      "groundY": 791.5,
+      "clearanceEye": 58.92
+    },
+    {
+      "metres": 99,
+      "stance": "walking",
+      "feetY": 794.42,
+      "headY": 683.24,
+      "height": 111.18,
+      "groundY": 790.88,
+      "clearanceEye": 57.8
+    },
+    {
+      "metres": 99.25,
+      "stance": "walking",
+      "feetY": 792.78,
+      "headY": 682.62,
+      "height": 110.16,
+      "groundY": 790.26,
+      "clearanceEye": 57.2
+    },
+    {
+      "metres": 99.5,
+      "stance": "walking",
+      "feetY": 791.14,
+      "headY": 681.49,
+      "height": 109.65,
+      "groundY": 789.64,
+      "clearanceEye": 56.08
+    },
+    {
+      "metres": 99.75,
+      "stance": "walking",
+      "feetY": 789.5,
+      "headY": 679.85,
+      "height": 109.65,
+      "groundY": 789.02,
+      "clearanceEye": 54.46
+    }
+  ],
+  "errors": [],
+  "build": "./assets/index-Dc4jFhQq.js",
+  "chrome": "159.0.8154.34",
+  "lastStride": {
+    "metres": 99.99,
+    "stance": "walking",
+    "feetY": 788.9,
+    "headY": 678.74,
+    "height": 110.16,
+    "groundY": 788.42,
+    "clearanceEye": 53.37
+  },
+  "finish": {
+    "players": [
+      {
+        "metres": 100,
+        "stance": "still",
+        "feetY": 788.88,
+        "headY": 658.83,
+        "height": 130.05,
+        "groundY": 788.4,
+        "clearanceEye": 33.45
+      }
+    ],
+    "finishY": 789,
+    "eyeHeight": 593,
+    "eyeBottom": 625.38,
+    "clearanceLine": 163.63
+  },
+  "midFraction": 0.5012308809879331
+}
