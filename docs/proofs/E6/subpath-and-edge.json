@@ -1,0 +1,84 @@
+{
+  "before": {
+    "base": "/",
+    "paths": [
+      "/",
+      "/assets/index-DpUf4eBM.js",
+      "/assets/ranking-CrZV48Bg.js",
+      "/assets/ranking-CwYt7iQJ.css"
+    ],
+    "errors": [],
+    "states": {
+      "back": {
+        "lid": "closed",
+        "metres": "58.11",
+        "premultiplied": false,
+        "width": 621,
+        "rect": {
+          "cx": 960.0000305175781,
+          "cy": 363.28125,
+          "r": 220.24798963628888
+        },
+        "samples": 1024,
+        "brighter": 49,
+        "maxDelta": 14.806999999999988
+      },
+      "front": {
+        "lid": "open",
+        "metres": "58.11",
+        "premultiplied": false,
+        "width": 621,
+        "rect": {
+          "cx": 960.0000305175781,
+          "cy": 363.28125,
+          "r": 220.24798963628888
+        },
+        "samples": 1024,
+        "brighter": 18,
+        "maxDelta": 9.367400000000004
+      }
+    }
+  },
+  "after": {
+    "base": "/the-eye/",
+    "paths": [
+      "/the-eye/",
+      "/the-eye/assets/board-DFjjFOS5.js",
+      "/the-eye/assets/index-WQ_1zIrs.js",
+      "/the-eye/assets/ranking-CrZV48Bg.js",
+      "/the-eye/assets/ranking-CwYt7iQJ.css",
+      "/the-eye/board.html"
+    ],
+    "errors": [],
+    "states": {
+      "back": {
+        "lid": "closed",
+        "metres": "58.11",
+        "premultiplied": true,
+        "width": 621,
+        "rect": {
+          "cx": 960.0000305175781,
+          "cy": 363.28125,
+          "r": 220.24798963628888
+        },
+        "samples": 1024,
+        "brighter": 0,
+        "maxDelta": -13.136618749999997
+      },
+      "front": {
+        "lid": "open",
+        "metres": "58.11",
+        "premultiplied": true,
+        "width": 621,
+        "rect": {
+          "cx": 960.0000305175781,
+          "cy": 363.28125,
+          "r": 220.24798963628888
+        },
+        "samples": 1024,
+        "brighter": 0,
+        "maxDelta": -11.272005128205137
+      }
+    }
+  }
+}

@@ -72,5 +72,5 @@ const criteria = {
 }
 const report = { stepMs: step, gamesPerProfile: counts, rows, medium, games, over180, criteria }
 console.log({ medium, games, over180, criteria })
-await writeFile('preuves/E4/simulation-finale.json', JSON.stringify(report, null, 2) + '\n')
+await writeFile('docs/proofs/E4/simulation-finale.json', JSON.stringify(report, null, 2) + '\n')
 if (Object.values(criteria).includes(false)) process.exitCode = 1

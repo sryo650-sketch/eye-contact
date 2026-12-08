@@ -1,19 +1,27 @@
 # THE EYE
 
-A local keyboard game for one or two players. Hold your key to move while the globe looks away. Release it as it turns toward you. Its veins pulse faster and the globe shivers just before a turn. In later levels, some feints give the same cue. Getting caught triggers a full-screen eye and a synthesized scream.
+THE EYE is a one-button stealth race for one or two people sharing a keyboard. Cross the vaulted corridor while the eye looks away, and freeze when its veins pulse and it turns toward you. Chase the daily high score in solo or race a friend to two round wins in a duel.
+
+![A runner approaching the eye in the vaulted corridor](docs/proofs/E6/gameplay.png)
+
+![Five seconds of play showing the eye turning and the runner stopping](docs/proofs/E6/gameplay.gif)
+
+## Play online
+
+The judges’ play link will be added after the public GitHub Pages deployment. The second-screen board will be at `board.html` beside the game.
 
 ## Run locally
 
 Use Node.js 22.12.0 or later in the 22.x line, or Node.js 24 LTS, with its bundled npm. From the project directory, run:
 
 ```sh
-npm ci
+npm install
 npm run dev
 ```
 
 Open the local URL printed by Vite. Run `npm test` for the deterministic rules and daily leaderboard tests.
 
-## Play
+## How to play
 
 - **Solo** — Press and hold **Space**. Each finish clears a level. The eye gets faster and can twitch from level 3. A top-ten finish lets you enter three letters and press **Enter**.
 - **HARD solo** — Hold **H** to start and move. Watch the globe and its veins for the turn. The level and metres stay visible. Only footsteps and the catch sound play in this mode.
@@ -25,7 +33,7 @@ Open the local URL printed by Vite. Run `npm test` for the deterministic rules a
 
 Nerve measures how much of the safe time you spent moving. Safe time includes the turned-away phase and the feint. Each cleared level earns 1,000 points plus 500 times that level’s Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. In HARD, multiply the sum of all cleared levels and their Nerve bonuses by 1.5, then round once to the nearest point. Both solo modes share the daily ranking. HARD runs carry a badge. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
 
-## Install on an offline booth PC
+## Booth setup
 
 The booth needs a keyboard, a desktop browser with local storage and fullscreen support, and Node.js with npm. The minimum project version is **Node.js 22.12.0**. Node.js 24 LTS is the tested line. Use a second display in extended desktop mode for the daily board.
 
@@ -50,4 +58,46 @@ The automated Chrome check held **A + L + X**, then **D + Right Arrow + X** afte
 
 The idle title alternates the controls and today’s top three. The second window shows the ten best solo scores and the latest finished game, including duels. The ranking follows the PC’s local date. If browser storage is unavailable, scores stay in the game window’s memory until it closes.
 
-Released under the [MIT License](LICENSE).
+## How it was built
+
+TypeScript and Vite produce two static HTML entry points. A hand-written WebGL fragment shader renders the eye, iris and branching vessels. The corridor and runners use Canvas 2D. Web Audio oscillators synthesize the footsteps, warning and scare. All runtime assets ship with the build.
+
+The rules engine accepts elapsed time, held keys and a random source. Tests exercise it without a browser. The full Vitest suite has **53 tests** covering play, scoring, eye movement, character poses and leaderboard storage. The difficulty simulation played 6,000 games across six player profiles. A two-hour booth endurance run completed 123 cycles of solo, HARD, duel and idle return with zero recorded errors or external requests. [Difficulty simulation](docs/proofs/E4/simulation-finale.json) · [Endurance report](docs/proofs/E4/endurance.json)
+
+### GitHub Pages
+
+Set the repository’s Pages source to **GitHub Actions**. The workflow tests the project, builds both entry points and deploys `dist/`. It takes the path from the Pages configuration. To override it, set the repository variable `PAGES_BASE_PATH` to a path such as `/the-eye/` or `/`. The default booth build uses relative asset URLs. [Pages workflow](.github/workflows/pages.yml) · [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+To check the project path locally, run these commands from the repository root.
+
+```sh
+npm run build -- --base=/the-eye/
+npx --no-install vite preview --base=/the-eye/
+```
+
+Open `/the-eye/` and `/the-eye/board.html` on the preview server. Run `npm run build` again to prepare the offline booth package.
+
+### Video capture
+
+To record locally, install FFmpeg on the system path and run these commands from the project directory.
+
+```sh
+npm run build
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node scripts/capture.mjs
+```
+
+The script serves the local build and writes eight 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. Pass clip names to repeat individual takes (for example `node scripts/capture.mjs solo board`). It records the game's Web Audio output. The idle title is silent. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
+
+## JetBrains tools
+
+*To be completed by the developer with their actual WebStorm work.*
+
+## AI-assisted workflow
+
+*To be completed by the project supervisor.*
+
+## License
+
+[MIT License](LICENSE).

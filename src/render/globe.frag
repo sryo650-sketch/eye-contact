@@ -88,5 +88,9 @@ void main() {
   vec3 halfVector=normalize(light+vec3(0.,0.,1.));
   float spec=pow(max(0.,dot(n,halfVector)),105.);
   col += vec3(.83,.88,.90)*spec*mix(.065,.49,1.-smoothstep(.47,.75,phi));
-  gl_FragColor=vec4(col,1.-smoothstep(1.-pixel,1.,d));
+  // La silhouette reçoit peu de lumière. Atténuer aussi le contraste des
+  // vaisseaux au bord pour que la dernière couronne se fonde dans la pénombre.
+  col=mix(vec3(.115,.12,.13),col,smoothstep(0.,.39,n.z));
+  float coverage=1.-smoothstep(1.-pixel,1.,d);
+  gl_FragColor=vec4(col*coverage,coverage);
 }

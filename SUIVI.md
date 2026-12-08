@@ -2,13 +2,122 @@
 
 Entrées les plus récentes en haut.
 
+## Audit E6 (à commiter) — ouverture d'E6.1 : les pas en rythme — 8 décembre 2026
+
+**E6 est accepté sur le fond, mais pas encore commité.** Dépôt nettoyé (zéro secret ni chemin personnel), README en anglais, workflow GitHub Pages testé sous `/the-eye/` (jeu et `board.html`), liseré du globe supprimé, huit séquences vidéo en 1080p à 60 images/s. **Commite E6 tel quel avant de commencer E6.1.**
+
+**Remarque de Laïd, arrivée après la livraison** : le bruit des pas est complètement désynchronisé du nouveau rythme de marche. Les séquences vidéo brutes ont donc été enregistrées avec ce défaut, et devront être refaites.
+
+### E6.1 — à livrer, et rien d'autre
+
+1. **Synchroniser le bruit des pas avec la démarche** (remarque de Laïd du 8 décembre). Les pas sonnent encore à l'ancien rythme, alors que la marche furtive fait maintenant deux pas par cycle de 960 ms. Correction :
+   - **une seule source de vérité** : le son d'un pas est déclenché par l'événement « la botte touche la dalle » du cycle d'animation, et plus par une minuterie séparée ;
+   - un son par contact, donc deux par cycle, avec une légère variation aléatoire de hauteur et de volume ;
+   - aucun pas après le relâchement ; si le relâchement arrive au moment d'un contact, au plus un son ;
+   - **en duel**, chaque joueur a ses propres pas, légèrement placés à gauche (P1) et à droite (P2) dans le son stéréo ;
+   - en HARD, même règle.
+   - Preuve : un relevé horodaté des contacts de botte et des déclenchements de son sur 5 s de marche, avec un écart inférieur à 20 ms, et un test automatique de cette synchronisation.
+2. **Réenregistrer les huit séquences vidéo** de `docs/video-raw/` avec le son corrigé, selon le même script et le même format.
+
+### Preuves
+
+Relevé horodaté des contacts et des sons, test automatique, `npm test`, liste des nouvelles séquences. Commit, puis arrêt.
+
+## Livraison Codex — E6, préparation locale de la soumission — 8 décembre 2026
+
+### Vérifié — dépôt public et README
+
+Le README en anglais présente le jeu en trois phrases, puis donne les commandes de jeu, le calcul du Nerve, l’installation hors ligne et les consignes pour les deux écrans du stand. Il comporte une capture du build E6 et un GIF de cinq secondes (50 images). Le lien public, le témoignage sur WebStorm et la description du travail assisté par IA restent à compléter par leurs responsables. [README](README.md) · [Capture](docs/proofs/E6/gameplay.png) · [GIF](docs/proofs/E6/gameplay.gif)
+
+Les 86 preuves antérieures sont dans `docs/proofs/`. Leurs contenus ont été comparés aux objets Git d’E5.5 et sont identiques. Les liens du suivi et les trois scripts qui écrivent des preuves utilisent le nouveau dossier. La licence MIT est présente. [Licence](LICENSE)
+
+L’inventaire contient 148 fichiers suivis. Une recherche dans leurs noms et leur contenu a donné zéro correspondance pour les formats de jetons reconnus, clés privées, affectations de secrets, identifiants dans une URL, chemins de poste et nom du compte local. Les anciennes sorties Vitest utilisent désormais `.` pour la racine du dépôt. Dans les versions historiques contrôlées, seul l’ancien chemin générique du dépôt apparaît dans le suivi ; il ne contient pas de nom de compte. Les fichiers d’environnement, les clés locales et les vidéos brutes sont exclus de Git. [Inventaire Git](docs/proofs/E6/git-files.txt) · [Résultat de la recherche](docs/proofs/E6/public-audit.json)
+
+### Vérifié — build et accès direct sous le chemin Pages
+
+`npm run build -- --base=/the-eye/` a produit les deux pages HTML et leurs ressources. Dans Chrome, le jeu a été ouvert sous `/the-eye/` et le classement directement sous `/the-eye/board.html`, dans le même profil. Après une partie au clavier, le tag **EYE** est apparu dans la seconde fenêtre et y figurait encore après rechargement. Toutes les requêtes observées étaient sous ce préfixe local. Le build relatif destiné au stand a également été reconstruit. [Accès direct](docs/proofs/E6/board-direct.png) · [Classement actualisé](docs/proofs/E6/board-updated.png) · [Requêtes observées](docs/proofs/E6/subpath-and-edge.json)
+
+Le workflow installe les dépendances du fichier de verrouillage, exécute les tests et construit `dist/`. Il utilise le chemin fourni par Pages, avec surcharge par `PAGES_BASE_PATH`. Le dépôt et le workflow restent locaux. [Workflow GitHub Pages](.github/workflows/pages.yml)
+
+### Vérifié — bord du globe
+
+À 58,11 m, les deux builds ont été capturés au même emplacement et sous le même éclairage, de dos puis de face. Le bord est assombri progressivement et ses pixels anticrénelés sont composés en alpha prémultiplié. Pour chaque vue, la luminance de 1 024 pixels partiellement couverts a été comparée à celle du tissu situé cinq pixels plus à l’intérieur, après correction de l’alpha. Le nombre de pixels de bord plus clairs passe de **49 à 0 de dos** et de **18 à 0 de face**. [Gros plans avant et après](docs/proofs/E6/globe-edge.png) · [Relevés du shader](docs/proofs/E6/subpath-and-edge.json)
+
+### Vérifié — séquences vidéo brutes
+
+Le script a tourné le build local image par image avec le clavier et le graphe Web Audio du jeu. Chacune des huit prises comporte 900 images H.264 en 1 920 × 1 080, à 60 images/s, et une piste AAC à 48 kHz. Les sept prises de jeu ou de classement contiennent du signal audio ; l’accueil conserve son silence. Le classement filmé réagit à une partie jouée dans l’autre fenêtre. [Script de capture](scripts/capture.mjs) · [Durées, pistes, tailles et empreintes des fichiers](docs/proofs/E6/video.json)
+
+| Fichier local dans `docs/video-raw/` | Contenu des 15 secondes |
+|---|---|
+| `idle.mp4` | Accueil, cinq gestes du globe et alternance des panneaux |
+| `solo.mp4` | Départ, progression, franchissement et recul de l’œil |
+| `turn.mp4` | Indice vasculaire, frisson et retournement |
+| `feint.mp4` | Fausse alerte au niveau 3, puis retour au repos |
+| `caught.mp4` | Prise, pétrification et peur |
+| `hard.mp4` | Partie HARD avec les signaux visuels et sonores de ce mode |
+| `duel.mp4` | Deux joueurs dans leurs voies et victoire de manche |
+| `board.mp4` | Classement en attente, dernier résultat, puis inscription du tag |
+
+Total des rushes : **61 546 299 octets**. Ils sont conservés sur le poste, hors dépôt, conformément au seuil de 50 Mo.
+
+### Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  8 passed (8)
+      Tests  53 passed (53)
+   Start at  20:27:57
+   Duration  245ms (import 36%, transform 32%, tests 18%, worker 13%)
+```
+
+### Non vérifié
+
+Le déploiement sur un véritable dépôt GitHub Pages, l’URL publique et la recette sur le matériel physique du stand restent à vérifier. Aucun push ni déploiement distant n’a été effectué.
+
+## Audit E5.5 accepté — ouverture du jalon E6 : préparer la soumission — 8 décembre 2026
+
+**E5.5 est accepté** (commit `a232820`) : des plis fins et nets se tendent avec la jambe avant, sans halo, et la cape reste droite à l'arrêt. **Le chapitre du personnage est clos.** Aucune nouvelle fonctionnalité de jeu d'ici la remise, sauf bug ou retour de joueurs arbitré.
+
+### E6 — à livrer par Codex
+
+1. **Dépôt prêt à être public** :
+   - aucun secret, aucun chemin personnel ni nom de compte dans le code ou les fichiers suivis ; `.gitignore` à jour ;
+   - `LICENSE` MIT présent ;
+   - `preuves/` déplacé en `docs/proofs/`, en conservant les fichiers ; les liens de `SUIVI.md` sont mis à jour.
+2. **README en anglais, complet pour les juges** :
+   - le jeu en 3 phrases, une capture et un GIF de 5 s ;
+   - **Play online** (lien à compléter) et **Run locally** (`npm install`, `npm run dev`) ;
+   - **Booth setup** : PC hors ligne, Node.js, `npm run stand`, second écran `board.html`, plein écran (F), commandes opérateur, retour automatique ;
+   - **How to play** : solo, HARD, duel, score Nerve ;
+   - **How it was built** : TypeScript, Vite, WebGL fait main, Web Audio synthétisé, moteur pur testé (nombre de tests), simulation de difficulté, endurance de 2 h ;
+   - **JetBrains tools** : une section laissée **à compléter par Laïd** (ce qu'il a réellement fait dans WebStorm) — n'invente rien ;
+   - **AI-assisted workflow** : une section laissée **à compléter par le superviseur**.
+3. **Version en ligne pour les juges** : un workflow GitHub Actions qui construit et publie `dist/` sur **GitHub Pages**, avec un chemin de base configurable. Vérifier que le jeu et `board.html` fonctionnent sous un sous-chemin (`/nom-du-depot/`) et qu'un lien direct vers `board.html` marche. Aucun appel réseau externe à l'exécution.
+4. **Matière pour la vidéo** : un script de capture qui enregistre en 1080p à 60 images/s, avec le son, des séquences propres d'environ 15 s chacune : accueil (attente variée), solo du départ à l'arrivée avec l'œil qui recule, un retournement avec l'indice des vaisseaux, une fausse alerte, une prise avec pétrification et peur, une partie HARD, un duel, `board.html` qui se met à jour. Fichiers dans `docs/video-raw/`, exclus du dépôt s'ils dépassent 50 Mo au total.
+5. **Exception arbitrée (remarque de Laïd du 8 décembre) : supprimer le liseré clair autour du globe.** Un fin contour blanc détoure l'œil sur le fond sombre, comme un autocollant. Causes probables : mélange alpha non prémultiplié au bord, ou éclairage de bord trop clair. Correction :
+   - bord du globe **assombri** (le blanc de l'œil se fonce vers la silhouette, comme une vraie sphère dans la pénombre), sans aucun pixel plus clair que l'intérieur proche sur le pourtour ;
+   - alpha prémultiplié et anticrénelage propre, sans halo clair ni sombre sur le décor ;
+   - éventuellement, un reflet de bord **très faible et teinté** par la lanterne la plus proche (cyan ou orange), jamais blanc.
+   - Preuve : gros plan du bord du globe avant et après, de dos et de face, sur le fond du couloir.
+6. **Aucune autre modification du jeu** en dehors du chemin de base nécessaire à GitHub Pages.
+
+### Preuves
+
+`npm test` ; build avec le chemin de base ; build servi localement sous `/the-eye/` (jeu et `board.html`) ; liste des fichiers suivis par git ; résultat d'une recherche de secrets ou de chemins personnels ; liste des séquences vidéo produites. Commit, puis arrêt. **Ne pousse rien sur GitHub** : c'est Laïd qui crée le dépôt et pousse.
+
 ## Livraison Codex — E5.5, pli du genou — 8 décembre 2026
 
 ### Vérifié — pli en marche et au repos
 
-Le dégradé rond du genou a été remplacé par deux traits fins, une arête gris bleu et son ombre juste en dessous. La courbe descend vers l’ourlet, s’allonge quand le genou tend le tissu, puis s’efface quand la jambe repart en arrière. À 560 ms, le pli droit est le plus tendu des trois gros plans. [Cape à 320, 560 et 800 ms](preuves/E5.5/cape-320-560-800ms.png)
+Le dégradé rond du genou a été remplacé par deux traits fins, une arête gris bleu et son ombre juste en dessous. La courbe descend vers l’ourlet, s’allonge quand le genou tend le tissu, puis s’efface quand la jambe repart en arrière. À 560 ms, le pli droit est le plus tendu des trois gros plans. [Cape à 320, 560 et 800 ms](docs/proofs/E5.5/cape-320-560-800ms.png)
 
-Le solo a été joué au clavier sur le build de production dans Chrome 159, avec les requêtes externes bloquées. Les douze poses ont été capturées tous les 80 ms sur une foulée de 960 ms. À 320 ms après le relâchement, le relevé des commandes de dessin confirme que le pli du genou a disparu. La vidéo cadrée sur le personnage contient 90 images décodées à 25 images/s, soit 3,60 s de marche puis d’arrêt. [Bande des douze poses](preuves/E5.5/cycle-12-poses.png) · [Vidéo](preuves/E5.5/marche-et-arret.webm)
+Le solo a été joué au clavier sur le build de production dans Chrome 159, avec les requêtes externes bloquées. Les douze poses ont été capturées tous les 80 ms sur une foulée de 960 ms. À 320 ms après le relâchement, le relevé des commandes de dessin confirme que le pli du genou a disparu. La vidéo cadrée sur le personnage contient 90 images décodées à 25 images/s, soit 3,60 s de marche puis d’arrêt. [Bande des douze poses](docs/proofs/E5.5/cycle-12-poses.png) · [Vidéo](docs/proofs/E5.5/marche-et-arret.webm)
 
 ### Vérifié — build et tests
 
@@ -21,7 +130,7 @@ Sortie de `npm test`
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  8 passed (8)
@@ -60,14 +169,14 @@ Bande de 12 poses ; gros plan de la cape à 320, 560 et 800 ms ; vidéo courte c
 
 ### Vérifié — marche et arrêt
 
-La cape tombe jusqu’aux chevilles en cloche étroite. Le genou qui avance dessine un relief sous le tissu. Au fil du pas, l’ourlet découvre la pointe d’une botte, puis de l’autre. À l’arrêt, le pied libre se range le premier, le pied d’appui le rejoint et la cape retombe droite. Le solo filmé comprend 2,08 s de marche suivies de 1,52 s d’arrêt. La vidéo est recadrée sur le personnage depuis le jeu en 1080p. Ses 90 images ont été décodées en 576 × 432 à 25 images/s. [Vidéo de la marche et de l’arrêt](preuves/E5.4/marche-et-arret.webm)
+La cape tombe jusqu’aux chevilles en cloche étroite. Le genou qui avance dessine un relief sous le tissu. Au fil du pas, l’ourlet découvre la pointe d’une botte, puis de l’autre. À l’arrêt, le pied libre se range le premier, le pied d’appui le rejoint et la cape retombe droite. Le solo filmé comprend 2,08 s de marche suivies de 1,52 s d’arrêt. La vidéo est recadrée sur le personnage depuis le jeu en 1080p. Ses 90 images ont été décodées en 576 × 432 à 25 images/s. [Vidéo de la marche et de l’arrêt](docs/proofs/E5.4/marche-et-arret.webm)
 
-Les douze poses sont espacées de 80 ms sur la foulée de 960 ms. Le balancement du buste et de la lanterne, le hochement de la capuche et le retard de la cape reprennent le mouvement d’E5.3. [Bande des douze poses](preuves/E5.4/cycle-12-poses.png)
+Les douze poses sont espacées de 80 ms sur la foulée de 960 ms. Le balancement du buste et de la lanterne, le hochement de la capuche et le retard de la cape reprennent le mouvement d’E5.3. [Bande des douze poses](docs/proofs/E5.4/cycle-12-poses.png)
 
 ### Vérifié — bottes et ombres de contact
 
-- **En marche.** Les bottes restent parallèles sous le bassin. Sur les douze poses, l’écart entre leurs centres varie de 27,9 à 29,0 px en 1080p. Chaque semelle en appui est à la même ordonnée que son ombre. L’autre se soulève au maximum de 4,4 px sur la bande. Son ombre s’atténue et reste sur la dalle. [Gros plan des deux appuis et de l’arrêt](preuves/E5.4/bottes-et-ombres.png)
-- **À l’arrêt.** Espace est relâchée à 33,28 m. À 260 ms, les deux semelles ont la même taille et la même ordonnée (Y = 997,6 px). Leurs centres sont à 14,1 px de part et d’autre de l’axe du personnage. Ces valeurs sont identiques à 320 et 360 ms. L’empreinte des pixels du décor reste identique dès le relâchement. Les relevés proviennent des commandes de dessin des semelles et des ombres dans Chrome, avec l’horloge pilotée pour viser chaque pose. [Relevés du cycle et de l’arrêt](preuves/E5.4/mesures.json)
+- **En marche.** Les bottes restent parallèles sous le bassin. Sur les douze poses, l’écart entre leurs centres varie de 27,9 à 29,0 px en 1080p. Chaque semelle en appui est à la même ordonnée que son ombre. L’autre se soulève au maximum de 4,4 px sur la bande. Son ombre s’atténue et reste sur la dalle. [Gros plan des deux appuis et de l’arrêt](docs/proofs/E5.4/bottes-et-ombres.png)
+- **À l’arrêt.** Espace est relâchée à 33,28 m. À 260 ms, les deux semelles ont la même taille et la même ordonnée (Y = 997,6 px). Leurs centres sont à 14,1 px de part et d’autre de l’axe du personnage. Ces valeurs sont identiques à 320 et 360 ms. L’empreinte des pixels du décor reste identique dès le relâchement. Les relevés proviennent des commandes de dessin des semelles et des ombres dans Chrome, avec l’horloge pilotée pour viser chaque pose. [Relevés du cycle et de l’arrêt](docs/proofs/E5.4/mesures.json)
 
 ### Vérifié — cadence
 
@@ -75,8 +184,8 @@ Mesure sur le même build dans Chrome 159 en 1 920 × 1 080, avec l’horloge r�
 
 | Mode | Images en 14 s | Moyenne | Pendant le défilement |
 |---|---:|---:|---:|
-| [Solo](preuves/E5.4/cadence-solo.json) | 1 997 | 142,6 images/s | 143,2 images/s |
-| [Duel](preuves/E5.4/cadence-duel.json) | 2 016 | 144,0 images/s | 144,0 images/s |
+| [Solo](docs/proofs/E5.4/cadence-solo.json) | 1 997 | 142,6 images/s | 143,2 images/s |
+| [Duel](docs/proofs/E5.4/cadence-duel.json) | 2 016 | 144,0 images/s | 144,0 images/s |
 
 ### Vérifié — build et tests
 
@@ -89,7 +198,7 @@ Sortie de `npm test`
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  8 passed (8)
@@ -136,7 +245,7 @@ Vidéo de 3 à 4 s (marche puis arrêt), **cadrée sur le personnage** pour qu'i
 
 **E5.3 est accepté** (commit `7be7a71`). Bande de 12 poses : genou qui plie, pied qui se soulève puis se repose, bascule du poids, ourlet de cape en retard. Arrêt amorti en 260 ms, décor figé net. Trapèze sombre remplacé par des plis de capuche ; poing ganté sur l'anse. 52 tests, 143 images/s.
 
-**À juger par Laïd** sur la vidéo `preuves/E5.3/marche-et-arret.webm` et en jeu : naturel de la démarche, vitesse apparente des pas par rapport au défilement du sol.
+**À juger par Laïd** sur la vidéo `docs/proofs/E5.3/marche-et-arret.webm` et en jeu : naturel de la démarche, vitesse apparente des pas par rapport au défilement du sol.
 
 **Point d'attention pour la vidéo de présentation (E6)** : sur la vidéo de preuve, la silhouette paraît petite dans le cadre. À vérifier sur l'écran du jeu en 1080p, où elle devrait mesurer environ 28 % de la hauteur.
 
@@ -144,15 +253,15 @@ Vidéo de 3 à 4 s (marche puis arrêt), **cadrée sur le personnage** pour qu'i
 
 ### Vérifié — marche et arrêt
 
-Dans le solo filmé, le personnage avance pendant 2,08 s. Au relâchement d’Espace, il s’arrête à 33,28 m, genoux fléchis. Le décor se fige dès cette image. La cape poursuit son mouvement, rebondit légèrement et se stabilise à 260 ms. Le WebM de 3,60 s contient 90 images décodées en 1 920 × 1 080, à 25 images/s. [Vidéo de la marche et de l’arrêt](preuves/E5.3/marche-et-arret.webm)
+Dans le solo filmé, le personnage avance pendant 2,08 s. Au relâchement d’Espace, il s’arrête à 33,28 m, genoux fléchis. Le décor se fige dès cette image. La cape poursuit son mouvement, rebondit légèrement et se stabilise à 260 ms. Le WebM de 3,60 s contient 90 images décodées en 1 920 × 1 080, à 25 images/s. [Vidéo de la marche et de l’arrêt](docs/proofs/E5.3/marche-et-arret.webm)
 
-Une foulée complète dure **960 ms**, soit deux pas de 480 ms à la vitesse du jeu. Le bassin descend à la prise d’appui, puis le buste et la capuche basculent vers la jambe chargée. La bande montre le talon qui se soulève, le genou qui se replie et l’ourlet qui suit avec retard. Hors balancement de caméra, le sommet de la capuche monte de **9,4 px** entre le contact et le milieu d’appui, soit environ 3,1 % de la hauteur du personnage. Le test des semelles vérifie que chaque pied d’appui conserve la même position sur la dalle. [Cycle en douze poses espacées de 80 ms](preuves/E5.3/cycle-12-poses.png)
+Une foulée complète dure **960 ms**, soit deux pas de 480 ms à la vitesse du jeu. Le bassin descend à la prise d’appui, puis le buste et la capuche basculent vers la jambe chargée. La bande montre le talon qui se soulève, le genou qui se replie et l’ourlet qui suit avec retard. Hors balancement de caméra, le sommet de la capuche monte de **9,4 px** entre le contact et le milieu d’appui, soit environ 3,1 % de la hauteur du personnage. Le test des semelles vérifie que chaque pied d’appui conserve la même position sur la dalle. [Cycle en douze poses espacées de 80 ms](docs/proofs/E5.3/cycle-12-poses.png)
 
-Les captures proviennent du build de production joué au clavier sur le serveur local. L’horloge des images a été pilotée pour échantillonner une foulée entière. Les empreintes des pixels du décor sont identiques du relâchement à 360 ms. Sur la partie gauche de la cape, l’empreinte change encore entre 240 et 260 ms, puis reste identique aux relevés de 280, 320 et 360 ms. [Mesures de la foulée et de l’arrêt](preuves/E5.3/mesures.json)
+Les captures proviennent du build de production joué au clavier sur le serveur local. L’horloge des images a été pilotée pour échantillonner une foulée entière. Les empreintes des pixels du décor sont identiques du relâchement à 360 ms. Sur la partie gauche de la cape, l’empreinte change encore entre 240 et 260 ms, puis reste identique aux relevés de 280, 320 et 360 ms. [Mesures de la foulée et de l’arrêt](docs/proofs/E5.3/mesures.json)
 
 ### Vérifié — capuche et gant
 
-Des plis de tissu se rejoignent dans la nuque. Sous la manche, les doigts du gant sombre se referment sur l’anse, qui reste visible de part et d’autre du poing. La lanterne oscille sous la main pendant le pas. [Gros plans de la capuche de dos et du poing ganté](preuves/E5.3/capuche-et-gant.png)
+Des plis de tissu se rejoignent dans la nuque. Sous la manche, les doigts du gant sombre se referment sur l’anse, qui reste visible de part et d’autre du poing. La lanterne oscille sous la main pendant le pas. [Gros plans de la capuche de dos et du poing ganté](docs/proofs/E5.3/capuche-et-gant.png)
 
 ### Vérifié — cadence
 
@@ -160,8 +269,8 @@ Mesure distincte de la vidéo, avec l’horloge réelle de Chrome 159 en 1080p, 
 
 | Mode | Images comptées | Moyenne | Pendant le défilement |
 |---|---:|---:|---:|
-| [Solo](preuves/E5.3/cadence-solo.json) | 2 001 | 142,9 images/s | 143,6 images/s |
-| [Duel](preuves/E5.3/cadence-duel.json) | 2 016 | 144,0 images/s | 144,0 images/s |
+| [Solo](docs/proofs/E5.3/cadence-solo.json) | 2 001 | 142,9 images/s | 143,6 images/s |
+| [Duel](docs/proofs/E5.3/cadence-duel.json) | 2 016 | 144,0 images/s | 144,0 images/s |
 
 ### Vérifié — build et tests
 
@@ -174,7 +283,7 @@ Sortie de `npm test`
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  8 passed (8)
@@ -234,15 +343,15 @@ Une **vidéo courte** (WebM ou GIF, 3 à 4 s) d'un solo vu de la caméra de jeu,
 
 La caméra avance derrière le personnage. Le point d’appui reste à la même hauteur à 1,4 px de balancement près. Les arches, les joints, la ligne et le globe sont projetés depuis leurs positions dans le couloir. Entre 0 et 95 m, la silhouette au repos garde une hauteur de 303 px (28,0 % de l’écran), tandis que la ligne descend de 276 px.
 
-Captures du build de production dans Chrome 159, au clavier, en 1 920 × 1 080. L’horloge des images est pilotée pour atteindre les distances exactes. Les hauteurs des silhouettes sont lues entre la capuche et les bottes, hors ombre et halo. L’ordonnée Y part du haut de l’écran. [Mesures détaillées](preuves/E5.2/mesures.json)
+Captures du build de production dans Chrome 159, au clavier, en 1 920 × 1 080. L’horloge des images est pilotée pour atteindre les distances exactes. Les hauteurs des silhouettes sont lues entre la capuche et les bottes, hors ombre et halo. L’ordonnée Y part du haut de l’écran. [Mesures détaillées](docs/proofs/E5.2/mesures.json)
 
 | Capture solo | Hauteur du personnage | Y des bottes | Diamètre visible de l’œil | Y de la ligne |
 |---|---:|---:|---:|---:|
-| [0 m](preuves/E5.2/solo-00m.png) | 303 px | 1 001 px | 323 px | 672 px |
-| [25 m](preuves/E5.2/solo-25m.png) | 303 px | 1 002 px | 365 px | 702 px |
-| [50 m](preuves/E5.2/solo-50m.png) | 303 px | 1 000 px | 419 px | 744 px |
-| [75 m](preuves/E5.2/solo-75m.png) | 303 px | 1 001 px | 491 px | 824 px |
-| [95 m](preuves/E5.2/solo-95m.png) | 303 px | 1 001 px | 569 px | 948 px |
+| [0 m](docs/proofs/E5.2/solo-00m.png) | 303 px | 1 001 px | 323 px | 672 px |
+| [25 m](docs/proofs/E5.2/solo-25m.png) | 303 px | 1 002 px | 365 px | 702 px |
+| [50 m](docs/proofs/E5.2/solo-50m.png) | 303 px | 1 000 px | 419 px | 744 px |
+| [75 m](docs/proofs/E5.2/solo-75m.png) | 303 px | 1 001 px | 491 px | 824 px |
+| [95 m](docs/proofs/E5.2/solo-95m.png) | 303 px | 1 001 px | 569 px | 948 px |
 
 À 100 m, il reste 110 px entre le globe et la capuche, et 402 px entre le globe et la ligne. Le recul de l’œil ramène son diamètre de 593 à 187 px en 800 ms. Au niveau suivant, le joueur repart à 0 m et la ligne retrouve son ordonnée initiale de 672 px.
 
@@ -252,20 +361,20 @@ La caméra reste au milieu des voies, à la hauteur du retardataire. Au-delà de
 
 | Capture | P1, cyan | P2, orange | Espace entre l’œil et la capuche de P2 |
 |---|---:|---:|---:|
-| [40 m contre 60 m](preuves/E5.2/duel-40m-60m.png) | 303 px (28,0 %) | 202 px (18,7 %) | 68 px |
-| [20 m contre 80 m](preuves/E5.2/duel-20m-80m.png) | 303 px (28,0 %) | 127 px (11,8 %) | 30 px |
+| [40 m contre 60 m](docs/proofs/E5.2/duel-40m-60m.png) | 303 px (28,0 %) | 202 px (18,7 %) | 68 px |
+| [20 m contre 80 m](docs/proofs/E5.2/duel-20m-80m.png) | 303 px (28,0 %) | 127 px (11,8 %) | 30 px |
 
-Rôles inversés, P2 au départ et P1 entre 93,6 et 100 m, la plus petite hauteur mesurée sur 28 positions est de **109,03 px** (10,10 %), pour un seuil de 97,2 px. Lors d’une capture par l’œil, le pétrifié reste visible pendant la peur. À la reprise, P2 revient à 0 m et la caméra le suit, tandis que P1 reste à 20 m. [Capture de la peur](preuves/E5.2/peur-petrifie.png)
+Rôles inversés, P2 au départ et P1 entre 93,6 et 100 m, la plus petite hauteur mesurée sur 28 positions est de **109,03 px** (10,10 %), pour un seuil de 97,2 px. Lors d’une capture par l’œil, le pétrifié reste visible pendant la peur. À la reprise, P2 revient à 0 m et la caméra le suit, tandis que P1 reste à 20 m. [Capture de la peur](docs/proofs/E5.2/peur-petrifie.png)
 
 ### Vérifié — marche, manche et arrêt du décor
 
-Les huit poses espacées de 45 ms couvrent une foulée de 360 ms. Les jambes alternent tous les 180 ms. La jambe d’appui reste verticale et sa semelle garde le même point sur la dalle pendant le passage du bassin. Sur la bande, la silhouette en mouvement mesure de 287 à 314 px. La manche rejoint la main sous la capuche, avec un pli au coude. La cage oscille depuis l’anse et revient à la verticale à l’arrêt. [Bande des huit poses](preuves/E5.2/bande-marche.png) · [Gros plan du bras et de la lanterne](preuves/E5.2/gros-plan-lanterne.png)
+Les huit poses espacées de 45 ms couvrent une foulée de 360 ms. Les jambes alternent tous les 180 ms. La jambe d’appui reste verticale et sa semelle garde le même point sur la dalle pendant le passage du bassin. Sur la bande, la silhouette en mouvement mesure de 287 à 314 px. La manche rejoint la main sous la capuche, avec un pli au coude. La cage oscille depuis l’anse et revient à la verticale à l’arrêt. [Bande des huit poses](docs/proofs/E5.2/bande-marche.png) · [Gros plan du bras et de la lanterne](docs/proofs/E5.2/gros-plan-lanterne.png)
 
-À 12,24 m, l’empreinte SHA-256 de tous les pixels du décor change pendant la marche, puis reste identique au relâchement, à 100 ms et à 400 ms. À 100 ms, les deux jambes sont revenues sous le corps et les bottes ont retrouvé leur ordonnée de repos (Y = 1 002 px). [90 ms avant l’arrêt](preuves/E5.2/arret-avant.png) · [Relâchement](preuves/E5.2/arret-0ms.png) · [100 ms](preuves/E5.2/arret-100ms.png) · [400 ms](preuves/E5.2/arret-400ms.png)
+À 12,24 m, l’empreinte SHA-256 de tous les pixels du décor change pendant la marche, puis reste identique au relâchement, à 100 ms et à 400 ms. À 100 ms, les deux jambes sont revenues sous le corps et les bottes ont retrouvé leur ordonnée de repos (Y = 1 002 px). [90 ms avant l’arrêt](docs/proofs/E5.2/arret-avant.png) · [Relâchement](docs/proofs/E5.2/arret-0ms.png) · [100 ms](docs/proofs/E5.2/arret-100ms.png) · [400 ms](docs/proofs/E5.2/arret-400ms.png)
 
 ### Vérifié — cadence, build et tests
 
-En duel, Chrome 159 avec accélération AMD Radeon (ANGLE/D3D11) a rendu 2 000 images en 14,001 s, soit **142,9 images/s** en 1080p. Sur les périodes où le retardataire avance et où le couloir défile, 1 120 images en 7,785 s donnent **143,9 images/s**. Cette mesure utilise l’horloge réelle du navigateur. [Rapport de cadence](preuves/E5.2/cadence.json)
+En duel, Chrome 159 avec accélération AMD Radeon (ANGLE/D3D11) a rendu 2 000 images en 14,001 s, soit **142,9 images/s** en 1080p. Sur les périodes où le retardataire avance et où le couloir défile, 1 120 images en 7,785 s donnent **143,9 images/s**. Cette mesure utilise l’horloge réelle du navigateur. [Rapport de cadence](docs/proofs/E5.2/cadence.json)
 
 `npm run build` passe. Le duel au clavier a également été joué sur le serveur de stand local avec les requêtes externes bloquées. Le navigateur n’en a émis aucune. La comparaison Git avec E5.1 confirme que le moteur, ses réglages et le code audio sont identiques.
 
@@ -276,7 +385,7 @@ Sortie de `npm test`
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  8 passed (8)
@@ -305,16 +414,16 @@ La sensation de marche, la lisibilité depuis la file et la cadence sur le maté
 
 ### Vérifié — captures et mesures
 
-Build de production joué au clavier dans Chrome 159 en 1 920 × 1 080. L’horloge des images a été pilotée pour atteindre les distances indiquées par le moteur. L’ordonnée Y part du haut de l’écran. La hauteur va du sommet de la capuche au bas des bottes, par lecture des pixels opaques du corps. Le halo et l’ombre au sol sont exclus. L’écart mesure la distance verticale libre entre le bas visible du globe et la capuche. Valeurs arrondies au pixel. [Mesures détaillées](preuves/E5.1/mesures.json)
+Build de production joué au clavier dans Chrome 159 en 1 920 × 1 080. L’horloge des images a été pilotée pour atteindre les distances indiquées par le moteur. L’ordonnée Y part du haut de l’écran. La hauteur va du sommet de la capuche au bas des bottes, par lecture des pixels opaques du corps. Le halo et l’ombre au sol sont exclus. L’écart mesure la distance verticale libre entre le bas visible du globe et la capuche. Valeurs arrondies au pixel. [Mesures détaillées](docs/proofs/E5.1/mesures.json)
 
 | Capture | Personnage | Distance | Y des bottes | Hauteur visible | Écart sous l’œil |
 |---|---|---:|---:|---:|---:|
-| [Départ](preuves/E5.1/solo-00m.png) | Solo | 0 m | 1 038 px | 314 px | 92 px |
-| [Premier quart](preuves/E5.1/solo-25m.png) | Solo | 25 m | 976 px | 267 px | 78 px |
-| [Mi-parcours](preuves/E5.1/solo-50m.png) | Solo | 50 m | 913 px | 220 px | 65 px |
-| [Troisième quart](preuves/E5.1/solo-75m.png) | Solo | 75 m | 851 px | 173 px | 51 px |
-| [Approche de l’arrivée](preuves/E5.1/solo-95m.png) | Solo | 95 m | 801 px | 135 px | 40 px |
-| [Duel](preuves/E5.1/duel-40m-60m.png) | P1 cyan, arrêté | 40 m | 938 px | 239 px | 72 px |
+| [Départ](docs/proofs/E5.1/solo-00m.png) | Solo | 0 m | 1 038 px | 314 px | 92 px |
+| [Premier quart](docs/proofs/E5.1/solo-25m.png) | Solo | 25 m | 976 px | 267 px | 78 px |
+| [Mi-parcours](docs/proofs/E5.1/solo-50m.png) | Solo | 50 m | 913 px | 220 px | 65 px |
+| [Troisième quart](docs/proofs/E5.1/solo-75m.png) | Solo | 75 m | 851 px | 173 px | 51 px |
+| [Approche de l’arrivée](docs/proofs/E5.1/solo-95m.png) | Solo | 95 m | 801 px | 135 px | 40 px |
+| [Duel](docs/proofs/E5.1/duel-40m-60m.png) | P1 cyan, arrêté | 40 m | 938 px | 239 px | 72 px |
 | Même capture | P2 orange, en marche | 60 m | 892 px | 171 px | 93 px |
 
 - **Taille minimale.** De 95 à 99,75 m, un relevé de marche tous les 25 cm, complété à 99,99 m, donne un minimum de **109,65 px** (10,15 % de l’écran). Le seuil demandé est de 97,2 px. À 100 m, la silhouette debout mesure 130 px.
@@ -328,7 +437,7 @@ Build de production joué au clavier dans Chrome 159 en 1 920 × 1 080. L’horl
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  8 passed (8)
@@ -385,11 +494,11 @@ Le solo, le HARD et le duel se jouent dans le couloir à caméra fixe. Les deux 
 
 ### Vérifié
 
-1. **Progression et arrivée.** Traversée du premier niveau au clavier sur le build de production. Le globe occupe environ 30 % de la hauteur au départ et 54 % à 95 m. À 100 m, il recule dans le noir et ses vaisseaux pâlissent. Au niveau 2, le personnage revient à 0 m et l’œil retrouve sa taille de départ. [Départ](preuves/E5/01-solo-depart.png) · [49 m](preuves/E5/02-solo-milieu.png) · [95 m](preuves/E5/03-solo-arrivee.png) · [Recul](preuves/E5/04-recul.png)
-2. **Duel sans son.** Les deux joueurs ont atteint ensemble le joint précédant la dalle fendue. Après relâchement de A, la lanterne cyan est restée à 50,25 m tandis que la silhouette orange, penchée en avant, a franchi le joint et dépassé 60 m. Le son était coupé avec M pendant tout le duel. [Repères communs](preuves/E5/05-duel-reperes.png) · [Cyan arrêté, orange en marche](preuves/E5/05-duel-sans-son.png)
-3. **Prise.** Le personnage pris devient gris et craquelé, sa lanterne s’éteint. En duel, **397,5 ms** ont séparé la première pose de pierre de l’apparition de la peur plein écran. Après la peur, le joueur pris était à 0 m et l’autre toujours à 50,25 m. La capture rapprochée provient d’une deuxième prise, à l’entrée du couloir. [Pétrification](preuves/E5/06-petrification.png)
-4. **Attente et HARD.** Les six séquences d’attente ont été observées dans le navigateur. Les tests vérifient l’exclusion du geste précédent, la variation de durée et l’immobilité de la pause. En HARD, l’empreinte d’une zone de brume de 96 × 64 px est identique de dos, pendant le pivot et de face. Seuls le titre, le niveau et les mètres apparaissent comme texte pendant le jeu. [Pause](preuves/E5/attente-rest.png) · [Coup d’œil](preuves/E5/attente-glance.png) · [Rotation](preuves/E5/attente-turn.png)
-5. **Règles et exécution hors ligne.** Comparaison Git avec E4 (`02753fd`) sur tout `src/engine/` : fichiers identiques. Le build TypeScript/Vite passe. Chrome a chargé le jeu depuis le serveur de boucle locale, avec les requêtes externes bloquées. Aucune erreur de page ni tentative d’accès externe pendant la recette principale. [Relevé de recette](preuves/E5/recette.json)
+1. **Progression et arrivée.** Traversée du premier niveau au clavier sur le build de production. Le globe occupe environ 30 % de la hauteur au départ et 54 % à 95 m. À 100 m, il recule dans le noir et ses vaisseaux pâlissent. Au niveau 2, le personnage revient à 0 m et l’œil retrouve sa taille de départ. [Départ](docs/proofs/E5/01-solo-depart.png) · [49 m](docs/proofs/E5/02-solo-milieu.png) · [95 m](docs/proofs/E5/03-solo-arrivee.png) · [Recul](docs/proofs/E5/04-recul.png)
+2. **Duel sans son.** Les deux joueurs ont atteint ensemble le joint précédant la dalle fendue. Après relâchement de A, la lanterne cyan est restée à 50,25 m tandis que la silhouette orange, penchée en avant, a franchi le joint et dépassé 60 m. Le son était coupé avec M pendant tout le duel. [Repères communs](docs/proofs/E5/05-duel-reperes.png) · [Cyan arrêté, orange en marche](docs/proofs/E5/05-duel-sans-son.png)
+3. **Prise.** Le personnage pris devient gris et craquelé, sa lanterne s’éteint. En duel, **397,5 ms** ont séparé la première pose de pierre de l’apparition de la peur plein écran. Après la peur, le joueur pris était à 0 m et l’autre toujours à 50,25 m. La capture rapprochée provient d’une deuxième prise, à l’entrée du couloir. [Pétrification](docs/proofs/E5/06-petrification.png)
+4. **Attente et HARD.** Les six séquences d’attente ont été observées dans le navigateur. Les tests vérifient l’exclusion du geste précédent, la variation de durée et l’immobilité de la pause. En HARD, l’empreinte d’une zone de brume de 96 × 64 px est identique de dos, pendant le pivot et de face. Seuls le titre, le niveau et les mètres apparaissent comme texte pendant le jeu. [Pause](docs/proofs/E5/attente-rest.png) · [Coup d’œil](docs/proofs/E5/attente-glance.png) · [Rotation](docs/proofs/E5/attente-turn.png)
+5. **Règles et exécution hors ligne.** Comparaison Git avec E4 (`02753fd`) sur tout `src/engine/` : fichiers identiques. Le build TypeScript/Vite passe. Chrome a chargé le jeu depuis le serveur de boucle locale, avec les requêtes externes bloquées. Aucune erreur de page ni tentative d’accès externe pendant la recette principale. [Relevé de recette](docs/proofs/E5/recette.json)
 
 ### Cadence en jeu
 
@@ -407,7 +516,7 @@ Chrome 159, WebGL ANGLE/D3D11 sur AMD Radeon intégré, fenêtre de **1 920 × 1
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  8 passed (8)
@@ -461,7 +570,7 @@ La tolérance après ouverture complète suit désormais `max(90, 420 − 45 × 
 | Mélange à 250 ms, médiane de 60 à 120 s | 66,17 s sur 2 000 parties, avec 1 000 de chaque stratégie | Atteint |
 | Moins de 5 % de parties au-delà de 180 s | 3 sur 6 000, soit 0,05 % | Atteint |
 
-Simulation relancée avec les mêmes graines et les mêmes stratégies. Les 6 000 parties se sont terminées. Le niveau médian du mélange à 250 ms est 6. [Rapport final de simulation](preuves/E4/simulation-finale.json) · [Script de reproduction](scripts/simulation.mjs)
+Simulation relancée avec les mêmes graines et les mêmes stratégies. Les 6 000 parties se sont terminées. Le niveau médian du mélange à 250 ms est 6. [Rapport final de simulation](docs/proofs/E4/simulation-finale.json) · [Script de reproduction](scripts/simulation.mjs)
 
 | Réaction | Stratégie | Durée médiane | Niveau médian | Parties > 180 s sur 1 000 |
 |---:|---|---:|---:|---:|
@@ -474,7 +583,7 @@ Simulation relancée avec les mêmes graines et les mêmes stratégies. Les 6 00
 
 ### Rapport final d’endurance
 
-**2 h 00 min 44 s réelles**, du 7 décembre à 23 h 53 au 8 décembre à 1 h 54 (Paris). Chrome 159, GPU AMD Radeon intégré sous ANGLE/D3D11, fenêtre de 1 920 × 1 080. Le même onglet a achevé **123 solos, 123 HARD, 123 duels et 123 retours par inactivité**. Le scénario a franchi minuit. Il s’est terminé avec un code de sortie 0, sans erreur de page, plantage ni requête externe observés. [Relevés du navigateur](preuves/E4/endurance.json) · [Mémoire des processus](preuves/E4/memoire-processus.json)
+**2 h 00 min 44 s réelles**, du 7 décembre à 23 h 53 au 8 décembre à 1 h 54 (Paris). Chrome 159, GPU AMD Radeon intégré sous ANGLE/D3D11, fenêtre de 1 920 × 1 080. Le même onglet a achevé **123 solos, 123 HARD, 123 duels et 123 retours par inactivité**. Le scénario a franchi minuit. Il s’est terminé avec un code de sortie 0, sans erreur de page, plantage ni requête externe observés. [Relevés du navigateur](docs/proofs/E4/endurance.json) · [Mémoire des processus](docs/proofs/E4/memoire-processus.json)
 
 | Mesure | Après échauffement | Fin |
 |---|---:|---:|
@@ -488,7 +597,7 @@ Les relevés WebGL couvrent cinq secondes par scène. La cadence en jeu baisse d
 
 ### Vérifié — jeu et tests
 
-Le build final passe `npm run build`. Les tests couvrent la progression de la tolérance jusqu’au plancher, la prise juste après son expiration, le score HARD et le stockage du badge. Les captures et la recette visuelle ont été réalisées sur le build E4 avant l’arbitrage. [Accueil](preuves/E4/01-accueil.png) · [HARD en jeu](preuves/E4/02-hard.png) · [Résultat](preuves/E4/03-resultat.png) · [Classement](preuves/E4/04-board.png) · [Iris de face à dos](preuves/E4/05-continuite.png) · [Mesures sonores et clavier](preuves/E4/recette.json)
+Le build final passe `npm run build`. Les tests couvrent la progression de la tolérance jusqu’au plancher, la prise juste après son expiration, le score HARD et le stockage du badge. Les captures et la recette visuelle ont été réalisées sur le build E4 avant l’arbitrage. [Accueil](docs/proofs/E4/01-accueil.png) · [HARD en jeu](docs/proofs/E4/02-hard.png) · [Résultat](docs/proofs/E4/03-resultat.png) · [Classement](docs/proofs/E4/04-board.png) · [Iris de face à dos](docs/proofs/E4/05-continuite.png) · [Mesures sonores et clavier](docs/proofs/E4/recette.json)
 
 #### Sortie de `npm test`
 
@@ -497,7 +606,7 @@ Le build final passe `npm run build`. Les tests couvrent la progression de la to
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  7 passed (7)
@@ -545,11 +654,11 @@ Le solo HARD démarre avec **H**, qui sert aussi à avancer. Le niveau, les mèt
 
 ### Vérifié
 
-1. **Partie et classement.** Sur le build de production à 1 920 × 1 080, saisie au clavier d’un résultat normal puis d’un HARD après passage au niveau 2. Le résultat HARD de 2 291 points et son badge sont apparus sur les deux pages du même profil. [Accueil](preuves/E4/01-accueil.png) · [Partie HARD](preuves/E4/02-hard.png) · [Résultat](preuves/E4/03-resultat.png) · [Classement du jour](preuves/E4/04-board.png)
-2. **Iris.** Le disque sous la cornée se projette en ellipse. Sur un rendu WebGL de 220 px, changer la dilatation affecte 101 colonnes de face, 26 à 75°, 9 à 85°, 2 à 89° et zéro à 90°, 120° et 180°. Le relevé retient les colonnes ayant au moins trois pixels dont la somme des écarts RVB dépasse 16 sur 765. Les deux rangées montrent la vue normale et la peur. [Planche de continuité](preuves/E4/05-continuite.png)
-3. **Son.** Le battement utilise la même enveloppe que les vaisseaux. En rendu Web Audio mono à 48 kHz, le grondement passe de 0,010 à 0,123 RMS entre 25 % et 90 % de la rotation. Sur une pleine échelle de 1, le pas culmine à 0,126, le cri à 0,679 et leur superposition avec l’ambiance et le battement à 0,698. Le bus de sortie borne le mixage. La coupure en plein cri, le retour à l’accueil et le HARD immobile donnent un signal nul. [Mesures audio et navigateur](preuves/E4/recette.json)
+1. **Partie et classement.** Sur le build de production à 1 920 × 1 080, saisie au clavier d’un résultat normal puis d’un HARD après passage au niveau 2. Le résultat HARD de 2 291 points et son badge sont apparus sur les deux pages du même profil. [Accueil](docs/proofs/E4/01-accueil.png) · [Partie HARD](docs/proofs/E4/02-hard.png) · [Résultat](docs/proofs/E4/03-resultat.png) · [Classement du jour](docs/proofs/E4/04-board.png)
+2. **Iris.** Le disque sous la cornée se projette en ellipse. Sur un rendu WebGL de 220 px, changer la dilatation affecte 101 colonnes de face, 26 à 75°, 9 à 85°, 2 à 89° et zéro à 90°, 120° et 180°. Le relevé retient les colonnes ayant au moins trois pixels dont la somme des écarts RVB dépasse 16 sur 765. Les deux rangées montrent la vue normale et la peur. [Planche de continuité](docs/proofs/E4/05-continuite.png)
+3. **Son.** Le battement utilise la même enveloppe que les vaisseaux. En rendu Web Audio mono à 48 kHz, le grondement passe de 0,010 à 0,123 RMS entre 25 % et 90 % de la rotation. Sur une pleine échelle de 1, le pas culmine à 0,126, le cri à 0,679 et leur superposition avec l’ambiance et le battement à 0,698. Le bus de sortie borne le mixage. La coupure en plein cri, le retour à l’accueil et le HARD immobile donnent un signal nul. [Mesures audio et navigateur](docs/proofs/E4/recette.json)
 4. **Stand.** Chrome a transmis A + L + X et D + Flèche droite + X. Les deux pions ont avancé avec les trois touches enfoncées. Le choix de l’opérateur par Ctrl + Maj + K a survécu au rechargement. Un changement d’onglet émettant un événement de perte de focus natif et un rechargement en duel ont ramené à l’accueil avec le même classement enregistré, dernière partie comprise. [Commandes opérateur](README.md#booth-controls)
-5. **Endurance.** La session de deux heures est en cours. Après cinq cycles, le premier relevé donne 2,73 Mio de tas JavaScript et 143,97 dessins WebGL/s en jeu. [Rapport brut](preuves/E4/endurance.json) · [Scénario de recette](scripts/endurance.mjs)
+5. **Endurance.** La session de deux heures est en cours. Après cinq cycles, le premier relevé donne 2,73 Mio de tas JavaScript et 143,97 dessins WebGL/s en jeu. [Rapport brut](docs/proofs/E4/endurance.json) · [Scénario de recette](scripts/endurance.mjs)
 
 ### Simulation de difficulté
 
@@ -564,7 +673,7 @@ Chaque ligne représente 1 000 parties de solo avec le moteur livré. Le chronom
 | 350 ms | Prudente | 88,33 s | 7 | 0 / 1 000 |
 | 350 ms | Audacieuse | 4,25 s | 1 | 0 / 1 000 |
 
-Le bot prudent relâche quand l’enveloppe vasculaire atteint 0,42 ou que la rotation atteint 25 % de son amplitude. L’audacieux attend 70 % de la rotation. Les deux recommencent à avancer quand l’œil se referme. La réaction varie uniformément de ±25 % autour de la valeur du profil. Dans 8 % des décisions, un délai supplémentaire de 150 à 650 ms s’ajoute à la réaction. Ce sont des hypothèses de comportement. Le moteur avance par pas de 25 ms. Le joueur et l’œil ont chacun leur suite pseudo-aléatoire. Les graines sont identiques d’une variante à l’autre. Toutes les parties se terminent avant le plafond de simulation de 900 s. Reproduction depuis la racine avec `node scripts/simulation.mjs`. [Résultats des trois scénarios](preuves/E4/simulation.json)
+Le bot prudent relâche quand l’enveloppe vasculaire atteint 0,42 ou que la rotation atteint 25 % de son amplitude. L’audacieux attend 70 % de la rotation. Les deux recommencent à avancer quand l’œil se referme. La réaction varie uniformément de ±25 % autour de la valeur du profil. Dans 8 % des décisions, un délai supplémentaire de 150 à 650 ms s’ajoute à la réaction. Ce sont des hypothèses de comportement. Le moteur avance par pas de 25 ms. Le joueur et l’œil ont chacun leur suite pseudo-aléatoire. Les graines sont identiques d’une variante à l’autre. Toutes les parties se terminent avant le plafond de simulation de 900 s. Reproduction depuis la racine avec `node scripts/simulation.mjs`. [Résultats des trois scénarios](docs/proofs/E4/simulation.json)
 
 ### Propositions soumises à arbitrage
 
@@ -580,7 +689,7 @@ Pour représenter le joueur moyen, les deux stratégies à 250 ms ont été pond
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  7 passed (7)
@@ -616,7 +725,7 @@ La matrice du clavier physique du stand, le volume sur ses enceintes dans un hal
 
 ### 2. Défaut de l'iris à 90°
 
-Voir l'audit d'E3.1 : l'iris doit s'amincir en ellipse puis disparaître derrière l'horizon du globe, sans bord droit. Nouvelle planche de continuité dans `preuves/E4/`.
+Voir l'audit d'E3.1 : l'iris doit s'amincir en ellipse puis disparaître derrière l'horizon du globe, sans bord droit. Nouvelle planche de continuité dans `docs/proofs/E4/`.
 
 ### 3. Sons définitifs (originaux, synthétisés, aucune musique ni son sous droits)
 
@@ -650,7 +759,7 @@ Voir l'audit d'E3.1 : l'iris doit s'amincir en ellipse puis disparaître derriè
 
 ## Livraison Codex — E3.1 — 7 décembre 2026
 
-Les vaisseaux du dos annoncent le retournement par des battements de plus en plus rapprochés. Le globe frissonne, puis pivote suivant l’un des quatre axes obliques. La [planche de continuité](preuves/E3.1/continuite.png) réunit les 14 vues demandées, de 0° à 180° par pas de 30°, en rendu normal et en peur.
+Les vaisseaux du dos annoncent le retournement par des battements de plus en plus rapprochés. Le globe frissonne, puis pivote suivant l’un des quatre axes obliques. La [planche de continuité](docs/proofs/E3.1/continuite.png) réunit les 14 vues demandées, de 0° à 180° par pas de 30°, en rendu normal et en peur.
 
 ### Vérifié
 
@@ -658,7 +767,7 @@ Les vaisseaux du dos annoncent le retournement par des battements de plus en plu
 2. **Rotations.** Le moteur choisit un côté parmi les trois autres après chaque pivot, vrai ou feint. Les tests couvrent les quatre directions, la reprise après une prise en duel et le passage au niveau suivant. Les quatre captures successives viennent d’une même partie jouée au clavier sur le build, avec une horloge et des tirages contrôlés pour reproduire la séquence gauche, droite, haut, bas. Cet ordre est propre à la preuve.
 3. **Taille.** À 1 920 × 1 080, le diamètre visible, mesuré au seuil de 50 % d’opacité au centre du globe, atteint 609,2 px en solo et 608,9 px en duel, soit **56,4 % de la hauteur**. Les deux couloirs, le signal et les indications restent visibles. Le contrôle de disposition passe aussi en duel à 1 366 × 768 et à 1 280 × 720. Pendant la peur, le diamètre atteint 1 488 px pour une fenêtre de 1 080 px de haut.
 4. **Continuité.** Pour chaque ligne de la planche, le test a conservé le matériau du build et imposé les sept angles à éclairage fixe. La ligne « Peur » utilise la pupille dilatée et les vaisseaux de la prise. Les deux positions extrêmes utilisent désormais une orientation commune aux quatre axes. Aucune couture visible sur la planche. Sur 130 321 pixels comparés sur GPU, les quatre raccords présentent au plus 28 pixels différents de face et 10 de dos. Les témoins redessinés sans changement d’angle en présentent respectivement 32 et 13.
-5. **Build et cadence.** TypeScript et Vite ont compilé le projet. En 1 920 × 1 080, sur le circuit intégré AMD Radeon Graphics, Chrome a soumis **144 images/s en jeu**, 142,99 à l’accueil et 139,20 à 144,02 pendant la peur. Comptage des appels WebGL sur horloge réelle dans un onglet actif de Chrome 159 sans fenêtre visible, durant 10 s à l’accueil, 10 s en jeu et trois séquences de 1,25 s pendant la peur. [Mesures brutes](preuves/E3.1/mesure.json)
+5. **Build et cadence.** TypeScript et Vite ont compilé le projet. En 1 920 × 1 080, sur le circuit intégré AMD Radeon Graphics, Chrome a soumis **144 images/s en jeu**, 142,99 à l’accueil et 139,20 à 144,02 pendant la peur. Comptage des appels WebGL sur horloge réelle dans un onglet actif de Chrome 159 sans fenêtre visible, durant 10 s à l’accueil, 10 s en jeu et trois séquences de 1,25 s pendant la peur. [Mesures brutes](docs/proofs/E3.1/mesure.json)
 
 ### Sortie complète de `npm test`
 
@@ -667,7 +776,7 @@ Les vaisseaux du dos annoncent le retournement par des battements de plus en plu
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  6 passed (6)
@@ -680,10 +789,10 @@ Les vaisseaux du dos annoncent le retournement par des battements de plus en plu
 
 | Vérification | Preuve |
 |---|---|
-| Continuité avant / arrière | [Sept angles en vue normale et en peur](preuves/E3.1/continuite.png) |
-| Indice pendant les 650 ms du niveau 1 | [Début](preuves/E3.1/indice-debut.png) · [Milieu](preuves/E3.1/indice-milieu.png) · [Fin](preuves/E3.1/indice-fin.png) |
-| Sens des rotations | [Quatre retournements consécutifs](preuves/E3.1/quatre-pivots.png) |
-| Taille en jeu | [Solo](preuves/E3.1/01-taille-solo.png) · [Duel](preuves/E3.1/02-taille-duel.png) |
+| Continuité avant / arrière | [Sept angles en vue normale et en peur](docs/proofs/E3.1/continuite.png) |
+| Indice pendant les 650 ms du niveau 1 | [Début](docs/proofs/E3.1/indice-debut.png) · [Milieu](docs/proofs/E3.1/indice-milieu.png) · [Fin](docs/proofs/E3.1/indice-fin.png) |
+| Sens des rotations | [Quatre retournements consécutifs](docs/proofs/E3.1/quatre-pivots.png) |
+| Taille en jeu | [Solo](docs/proofs/E3.1/01-taille-solo.png) · [Duel](docs/proofs/E3.1/02-taille-duel.png) |
 
 ### Non vérifié
 
@@ -706,7 +815,7 @@ Prochaine action attendue — recette du jalon E3.1 sur le stand.
 1. **Nouvel indice, lisible de dos et organique**, qui remplace l'ombre de pupille : pendant `cueLead`, les **vaisseaux se gorgent de sang et palpitent** (assombrissement et léger épaississement, battements qui accélèrent), accompagnés d'un **frisson** du globe (micro-oscillation, de 1 à 2° au maximum). Même avance, même amplitude décroissante, même règle des 30 % de feintes à partir du niveau 5. Le moteur ne change pas : seul le rendu de `cue` change. Quand le globe fait face, la pupille garde son comportement actuel.
 2. **Sens de rotation aléatoire** à chaque retournement : par la gauche, par la droite, par le haut ou par le bas, avec des axes légèrement obliques. Il ne doit jamais y avoir deux fois de suite le même sens. Les feintes aussi. Le sens est tiré par le moteur (hasard injecté et testé), le rendu l'applique.
 3. **Taille** : en jeu, le globe occupe au moins 55 % de la hauteur de l'écran, en solo comme en duel, sans masquer les couloirs ni les textes. Pendant la peur, il dépasse l'écran.
-4. **Planche de continuité** : 7 captures de 0° à 180°, en vue normale et en peur, assemblées en une image dans `preuves/E3.1/`. Corrige toute couture ou tout changement brusque constaté.
+4. **Planche de continuité** : 7 captures de 0° à 180°, en vue normale et en peur, assemblées en une image dans `docs/proofs/E3.1/`. Corrige toute couture ou tout changement brusque constaté.
 
 ### Preuves
 
@@ -734,7 +843,7 @@ Chrome 159.0.8154.34, onglet actif en mode automatisé sans fenêtre visible, é
 | Jeu | 10,00 s | 367 × 367 | 144,00 | 7,1 ms |
 | Peur | 3 prises de 1,25 s | 960 × 960 | 143,99 à 144,00 | 7,1 ms |
 
-Sur ces séquences, la cadence de soumission dépasse la cible de 60 images/s. Le nombre de dessins WebGL a correspondu au nombre d’intervalles mesurés. [Mesures brutes](preuves/E3/mesure.json)
+Sur ces séquences, la cadence de soumission dépasse la cible de 60 images/s. Le nombre de dessins WebGL a correspondu au nombre d’intervalles mesurés. [Mesures brutes](docs/proofs/E3/mesure.json)
 
 ### Sortie complète de `npm test`
 
@@ -743,7 +852,7 @@ Sur ces séquences, la cadence de soumission dépasse la cible de 60 images/s. L
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  5 passed (5)
@@ -756,11 +865,11 @@ Sur ces séquences, la cadence de soumission dépasse la cible de 60 images/s. L
 
 | Écran | Preuve |
 |---|---|
-| Attente | [Globe à l’accueil](preuves/E3/01-attente.png) |
-| Approche du retournement | [Arrière veiné](preuves/E3/02-retourne.png) · [Dilatation visible au dos](preuves/E3/03-indice.png) |
-| Regard et feinte | [Globe de face](preuves/E3/04-face.png) · [Demi-rotation au niveau 3](preuves/E3/05-feinte.png) |
-| Prise | [Peur et dilatation](preuves/E3/06-peur.png) |
-| Repli forcé | [Solo en SVG](preuves/E3/07-repli-svg.png) |
+| Attente | [Globe à l’accueil](docs/proofs/E3/01-attente.png) |
+| Approche du retournement | [Arrière veiné](docs/proofs/E3/02-retourne.png) · [Dilatation visible au dos](docs/proofs/E3/03-indice.png) |
+| Regard et feinte | [Globe de face](docs/proofs/E3/04-face.png) · [Demi-rotation au niveau 3](docs/proofs/E3/05-feinte.png) |
+| Prise | [Peur et dilatation](docs/proofs/E3/06-peur.png) |
+| Repli forcé | [Solo en SVG](docs/proofs/E3/07-repli-svg.png) |
 
 ### Non vérifié
 
@@ -835,7 +944,7 @@ Le solo attribue le bonus Nerve à chaque niveau franchi. Le résultat et le cla
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  3 passed (3)
@@ -848,9 +957,9 @@ Le solo attribue le bonus Nerve à chaque niveau franchi. Le résultat et le cla
 
 | Écran | Preuve |
 |---|---|
-| Attente | [Œil endormi et commandes](preuves/E2/01-attente-commandes.png) · [Œil entrouvert et top 3](preuves/E2/02-attente-top3.png) |
-| Fin de partie | [Niveau 2, Nerve et score](preuves/E2/03-resultat-nerve.png) |
-| Second écran | [Top 10 et colonne Nerve](preuves/E2/04-board-nerve.png) |
+| Attente | [Œil endormi et commandes](docs/proofs/E2/01-attente-commandes.png) · [Œil entrouvert et top 3](docs/proofs/E2/02-attente-top3.png) |
+| Fin de partie | [Niveau 2, Nerve et score](docs/proofs/E2/03-resultat-nerve.png) |
+| Second écran | [Top 10 et colonne Nerve](docs/proofs/E2/04-board-nerve.png) |
 
 ### Non vérifié
 
@@ -922,7 +1031,7 @@ THE EYE se lance avec `npm run dev`. Pour le stand, `npm run build` puis `npm ru
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  2 passed (2)
@@ -937,10 +1046,10 @@ Parcours exécuté dans Chrome 159.0.8154.34 à 1 366 × 768. Aucune erreur Java
 
 | Écran | Preuve |
 |---|---|
-| Accueil et parties | [Titre](preuves/E1/01-titre.png) · [Solo](preuves/E1/02-solo.png) · [Duel](preuves/E1/03-duel.png) |
-| Prise | [IT SAW YOU](preuves/E1/04-peur.png) |
-| Résultats | [Solo avec tag](preuves/E1/05-resultats.png) · [Duel terminé](preuves/E1/07-resultat-duel.png) |
-| Second écran | [Classement du jour et dernière partie](preuves/E1/06-board.png) |
+| Accueil et parties | [Titre](docs/proofs/E1/01-titre.png) · [Solo](docs/proofs/E1/02-solo.png) · [Duel](docs/proofs/E1/03-duel.png) |
+| Prise | [IT SAW YOU](docs/proofs/E1/04-peur.png) |
+| Résultats | [Solo avec tag](docs/proofs/E1/05-resultats.png) · [Duel terminé](docs/proofs/E1/07-resultat-duel.png) |
+| Second écran | [Classement du jour et dernière partie](docs/proofs/E1/06-board.png) |
 
 ### Non vérifié
 
@@ -994,7 +1103,7 @@ Laïd a essayé les deux prototypes et retient **THE EYE**. Il demande qu'être 
 
 ## Ouverture du superviseur — phase A — 7 décembre 2026
 
-- Dossier créé par Laïd : `C:\GIT\Cloud9`. Consignes dans `AGENTS.md`, cadre dans `BRIEF.md`.
+- Dossier créé par Laïd : `.`. Consignes dans `AGENTS.md`, cadre dans `BRIEF.md`.
 - Deux prototypes de sensation, faits par Claude, sont dans `prototypes/` : CLUTCH et THE EYE.
 - Prochaine étape : Laïd essaie les deux (seul et à deux) et choisit. Ensuite, Claude rédige le brief du premier jalon pour Codex.
 - Laïd doit installer WebStorm (essai gratuit offert aux participants via la page Devpost) et s'inscrire au hackathon.

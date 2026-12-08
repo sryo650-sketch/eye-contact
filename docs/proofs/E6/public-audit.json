@@ -1,0 +1,15 @@
+{
+  "scope": "Tracked file names and contents, including binary files",
+  "trackedFiles": 148,
+  "checks": [
+    "recognized_token_formats",
+    "private_key_headers",
+    "credential_assignments",
+    "embedded_url_credentials",
+    "personal_home_or_local_account",
+    "absolute_checkout_path"
+  ],
+  "matches": [],
+  "sensitiveFilenames": [],
+  "previousProofsWithIdenticalGitBlob": 86
+}

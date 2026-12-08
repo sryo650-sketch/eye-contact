@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const server = spawn(process.execPath, ['scripts/stand.mjs'], { windowsHide: true, stdio: ['ignore', 'pipe', 'inherit'] })
 const report = { cycles: 0, solo: 0, hard: 0, duel: 0, idle: 0, samples: [], errors: [], external: [] }
-const save = () => writeFile('preuves/E4/endurance.json', JSON.stringify(report, null, 2) + '\n')
+const save = () => writeFile('docs/proofs/E4/endurance.json', JSON.stringify(report, null, 2) + '\n')
 let browser
 try {
   await Promise.race([once(server.stdout, 'data'), once(server, 'exit').then(() => { throw Error('Serveur arrêté') })])

@@ -6,7 +6,7 @@ const vertex = 'attribute vec2 p; varying vec2 plane; void main(){plane=p;gl_Pos
 
 export function webglGlobe(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false,
-    premultipliedAlpha: false, powerPreference: 'low-power' })
+    premultipliedAlpha: true, powerPreference: 'low-power' })
   if (!gl) return null
   const program = gl.createProgram()!
   for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
