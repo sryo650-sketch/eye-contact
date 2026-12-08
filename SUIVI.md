@@ -2,6 +2,26 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E6.2 — EYE CONTACT — 8 décembre 2026
+
+**Vérifié.** Chrome a ouvert le build Vite en mode Pages sous `/eye-contact/`, démarré une partie au clavier et ouvert directement `/eye-contact/board.html`. Les deux titres et les marques affichent EYE CONTACT. La nouvelle accroche est « Move while it sleeps. ». Le contrôle des réponses HTTP et des erreurs JavaScript est passé. [Capture de l’accueil](docs/proofs/E6.2/accueil.jpg) · [Contrôle des deux pages](scripts/check-pages.mjs)
+
+La recherche Git des deux anciennes graphies, hors prototypes, preuves et historique des décisions du brief et du suivi, ne trouve que les deux clés de stockage et le test de la clé de classement. Le nom du paquet est `eye-contact` dans les deux manifestes.
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 .
+
+ Test Files  10 passed (10)
+      Tests  63 passed (63)
+   Start at  20:51:35
+   Duration  326ms (transform 56%, import 23%, tests 13%, worker 7%)
+```
+
+**Non vérifié.** Le déploiement distant sur GitHub Pages reste à effectuer lors de la publication.
+
 ## Audit E6.1 — ouverture d'E6.2 (nom) puis d'E7 (habillage du couloir) — 8 décembre 2026
 
 **E6.1 est accepté.** Les pas partent du contact de la botte (écart maximal de 2,042 ms au premier échantillon, seuil de 20 ms), le duel est en stéréo, le retour automatique prévient 5 s avant et toute touche l'annule. 63 tests verts. Les huit séquences de `docs/video-raw/` sont désormais **provisoires** : elles seront refaites une seule fois, après le gel graphique. **Ne pas les réenregistrer pendant E6.2 et E7.**

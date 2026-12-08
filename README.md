@@ -1,6 +1,8 @@
-# THE EYE
+# EYE CONTACT
 
-THE EYE is a one-button stealth race for one or two people sharing a keyboard. Cross the vaulted corridor while the eye looks away, and freeze when its veins pulse and it turns toward you. Chase the daily high score in solo or race a friend to two round wins in a duel.
+**Move while it sleeps.**
+
+EYE CONTACT is a one-button stealth race for one or two people sharing a keyboard. Cross the vaulted corridor while the eye looks away, and freeze when its veins pulse and it turns toward you. Chase the daily high score in solo or race a friend to two round wins in a duel.
 
 ![A runner approaching the eye in the vaulted corridor](docs/proofs/E6/gameplay.png)
 
@@ -66,16 +68,16 @@ The rules engine accepts elapsed time, held keys and a random source. Tests exer
 
 ### GitHub Pages
 
-Set the repository’s Pages source to **GitHub Actions**. The workflow tests the project, builds both entry points and deploys `dist/`. It takes the path from the Pages configuration. To override it, set the repository variable `PAGES_BASE_PATH` to a path such as `/the-eye/` or `/`. The default booth build uses relative asset URLs. [Pages workflow](.github/workflows/pages.yml) · [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+Set the repository’s Pages source to **GitHub Actions**. The workflow tests the project, builds both entry points and deploys `dist/`. It takes the path from the Pages configuration. To override it, set the repository variable `PAGES_BASE_PATH` to a path such as `/eye-contact/` or `/`. The default booth build uses relative asset URLs. [Pages workflow](.github/workflows/pages.yml) · [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 To check the project path locally, run these commands from the repository root.
 
 ```sh
-npm run build -- --base=/the-eye/
-npx --no-install vite preview --base=/the-eye/
+npm run build -- --base=/eye-contact/
+npx --no-install vite preview --base=/eye-contact/
 ```
 
-Open `/the-eye/` and `/the-eye/board.html` on the preview server. Run `npm run build` again to prepare the offline booth package.
+Open `/eye-contact/` and `/eye-contact/board.html` on the preview server. Run `npm run build` again to prepare the offline booth package.
 
 ### Video capture
 

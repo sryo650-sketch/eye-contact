@@ -1,4 +1,4 @@
-name: Publish THE EYE to Pages
+name: Publish EYE CONTACT to Pages
 
 on:
   push:
@@ -30,8 +30,8 @@ jobs:
       - run: npm test
       - name: Build both browser entry points
         env:
-          BASE_PATH: ${{ vars.PAGES_BASE_PATH || steps.pages.outputs.base_path }}
-        run: npm run build -- --base="${BASE_PATH%/}/"
+          BASE_PATH: ${{ vars.PAGES_BASE_PATH || steps.pages.outputs.base_path || '/eye-contact/' }}
+        run: npm run build -- --mode pages --base="${BASE_PATH%/}/"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
