@@ -54,7 +54,8 @@ td{padding:7px 12px;border-bottom:1px solid #222831}td:first-child{width:8%;colo
 #scene{z-index:0}
 #scene::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:var(--wound,0);background:radial-gradient(ellipse at 50% 49%, #080b10 1%,#080b10df 10%,#080b1000 43%)}
 #field{z-index:3}
-#game-eye{z-index:2;bottom:40.8%;width:min(57.5vh,89vw);transform:translateX(-50%)}
+#game-eye{z-index:2;transform-origin:center;width:min(57.5vh,89vw)}
+#scare .walker{z-index:1;pointer-events:none}
 .walker{position:absolute;top:0;left:0;pointer-events:none}
 #game .hud,.play-copy,#game:not([hidden])~footer{position:fixed;z-index:1;text-shadow:0 2px 6px #05090c}
 #game .hud{inset:8vh 3vw auto;margin:0;color:#e3e3da}

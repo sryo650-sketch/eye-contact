@@ -2,6 +2,77 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E5.2, caméra de poursuite et marche — 8 décembre 2026
+
+### Vérifié — caméra et arrivée en solo
+
+La caméra avance derrière le personnage. Le point d’appui reste à la même hauteur à 1,4 px de balancement près. Les arches, les joints, la ligne et le globe sont projetés depuis leurs positions dans le couloir. Entre 0 et 95 m, la silhouette au repos garde une hauteur de 303 px (28,0 % de l’écran), tandis que la ligne descend de 276 px.
+
+Captures du build de production dans Chrome 159, au clavier, en 1 920 × 1 080. L’horloge des images est pilotée pour atteindre les distances exactes. Les hauteurs des silhouettes sont lues entre la capuche et les bottes, hors ombre et halo. L’ordonnée Y part du haut de l’écran. [Mesures détaillées](preuves/E5.2/mesures.json)
+
+| Capture solo | Hauteur du personnage | Y des bottes | Diamètre visible de l’œil | Y de la ligne |
+|---|---:|---:|---:|---:|
+| [0 m](preuves/E5.2/solo-00m.png) | 303 px | 1 001 px | 323 px | 672 px |
+| [25 m](preuves/E5.2/solo-25m.png) | 303 px | 1 002 px | 365 px | 702 px |
+| [50 m](preuves/E5.2/solo-50m.png) | 303 px | 1 000 px | 419 px | 744 px |
+| [75 m](preuves/E5.2/solo-75m.png) | 303 px | 1 001 px | 491 px | 824 px |
+| [95 m](preuves/E5.2/solo-95m.png) | 303 px | 1 001 px | 569 px | 948 px |
+
+À 100 m, il reste 110 px entre le globe et la capuche, et 402 px entre le globe et la ligne. Le recul de l’œil ramène son diamètre de 593 à 187 px en 800 ms. Au niveau suivant, le joueur repart à 0 m et la ligne retrouve son ordonnée initiale de 672 px.
+
+### Vérifié — cadrage en duel
+
+La caméra reste au milieu des voies, à la hauteur du retardataire. Au-delà de 45 m d’écart, elle recule progressivement en conservant la taille du retardataire. Les deux joueurs partagent les mêmes joints et la même dalle fendue.
+
+| Capture | P1, cyan | P2, orange | Espace entre l’œil et la capuche de P2 |
+|---|---:|---:|---:|
+| [40 m contre 60 m](preuves/E5.2/duel-40m-60m.png) | 303 px (28,0 %) | 202 px (18,7 %) | 68 px |
+| [20 m contre 80 m](preuves/E5.2/duel-20m-80m.png) | 303 px (28,0 %) | 127 px (11,8 %) | 30 px |
+
+Rôles inversés, P2 au départ et P1 entre 93,6 et 100 m, la plus petite hauteur mesurée sur 28 positions est de **109,03 px** (10,10 %), pour un seuil de 97,2 px. Lors d’une capture par l’œil, le pétrifié reste visible pendant la peur. À la reprise, P2 revient à 0 m et la caméra le suit, tandis que P1 reste à 20 m. [Capture de la peur](preuves/E5.2/peur-petrifie.png)
+
+### Vérifié — marche, manche et arrêt du décor
+
+Les huit poses espacées de 45 ms couvrent une foulée de 360 ms. Les jambes alternent tous les 180 ms. La jambe d’appui reste verticale et sa semelle garde le même point sur la dalle pendant le passage du bassin. Sur la bande, la silhouette en mouvement mesure de 287 à 314 px. La manche rejoint la main sous la capuche, avec un pli au coude. La cage oscille depuis l’anse et revient à la verticale à l’arrêt. [Bande des huit poses](preuves/E5.2/bande-marche.png) · [Gros plan du bras et de la lanterne](preuves/E5.2/gros-plan-lanterne.png)
+
+À 12,24 m, l’empreinte SHA-256 de tous les pixels du décor change pendant la marche, puis reste identique au relâchement, à 100 ms et à 400 ms. À 100 ms, les deux jambes sont revenues sous le corps et les bottes ont retrouvé leur ordonnée de repos (Y = 1 002 px). [90 ms avant l’arrêt](preuves/E5.2/arret-avant.png) · [Relâchement](preuves/E5.2/arret-0ms.png) · [100 ms](preuves/E5.2/arret-100ms.png) · [400 ms](preuves/E5.2/arret-400ms.png)
+
+### Vérifié — cadence, build et tests
+
+En duel, Chrome 159 avec accélération AMD Radeon (ANGLE/D3D11) a rendu 2 000 images en 14,001 s, soit **142,9 images/s** en 1080p. Sur les périodes où le retardataire avance et où le couloir défile, 1 120 images en 7,785 s donnent **143,9 images/s**. Cette mesure utilise l’horloge réelle du navigateur. [Rapport de cadence](preuves/E5.2/cadence.json)
+
+`npm run build` passe. Le duel au clavier a également été joué sur le serveur de stand local avec les requêtes externes bloquées. Le navigateur n’en a émis aucune. La comparaison Git avec E5.1 confirme que le moteur, ses réglages et le code audio sont identiques.
+
+Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  8 passed (8)
+      Tests  50 passed (50)
+   Start at  09:05:23
+   Duration  262ms (import 39%, transform 32%, tests 16%, worker 13%)
+```
+
+### Non vérifié
+
+La sensation de marche, la lisibilité depuis la file et la cadence sur le matériel physique du stand restent à valider sur place.
+
+## Audit du superviseur — E5.1 accepté comme étape ; ouverture d'E5.2 — 8 décembre 2026
+
+**E5.1 est accepté** : la projection à caméra fixe répartit maintenant le parcours (50 m à 50,1 % du trajet), les silhouettes ne descendent pas sous 10 % de l'écran, et l'œil ne masque rien. 49 tests.
+
+**Mais deux remarques de Laïd, arrivées pendant E5.1, changent la caméra :**
+1. Avec la caméra fixe, **on a l'impression que c'est l'œil qui avance vers nous**, et pas nous qui avançons.
+2. **Les jambes sont obliques** pendant la marche.
+
+**E5.2** : la section « E5.2 — caméra de poursuite et marche du personnage », dans l'entrée d'audit E5 plus bas, a été réécrite. Elle remplace la caméra fixe par une caméra qui suit le joueur, et corrige le cycle de marche. Elle prévaut sur la projection d'E5.1 pour le rendu de course. L'écran d'accueil peut garder sa vue fixe.
+
 ## Livraison Codex — E5.1, projection du couloir — 8 décembre 2026
 
 À **50 m**, les pieds du personnage sont à **50,1 %** du trajet vertical entre le départ et la ligne d’arrivée. La même projection place les silhouettes, les joints et la dalle fendue. Elle réserve **124 px** à la seconde moitié du parcours, dont **12,4 px** pour les cinq derniers mètres, en 1080p.
@@ -52,22 +123,35 @@ La lisibilité depuis la file d’attente sur le matériel physique du stand res
 - À **49 m**, le personnage est déjà presque sur la ligne d'arrivée, et minuscule. De 50 à 100 m, il ne parcourt plus que quelques dizaines de pixels.
 - En duel, à 50 et à 60 m, les deux silhouettes sont toutes petites, juste sous la ligne : depuis la file, on ne voit pas qui mène, et l'essentiel de la course se joue dans une zone illisible.
 
-### E5.1 — correction de la projection, rien d'autre
+### E5.2 (réécrit le 8 décembre après la livraison d'E5.1) — caméra de poursuite et marche du personnage, rien d'autre
 
-1. **Répartition de la distance à l'écran** : la moitié du parcours (50 m) doit tomber à peu près à mi-hauteur entre la position de départ et la ligne d'arrivée, à ±10 % près, et la progression doit rester visible jusqu'au bout. Pistes : caméra plus haute ou plus reculée, champ plus étroit, ligne d'arrivée plus basse à l'écran, ou projection adoucie (non strictement physique) pour la profondeur des personnages et des joints. Les joints restent cohérents avec la position des personnages.
-2. **Taille minimale des silhouettes** : même près de la ligne d'arrivée, une silhouette mesure au moins 9 % de la hauteur de l'écran, pour rester lisible depuis la file.
-3. L'œil garde son agrandissement (30 % → 55 %) ; vérifier qu'il ne masque jamais un personnage ni la ligne d'arrivée.
+**Décision de Laïd (8 décembre) : c'est le joueur qui doit avancer, pas l'œil.** Avec la caméra fixe, l'œil qui grossit donne l'impression que c'est lui qui vient vers nous. On remplace donc la caméra fixe par une **caméra qui suit le joueur**. Ça règle aussi l'écrasement de la seconde moitié du parcours.
+
+1. **Caméra de poursuite**, basse, derrière le personnage, légèrement au-dessus de son épaule :
+   - le personnage reste **à position et taille constantes** à l'écran (bas du tiers central, environ 25 à 30 % de la hauteur) ;
+   - c'est **le couloir qui défile** : arches, joints et dalles passent de part et d'autre de la caméra, avec un vrai effet de profondeur ;
+   - **l'œil grossit naturellement** parce que la caméra s'en approche, selon la perspective réelle, et on supprime l'agrandissement artificiel ;
+   - **quand le joueur s'arrête, tout le décor s'arrête net** : c'est le retour visuel le plus clair possible pour lui ;
+   - un léger balancement de caméra pendant la marche, de 1 à 2 pixels, et aucun pendant l'arrêt.
+2. **Duel** : la caméra suit le joueur **le plus en retard** (milieu entre les deux voies). Le meneur apparaît plus loin, plus petit, dans sa voie. La dalle fendue et les joints communs permettent toujours de comparer. Le meneur ne doit jamais faire moins de 9 % de la hauteur de l'écran : si l'écart est trop grand, la caméra recule ou s'élève progressivement pour garder les deux silhouettes lisibles.
+3. **Arrivée** : la ligne lumineuse s'approche réellement. Le recul « blessé » de l'œil est conservé. L'œil ne masque jamais un personnage ni la ligne. Le pétrifié reste visible pendant la peur. Au niveau suivant, la caméra revient à l'entrée du couloir.
 4. **Marche du personnage (remarque de Laïd)** : en déplacement, les jambes paraissent **obliques**, comme figées en biais, au lieu de marcher. Corriger le cycle de marche :
    - les jambes partent de sous le bassin et **alternent** (une en avant, une en arrière), avec un balancement de la cape synchronisé ;
    - au contact du sol, la jambe d'appui est **verticale** sous le corps ; aucune pose fixe en biais, aucun effet de patin qui glisse ;
    - la cadence des pas suit la vitesse d'avance ; l'inclinaison du buste reste légère ;
    - à l'arrêt, les deux jambes reviennent sous le corps en moins de 150 ms.
-   - Preuve : une **bande de 8 images** d'un cycle de marche complet, plus une capture de l'arrêt.
+   - **Bras porteur de la lanterne (remarque de Laïd, capture du 8 décembre)** : aujourd'hui, c'est un **panneau plat et rigide** qui sort de l'épaule, avec un coin sombre anguleux à la jonction de la capuche, et il n'est pas relié de façon crédible à la main. Le refaire en **manche de cape** :
+     - elle naît sous le bord de la capuche, sans arête ni triangle sombre à l'épaule ;
+     - elle a la même matière et le même éclairage que la cape ;
+     - elle est **légèrement pliée au coude**, et se termine par une main qui tient l'anse de la lanterne ;
+     - la lanterne pend sous la main et **se balance** avec les pas (pendule amorti), puis s'immobilise à l'arrêt ;
+     - le bras opposé, s'il est visible, suit la même logique.
+   - Preuve : une **bande de 8 images** d'un cycle de marche complet, plus une capture de l'arrêt, avec un **gros plan** du bras et de la lanterne.
 5. Aucun changement de règle, de réglage, de son ni d'écran d'attente.
 
 ### Preuves
 
-Captures en 1080p : solo à 0, 25, 50, 75 et 95 m ; duel à 40 contre 60 m ; avec, pour chaque capture, la position verticale mesurée du personnage et sa hauteur en pixels. `npm test`. Commit, puis arrêt.
+Captures en 1080p : solo à 0, 25, 50, 75 et 95 m (le personnage reste à la même place, le couloir et l'œil changent) ; duel à 40 contre 60 m et à 20 contre 80 m, avec la hauteur mesurée de chaque silhouette ; courte vidéo ou série d'images montrant l'arrêt net du décor ; mesure de cadence en duel. `npm test`. Commit, puis arrêt.
 
 ## Livraison Codex — E5, le couloir — 8 décembre 2026
 

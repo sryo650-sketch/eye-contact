@@ -3,7 +3,8 @@ import { meters } from '../engine/game'
 import { openness, pupilCue } from '../engine/eye'
 import { BETWEEN, SCARE } from '../engine/settings'
 import { eyePose, fearPose, type EyeRenderer } from './eye'
-import { drawCorridor, projectTrack, type Floor } from './corridor'
+import { drawCorridor, type Floor } from './corridor'
+import { chaseCamera, projectEye, type ChaseCamera } from './chase'
 import { createWalker } from './walker'
 
 export const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -14,11 +15,13 @@ export class PlayView {
   private walkers: ReturnType<typeof createWalker>[] = []
   private positions: number[] = []
   private floor?: Floor
+  private camera?: ChaseCamera
   private lastLevel = 1
   private returnStart = -Infinity
   private fearShown = false
 
   setup(g: Game) {
+    byId('scare').querySelectorAll('.walker').forEach(canvas => canvas.remove())
     this.walkers = g.players.map((_, i) => createWalker(i))
     byId('field').replaceChildren(...this.walkers.map(w => w.canvas))
     this.positions = g.players.map(p => p.distance)
@@ -32,9 +35,6 @@ export class PlayView {
   draw(g: Game, held: ReadonlySet<string>) {
     const solo = g.mode === 'solo'
     const canvas = byId<HTMLCanvasElement>('floor')
-    if (!this.floor || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight)
-      this.floor = drawCorridor(canvas, !solo, projectTrack)
-    const floor = this.floor
     byId('level').textContent = (solo ? 'Level ' : 'Round ') + g.level
     byId('points').textContent = solo ? meters(g) + ' m' : 'P1  ' + g.players[0].wins + '  –  ' + g.players[1].wins + '  P2'
     const mover = g.players.findIndex(p => held.has(p.key) && !p.blocked)
@@ -53,21 +53,33 @@ export class PlayView {
     const scareAge = SCARE[g.mode] - g.pause
     const fear = g.stage === 'scare' && scareAge >= petrificationMs
     const startCry = fear && !this.fearShown
-    this.fearShown = fear
     byId('scare').hidden = !fear
     if (fear) {
+      if (startCry) for (const i of g.seen) byId('scare').append(this.walkers[i].canvas)
+      this.fearShown = true
       this.renderer.draw(byId('scare-eye'), fearPose(scareAge - petrificationMs, time))
       return startCry
     }
+    if (this.fearShown) byId('field').replaceChildren(...this.walkers.map(w => w.canvas))
+    this.fearShown = false
     g.players.forEach((p,i) => {
       const stone = g.stage === 'scare' && g.seen.includes(i)
       // En duel le moteur a déjà renvoyé le joueur à zéro. Garder à l’écran sa
       // dernière position visible pendant la pétrification, puis révéler le départ.
       if (!(stone && !solo)) this.positions[i] = p.distance
-      const moving = g.stage === 'play' && held.has(p.key) && !p.blocked
-      this.walkers[i].draw(floor, this.positions[i], !solo, stone ? 'stone' : moving ? 'walking' : 'still', time)
     })
-    const lead = Math.max(...this.positions) / 100
+    const camera = chaseCamera(this.positions)
+    if (!this.floor || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight
+      || this.camera?.follow !== camera.follow || this.camera.back !== camera.back) {
+      this.floor = drawCorridor(canvas,!solo,camera)
+      this.camera = camera
+    }
+    const floor = this.floor
+    g.players.forEach((p,i) => {
+      const stone = g.stage === 'scare' && g.seen.includes(i)
+      const moving = g.stage === 'play' && held.has(p.key) && !p.blocked
+      this.walkers[i].draw(floor,this.positions[i],!solo,stone?'stone':moving?'walking':'still',time,camera)
+    })
     const pause = !solo && g.players[g.winner]?.wins === 2 ? BETWEEN.victory : BETWEEN[g.mode]
     if (g.level !== this.lastLevel) {
       this.lastLevel = g.level
@@ -76,10 +88,11 @@ export class PlayView {
     const returning = Math.max(0, 1 - (time-this.returnStart)/370)**2
     const retreat = g.stage === 'between' ? Math.min(1, (pause - g.pause) / 720) : 0
     const wound = Math.max(retreat,returning)
-    const diameter = (.30+.25*lead)*(1-.69*retreat) - .1295*returning
+    const globe = projectEye(floor.w,floor.h,camera,wound)
     byId('scene').style.setProperty('--wound',String(wound))
     const eye = byId('game-eye')
-    eye.style.transform = 'translate(-50%,' + (-18*wound) + '%) scale(' + diameter/.55 + ')'
+    eye.style.top = globe.y + 'px'
+    eye.style.transform = 'translate(-50%,-50%) scale(' + globe.diameter/eye.clientWidth + ')'
     eye.style.opacity = String(1-.84*wound)
     const pose = eyePose(openness(g.eye), direction, pupilCue(g.eye, g.level), time, g.eye.turn, g.level)
     this.renderer.draw(eye, { ...pose, wound })

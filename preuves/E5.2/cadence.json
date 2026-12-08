@@ -1,0 +1,11 @@
+{
+  "elapsed": 14000.6,
+  "frames": 2000,
+  "fps": 142.85102067054268,
+  "movingFrames": 1120,
+  "movingMs": 7785.200000000001,
+  "movingFps": 143.86271386733802,
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "159.0.8154.34",
+  "build": "./assets/index-JaoHqEd0.js"
+}
