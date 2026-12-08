@@ -30,3 +30,19 @@ export function clothAfterStop(age: number) {
   const t = Math.min(1, Math.max(0, age / 260))
   return (1-t)**2 * Math.cos(1.7*Math.PI*t)
 }
+
+// Au relâchement, le pied libre se range le premier ; l’autre conserve son appui.
+export function bootPlacement(distance: number, leg: number, moving: boolean, age: number, start: number, second: boolean) {
+  const t = moving ? age/100 : (age-(second ? 130 : 0))/130
+  const progress = smooth(Math.max(0, Math.min(1, t)))
+  const extension = start + (Number(moving)-start)*progress
+  const contact = footfall(distance,leg)
+  const rest = distance/TRACK
+  const gatherLift = moving ? 0 : start*Math.sin(Math.PI*progress)
+  return {
+    extension,
+    depth: rest+(contact.depth-rest)*extension,
+    lift: Math.max(contact.lift*extension,gatherLift),
+    heel: contact.heel*extension,
+  }
+}

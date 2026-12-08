@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { idlePose, nextGesture } from '../src/render/attract'
 import { chaseCamera, projectWorld, projectEye } from '../src/render/chase'
-import { clothAfterStop, footfall, strideLength } from '../src/render/gait'
+import { bootPlacement, clothAfterStop, footfall, phaseAt, strideLength } from '../src/render/gait'
 import { SPEED } from '../src/engine/settings'
 
 describe('Mise en scène du couloir', () => {
@@ -52,6 +52,20 @@ describe('Mise en scène du couloir', () => {
     expect(Math.abs(clothAfterStop(240))).toBeLessThan(.01)
     expect(clothAfterStop(260)).toBeCloseTo(0)
     expect(clothAfterStop(1000)).toBeCloseTo(0)
+  })
+  it('range les bottes l’une après l’autre à toute phase, puis les garde au sol', () => {
+    for (let distance=0;distance<=100;distance+=.5) {
+      const support=phaseAt(distance)%1<.5 ? 0 : 1
+      expect(bootPlacement(distance,support,false,130,1,true).depth).toBeCloseTo(footfall(distance,support).depth)
+      expect(bootPlacement(distance,1-support,false,130,1,false).depth).toBeCloseTo(distance/100)
+      for (const leg of [0,1]) {
+        expect(bootPlacement(distance,leg,true,100,0,false).depth).toBeCloseTo(footfall(distance,leg).depth)
+        const rest=bootPlacement(distance,leg,false,260,1,leg===support)
+        expect(rest.depth).toBeCloseTo(distance/100)
+        expect(rest.lift).toBeCloseTo(0)
+        expect(rest.heel).toBe(0)
+      }
+    }
   })
   it('propose six séquences, exclut la précédente et fait varier leur durée', () => {
     const names=new Set<string>()

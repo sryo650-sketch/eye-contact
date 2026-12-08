@@ -2,6 +2,90 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E5.4, des jambes qui touchent le sol — 8 décembre 2026
+
+### Vérifié — marche et arrêt
+
+La cape tombe jusqu’aux chevilles en cloche étroite. Le genou qui avance dessine un relief sous le tissu. Au fil du pas, l’ourlet découvre la pointe d’une botte, puis de l’autre. À l’arrêt, le pied libre se range le premier, le pied d’appui le rejoint et la cape retombe droite. Le solo filmé comprend 2,08 s de marche suivies de 1,52 s d’arrêt. La vidéo est recadrée sur le personnage depuis le jeu en 1080p. Ses 90 images ont été décodées en 576 × 432 à 25 images/s. [Vidéo de la marche et de l’arrêt](preuves/E5.4/marche-et-arret.webm)
+
+Les douze poses sont espacées de 80 ms sur la foulée de 960 ms. Le balancement du buste et de la lanterne, le hochement de la capuche et le retard de la cape reprennent le mouvement d’E5.3. [Bande des douze poses](preuves/E5.4/cycle-12-poses.png)
+
+### Vérifié — bottes et ombres de contact
+
+- **En marche.** Les bottes restent parallèles sous le bassin. Sur les douze poses, l’écart entre leurs centres varie de 27,9 à 29,0 px en 1080p. Chaque semelle en appui est à la même ordonnée que son ombre. L’autre se soulève au maximum de 4,4 px sur la bande. Son ombre s’atténue et reste sur la dalle. [Gros plan des deux appuis et de l’arrêt](preuves/E5.4/bottes-et-ombres.png)
+- **À l’arrêt.** Espace est relâchée à 33,28 m. À 260 ms, les deux semelles ont la même taille et la même ordonnée (Y = 997,6 px). Leurs centres sont à 14,1 px de part et d’autre de l’axe du personnage. Ces valeurs sont identiques à 320 et 360 ms. L’empreinte des pixels du décor reste identique dès le relâchement. Les relevés proviennent des commandes de dessin des semelles et des ombres dans Chrome, avec l’horloge pilotée pour viser chaque pose. [Relevés du cycle et de l’arrêt](preuves/E5.4/mesures.json)
+
+### Vérifié — cadence
+
+Mesure sur le même build dans Chrome 159 en 1 920 × 1 080, avec l’horloge réelle du navigateur et l’accélération AMD Radeon (ANGLE/D3D11).
+
+| Mode | Images en 14 s | Moyenne | Pendant le défilement |
+|---|---:|---:|---:|
+| [Solo](preuves/E5.4/cadence-solo.json) | 1 997 | 142,6 images/s | 143,2 images/s |
+| [Duel](preuves/E5.4/cadence-duel.json) | 2 016 | 144,0 images/s | 144,0 images/s |
+
+### Vérifié — build et tests
+
+`npm run build` passe. Le solo et le duel ont été joués au clavier sur le serveur de stand local avec les requêtes externes bloquées. Le test ajouté vérifie le retour des deux bottes au sol pour des arrêts tous les 0,5 m de 0 à 100 m. La comparaison avec E5.3 confirme que le moteur, ses réglages et l’audio sont identiques.
+
+Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  8 passed (8)
+      Tests  53 passed (53)
+   Start at  20:06:22
+   Duration  248ms (import 41%, tests 23%, transform 20%, worker 16%)
+```
+
+### Non vérifié
+
+La perception du contact des bottes depuis la file et la cadence sur le matériel physique du stand restent à valider sur place.
+
+## Ouverture du superviseur — E5.4 : des jambes qui touchent le sol — 8 décembre 2026
+
+**Constat de Laïd sur E5.3** : « les jambes sont **arquées**, et quand un pied est devant l'autre, **on dirait qu'il flotte** ».
+
+**Diagnostic du superviseur** :
+- **Arquées** : les jambes partent en biais vers l'extérieur, avec les genoux écartés, et les pieds s'éloignent de l'axe du corps. On obtient des jambes en « O ».
+- **Pied qui flotte** : vu de dos, le pied avant est plus loin de la caméra, donc dessiné plus haut à l'écran. Mais rien ne montre qu'il touche le sol : pas d'ombre de contact sous lui, et pas de réduction de taille liée à la perspective. Le cerveau le lit comme un pied en l'air.
+- De dos, des jambes articulées en 2D sont difficiles à rendre crédibles, et elles attirent l'œil sur leurs défauts.
+
+### Décision : la cape longue, qui cache les jambes
+
+1. **Robe jusqu'aux chevilles.** La cape descend presque jusqu'au sol. On ne voit plus de jambes en tiges, seulement :
+   - **le bout des bottes**, qui apparaît alternativement sous l'ourlet à chaque pas ;
+   - **le relief du genou** qui pousse le tissu vers l'avant à chaque foulée, comme une bosse qui se déplace dans la cape.
+2. **Ancrage au sol** :
+   - chaque botte posée a une **ombre de contact** nette, collée à sa semelle ;
+   - la botte avant est dessinée **plus haut et légèrement plus petite**, selon la perspective du sol, avec son ombre de contact. La botte qui passe se soulève de quelques pixels seulement, et son ombre reste au sol en s'atténuant ;
+   - **les pieds restent dans l'axe**, sous le bassin, l'écart entre eux ne dépassant pas la largeur des hanches. Aucun angle vers l'extérieur.
+3. **Posture d'arrêt** (la capture de Laïd montre le personnage **à l'arrêt**) : on voit encore une jambe grise en avant et l'autre en arrière, avec des bottes décalées, ce qui donne une pose bancale et instable. À l'arrêt :
+   - les **deux bottes** reviennent côte à côte sous l'axe de la capuche, à peine visibles sous l'ourlet, chacune avec son ombre de contact ;
+   - la cape **pend droite et calme**, sans pan relevé ;
+   - le retour à cette pose se fait dans l'amorti prévu (200 à 300 ms).
+   **Silhouette de la cape** (même capture) : le pan gauche s'évase comme une aile, et ce sont des jambes grises qui dépassent dessous. La cape doit tomber de façon à peu près symétrique, en forme de cloche étroite, avec un pan opposé qui ne s'écarte pas plus que le bras porteur.
+4. On garde le reste d'E5.3 : rythme de 960 ms, poids, hochement de capuche, cape en retard, arrêt amorti, capuche et poing ganté.
+5. Aucune règle, aucun réglage, aucun son ne change.
+
+### Preuves
+
+Vidéo de 3 à 4 s (marche puis arrêt), **cadrée sur le personnage** pour qu'il soit lisible ; bande de 12 poses ; gros plan des bottes avec leurs ombres de contact ; `npm test` ; cadence. Commit, puis arrêt.
+
+## Audit du superviseur — E5.3 accepté — 8 décembre 2026
+
+**E5.3 est accepté** (commit `7be7a71`). Bande de 12 poses : genou qui plie, pied qui se soulève puis se repose, bascule du poids, ourlet de cape en retard. Arrêt amorti en 260 ms, décor figé net. Trapèze sombre remplacé par des plis de capuche ; poing ganté sur l'anse. 52 tests, 143 images/s.
+
+**À juger par Laïd** sur la vidéo `preuves/E5.3/marche-et-arret.webm` et en jeu : naturel de la démarche, vitesse apparente des pas par rapport au défilement du sol.
+
+**Point d'attention pour la vidéo de présentation (E6)** : sur la vidéo de preuve, la silhouette paraît petite dans le cadre. À vérifier sur l'écran du jeu en 1080p, où elle devrait mesurer environ 28 % de la hauteur.
+
 ## Livraison Codex — E5.3, démarche furtive et finitions du personnage — 8 décembre 2026
 
 ### Vérifié — marche et arrêt

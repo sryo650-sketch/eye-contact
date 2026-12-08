@@ -1,0 +1,11 @@
+{
+  "build": "./assets/index-B06v_Z83.js",
+  "browserVersion": "159.0.8154.34",
+  "elapsed": 14000.400000000001,
+  "frames": 2016,
+  "fps": 143.99588583183336,
+  "movingFrames": 1139,
+  "movingMs": 7909.899999999998,
+  "movingFps": 143.99676354947601,
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

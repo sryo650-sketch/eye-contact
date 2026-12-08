@@ -1,6 +1,6 @@
 import type { Floor } from './corridor'
 import { projectWorld, type ChaseCamera } from './chase'
-import { clothAfterStop, footfall, phaseAt } from './gait'
+import { bootPlacement, clothAfterStop, phaseAt } from './gait'
 
 export type Stance = 'walking' | 'still' | 'stone'
 export function createWalker(index: number) {
@@ -16,9 +16,13 @@ export function createWalker(index: number) {
   const glove=base('M -5 -4 Q -2 -5 0 -3 L 2 -3 Q 4 -2 3.6 0 L 3 2 Q 2 4 0 3 Q -2 4 -3 2 L -5 0 Q -6 -2 -5 -4 Z')
   const fissures=base('M -10 -98 l 7 11 -4 5 9 10 M -3 -87 l 8 -4 M -16 -57 l 12 9 -5 11 7 12 -5 11 M -4 -48 l 9 -5 7 4 M 17 -27 l -7 4 -2 6')
   const pane=base('M -4 -13 L 4 -13 3 0 -3 0 Z')
+  const boot=base('M -3.4 -.8 Q -3.6 -3 -2.6 -5 Q 0 -6.4 2.6 -5 Q 3.6 -3 3.4 -.8 Q 2 .3 0 .2 Q -2 .3 -3.4 -.8 Z')
+  const sole=base('M -3.4 -1.6 Q 0 -.5 3.4 -1.6 L 3.4 -.6 Q 0 .6 -3.4 -.6 Z')
   function fill(path: Path2D, paint: string | CanvasGradient) { g.fillStyle=paint; g.fill(path) }
   let active = false, changeTime = -Infinity, startWeight = 0, weight = 0
   let startCloth = 0, clothWeight = 0
+  const extension=[0,0], startFeet=[0,0]
+  let supportingLeg=0
   function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number, camera: ChaseCamera) {
     const lane=duel ? (index===0 ? -.48 : .48) : 0
     const {x,y,scale}=projectWorld(floor.w,floor.h,lane,0,distance/100,camera)
@@ -37,6 +41,8 @@ export function createWalker(index: number) {
     const moving=stance==='walking', stone=stance==='stone'
     if (moving !== active) {
       active=moving; changeTime=time; startWeight=weight; startCloth=clothWeight
+      startFeet[0]=extension[0]; startFeet[1]=extension[1]
+      supportingLeg=phaseAt(distance)%1<.5 ? 0 : 1
     }
     const age=time-changeTime
     const blend=Math.min(1,age/(moving ? 100 : 90))
@@ -49,7 +55,6 @@ export function createWalker(index: number) {
     const shift=-2.6*step, lean=-.028*step
     const bodyY=3.1+weight*(1.45*impact-.75)
     const clothSwing=clothWeight*Math.sin(phase-.65)
-    const clothRise=clothWeight*(1.6+1.1*Math.cos(2*phase-.85))
     const flicker=.90+.08*Math.sin(time*.015+index)*Math.cos(time*.007)
     const handX=25+2*step
     const handY=-46-2*weight+1.6*step
@@ -69,38 +74,33 @@ export function createWalker(index: number) {
       g.strokeStyle=light; g.lineWidth=2+scale*3; g.stroke(floor.litSeams)
       g.restore()
     }
-    g.fillStyle='#090d125c'; g.beginPath(); g.ellipse(0,1,22,4,0,0,Math.PI*2); g.fill()
-    // L’avant de la botte reste sur la dalle pendant que le talon se lève.
-    // La cuisse et le mollet se replient autour du genou pendant le passage.
-    for (const leg of [0,1]) {
-      const side=leg===0 ? -1 : 1
-      const contact=footfall(distance,leg)
-      const planted=projectWorld(floor.w,floor.h,lane,0,contact.depth,camera)
-      const lift=contact.lift*weight
-      const heel=contact.heel*weight, footScale=planted.scale/scale
-      const toeX=(planted.x-x)/unit+side*7.4*footScale
-      const toeY=(planted.y-y)/unit-10*lift
-      const ankleX=toeX+side*(.8+1.5*heel)
-      const ankleY=toeY+1-4*heel
-      const hipX=side*7+shift, hipY=-34+bodyY
-      const kneeX=(hipX+ankleX)/2+side*(3.4+5.4*lift)
-      const kneeY=(hipY+ankleY)/2-4.8-4*lift
-      g.lineCap='round'; g.lineJoin='round'
-      g.fillStyle='#0b101860'; g.beginPath()
-      g.ellipse(toeX,(planted.y-y)/unit+1,5.3*footScale,1.6*footScale,0,0,Math.PI*2); g.fill()
-      g.strokeStyle=stone?'#828783':'#46515b'; g.lineWidth=9
-      g.beginPath(); g.moveTo(hipX,hipY); g.lineTo(kneeX,kneeY); g.stroke()
-      g.beginPath(); g.moveTo(kneeX-3.5,kneeY-1)
-      g.quadraticCurveTo(kneeX-4,kneeY+5,ankleX-2.7,ankleY)
-      g.lineTo(ankleX+3,ankleY); g.quadraticCurveTo(kneeX+5,kneeY+5,kneeX+3.4,kneeY-1)
-      g.fillStyle=stone?'#626867':'#35414c'; g.fill()
-      g.strokeStyle=stone?'#9b9e97':'#52606a'; g.lineWidth=1.3
-      g.beginPath(); g.moveTo(kneeX+side*2,kneeY); g.lineTo(kneeX+side,kneeY+3); g.stroke()
-      g.save(); g.translate(toeX,toeY); g.scale(footScale,footScale)
-      g.rotate(side*.09*heel)
-      g.beginPath(); g.moveTo(-4.3,0); g.quadraticCurveTo(-5,-3,-2,-4-4*heel)
-      g.quadraticCurveTo(2,-6-4*heel,4,-3-3*heel); g.quadraticCurveTo(6,1,2.5,2)
-      g.quadraticCurveTo(-2,2.8,-4.3,0); g.fillStyle=stone?'#535a5a':'#18232d'; g.fill()
+    const feet = [0,1].map(leg => {
+      const pose=bootPlacement(distance,leg,moving,age,startFeet[leg],supportingLeg===leg)
+      extension[leg]=stone ? 0 : pose.extension
+      const floorPoint=projectWorld(floor.w,floor.h,lane,0,stone ? distance/100 : pose.depth,camera)
+      const size=floorPoint.scale/scale
+      const groundY=(floorPoint.y-y)/unit
+      // Les semelles restent parallèles sous le bassin, même dans une voie latérale.
+      const toeX=(leg===0 ? -1 : 1)*5.1*size
+      const lift=stone ? 0 : pose.lift
+      return {x:toeX,groundY,size,lift,heel:stone ? 0 : pose.heel,y:groundY-1.6*size*lift}
+    })
+    for (const foot of feet) {
+      // La pénombre s’élargit au passage ; le noyau sombre touche la semelle en appui.
+      g.save(); g.translate(foot.x,foot.groundY); g.scale(foot.size,foot.size)
+      g.fillStyle='rgba(6,10,14,'+(.35-.15*foot.lift)+')'
+      g.beginPath(); g.ellipse(0,.35,5.1+.5*foot.lift,1.35,0,0,Math.PI*2); g.fill()
+      g.fillStyle='rgba(4,7,10,'+(.85-.62*foot.lift)+')'
+      g.beginPath(); g.ellipse(0,0,3.8,.73,0,0,Math.PI*2); g.fill()
+      g.restore()
+    }
+    for (const foot of feet) {
+      g.save(); g.translate(foot.x,foot.y); g.scale(foot.size,foot.size*(1+.12*foot.heel))
+      const leather=g.createLinearGradient(-3.4,-5,2.5,0)
+      leather.addColorStop(0,stone?'#858985':'#47525b')
+      leather.addColorStop(.52,stone?'#6c7370':'#35404a')
+      leather.addColorStop(1,stone?'#4c5454':'#202b34')
+      fill(boot,leather); fill(sole,stone?'#3f4747':'#101920')
       g.restore()
     }
     g.save(); g.translate(shift,bodyY-33); g.rotate(lean); g.translate(0,33)
@@ -109,28 +109,53 @@ export function createWalker(index: number) {
     wool.addColorStop(.28,stone?'#909391':'#3c4652')
     wool.addColorStop(.65,stone?'#666d70':'#1c2633')
     wool.addColorStop(1,stone?'#94918a':'#303a43')
-    g.save(); g.translate(0,-76)
-    g.transform(1,.044*clothSwing,.105*clothSwing,1-clothRise/57,0,0)
-    g.translate(0,76)
-    const gathering=4.8*clothWeight*Math.cos(phase-.65)
-    g.beginPath(); g.moveTo(-4,-80)
-    g.quadraticCurveTo(-16,-79,-20,-60); g.quadraticCurveTo(-22,-39,-29,-21)
-    g.bezierCurveTo(-23,-17,-17,-26-gathering,-13,-25-gathering)
-    g.quadraticCurveTo(-8,-21-gathering,-5,-22); g.quadraticCurveTo(0,-29,5,-24)
-    g.quadraticCurveTo(10,-19+gathering,15,-25+gathering)
-    g.quadraticCurveTo(20,-26+gathering,23,-21); g.quadraticCurveTo(18,-42,17,-58)
-    g.quadraticCurveTo(14,-75,6,-80); g.closePath()
+    g.save()
+    // Les chevilles gouvernent le bas du vêtement ; les épaules, le haut.
+    // Revenir dans le repère du buste empêche son rebond de soulever l’ourlet.
+    const ankles=feet.map(foot => (foot.y-bodyY+33)*Math.cos(lean)
+      -(foot.x-shift)*Math.sin(lean)-33-foot.size*(2.5+.7*foot.lift))
+    // Vue de dos, le pan le plus proche recouvre la cheville éloignée.
+    // Un ourlet continu ne peut pas remonter jusqu’à chaque pied séparément.
+    const back=Math.max(...ankles)
+    const hem=ankles.map(ankle=>back-5*Math.tanh((back-ankle)/5))
+    const [leftHem,rightHem]=hem
+    const middle=(leftHem+rightHem)/2
+    const sway=2.2*clothSwing
+    const leftEdge=-19+sway, rightEdge=19+sway
+    const leftSide=leftHem*.7+middle*.3-1.8, rightSide=rightHem*.7+middle*.3-1.8
+    g.beginPath(); g.moveTo(-3,-80)
+    g.quadraticCurveTo(-15,-79,-15.5,-59)
+    g.bezierCurveTo(-16,-42,leftEdge+2,-17,leftEdge,leftSide)
+    g.bezierCurveTo(leftEdge+1,leftSide+1,-9,leftHem+1,-5,leftHem)
+    g.bezierCurveTo(-1,leftHem,1,rightHem,5,rightHem)
+    g.quadraticCurveTo(12,rightHem+1,rightEdge,rightSide)
+    g.bezierCurveTo(rightEdge-2,-17,16,-44,15.5,-59)
+    g.quadraticCurveTo(15,-77,5,-80); g.closePath()
     g.fillStyle=wool; g.fill(); g.clip()
-    // Les épaules retiennent l’étoffe. Le pli qui coiffe la jambe avant s’ouvre.
-    for (const side of [-1,1]) {
-      const edge=side*(15+3.3*clothSwing*side)
-      g.beginPath(); g.moveTo(side*6,-72); g.quadraticCurveTo(side*8,-48,edge,-28+side*gathering)
-      g.quadraticCurveTo(edge+side*1.6,-23+side*gathering,edge+side*2.8,-18+side*gathering)
-      g.quadraticCurveTo(side*13,-44,side*6,-72)
-      g.fillStyle=stone?'#a1a39c':side<0?'#53606c':'#414d59'; g.fill()
+    // La poussée alterne sous le tissu. Son relief arrondi se prolonge en pli
+    // jusqu’à l’ourlet, avec le même retard que le balancement de la cape.
+    for (const leg of [0,1]) {
+      const side=leg===0 ? -1 : 1
+      const push=clothWeight*(1-side*Math.cos(phase-.65))*.5
+      const kneeX=side*(6+2.2*push)+sway*.5, kneeY=-29-5*push
+      const endX=side*12+sway, endY=hem[leg]+1
+      g.save(); g.translate(kneeX,kneeY); g.scale(1,1.45)
+      const relief=g.createRadialGradient(-1,-1,0,0,0,10)
+      relief.addColorStop(0,'rgba(164,172,174,'+Math.max(0,.31*push)+')')
+      relief.addColorStop(1,'rgba(164,172,174,0)')
+      g.fillStyle=relief; g.fillRect(-11,-11,22,22); g.restore()
+      g.beginPath(); g.moveTo(side*7,-66)
+      g.quadraticCurveTo(kneeX-side*3,kneeY-6,kneeX,kneeY)
+      g.quadraticCurveTo(kneeX+side*2,kneeY+8,endX,endY)
+      g.quadraticCurveTo(endX-side*3,endY+1,kneeX-side*1.6,kneeY+3)
+      g.quadraticCurveTo(kneeX-side*2,kneeY-7,side*7,-66)
+      g.fillStyle=stone?'#929892':side<0?'#4c5964':'#424e59'; g.fill()
     }
-    fill(base('M -17 -62 Q -20 -37 -27 -23 Q -23 -25 -22 -29 Q -18 -43 -17 -62'),stone?'#b4b6ae':'#6a747b')
-    fill(base('M 3 -61 Q 5 -35 -6 -20 Q -2 -24 1 -21 Q 8 -40 3 -61'),stone?'#747c79':'#222c37')
+    g.strokeStyle=stone?'#acafa8':'#59646b'; g.lineWidth=.6
+    g.beginPath(); g.moveTo(leftEdge,leftSide-1.1)
+    g.bezierCurveTo(leftEdge+1,leftSide,-9,leftHem-.2,-5,leftHem-1.1)
+    g.bezierCurveTo(-1,leftHem-1.1,1,rightHem-1.1,5,rightHem-1.1)
+    g.quadraticCurveTo(12,rightHem-.1,rightEdge,rightSide-1.1); g.stroke()
     g.restore()
     // La manche sort sous la capuche. Les deux courbes du coude accompagnent
     // la main, et le revers reprend la lumière du pli voisin de la cape.
