@@ -1,5 +1,6 @@
 import type { Turn } from '../engine/eye'
-import { drawCorridor, type Floor } from './corridor'
+import type { Floor } from './corridor'
+import { drawCrypt } from './crypt'
 import { eyePose, type EyeRenderer } from './eye'
 
 const gestures = ['scan','glance','feint','rest','turn','shiver'] as const
@@ -47,7 +48,8 @@ export function attractView(host: HTMLElement, controls: HTMLElement, leaders: H
   function draw(now: number) {
     controls.hidden = (now - since) % 12000 >= 6000
     leaders.hidden = !controls.hidden
-    if (!floor || floor.w !== canvas.clientWidth || floor.h !== canvas.clientHeight) floor = drawCorridor(canvas,false)
+    if (!floor || floor.w !== canvas.clientWidth || floor.h !== canvas.clientHeight) floor = drawCrypt(canvas,false)
+    floor.drawMist?.(now)
     if (now-start >= gesture.duration) select(now)
     host.dataset.gesture = reduced.matches ? 'rest' : gesture.name
     eye.draw(host, reduced.matches ? eyePose(1,-.12,0,0) : idlePose(gesture,(now-start)/gesture.duration,now))

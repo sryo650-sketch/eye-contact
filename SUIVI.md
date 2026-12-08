@@ -2,6 +2,79 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E7 — la crypte de pierre humide — 8 décembre 2026
+
+### Vérifié — décor et captures comparées
+
+La voûte relie des arches en voussoirs biseautés. Leurs piliers reposent sur des socles avec banquettes et éclats de pierre. Un puits de lumière froide descend vers l’œil, la brume augmente avec la profondeur et la poussière dérive lentement. Les dalles fendues portent des flaques qui reprennent la lumière de la ligne d’arrivée et des lanternes. Les fils du bas de cape suivent la déformation de l’ourlet.
+
+Les deux builds ont reçu les mêmes touches, les mêmes tirages et les mêmes pas de temps à 60 images/s. Le contrôle a comparé, pour chaque paire, le numéro d’image, les distances, l’état de l’œil et l’intensité de l’indice vasculaire. La capture HARD montre l’indice avant le retournement, à une intensité de 0,758 sur 1. [Positions avant](docs/proofs/E7/avant.json) · [Positions et contrastes après](docs/proofs/E7/apres.json)
+
+| Situation | Instant | E6.2 | E7 |
+|---|---:|---|---|
+| Solo au départ, 0 m | 33 ms | [Avant](docs/proofs/E7/avant-depart.jpg) | [Après](docs/proofs/E7/apres-depart.jpg) |
+| Solo à mi-parcours, 50,13 m | 4 233 ms | [Avant](docs/proofs/E7/avant-milieu.jpg) | [Après](docs/proofs/E7/apres-milieu.jpg) |
+| Duel, 26,13 m et 9,07 m | 1 633 ms | [Avant](docs/proofs/E7/avant-duel.jpg) | [Après](docs/proofs/E7/apres-duel.jpg) |
+| HARD, frisson à 18,13 m | 1 133 ms | [Avant](docs/proofs/E7/avant-hard.jpg) | [Après](docs/proofs/E7/apres-hard.jpg) |
+| Œil ouvert, 33,87 m | 2 117 ms | [Avant](docs/proofs/E7/avant-ouvert.jpg) | [Après](docs/proofs/E7/apres-ouvert.jpg) |
+| Prise, apparition de « IT SAW YOU » | 2 883 ms | [Avant](docs/proofs/E7/avant-prise.jpg) | [Après](docs/proofs/E7/apres-prise.jpg) |
+
+En duel, P2 s’est arrêté à 7,47 m pendant que P1 avançait jusqu’à 14,13 m. La caméra a gardé la profondeur de P2 et seuls les paramètres de la lumière de P1 ont avancé. Une fois les deux joueurs arrêtés, le compteur du décor est resté à 54 dessins sur les 42 images suivantes. La poussière poursuivait sa dérive. La texture minérale est calculée une fois sur un canvas hors écran, le maillage reste en mémoire GPU, et le décor projeté est conservé entre deux changements de vue ou de lumière. [Relevé de caméra, de lanternes et de dessins](docs/proofs/E7/ancrage.json)
+
+### Vérifié — additif de brume au sol
+
+Trois strates transparentes suivent la projection des dalles. Leur densité varie avec un bruit continu qui dérive dans deux directions. La nappe s’épaissit vers le fond et contre les piliers. Son dessin est indépendant de la géométrie mise en cache. En duel arrêté, sur des échantillons de 5 × 5 pixels, son opacité atteint 1,66 % près de la lanterne de P1 et 3,14 % près de celle de P2, contre 18,15 % au pied d’un pilier et 19,18 % au fond. Les couleurs mesurées tirent vers le cyan chez P1, vers l’orange chez P2 et près de l’arrivée. L’écart maximal d’alpha entre deux images consécutives du relevé est de 1 sur 255. Après dix secondes, il atteint 21 sur 255. [Duel sans la nappe](docs/proofs/E7/duel-sans-nappe.jpg) · [Même image avec la nappe](docs/proofs/E7/apres-duel.jpg) · [Gros plan des bottes, des ombres de contact et du reflet](docs/proofs/E7/bottes-brume.png) · [Mesures de la nappe](docs/proofs/E7/brume.json)
+
+### Vérifié — contraste sur le fond réel
+
+Pour chaque texte visible, le navigateur a masqué le texte et son ombre, puis relevé la luminance de chaque pixel du rectangle qu’occupaient les caractères. Les minima mesurés sont **11,00:1 pour MOVE**, **5,14:1 pour FREEZE**, 11,47:1 pour le niveau ou la manche et 11,61:1 pour les mètres ou le score. Parmi les autres libellés, le minimum est de 6,21:1 pour le rappel de retour à l’accueil. Tous dépassent 4,5:1. [Mesures par capture](docs/proofs/E7/apres.json) · [Script de comparaison](scripts/check-crypt.mjs)
+
+### Vérifié — cadence en mouvement et endurance
+
+Chrome 159 a affiché le jeu dans une fenêtre de 1 920 × 1 080, avec un tampon de **1 920 × 1 080** pour le couloir, sur le GPU AMD Radeon intégré. Chaque mesure dure dix secondes après échauffement, avec des déplacements et des arrêts au clavier. La dernière colonne donne la plus faible cadence sur une fenêtre d’une seconde. [Mesures brutes](docs/proofs/E7/cadence.json) · [Scénario de mesure](scripts/crypt-fps.mjs)
+
+| CPU | Mode | Moyenne (images/s) | Pendant la marche | Seconde la plus lente |
+|---|---|---:|---:|---:|
+| Normal | Solo | 123,71 | 116,01 | 112,99 |
+| Normal | Duel | 121,80 | 110,65 | 107,00 |
+| Ralenti 4× | Solo | 118,40 | 108,76 | 90,00 |
+| Ralenti 4× | Duel | 108,00 | 89,86 | 68,52 |
+
+**Endurance terminée sur le build avec brume `index-DOesTVKB.js`.** Du 8 décembre à 21 h 22 min 22 s à 23 h 23 min 12 s (Paris), Chrome a enchaîné **2 h 00 min 50 s et 91 cycles complets**, soit 91 solos, 91 HARD, 91 duels et 91 retours automatiques. Le processus s’est terminé avec le code 0, sans erreur JavaScript, plantage ni requête externe observés. Du premier au dernier relevé après collecte, le tas JavaScript est passé de 3,11 à 3,23 Mio, les nœuds DOM de 410 à 426, avec un document et 46 écouteurs à chaque relevé. La cadence en jeu à l’arrêt était de 144,09 puis 144,14 dessins/s. Le contrôle de visibilité du scénario E4 attend désormais le canvas du jeu, car la section de ses éléments en position fixe n’a pas de hauteur propre. [Rapport final d’endurance](docs/proofs/E7/endurance.json) · [Scénario exécuté](scripts/endurance.mjs)
+
+### Vérifié — ressources, périmètre et tests
+
+**Ressources externes ajoutées au jeu : aucune.** Géométrie, grain minéral, masques d’humidité, éclairage et poussière sont procéduraux et relèvent de la licence MIT du projet. Les JPG du suivi sont des captures du jeu. La planche d’ambiance a été consultée localement. Git confirme son exclusion du dépôt. Les huit MP4 locaux concordent, octet pour octet par SHA-256, avec leur manifeste E6.1. Le diff E7 ne touche ni au moteur, ni aux réglages, ni à la caméra de poursuite, ni à la synthèse audio, ni au rendu de l’œil et de la peur. [Licence](LICENSE) · [Empreintes des prises E6.1](docs/proofs/E6.1/video.json)
+
+`npm run build` et les 63 tests passent. Sortie de `npm test` :
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 .
+
+ Test Files  10 passed (10)
+      Tests  63 passed (63)
+   Start at  21:23:24
+   Duration  345ms (transform 36%, import 32%, tests 21%, worker 11%)
+```
+
+### Non vérifié
+
+La lisibilité à distance, en salle éclairée et auprès de visiteurs, reste à éprouver sur le stand. L’endurance mesure le tas JavaScript et les nœuds DOM du navigateur. La mémoire vidéo native ne figure pas dans ce relevé.
+
+## Additif du superviseur à E7, et E7.1 réservé — 8 décembre 2026
+
+**À intégrer à E7 en cours (demande de Laïd) : une brume au ras du sol.**
+- Une nappe basse et translucide qui colle aux dalles, plus dense vers le fond et au pied des piliers, comme sur la planche d'ambiance.
+- Elle dérive lentement et en continu, sans clignotement ni boucle visible.
+- Autour des personnages, elle reste mince : bottes, ombres de contact et pétrification restent lisibles. La lumière de la lanterne la teinte (cyan pour P1, orange pour P2), et la ligne d'arrivée la colore en orange.
+- Elle défile avec le sol et respecte le budget de performances d'E7.
+- Preuve : la comparaison avant/après montre la nappe, et une capture rapprochée montre les bottes dans la brume.
+
+**E7.1, à faire après E7, pas avant : le cadrage du duel.** Remarque de Laïd : en duel, quand un seul joueur avance, il paraît plus rapide. Le superviseur a vérifié qu'il ne s'agit pas de la vitesse, identique dans le moteur. C'est l'effet de la caméra, qui suit le retardataire immobile : le meneur monte à l'écran, et la perspective grossit ses premiers mètres. Piste à chiffrer dans E7.1 : reculer la caméra en duel pour adoucir cette montée, sans jamais sortir le retardataire du cadre. Ne pas traiter dans E7.
+
 ## Livraison E6.2 — EYE CONTACT — 8 décembre 2026
 
 **Vérifié.** Chrome a ouvert le build Vite en mode Pages sous `/eye-contact/`, démarré une partie au clavier et ouvert directement `/eye-contact/board.html`. Les deux titres et les marques affichent EYE CONTACT. La nouvelle accroche est « Move while it sleeps. ». Le contrôle des réponses HTTP et des erreurs JavaScript est passé. [Capture de l’accueil](docs/proofs/E6.2/accueil.jpg) · [Contrôle des deux pages](scripts/check-pages.mjs)

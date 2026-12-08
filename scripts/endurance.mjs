@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const server = spawn(process.execPath, ['scripts/stand.mjs'], { windowsHide: true, stdio: ['ignore', 'pipe', 'inherit'] })
 const report = { cycles: 0, solo: 0, hard: 0, duel: 0, idle: 0, samples: [], errors: [], external: [] }
-const save = () => writeFile('docs/proofs/E4/endurance.json', JSON.stringify(report, null, 2) + '\n')
+const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E4/endurance.json', JSON.stringify(report, null, 2) + '\n')
 let browser
 try {
   await Promise.race([once(server.stdout, 'data'), once(server, 'exit').then(() => { throw Error('Serveur arrêté') })])
@@ -28,7 +28,10 @@ try {
   await page.addInitScript(() => {
     window.draws = 0
     const draw = WebGLRenderingContext.prototype.drawArrays
-    WebGLRenderingContext.prototype.drawArrays = function (...args) { window.draws++; return draw.apply(this, args) }
+    WebGLRenderingContext.prototype.drawArrays = function (...args) {
+      if (this.canvas.parentElement?.matches('#cover-eye,#game-eye,#scare-eye')) window.draws++
+      return draw.apply(this, args)
+    }
   })
   await page.goto('http://127.0.0.1:4173/')
   await page.locator('#cover-eye canvas').waitFor()
@@ -76,7 +79,8 @@ try {
   }
   async function idle() {
     await key.press('Space')
-    await page.locator('#game').waitFor()
+    // Le contenu en position fixe laisse la section de jeu sans hauteur propre.
+    await page.locator('#game-eye canvas').waitFor()
     await page.locator('#title').waitFor({ timeout: 52000 })
     report.idle++
   }

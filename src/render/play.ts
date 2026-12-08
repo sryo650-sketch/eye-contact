@@ -3,7 +3,8 @@ import { meters } from '../engine/game'
 import { openness, pupilCue } from '../engine/eye'
 import { BETWEEN, SCARE } from '../engine/settings'
 import { eyePose, fearPose, type EyeRenderer } from './eye'
-import { drawCorridor, type Floor } from './corridor'
+import type { Floor } from './corridor'
+import { drawCrypt } from './crypt'
 import { chaseCamera, projectEye, type ChaseCamera } from './chase'
 import { createWalker } from './walker'
 
@@ -16,6 +17,7 @@ export class PlayView {
   private positions: number[] = []
   private floor?: Floor
   private camera?: ChaseCamera
+  private lampDepths: number[] = []
   private lastLevel = 1
   private returnStart = -Infinity
   private fearShown = false
@@ -70,12 +72,16 @@ export class PlayView {
       if (!(stone && !solo)) this.positions[i] = p.distance
     })
     const camera = chaseCamera(this.positions)
-    if (!this.floor || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight
+    const dark = g.players.map((_,i) => g.stage === 'scare' && g.seen.includes(i))
+    const depths = this.positions.map((z,i) => dark[i] ? -1 : z)
+    if (!this.floor || depths.some((z,i) => z !== this.lampDepths[i]) || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight
       || this.camera?.follow !== camera.follow || this.camera.back !== camera.back) {
-      this.floor = drawCorridor(canvas,!solo,camera)
+      this.floor = drawCrypt(canvas,!solo,camera,this.positions,dark)
+      this.lampDepths = depths
       this.camera = camera
     }
     const floor = this.floor
+    floor.drawMist?.(time)
     g.players.forEach((p,i) => {
       const stone = g.stage === 'scare' && g.seen.includes(i)
       const moving = g.stage === 'play' && held.has(p.key) && !p.blocked

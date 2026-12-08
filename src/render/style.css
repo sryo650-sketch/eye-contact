@@ -52,6 +52,12 @@ td{padding:7px 12px;border-bottom:1px solid #222831}td:first-child{width:8%;colo
 .shell:has(#game:not([hidden])) .bar{position:fixed;z-index:2;inset:0 3vw auto;height:6vh;border-color:#90999a42}
 #scene{position:fixed;inset:0;overflow:hidden;background:#20262c}
 #scene{z-index:0}
+.crypt-surface,.crypt-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 32% 26% at 2% 94%,#04080eb8,transparent),linear-gradient(to bottom,#04080e45,transparent 19%)}
+.ground-mist{position:absolute;inset:auto 0 0;width:100%;height:58%;pointer-events:none}
+.crypt-dust{animation:drifting-dust 21s ease-in-out infinite alternate}
+@keyframes drifting-dust{from{transform:translate(-.6%,.5%)}to{transform:translate(.65%,-.8%)}}
+@media(prefers-reduced-motion:reduce){.crypt-dust{animation:none}}
 #scene::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:var(--wound,0);background:radial-gradient(ellipse at 50% 49%, #080b10 1%,#080b10df 10%,#080b1000 43%)}
 #field{z-index:3}
 #game-eye{z-index:2;transform-origin:center;width:min(57.5vh,89vw)}

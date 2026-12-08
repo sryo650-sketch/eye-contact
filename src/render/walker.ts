@@ -129,9 +129,12 @@ export function createWalker(index: number, onContact: () => void) {
     g.beginPath(); g.moveTo(-3,-80)
     g.quadraticCurveTo(-15,-79,-15.5,-59)
     g.bezierCurveTo(-16,-42,leftEdge+2,-17,leftEdge,leftSide)
-    g.bezierCurveTo(leftEdge+1,leftSide+1,-9,leftHem+1,-5,leftHem)
-    g.bezierCurveTo(-1,leftHem,1,rightHem,5,rightHem)
-    g.quadraticCurveTo(12,rightHem+1,rightEdge,rightSide)
+    // Les mèches effilochées suivent l’ourlet et la poussée existante du genou.
+    for (const [x,fray] of [[-18,0],[-16,2],[-15,.1],[-13,3.8],[-11,.4],[-8,1.4],[-6,.2],[-4,2.4],[-2,0],[1,.9],[3,.1],[6,2.8],[8,.3],[10,1.5],[12,0],[14,2.1],[16,.3],[18,1]]) {
+      const y=x<0 ? leftHem+(middle-leftHem)*(x+18)/18 : middle+(rightHem-middle)*x/18
+      g.lineTo(x+sway*.5,y+fray)
+    }
+    g.lineTo(rightEdge,rightSide)
     g.bezierCurveTo(rightEdge-2,-17,16,-44,15.5,-59)
     g.quadraticCurveTo(15,-77,5,-80); g.closePath()
     g.fillStyle=wool; g.fill(); g.clip()

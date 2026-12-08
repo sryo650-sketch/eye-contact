@@ -1,0 +1,50 @@
+import type { ChaseCamera } from './chase'
+import { stoneMaterial } from './crypt-material'
+import fragment from './ground-mist.frag?raw'
+
+// Nappe indépendante : les dalles en cache peuvent rester immobiles pendant sa dérive.
+export function groundMist(host: HTMLCanvasElement) {
+  const layer=document.createElement('canvas')
+  const gl=layer.getContext('webgl',{alpha:true,antialias:false,depth:false,premultipliedAlpha:true,powerPreference:'low-power'})
+  if(!gl)return
+  const program=gl.createProgram()!
+  const vertex='attribute vec2 corner; varying vec2 uv; void main(){ uv=corner*.5+.5; gl_Position=vec4(corner,0.,1.); }'
+  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const) {
+    const shader=gl.createShader(type)!
+    gl.shaderSource(shader,source);gl.compileShader(shader)
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader) ?? 'GLSL')
+    gl.attachShader(program,shader);gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program) ?? 'GLSL')
+  gl.useProgram(program)
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
+  const corner=gl.getAttribLocation(program,'corner')
+  gl.enableVertexAttribArray(corner);gl.vertexAttribPointer(corner,2,gl.FLOAT,false,0,0)
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,stoneMaterial())
+  gl.generateMipmap(gl.TEXTURE_2D)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+  const loc=(name:string)=>gl.getUniformLocation(program,name)
+  const camera=loc('camera'),horizon=loc('horizon'),lamps=loc('lamps'),lit=loc('lit'),time=loc('time')
+  layer.className='ground-mist'
+  layer.setAttribute('aria-hidden','true')
+  host.after(layer)
+  return {
+    place(w:number,h:number,cam:ChaseCamera|undefined,x1:number,z1:number,x2:number,z2:number,dark:readonly boolean[]) {
+      // La nappe ne contient que des formes diffuses. Garder la pierre en pleine résolution.
+      const W=Math.min(640,w),H=Math.max(1,Math.round(h*.58*W/w))
+      if(layer.width!==W || layer.height!==H){layer.width=W;layer.height=H}
+      gl.viewport(0,0,W,H)
+      gl.uniform3f(camera,cam?.follow ?? 0,cam?.back ?? .4,(cam?.bob ?? 0)/h)
+      gl.uniform2f(horizon,cam ? .5 : .47,cam ? .425 : .47)
+      gl.uniform4f(lamps,x1,z1,x2,z2)
+      gl.uniform2f(lit,Number(!dark[0]),Number(!dark[1]))
+    },
+    draw(now:number) {
+      gl.uniform1f(time,now/1000)
+      gl.drawArrays(gl.TRIANGLES,0,3)
+    }
+  }
+}

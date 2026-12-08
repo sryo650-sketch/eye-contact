@@ -1,0 +1,161 @@
+{
+  "cycles": 91,
+  "solo": 91,
+  "hard": 91,
+  "duel": 91,
+  "idle": 91,
+  "samples": [
+    {
+      "elapsed": 405,
+      "cycles": 5,
+      "heapBytes": 3266032,
+      "documents": 1,
+      "nodes": 410,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 144,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 144.09,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 964,
+      "cycles": 12,
+      "heapBytes": 3304988,
+      "documents": 1,
+      "nodes": 408,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 143.97,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 144.07,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 1836,
+      "cycles": 23,
+      "heapBytes": 3334376,
+      "documents": 1,
+      "nodes": 412,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 144.11,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 143.88,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 2713,
+      "cycles": 34,
+      "heapBytes": 3353300,
+      "documents": 1,
+      "nodes": 424,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 144.01,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 143.93,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 3667,
+      "cycles": 46,
+      "heapBytes": 3370444,
+      "documents": 1,
+      "nodes": 423,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 144.14,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 143.96,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 4542,
+      "cycles": 57,
+      "heapBytes": 3381740,
+      "documents": 1,
+      "nodes": 423,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 143.99,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 143.98,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 5419,
+      "cycles": 68,
+      "heapBytes": 3385072,
+      "documents": 1,
+      "nodes": 424,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 143.97,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 143.98,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 6373,
+      "cycles": 80,
+      "heapBytes": 3391544,
+      "documents": 1,
+      "nodes": 426,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 144.08,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 143.99,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 7250,
+      "cycles": 91,
+      "heapBytes": 3391620,
+      "documents": 1,
+      "nodes": 426,
+      "jsEventListeners": 46,
+      "attract": {
+        "drawsPerSecond": 143.82,
+        "canvasWidth": 203
+      },
+      "play": {
+        "drawsPerSecond": 144.14,
+        "canvasWidth": 621
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "browser": "159.0.8154.34",
+  "entry": "./assets/index-DOesTVKB.js",
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "startUTC": "2026-12-08T20:22:22.554Z",
+  "elapsedSeconds": 7250.15,
+  "endUTC": "2026-12-08T22:23:12.700Z"
+}
