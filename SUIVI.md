@@ -2,6 +2,68 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E7.2 — reflets des flaques et écran d’accueil — 8 décembre 2026
+
+### Vérifié — flaques
+
+L’eau laisse transparaître la pierre et renvoie le bleu du chevet, l’orange de la ligne d’arrivée et la lumière de la lanterne à sa position dans le couloir. Un liseré fin accroche les rives orientées vers le chevet. Sur le prélèvement de départ utilisé en E7.1, la luminance moyenne de l’eau passe de **0,00946 à 0,01812**. Son déficit par rapport à la dalle voisine, calculé par `1 − luminance de l’eau / luminance de la dalle`, passe de **71,1 % à 47,2 %**, soit une réduction relative de **33,6 %**. Cette mesure porte sur les mêmes rectangles de l’image de départ. [Coordonnées et valeurs](docs/proofs/E7.2/flaques.json)
+
+Les six paires ont été capturées dans Chrome. Le numéro d’image, les distances, la phase de l’œil et l’intensité du signal vasculaire concordent pour chaque paire. Pendant la prise, le sursaut occupe l’écran. [États E7.1](docs/proofs/E7.2/avant.json) · [États E7.2](docs/proofs/E7.2/apres.json)
+
+| Situation | Instant | E7.1 | E7.2 |
+|---|---:|---|---|
+| Départ solo | 33 ms | [Avant](docs/proofs/E7.2/avant-depart.jpg) | [Après](docs/proofs/E7.2/apres-depart.jpg) |
+| Solo à 50,13 m | 4 233 ms | [Avant](docs/proofs/E7.2/avant-milieu.jpg) | [Après](docs/proofs/E7.2/apres-milieu.jpg) |
+| Duel à 26,13 m et 9,07 m | 1 633 ms | [Avant](docs/proofs/E7.2/avant-duel.jpg) | [Après](docs/proofs/E7.2/apres-duel.jpg) |
+| Frisson en HARD | 1 133 ms | [Avant](docs/proofs/E7.2/avant-hard.jpg) | [Après](docs/proofs/E7.2/apres-hard.jpg) |
+| Œil ouvert | 2 117 ms | [Avant](docs/proofs/E7.2/avant-ouvert.jpg) | [Après](docs/proofs/E7.2/apres-ouvert.jpg) |
+| Prise | 2 883 ms | [Avant](docs/proofs/E7.2/avant-prise.jpg) | [Après](docs/proofs/E7.2/apres-prise.jpg) |
+
+### Vérifié — accueil et commandes
+
+Le titre tient sur deux lignes, avec CONTACT en rouge. L’œil du jeu occupe un canevas de **346 × 346 px** dans la crypte animée. Les deux cartes de mode et le classement restent visibles pendant ses gestes. Les captures en **1 920 × 1 080** montrent l’état de repos, puis trois scores de démonstration chargés dans un profil de navigateur temporaire. [Accueil au repos](docs/proofs/E7.2/accueil-repos.png) · [Accueil avec trois scores](docs/proofs/E7.2/accueil-top3.png)
+
+Sur le build Pages servi localement sous `/eye-contact/`, Espace ouvre le solo, H le HARD, A seul ou L seul le duel. Les deux boutons de mode, la variante D ou flèche droite, Échap, M et F ont été exercés dans Chrome. À 360 px de large, la page tient sans défilement horizontal. Le contrôle a bloqué tout accès HTTP externe et confirmé le chargement local d’Archivo Black. Le fichier de police et sa licence accompagnent le build. [Contrôle de l’accueil](scripts/check-title.mjs) · [Licence OFL 1.1](public/fonts/OFL.txt)
+
+### Vérifié — contrastes
+
+Le relevé compare la couleur de chaque texte au fond rendu sous son emplacement, glyphes masqués, dans les deux états du classement. Le contraste le plus faible mesuré est de **4,59:1** sur l’indication HARD. CONTACT atteint **5,46:1**, SOLO et DUEL dépassent **8:1**. En 1080p, le titre mesure 129,6 px, les noms de mode 60,5 px et les lignes du classement 27,3 px. [Mesures par texte](docs/proofs/E7.2/accueil.json)
+
+### Vérifié — cadence de l’accueil
+
+Chrome 159, GPU AMD Radeon intégré, fenêtre de 1 920 × 1 080. Après échauffement, chaque passe a duré 12 secondes avec le top 3 rempli et les gestes du globe actifs. [Échantillons par seconde et gestes observés](docs/proofs/E7.2/accueil.json)
+
+| CPU | Images rendues | Moyenne | Seconde la plus lente |
+|---|---:|---:|---:|
+| Normal | 1 720 | 143,33 images/s | 136,06 images/s |
+| Ralenti 4× | 1 728 | 143,99 images/s | 143,99 images/s |
+
+### Vérifié — tests
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+ Test Files  10 passed (10)
+      Tests  64 passed (64)
+   Start at  23:39:49
+   Duration  315ms (import 35%, tests 29%, transform 21%, worker 13%)
+```
+
+### Non vérifié
+
+La lisibilité à trois mètres sur l’écran physique du stand reste à valider sur place. Les mesures de contraste et de cadence ont été prises sur la machine de développement.
+
+## Audit E7.1 — ouverture d'E7.2 (écran d'accueil) — 8 décembre 2026
+
+**E7.1 est accepté.** Le meneur de duel monte deux fois moins vite à l'écran (de 204 à 105 px en 2 s), et le retardataire reste visible. Le contre-jour détache le globe, la brume du fond se lit, les joints ne sont plus des traits d'encre. 64 tests, 122 images/s au plus lent en CPU ralenti 4×.
+
+**Un reste, à traiter en tête d'E7.2 : les flaques.** Elles sont maintenant sombres, mais ce sont des aplats presque noirs aux bords nets, qui font penser à des taches d'huile ou à des trous. Une flaque doit **refléter** : le bleu froid du contre-jour au loin, la ligne d'arrivée orange, la lanterne quand le personnage passe à côté. Ajouter aussi un liseré clair très fin sur le bord tourné vers la lumière. Leur noirceur moyenne doit baisser d'environ un tiers.
+
+Ensuite, E7.2 tel que décrit dans la note sur l'écran d'accueil ci-dessous. Preuves : avant/après des flaques aux mêmes instants qu'E7.1, captures de l'accueil en 1080p (repos, puis avec un top 3 rempli), contrastes, cadence de l'accueil, `npm test`. Commit, puis arrêt.
+
 ## Livraison E7.1 — cadrage du duel et retouches de la crypte — 8 décembre 2026
 
 ### Vérifié — trajectoire du meneur
@@ -154,6 +216,25 @@ La lisibilité à distance, en salle éclairée et auprès de visiteurs, reste �
 - Preuve : la comparaison avant/après montre la nappe, et une capture rapprochée montre les bottes dans la brume.
 
 **E7.1, à faire après E7, pas avant : le cadrage du duel.** Remarque de Laïd : en duel, quand un seul joueur avance, il paraît plus rapide. Le superviseur a vérifié qu'il ne s'agit pas de la vitesse, identique dans le moteur. C'est l'effet de la caméra, qui suit le retardataire immobile : le meneur monte à l'écran, et la perspective grossit ses premiers mètres. Piste à chiffrer dans E7.1 : reculer la caméra en duel pour adoucir cette montée, sans jamais sortir le retardataire du cadre. Ne pas traiter dans E7.
+
+**E7.2, après E7.1 : l'écran d'accueil**, d'après `docs/style-ref/title-mood.png`. Comme pour l'autre planche, c'est une référence de lecture seule, jamais intégrée au jeu.
+- **À reprendre de la planche :**
+  - le titre EYE CONTACT sur deux lignes, avec CONTACT en rouge ;
+  - l'accroche « Move while it sleeps. / Freeze when it turns. » ;
+  - deux cartes de mode : SOLO en cyan avec la touche SPACE, DUEL en orange avec A + L. Les couleurs sont celles des lanternes ;
+  - le top 3 du jour sous les cartes, avec rang, tag, niveau, Nerve et score.
+- **À changer par rapport à la planche :**
+  - **l'œil est vivant** : c'est le vrai rendu du globe dans une vraie mini-scène du couloir, avec les gestes variés de l'écran d'attente. Pas de vidéo ni d'image fixe. Il doit être plus grand que sur la planche : c'est lui qui accroche le passant ;
+  - le fond quadrillé façon tableau de bord laisse la place à l'obscurité et à la brume de la crypte ; la typographie reste.
+- **À ne pas reprendre :**
+  - l'engrenage et l'icône de compte (le stand n'a ni souris obligatoire ni comptes ; le réglage des touches reste sur Ctrl+Shift+K) ;
+  - le badge de version ;
+  - la pastille en double à côté du tag ;
+  - la mention PREVIEW.
+- **Contraintes :**
+  - la police est sous licence libre (OFL) et embarquée dans le dépôt, car le stand fonctionne sans réseau ;
+  - lisible à 3 m sur un écran 1080p ;
+  - Espace lance le solo, A ou L lancent le duel, comme aujourd'hui.
 
 ## Livraison E6.2 — EYE CONTACT — 8 décembre 2026
 

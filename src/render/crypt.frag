@@ -11,7 +11,9 @@ uniform float duel;
 
 vec3 poolLight(vec2 pos, vec3 tint, float wet, float ripple) {
   vec2 d = vec2(world.x-pos.x, (world.z-pos.y)*3.9);
-  float reflection=exp(-abs(d.x+.010*(ripple-.5))*67.-abs(d.y+.092)*6.5);
+  float trail=clamp(-d.y,0.,.65);
+  float reflection=exp(-abs(d.x+.022*(ripple-.5)) / (.017+.042*trail)
+                       -abs(d.y+.12)*(d.y>0.?12.:3.8));
   return tint*(.14*exp(-dot(d,d)*80.)+wet*reflection*(.62+.45*ripple));
 }
 void main() {
@@ -39,19 +41,22 @@ void main() {
     float moisture=texture2D(stone,floorUV*.65).g;
     float shore=moisture+.058*(t.r-.5);
     float wet=smoothstep(.47,.481,shore);
-    float lip=(1.-smoothstep(.001,.012,abs(shore-.474)))*smoothstep(.39,.65,fine.r);
+    // Seule la rive orientée vers le chevet accroche le contre-jour.
+    float towards=texture2D(stone,(floorUV+vec2(0.,.008))*.65).g-moisture;
+    float lip=(1.-smoothstep(.001,.008,abs(shore-.474)))*smoothstep(.0,.012,towards);
     float crack=(1.-smoothstep(.0,.13,t.b))*smoothstep(.34,.66,fine.g);
     col=shade*vec3(.75,.79,.80)*grain*(.58+.45*center)*(1.-(.10+.22*t.g)*crack);
-    // Eau sombre au repos. Les éclats et les traînées répondent aux sources locales.
-    col*=1.-wet*(.50+.10*t.g);
-    col+=vec3(.058,.068,.071)*lip;
+    // La pierre reste visible sous le reflet discontinu de l’ouverture froide.
+    col*=1.-wet*(.30+.055*t.g);
+    col+=vec3(.12,.17,.19)*lip;
     float glint=smoothstep(.50,.72,fine.r);
     col+=vec3(.026,.034,.038)*glint*center;
     float ripples=texture2D(stone,floorUV*vec2(.83,4.7)).r;
-    float gleam=smoothstep(.55,.75,ripples)*exp(-abs(world.x+.03)*3.2);
-    col+=wet*gleam*vec3(.16,.18,.19);
+    float spread=exp(-abs(world.x+.035*(ripples-.5))*3.6);
+    float gleam=smoothstep(.35,.68,ripples)*spread;
+    col+=wet*vec3(.063,.132,.178)*gleam;
     float line=abs(world.z-1.);
-    col+=vec3(.95,.48,.19)*(exp(-line*35.)*.12+wet*exp(-line*13.)*(.24+.52*glint));
+    col+=vec3(.95,.48,.19)*(exp(-line*35.)*.12+wet*exp(-line*8.)*(.16+.58*smoothstep(.37,.68,ripples)));
     col=mix(col,vec3(.98,.70,.40),1.-smoothstep(.006,.014,line));
     if(duel>.5)col+=vec3(.10,.12,.13)*(1.-smoothstep(.001,.004,abs(abs(world.x)-.012)));
     if(lamps.y>-2.)col+=poolLight(lamps.xy,vec3(.14,.79,1.),wet,fine.r);

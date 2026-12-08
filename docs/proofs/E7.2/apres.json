@@ -1,0 +1,220 @@
+{
+  "depart": {
+    "frame": 2,
+    "time": 33.333333333333336,
+    "distance": [
+      0
+    ],
+    "phase": "closed",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "signal",
+        "text": "Move",
+        "ratio": 12.14
+      },
+      {
+        "id": "message",
+        "text": "Hold SPACE to move.",
+        "ratio": 13.408
+      },
+      {
+        "id": "level",
+        "text": "Level 1",
+        "ratio": 14.559
+      },
+      {
+        "id": "points",
+        "text": "0 m",
+        "ratio": 14.762
+      },
+      {
+        "id": "sound",
+        "text": "Sound on",
+        "ratio": 8.253
+      },
+      {
+        "id": "foot",
+        "text": "Back to title",
+        "ratio": 6.731
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 17.013
+      }
+    ]
+  },
+  "milieu": {
+    "frame": 254,
+    "time": 4233.333333333321,
+    "distance": [
+      50.13
+    ],
+    "phase": "closed",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "signal",
+        "text": "Move",
+        "ratio": 12.122
+      },
+      {
+        "id": "message",
+        "text": "Hold SPACE to move.",
+        "ratio": 13.473
+      },
+      {
+        "id": "level",
+        "text": "Level 1",
+        "ratio": 13.538
+      },
+      {
+        "id": "points",
+        "text": "50 m",
+        "ratio": 14.025
+      },
+      {
+        "id": "sound",
+        "text": "Sound on",
+        "ratio": 7.748
+      },
+      {
+        "id": "foot",
+        "text": "Back to title",
+        "ratio": 7.475
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 16.081
+      }
+    ]
+  },
+  "duel": {
+    "frame": 98,
+    "time": 1633.333333333335,
+    "distance": [
+      26.13,
+      9.07
+    ],
+    "phase": "opening",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "signal",
+        "text": "…",
+        "ratio": 12.403
+      },
+      {
+        "id": "message",
+        "text": "P1 · A     /     P2 · L",
+        "ratio": 13.644
+      },
+      {
+        "id": "level",
+        "text": "Round 1",
+        "ratio": 14.527
+      },
+      {
+        "id": "points",
+        "text": "P1  0  –  0  P2",
+        "ratio": 14.408
+      },
+      {
+        "id": "sound",
+        "text": "Sound on",
+        "ratio": 7.604
+      },
+      {
+        "id": "foot",
+        "text": "Back to title",
+        "ratio": 7.383
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 17.013
+      }
+    ]
+  },
+  "hard": {
+    "frame": 68,
+    "time": 1133.3333333333328,
+    "distance": [
+      18.13
+    ],
+    "phase": "closed",
+    "cue": 0.7582845972051477,
+    "contrasts": [
+      {
+        "id": "level",
+        "text": "Level 1",
+        "ratio": 12.991
+      },
+      {
+        "id": "points",
+        "text": "18 m",
+        "ratio": 13.095
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 16.087
+      }
+    ]
+  },
+  "ouvert": {
+    "frame": 127,
+    "time": 2116.6666666666697,
+    "distance": [
+      33.87
+    ],
+    "phase": "open",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "signal",
+        "text": "Freeze",
+        "ratio": 5.38
+      },
+      {
+        "id": "message",
+        "text": "Hold SPACE to move.",
+        "ratio": 13.482
+      },
+      {
+        "id": "level",
+        "text": "Level 1",
+        "ratio": 14.642
+      },
+      {
+        "id": "points",
+        "text": "33 m",
+        "ratio": 14.642
+      },
+      {
+        "id": "sound",
+        "text": "Sound on",
+        "ratio": 8.249
+      },
+      {
+        "id": "foot",
+        "text": "Back to title",
+        "ratio": 6.242
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 16.864
+      }
+    ]
+  },
+  "prise": {
+    "frame": 173,
+    "time": 2883.3333333333294,
+    "distance": [],
+    "phase": "open",
+    "cue": 0
+  }
+}

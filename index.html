@@ -4,15 +4,17 @@
 <header class="bar"><span class="brand"><i aria-hidden="true"></i> EYE CONTACT</span><button id="sound" class="utility"><kbd>M</kbd> <span>Sound on</span></button></header>
 <output id="fullscreen-status"></output>
 <section id="title">
-  <div class="hero"><div><h1>EYE <em>CONTACT</em></h1><p class="lead">Move while it sleeps.<br>Freeze when it turns.</p></div><div class="cover-scene" aria-hidden="true"><canvas id="cover-floor"></canvas><div id="cover-eye"></div></div></div>
+  <div class="hero">
+    <div class="hero-copy"><h1>EYE <em>CONTACT</em></h1>
+      <p class="lead">Move while it sleeps.<br><strong>Freeze when it turns.</strong></p></div>
+    <div class="cover-scene" aria-hidden="true"><canvas id="cover-floor"></canvas><div id="cover-eye"></div></div>
+  </div>
   <div class="modes">
     <button id="solo" class="mode"><span class="mode-name">Solo</span><span class="keys"><kbd>SPACE</kbd></span><span class="mode-copy">Clear as many levels as you can.</span></button>
     <button id="duel" class="mode"><span class="mode-name">Duel</span><span class="keys"><kbd data-duel="0">A</kbd> + <kbd data-duel="1">L</kbd></span><span class="mode-copy">First to two rounds wins.</span></button>
   </div>
-  <div id="attract-controls" class="rank-section"><h2>How to start</h2>
-    <p class="start-line">Hold <kbd>SPACE</kbd>: 1 player <span>·</span> Hold <kbd data-duel="0">A</kbd> + <kbd data-duel="1">L</kbd>: 2 players</p>
-    <p class="start-line">Hold <kbd>H</kbd>: HARD mode · ×1.5 points</p></div>
-  <div id="attract-leaders" class="rank-section" hidden><h2>Today’s top 3</h2><div id="home-board"></div></div>
+  <div class="home-ranking"><h2>Today’s top 3</h2><div id="home-board"></div></div>
+  <p class="hard-hint">Hold <kbd>H</kbd> for HARD solo <span>·</span> ×1.5 points</p>
 </section>
 <section id="game" hidden>
   <div class="hud"><h2 id="level"></h2><strong id="points"></strong></div>

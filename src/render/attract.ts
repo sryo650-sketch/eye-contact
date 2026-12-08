@@ -35,10 +35,10 @@ export function idlePose(gesture: ReturnType<typeof nextGesture>, t: number, now
   return pose
 }
 
-export function attractView(host: HTMLElement, controls: HTMLElement, leaders: HTMLElement, eye: EyeRenderer) {
+export function attractView(host: HTMLElement, eye: EyeRenderer) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   const canvas = document.getElementById('cover-floor') as HTMLCanvasElement
-  let since = 0, start = 0
+  let start = 0
   let gesture = nextGesture(undefined)
   let floor: Floor | undefined
   function select(now: number) {
@@ -46,13 +46,11 @@ export function attractView(host: HTMLElement, controls: HTMLElement, leaders: H
     start = now
   }
   function draw(now: number) {
-    controls.hidden = (now - since) % 12000 >= 6000
-    leaders.hidden = !controls.hidden
     if (!floor || floor.w !== canvas.clientWidth || floor.h !== canvas.clientHeight) floor = drawCrypt(canvas,false)
     floor.drawMist?.(now)
     if (now-start >= gesture.duration) select(now)
     host.dataset.gesture = reduced.matches ? 'rest' : gesture.name
     eye.draw(host, reduced.matches ? eyePose(1,-.12,0,0) : idlePose(gesture,(now-start)/gesture.duration,now))
   }
-  return { draw, reset(now: number) { since = now; select(now); draw(now) } }
+  return { draw, reset(now: number) { select(now); draw(now) } }
 }

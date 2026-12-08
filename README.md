@@ -27,7 +27,7 @@ Open the local URL printed by Vite. Run `npm test` for the deterministic rules a
 
 - **Solo** — Press and hold **Space**. Each finish clears a level. The eye gets faster and can twitch from level 3. A top-ten finish lets you enter three letters and press **Enter**.
 - **HARD solo** — Hold **H** to start and move. Watch the globe and its veins for the turn. The level and metres stay visible. Only footsteps and the catch sound play in this mode.
-- **Duel** — Press **A** and **L** together to start. P1 holds **A**, P2 holds **L**. A caught runner returns to the start, then must release their key before moving again. The race pauses during the scare. Win two rounds to take the match.
+- **Duel** — Press **A** or **L** to start. P1 holds **A**, P2 holds **L**. A caught runner returns to the start, then must release their key before moving again. The race pauses during the scare. Win two rounds to take the match.
 - **Sound** — Press **M** or use the sound button. While entering initials, M types a letter.
 - **Return** — **Esc** returns to the title. From the results, **Space** also returns after tag entry. After a duel, **A + L** starts a rematch.
 
@@ -58,7 +58,7 @@ At the title, **Ctrl + Shift + K** switches both duel keys between **A + L** and
 
 The automated Chrome check held **A + L + X**, then **D + Right Arrow + X** after changing the layout. Both runners moved with the third key down. Before opening the booth, repeat the check on its physical keyboard. If either runner stalls, switch layouts and check again.
 
-The idle title alternates the controls and today’s top three. The second window shows the ten best solo scores and the latest finished game, including duels. The ranking follows the PC’s local date. If browser storage is unavailable, scores stay in the game window’s memory until it closes.
+The idle title shows both modes and today’s top three together. The second window shows the ten best solo scores and the latest finished game, including duels. The ranking follows the PC’s local date. If browser storage is unavailable, scores stay in the game window’s memory until it closes.
 
 ## How it was built
 
@@ -102,4 +102,4 @@ The script serves the local build and writes eight 15-second MP4 clips to `docs/
 
 ## License
 
-[MIT License](LICENSE).
+The game code is released under the [MIT License](LICENSE). The bundled Archivo Black typeface is copyright The Archivo Black Project Authors and distributed under the [SIL Open Font License 1.1](public/fonts/OFL.txt).

@@ -18,7 +18,7 @@ const sound = new Sound()
 const board = liveBoard()
 const eyeRenderer = createEyeRenderer()
 const play = new PlayView(eyeRenderer, pan => sound.step(pan))
-const attract = attractView(byId('cover-eye'), byId('attract-controls'), byId('attract-leaders'), eyeRenderer)
+const attract = attractView(byId('cover-eye'), eyeRenderer)
 installFullscreen()
 const dialog = byId<HTMLDialogElement>('reset')
 const tag = byId<HTMLInputElement>('tag')
@@ -161,7 +161,7 @@ window.addEventListener('keydown', e => {
   if (!game) {
     if (key === ' ') begin('solo')
     else if (key === 'h') begin('hard')
-    else if (duel) begin('duel')
+    else if (layouts[layout].some(k => k === key)) begin('duel')
   } else if (game.stage === 'result' && !pending) {
     if (key === ' ') home()
     else if (duel && game.mode === 'duel') begin('duel')

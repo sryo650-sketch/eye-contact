@@ -1,0 +1,85 @@
+{
+  "image": "depart",
+  "rectangles_px": {
+    "flaque": [
+      411,
+      580,
+      437,
+      595
+    ],
+    "dalle": [
+      410,
+      625,
+      436,
+      640
+    ],
+    "reflet_lanterne": [
+      679,
+      660,
+      698,
+      674
+    ]
+  },
+  "methode": "Moyenne des luminances relatives sRGB linéarisées, rectangulation E7.1, bornes droites et basses exclues. Déficit = 1 − Y(eau) / Y(dalle).",
+  "avant": {
+    "flaque": {
+      "moyenne": 0.009456,
+      "mediane": 0.0091,
+      "rgb_moyen": [
+        23.2,
+        24.7,
+        26.5
+      ]
+    },
+    "dalle": {
+      "moyenne": 0.032676,
+      "mediane": 0.033414,
+      "rgb_moyen": [
+        47.0,
+        51.0,
+        52.0
+      ]
+    },
+    "reflet_lanterne": {
+      "moyenne": 0.157657,
+      "mediane": 0.157295,
+      "rgb_moyen": [
+        55.4,
+        118.8,
+        132.5
+      ]
+    },
+    "deficit": 0.710613294160852
+  },
+  "apres": {
+    "flaque": {
+      "moyenne": 0.018124,
+      "mediane": 0.017997,
+      "rgb_moyen": [
+        32.8,
+        37.1,
+        40.1
+      ]
+    },
+    "dalle": {
+      "moyenne": 0.034313,
+      "mediane": 0.033414,
+      "rgb_moyen": [
+        48.3,
+        52.4,
+        53.7
+      ]
+    },
+    "reflet_lanterne": {
+      "moyenne": 0.156775,
+      "mediane": 0.15417,
+      "rgb_moyen": [
+        56.3,
+        118.2,
+        133.1
+      ]
+    },
+    "deficit": 0.4718036895637222
+  },
+  "reduction_relative": 0.33606126786459134
+}
