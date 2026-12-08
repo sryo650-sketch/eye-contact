@@ -3,7 +3,7 @@ import { projectWorld, type ChaseCamera } from './chase'
 import { bootPlacement, clothAfterStop, phaseAt } from './gait'
 
 export type Stance = 'walking' | 'still' | 'stone'
-export function createWalker(index: number) {
+export function createWalker(index: number, onContact: () => void) {
   const canvas=document.createElement('canvas')
   canvas.className='walker'
   canvas.width=480
@@ -22,6 +22,7 @@ export function createWalker(index: number) {
   let active = false, changeTime = -Infinity, startWeight = 0, weight = 0
   let startCloth = 0, clothWeight = 0
   const extension=[0,0], startFeet=[0,0]
+  const airborne = [false, false]
   let supportingLeg=0
   function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number, camera: ChaseCamera) {
     const lane=duel ? (index===0 ? -.48 : .48) : 0
@@ -83,6 +84,8 @@ export function createWalker(index: number) {
       // Les semelles restent parallèles sous le bassin, même dans une voie latérale.
       const toeX=(leg===0 ? -1 : 1)*5.1*size
       const lift=stone ? 0 : pose.lift
+      if (moving && airborne[leg] && lift === 0) onContact()
+      airborne[leg] = moving && lift > 0
       return {x:toeX,groundY,size,lift,heel:stone ? 0 : pose.heel,y:groundY-1.6*size*lift}
     })
     for (const foot of feet) {

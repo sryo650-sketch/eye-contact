@@ -1,4 +1,4 @@
-import type { Cue, Game } from '../engine/game'
+import type { Game } from '../engine/game'
 
 interface Voice { source: OscillatorNode; level: GainNode }
 
@@ -32,15 +32,20 @@ export class Sound {
     this.muted = !this.muted
     if (this.master) this.master.gain.value = this.muted ? 0 : 1
   }
-  private voice(hz: number, type: OscillatorType) {
+  private voice(hz: number, type: OscillatorType, pan = 0) {
     const ctx = this.ctx!
     const source = ctx.createOscillator()
     const level = ctx.createGain()
     source.type = type
     source.frequency.value = hz
     level.gain.value = 0
-    source.connect(level).connect(this.mix!)
-    source.onended = () => { source.disconnect(); level.disconnect() }
+    const panner = pan ? ctx.createStereoPanner() : undefined
+    source.connect(level)
+    if (panner) {
+      panner.pan.value = pan
+      level.connect(panner).connect(this.mix!)
+    } else level.connect(this.mix!)
+    source.onended = () => { source.disconnect(); level.disconnect(); panner?.disconnect() }
     source.start()
     return { source, level }
   }
@@ -68,9 +73,9 @@ export class Sound {
       this.mix = next
     }
   }
-  private hit(hz: number, endHz: number, duration: number, volume: number, type: OscillatorType, attack: number) {
+  private hit(hz: number, endHz: number, duration: number, volume: number, type: OscillatorType, attack: number, pan = 0) {
     const t = this.ctx!.currentTime
-    const { source, level } = this.voice(hz, type)
+    const { source, level } = this.voice(hz, type, pan)
     source.frequency.setValueAtTime(hz, t)
     source.frequency.exponentialRampToValueAtTime(endHz, t + duration)
     level.gain.setValueAtTime(0, t)
@@ -78,16 +83,18 @@ export class Sound {
     level.gain.exponentialRampToValueAtTime(.0001, t + duration)
     source.stop(t + duration)
   }
-  play(cue: Cue) {
-    if (!this.ctx || !this.mix || this.muted) return
-    if (cue === 'step') {
-      this.hit(156, 63, .085, .082, 'triangle', .008)
-      this.hit(710, 245, .032, .021, 'triangle', .003)
-    } else if (cue === 'scare') {
-      this.hit(96, 38, 1.12, .37, 'sine', .019)
-      this.hit(530, 172, .89, .22, 'sawtooth', .055)
-      this.hit(814, 238, .74, .17, 'triangle', .095)
-      this.hit(1960, 620, .38, .11, 'sawtooth', .012)
-    }
+  step(pan: number) {
+    if (!this.ctx || this.muted) return
+    const pitch = .96 + Math.random() * .08
+    const volume = .93 + Math.random() * .14
+    this.hit(156*pitch, 63*pitch, .085, .082*volume, 'triangle', .008, pan)
+    this.hit(710*pitch, 245*pitch, .032, .021*volume, 'triangle', .003, pan)
+  }
+  scare() {
+    if (!this.ctx || this.muted) return
+    this.hit(96, 38, 1.12, .37, 'sine', .019)
+    this.hit(530, 172, .89, .22, 'sawtooth', .055)
+    this.hit(814, 238, .74, .17, 'triangle', .095)
+    this.hit(1960, 620, .38, .11, 'sawtooth', .012)
   }
 }

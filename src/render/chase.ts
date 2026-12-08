@@ -1,4 +1,4 @@
-import { SPEED, STEP, TRACK } from '../engine/settings'
+import { CAMERA_BOB_PERIOD, SPEED, TRACK } from '../engine/settings'
 
 export function chaseCamera(distances: readonly number[]) {
   const follow = Math.min(...distances) / TRACK
@@ -7,7 +7,7 @@ export function chaseCamera(distances: readonly number[]) {
   // Le retardataire garde son cadrage et la perspective du meneur s’aplatit.
   const t = Math.max(0, Math.min(1, (gap - .45) / .55))
   const back = .4 + .20 * t*t*(3-2*t)
-  const bob = 1.4 * Math.sin(2*Math.PI * follow*TRACK / (2*STEP*SPEED))
+  const bob = 1.4 * Math.sin(2*Math.PI * follow*TRACK / (CAMERA_BOB_PERIOD*SPEED))
   return {follow, back, bob}
 }
 export type ChaseCamera = ReturnType<typeof chaseCamera>

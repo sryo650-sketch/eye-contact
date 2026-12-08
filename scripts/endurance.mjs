@@ -77,7 +77,7 @@ try {
   async function idle() {
     await key.press('Space')
     await page.locator('#game').waitFor()
-    await page.locator('#title').waitFor({ timeout: 32000 })
+    await page.locator('#title').waitFor({ timeout: 52000 })
     report.idle++
   }
   const start = performance.now()

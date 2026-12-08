@@ -1,20 +1,47 @@
 import { IDLE } from '../engine/settings'
 
+type Screen = 'title' | 'play' | 'result' | 'tag'
+
 interface StandActions {
-  active(): boolean
+  holdingMove(): boolean
   home(): void
   clearBoard(): void
   releaseKeys(): void
 }
 
-export function installStand(dialog: HTMLDialogElement, actions: StandActions) {
+export function installStand(dialog: HTMLDialogElement, warning: HTMLElement, actions: StandActions) {
+  let screen: Screen = 'title'
   let lastAction = performance.now()
-  const activity = () => { lastAction = performance.now() }
+  const dismissed = new Set<string>()
+
+  function activity() {
+    lastAction = performance.now()
+    warning.hidden = true
+  }
   function checkIdle() {
-    if ((actions.active() || dialog.open) && performance.now() - lastAction >= IDLE) actions.home()
+    const limit = dialog.open ? IDLE.operator : screen === 'title' ? 0 : IDLE[screen]
+    if (!limit) return
+    if (!dialog.open && screen === 'play' && actions.holdingMove()) { activity(); return }
+    const remaining = limit - (performance.now() - lastAction)
+    if (remaining <= 0) { actions.home(); return true }
+    if (!dialog.open && remaining <= IDLE.warning) {
+      const message = 'Still there? Press any key · ' + Math.ceil(remaining / 1000) + '…'
+      if (warning.textContent !== message) warning.textContent = message
+      warning.hidden = false
+    }
   }
 
   window.addEventListener('keydown', e => {
+    const key = e.code || e.key
+    // Un nouvel appui peut suivre un keyup perdu quand la fenêtre perd le focus.
+    if (!e.repeat) dismissed.delete(key)
+    if (checkIdle() || !warning.hidden || dismissed.has(key)) {
+      dismissed.add(key)
+      activity()
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      return
+    }
     if (e.repeat) return
     activity()
     if (dialog.open) return
@@ -30,11 +57,18 @@ export function installStand(dialog: HTMLDialogElement, actions: StandActions) {
       actions.home()
     }
   }, true)
-  window.addEventListener('keyup', activity)
+  window.addEventListener('keyup', e => {
+    activity()
+    if (dismissed.delete(e.code || e.key)) {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    }
+  }, true)
   window.addEventListener('pointerdown', activity)
   window.addEventListener('input', activity)
   dialog.addEventListener('close', () => {
     actions.releaseKeys()
+    activity()
     if (dialog.returnValue === 'clear') {
       actions.clearBoard()
       actions.home()
@@ -42,4 +76,5 @@ export function installStand(dialog: HTMLDialogElement, actions: StandActions) {
   })
   document.addEventListener('visibilitychange', checkIdle)
   setInterval(checkIdle, 250)
+  return (next: Screen) => { screen = next; activity() }
 }

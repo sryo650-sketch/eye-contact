@@ -8,8 +8,8 @@ export const CLOSING = 250
 export const AFTER_SCARE = 300
 export const SCARE = { solo: 1700, duel: 1100 }
 export const BETWEEN = { solo: 1500, duel: 1800, victory: 1700 }
-export const STEP = 180
-export const IDLE = 25_000
+export const CAMERA_BOB_PERIOD = 360
+export const IDLE = { play: 45_000, result: 20_000, tag: 40_000, warning: 5_000, operator: 25_000 } as const
 
 export function pupilCueParams(level: number) {
   return {

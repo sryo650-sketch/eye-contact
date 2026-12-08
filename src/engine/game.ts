@@ -1,8 +1,8 @@
 import { eye, firstEye, nextEye, type Eye, type Random, type Turn } from './eye'
-import { AFTER_SCARE, BETWEEN, SCARE, SPEED, STEP, TRACK, levelParams } from './settings'
+import { AFTER_SCARE, BETWEEN, SCARE, SPEED, TRACK, levelParams } from './settings'
 
 export type Mode = 'solo' | 'duel'
-export type Cue = 'opening' | 'open' | 'closing' | 'step' | 'scare' | 'level'
+export type Cue = 'opening' | 'open' | 'closing' | 'scare' | 'level'
 interface Player { key: string; distance: number; wins: number; blocked: boolean }
 export interface Game {
   mode: Mode
@@ -14,7 +14,6 @@ export interface Game {
   pause: number
   winner: number
   seen: number[]
-  stepTime: number
   nerve: {
     safeMs: number
     movingMs: number
@@ -30,7 +29,7 @@ export function start(selection: Mode | 'hard', random: Random, previousTurn?: T
   const keys = mode === 'duel' ? duelKeys : [hard ? 'h' : ' ']
   return { mode, hard, stage: 'play', level: 1, eye: firstEye(random, 1, previousTurn), pause: 0,
     players: keys.map(key => ({ key, distance: 0, wins: 0, blocked: false })),
-    winner: -1, seen: [], stepTime: 0,
+    winner: -1, seen: [],
     nerve: { safeMs: 0, movingMs: 0, clearedSafeMs: 0, clearedMovingMs: 0, clearedPoints: 0 } }
 }
 
@@ -128,10 +127,6 @@ export function advance(previous: Game, delta: number, down: ReadonlySet<string>
       if (moving.length) g.nerve.movingMs += dt
     }
     for (const p of moving) p.distance += SPEED * dt
-    if (moving.length) {
-      g.stepTime += dt
-      if (g.stepTime >= STEP) { cues.push('step'); g.stepTime %= STEP }
-    }
     left -= dt
     g.eye.elapsed += dt
     if (dt === first) {

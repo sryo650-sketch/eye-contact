@@ -1,0 +1,264 @@
+{
+  "log": [
+    {
+      "label": "accueil après 120 s",
+      "ms": 120000,
+      "screen": "title",
+      "banner": "",
+      "tag": "",
+      "distances": []
+    },
+    {
+      "label": "solo à 39,75 s",
+      "ms": 159750,
+      "screen": "game",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "solo à 40 s",
+      "ms": 160000,
+      "screen": "game",
+      "banner": "Still there? Press any key · 5…",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "solo à 44 s",
+      "ms": 164000,
+      "screen": "game",
+      "banner": "Still there? Press any key · 1…",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "solo réveillé par Space",
+      "ms": 164250,
+      "screen": "game",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "solo réveil + 44,75 s",
+      "ms": 209000,
+      "screen": "game",
+      "banner": "Still there? Press any key · 1…",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "solo réveil + 45 s",
+      "ms": 209250,
+      "screen": "title",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "hard à 39,75 s",
+      "ms": 249000,
+      "screen": "game",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "hard à 40 s",
+      "ms": 249250,
+      "screen": "game",
+      "banner": "Still there? Press any key · 5…",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "hard à 44 s",
+      "ms": 253250,
+      "screen": "game",
+      "banner": "Still there? Press any key · 1…",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "hard réveillé par Escape",
+      "ms": 253500,
+      "screen": "game",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "hard réveil + 44,75 s",
+      "ms": 298250,
+      "screen": "game",
+      "banner": "Still there? Press any key · 1…",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "hard réveil + 45 s",
+      "ms": 298500,
+      "screen": "title",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00"
+      ]
+    },
+    {
+      "label": "duel à 39,75 s",
+      "ms": 338250,
+      "screen": "game",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    {
+      "label": "duel à 40 s",
+      "ms": 338500,
+      "screen": "game",
+      "banner": "Still there? Press any key · 5…",
+      "tag": "",
+      "distances": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    {
+      "label": "duel à 44 s",
+      "ms": 342500,
+      "screen": "game",
+      "banner": "Still there? Press any key · 1…",
+      "tag": "",
+      "distances": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    {
+      "label": "duel réveillé par f",
+      "ms": 342750,
+      "screen": "game",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    {
+      "label": "duel réveil + 44,75 s",
+      "ms": 387500,
+      "screen": "game",
+      "banner": "Still there? Press any key · 1…",
+      "tag": "",
+      "distances": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    {
+      "label": "duel réveil + 45 s",
+      "ms": 387750,
+      "screen": "title",
+      "banner": "",
+      "tag": "",
+      "distances": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    {
+      "label": "saisie à 35 s",
+      "ms": 427016.66666667163,
+      "screen": "results",
+      "banner": "Still there? Press any key · 5…",
+      "tag": "A",
+      "distances": []
+    },
+    {
+      "label": "saisie après B",
+      "ms": 427016.66666667163,
+      "screen": "results",
+      "banner": "",
+      "tag": "A",
+      "distances": []
+    },
+    {
+      "label": "saisie à 39,75 s",
+      "ms": 466766.66666667163,
+      "screen": "results",
+      "banner": "Still there? Press any key · 1…",
+      "tag": "A",
+      "distances": []
+    },
+    {
+      "label": "saisie à 40 s",
+      "ms": 467016.66666667163,
+      "screen": "title",
+      "banner": "",
+      "tag": "A",
+      "distances": []
+    },
+    {
+      "label": "résultat à 15 s",
+      "ms": 486266.6666666766,
+      "screen": "results",
+      "banner": "Still there? Press any key · 5…",
+      "tag": "EYE",
+      "distances": []
+    },
+    {
+      "label": "résultat après Espace",
+      "ms": 486266.6666666766,
+      "screen": "results",
+      "banner": "",
+      "tag": "EYE",
+      "distances": []
+    },
+    {
+      "label": "résultat à 19,75 s",
+      "ms": 506016.6666666766,
+      "screen": "results",
+      "banner": "Still there? Press any key · 1…",
+      "tag": "EYE",
+      "distances": []
+    },
+    {
+      "label": "résultat à 20 s",
+      "ms": 506266.6666666766,
+      "screen": "title",
+      "banner": "",
+      "tag": "EYE",
+      "distances": []
+    }
+  ],
+  "errors": [],
+  "external": []
+}

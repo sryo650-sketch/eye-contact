@@ -46,7 +46,7 @@ The booth needs a keyboard, a desktop browser with local storage and fullscreen 
 ## Booth controls
 
 - **F** toggles browser fullscreen in the focused game or board window. At the tag prompt, F types a letter.
-- **M** toggles game audio. **Esc** returns to the title in the game. The title also returns after 25 seconds without input, including at the tag prompt.
+- **M** toggles game audio. **Esc** returns to the title in the game. After 45 seconds of inactivity during play, 40 seconds at the tag prompt or 20 seconds on the results screen, the game returns to the title. A five-second countdown appears first. Press any key to dismiss it and continue. The title screen can remain idle indefinitely.
 - **Ctrl + Shift + X** in the game opens the reset confirmation with **Cancel** selected. Confirm **Clear board** to erase today’s ranking and last game.
 - **Ctrl + C** in the server terminal stops the local server.
 
@@ -62,7 +62,7 @@ The idle title alternates the controls and today’s top three. The second windo
 
 TypeScript and Vite produce two static HTML entry points. A hand-written WebGL fragment shader renders the eye, iris and branching vessels. The corridor and runners use Canvas 2D. Web Audio oscillators synthesize the footsteps, warning and scare. All runtime assets ship with the build.
 
-The rules engine accepts elapsed time, held keys and a random source. Tests exercise it without a browser. The full Vitest suite has **53 tests** covering play, scoring, eye movement, character poses and leaderboard storage. The difficulty simulation played 6,000 games across six player profiles. A two-hour booth endurance run completed 123 cycles of solo, HARD, duel and idle return with zero recorded errors or external requests. [Difficulty simulation](docs/proofs/E4/simulation-finale.json) · [Endurance report](docs/proofs/E4/endurance.json)
+The rules engine accepts elapsed time, held keys and a random source. Tests exercise it without a browser. The Vitest suite covers booth timeouts, footstep synchronization, play, scoring, eye movement, character poses and leaderboard storage. The difficulty simulation played 6,000 games across six player profiles. A two-hour booth endurance run completed 123 cycles of solo, HARD, duel and idle return with zero recorded errors or external requests. [Difficulty simulation](docs/proofs/E4/simulation-finale.json) · [Endurance report](docs/proofs/E4/endurance.json)
 
 ### GitHub Pages
 
@@ -88,7 +88,7 @@ npx playwright install chromium
 node scripts/capture.mjs
 ```
 
-The script serves the local build and writes eight 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. Pass clip names to repeat individual takes (for example `node scripts/capture.mjs solo board`). It records the game's Web Audio output. The idle title is silent. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
+The script serves the local build and writes eight 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. Pass clip names to repeat individual takes (for example `node scripts/capture.mjs solo board`). It records the game's stereo Web Audio output. In a duel, each runner's boot strikes are panned toward their side. The idle title is silent. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
 
 ## JetBrains tools
 

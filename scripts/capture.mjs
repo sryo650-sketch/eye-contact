@@ -30,7 +30,7 @@ function installClock({ name, rate }) {
       && document.getElementById('signal')?.textContent==='Level cleared')return .04
     return seed/2**32
   }
-  const offline=new OfflineAudioContext(1,rate*80,rate)
+  const offline=new OfflineAudioContext(2,rate*80,rate)
   const audio=new Proxy(offline,{get(target,key){
     if(key==='resume')return async()=>{}
     const value=Reflect.get(target,key,target)
@@ -110,11 +110,18 @@ function installClock({ name, rate }) {
     async finish(start){
       await offline.resume()
       const buffer=await rendered
-      const data=buffer.getChannelData(0).subarray(start,start+15*rate)
-      const bytes=new Uint8Array(new Int16Array(data.length).buffer)
+      const left=buffer.getChannelData(0), right=buffer.getChannelData(1)
+      const bytes=new Uint8Array(15*rate*4)
       const pcm=new DataView(bytes.buffer)
-      let peak=0
-      data.forEach((v,i)=>{peak=Math.max(peak,Math.abs(v));pcm.setInt16(i*2,Math.round(v*32767),true)})
+      let peak=0, stereoDifference=0
+      for(let i=0;i<15*rate;i++){
+        const l=left[start+i], r=right[start+i]
+        peak=Math.max(peak,Math.abs(l),Math.abs(r))
+        stereoDifference=Math.max(stereoDifference,Math.abs(l-r))
+        pcm.setInt16(4*i,Math.round(l*32767),true)
+        pcm.setInt16(4*i+2,Math.round(r*32767),true)
+      }
+      if(name==='duel' && stereoDifference<.001)throw Error('Pas du duel absents du champ stéréo')
       let raw='';for(let i=0;i<bytes.length;i+=16000)raw+=String.fromCharCode(...bytes.subarray(i,i+16000))
       return {pcm:btoa(raw),peak,events:[...events],gestures:[...gestures],cleared,peakCue}
     }
@@ -179,7 +186,7 @@ async function shoot(browser,url,name){
     const audio=join(temp,'audio.pcm')
     await writeFile(audio,Buffer.from(pcm,'base64'))
     const target=join(output,name+'.mp4')
-    const mux=ffmpeg(['-i',join(temp,'image.mp4'),'-f','s16le','-ar',String(rate),'-ac','1','-i',audio,
+    const mux=ffmpeg(['-i',join(temp,'image.mp4'),'-f','s16le','-ar',String(rate),'-ac','2','-i',audio,
       '-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',join(temp,'clip.mp4')])
     mux.child.stdin.end();await mux.done
     await rename(join(temp,'clip.mp4'),target)

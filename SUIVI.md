@@ -2,6 +2,68 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E6.1, pas synchronisés et retour du stand — 8 décembre 2026
+
+### Vérifié — contacts et son sur cinq secondes
+
+Chaque personnage déclenche son propre pas quand sa semelle passe de l’air à la dalle pendant la marche. Le son varie légèrement en hauteur (±4 %) et en volume (±7 %). Le rangement des bottes au relâchement reste silencieux. Le test couvre un relâchement juste avant, exactement sur et juste après le contact. [Test des appuis et du relâchement](tests/footsteps.test.ts)
+
+Dans Chrome, une trajectoire continue de cinq secondes a été appliquée au rendu de jeu à 60 images/s. Le contact a été relevé quand la semelle dessinée rejoint son ombre. Le deuxième horodatage vient de l’horloge Web Audio au déclenchement. Le troisième est le premier échantillon de sortie dont l’amplitude dépasse 0,00001 à 48 kHz. Les temps ci-dessous sont en millisecondes depuis le départ du relevé solo. [Relevé complet des trois modes](docs/proofs/E6.1/contacts.json) · [Script de mesure](scripts/check-footsteps.mjs)
+
+| Botte | Contact dessiné | Déclenchement du son | Début du signal PCM | Écart signal − contact |
+|---|---:|---:|---:|---:|
+| Droite | 250 | 250,667 | 250,688 | 0,688 |
+| Gauche | 733,333 | 733,333 | 733,354 | 0,021 |
+| Droite | 1200 | 1200 | 1200,021 | 0,021 |
+| Gauche | 1683,333 | 1685,333 | 1685,354 | 2,021 |
+| Droite | 2166,667 | 2168 | 2168,021 | 1,354 |
+| Gauche | 2650 | 2650,667 | 2650,688 | 0,688 |
+| Droite | 3133,333 | 3133,333 | 3133,354 | 0,021 |
+| Gauche | 3600 | 3600 | 3600,021 | 0,021 |
+| Droite | 4083,333 | 4085,333 | 4085,375 | 2,042 |
+| Gauche | 4566,667 | 4568 | 4568,021 | 1,354 |
+
+En solo et en HARD, les dix appuis alternent et donnent dix sons centrés dans chaque mode, à raison de deux par cycle de 960 ms. En duel, P2 part 150 ms après P1. P1 s’arrête à 2 s après quatre pas, P2 poursuit jusqu’à 5 s et en fait dix. Le niveau RMS gauche/droit est de 1,78 pour P1 et de 0,56 pour P2. Sur les 34 contacts, l’écart maximal entre le contact dessiné et le déclenchement est de 2 ms. Il atteint **2,042 ms** au premier échantillon sonore, sous le seuil de 20 ms.
+
+### Vérifié — retour automatique au clavier
+
+Le build local a passé 27 contrôles dans Chrome avec une horloge pilotée. En solo, HARD et duel, le bandeau apparaît à 40 s et le retour a lieu à 45 s d’inactivité. Espace, Échap et F ont chacun annulé un avertissement sans déplacement, sortie de partie ni passage en plein écran. À la saisie du tag, le bandeau apparaît à 35 s et le retour à 40 s. La lettre utilisée pour le réveil n’entre pas dans le tag. Après enregistrement du tag, le résultat avertit à 15 s et revient à 20 s. L’accueil était toujours affiché après 120 s. Le test unitaire couvre également les cinq chiffres du décompte et la répétition de la touche de réveil. [Capture du bandeau](docs/proofs/E6.1/bandeau.png) · [Relevé des 27 contrôles](docs/proofs/E6.1/stand.json) · [Tests du stand](tests/stand.test.ts)
+
+### Vérifié — huit séquences réenregistrées
+
+Le script de capture a enregistré chaque prise en 1 920 × 1 080. FFprobe a confirmé pour chacune 900 images H.264, 60 images/s, 15 s et une piste AAC stéréo à 48 kHz. Après décodage, les sept prises de jeu et de classement contiennent du son. La piste d’accueil est silencieuse. Les huit MP4 totalisent 67 621 136 octets et restent dans le dossier local `docs/video-raw/`, conformément au seuil de 50 Mo d’E6. Le manifeste versionné contient leurs empreintes SHA-256. [Manifeste des séquences](docs/proofs/E6.1/video.json)
+
+| Fichier | Contenu |
+|---|---|
+| `idle.mp4` | Accueil et gestes de l’œil |
+| `solo.mp4` | Marche, arrivée et recul de l’œil |
+| `turn.mp4` | Indice des vaisseaux et retournement |
+| `feint.mp4` | Fausse alerte au niveau 3 |
+| `caught.mp4` | Prise, pétrification et peur |
+| `hard.mp4` | Parcours en HARD avec pas de marche |
+| `duel.mp4` | Départs et arrêts des joueurs, pas en stéréo et fin de manche |
+| `board.mp4` | Actualisation de `board.html` après la saisie du tag EYE |
+
+### Vérifié — compilation et sortie de `npm test`
+
+TypeScript et Vite ont compilé le chemin Pages `/the-eye/` et le build relatif du stand. Les tests au clavier du build relatif ont abouti sans erreur JavaScript ni requête externe. [Script de vérification au clavier](scripts/check-stand-idle.mjs)
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 .
+
+ Test Files  10 passed (10)
+      Tests  63 passed (63)
+   Start at  20:43:43
+   Duration  300ms (import 37%, tests 30%, transform 16%, worker 15%)
+```
+
+### Non vérifié
+
+La latence physique entre l’écran et les haut-parleurs du stand, ainsi que l’écoute sur place du panoramique, restent à mesurer sur le matériel de l’événement. Les horodatages ci-dessus portent sur le dessin et la sortie numérique du navigateur.
+
 ## Audit E6 (à commiter) — ouverture d'E6.1 : les pas en rythme — 8 décembre 2026
 
 **E6 est accepté sur le fond, mais pas encore commité.** Dépôt nettoyé (zéro secret ni chemin personnel), README en anglais, workflow GitHub Pages testé sous `/the-eye/` (jeu et `board.html`), liseré du globe supprimé, huit séquences vidéo en 1080p à 60 images/s. **Commite E6 tel quel avant de commencer E6.1.**
@@ -17,7 +79,12 @@ Entrées les plus récentes en haut.
    - **en duel**, chaque joueur a ses propres pas, légèrement placés à gauche (P1) et à droite (P2) dans le son stéréo ;
    - en HARD, même règle.
    - Preuve : un relevé horodaté des contacts de botte et des déclenchements de son sur 5 s de marche, avec un écart inférieur à 20 ms, et un test automatique de cette synchronisation.
-2. **Réenregistrer les huit séquences vidéo** de `docs/video-raw/` avec le son corrigé, selon le même script et le même format.
+2. **Retour automatique à l'accueil plus clément** (remarque de Laïd : « le jeu quitte au bout de 25 s d'inactivité »). Le retour automatique sert au stand, quand un joueur s'en va. Mais il coupe aujourd'hui sans prévenir, y compris en pleine partie.
+   - **Pendant une partie** (solo, HARD, duel) : retour après **45 s** sans aucune touche. Pendant les **5 dernières secondes**, un bandeau discret « Still there? Press any key · 5… 4… » s'affiche. N'importe quelle touche l'annule sans effet sur la partie.
+   - **Écran de résultat** : retour après 20 s. **Saisie du tag** : après 40 s, avec le même avertissement.
+   - **Accueil** : aucun délai.
+   - Valeurs regroupées dans `settings.ts`, avec des tests pour l'avertissement, l'annulation et le retour.
+3. **Réenregistrer les huit séquences vidéo** de `docs/video-raw/` avec le son corrigé et ces changements, selon le même script et le même format.
 
 ### Preuves
 

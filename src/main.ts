@@ -17,7 +17,7 @@ const keyboard = new Keyboard()
 const sound = new Sound()
 const board = liveBoard()
 const eyeRenderer = createEyeRenderer()
-const play = new PlayView(eyeRenderer)
+const play = new PlayView(eyeRenderer, pan => sound.step(pan))
 const attract = attractView(byId('cover-eye'), byId('attract-controls'), byId('attract-leaders'), eyeRenderer)
 installFullscreen()
 const dialog = byId<HTMLDialogElement>('reset')
@@ -61,6 +61,7 @@ function home() {
   clearKeys()
   form.hidden = true
   tag.blur()
+  enterStandScreen('title')
   screen('title')
   attract.reset(now())
   refreshRanks()
@@ -71,6 +72,7 @@ function begin(mode: Mode | 'hard') {
   pending = undefined
   game = start(mode, Math.random, game?.eye.turn ?? previousTurn, layouts[layout])
   lastFrame = now()
+  enterStandScreen('play')
   screen('game')
   play.setup(game)
   play.draw(game, keyboard.down)
@@ -105,6 +107,7 @@ function result(g: Game) {
     byId('result-detail').textContent = 'Rounds  ' + rounds.join(' – ')
     byId('result-keys').textContent = 'SPACE  Back to title  /  ' + layouts[layout].join(' + ').toUpperCase() + '  Rematch'
   }
+  enterStandScreen(pending ? 'tag' : 'result')
   showRanks(byId('result-board'), board)
 }
 
@@ -116,9 +119,8 @@ function tick(t: number) {
   const next = advance(game, dt, keyboard.down, Math.random)
   game = next.game
   sound.update(game, vascularCue(pupilCue(game.eye, game.level), game.level).pulse)
-  for (const cue of next.cues) if (cue !== 'scare') sound.play(cue)
   if (game.stage === 'result') result(game)
-  else if (play.draw(game, keyboard.down)) sound.play('scare')
+  else if (play.draw(game, keyboard.down)) sound.scare()
 }
 function frame() {
   const t = now()
@@ -180,8 +182,9 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) leave
 byId('solo').onclick = () => begin('solo')
 byId('duel').onclick = () => begin('duel')
 byId('sound').onclick = () => { toggleSound(); byId('sound').blur() }
-installStand(dialog, {
-  active: () => Boolean(game), home, clearBoard: () => board.clear(),
+const enterStandScreen = installStand(dialog, byId('idle-warning'), {
+  holdingMove: () => game?.players.some(p => keyboard.down.has(p.key) && !p.blocked) ?? false,
+  home, clearBoard: () => board.clear(),
   releaseKeys: () => { clearKeys(); lastFrame = now() },
 })
 tag.addEventListener('input', () => {
@@ -190,6 +193,7 @@ tag.addEventListener('input', () => {
 form.addEventListener('submit', e => {
   e.preventDefault()
   if (!pending || tag.value.length !== 3) return
+  enterStandScreen('result')
   board.submit(pending, tag.value, gameDay)
   showRanks(byId('result-board'), board, pending.id)
   pending = undefined

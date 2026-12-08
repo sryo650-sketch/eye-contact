@@ -11,7 +11,7 @@ export const byId = <T extends HTMLElement = HTMLElement>(id: string) => documen
 const petrificationMs = 400
 
 export class PlayView {
-  constructor(private renderer: EyeRenderer) {}
+  constructor(private renderer: EyeRenderer, private step: (pan: number) => void) {}
   private walkers: ReturnType<typeof createWalker>[] = []
   private positions: number[] = []
   private floor?: Floor
@@ -22,7 +22,8 @@ export class PlayView {
 
   setup(g: Game) {
     byId('scare').querySelectorAll('.walker').forEach(canvas => canvas.remove())
-    this.walkers = g.players.map((_, i) => createWalker(i))
+    const solo = g.mode === 'solo'
+    this.walkers = g.players.map((_, i) => createWalker(i, () => this.step(solo ? 0 : i === 0 ? -.35 : .35)))
     byId('field').replaceChildren(...this.walkers.map(w => w.canvas))
     this.positions = g.players.map(p => p.distance)
     this.lastLevel = g.level
