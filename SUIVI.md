@@ -2,6 +2,94 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E5.3, démarche furtive et finitions du personnage — 8 décembre 2026
+
+### Vérifié — marche et arrêt
+
+Dans le solo filmé, le personnage avance pendant 2,08 s. Au relâchement d’Espace, il s’arrête à 33,28 m, genoux fléchis. Le décor se fige dès cette image. La cape poursuit son mouvement, rebondit légèrement et se stabilise à 260 ms. Le WebM de 3,60 s contient 90 images décodées en 1 920 × 1 080, à 25 images/s. [Vidéo de la marche et de l’arrêt](preuves/E5.3/marche-et-arret.webm)
+
+Une foulée complète dure **960 ms**, soit deux pas de 480 ms à la vitesse du jeu. Le bassin descend à la prise d’appui, puis le buste et la capuche basculent vers la jambe chargée. La bande montre le talon qui se soulève, le genou qui se replie et l’ourlet qui suit avec retard. Hors balancement de caméra, le sommet de la capuche monte de **9,4 px** entre le contact et le milieu d’appui, soit environ 3,1 % de la hauteur du personnage. Le test des semelles vérifie que chaque pied d’appui conserve la même position sur la dalle. [Cycle en douze poses espacées de 80 ms](preuves/E5.3/cycle-12-poses.png)
+
+Les captures proviennent du build de production joué au clavier sur le serveur local. L’horloge des images a été pilotée pour échantillonner une foulée entière. Les empreintes des pixels du décor sont identiques du relâchement à 360 ms. Sur la partie gauche de la cape, l’empreinte change encore entre 240 et 260 ms, puis reste identique aux relevés de 280, 320 et 360 ms. [Mesures de la foulée et de l’arrêt](preuves/E5.3/mesures.json)
+
+### Vérifié — capuche et gant
+
+Des plis de tissu se rejoignent dans la nuque. Sous la manche, les doigts du gant sombre se referment sur l’anse, qui reste visible de part et d’autre du poing. La lanterne oscille sous la main pendant le pas. [Gros plans de la capuche de dos et du poing ganté](preuves/E5.3/capuche-et-gant.png)
+
+### Vérifié — cadence
+
+Mesure distincte de la vidéo, avec l’horloge réelle de Chrome 159 en 1080p, sur AMD Radeon (ANGLE/D3D11). Chaque partie a duré 14 s. Les touches étaient maintenues pendant les phases de marche.
+
+| Mode | Images comptées | Moyenne | Pendant le défilement |
+|---|---:|---:|---:|
+| [Solo](preuves/E5.3/cadence-solo.json) | 2 001 | 142,9 images/s | 143,6 images/s |
+| [Duel](preuves/E5.3/cadence-duel.json) | 2 016 | 144,0 images/s | 144,0 images/s |
+
+### Vérifié — build et tests
+
+`npm run build` passe. Le build filmé et les deux mesures de cadence portent la même empreinte Vite. Les parties au clavier se sont déroulées avec les requêtes externes bloquées. Le moteur, les réglages et l’audio sont identiques au commit E5.2.
+
+Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  8 passed (8)
+      Tests  52 passed (52)
+   Start at  13:25:23
+   Duration  288ms (transform 42%, import 33%, tests 13%, worker 12%, environment 1%)
+```
+
+### Non vérifié
+
+Le naturel perçu de la démarche et sa lisibilité depuis la file restent à apprécier sur place. La cadence sur le matériel physique du stand reste à mesurer.
+
+## Ouverture du superviseur — E5.3 : une démarche naturelle, et finitions du personnage — 8 décembre 2026
+
+**Constat de Laïd** : « la démarche du personnage n'est pas très naturelle ».
+
+**Diagnostic du superviseur** (bande de marche d'E5.2) :
+- seules **deux tiges** bougent sous une **cape rigide** : le corps, la capuche et l'ourlet restent figés ;
+- **aucun poids** : pas de rebond vertical, pas de bascule latérale vers la jambe d'appui ;
+- foulée **courte et rapide** (360 ms pour un cycle complet), qui fait un piétinement plutôt qu'une marche ;
+- **jambes droites**, sans flexion du genou ni décollement du pied.
+
+**Direction retenue : une démarche furtive**, cohérente avec le jeu (on s'approche en douce d'un œil qui peut se retourner). Légèrement accroupie, prudente et pesée.
+
+### À livrer — animation seulement, aucune règle ni réglage ne change
+
+1. **Cycle plus lent et plus ample** : un cycle complet entre 0,9 et 1,1 s à la vitesse de jeu, avec des pas plus longs. La distance parcourue par pas doit **correspondre au défilement du sol**, sans glissement des pieds.
+2. **Poids du corps** :
+   - rebond vertical de 2 à 4 % de la hauteur, le point bas au contact du pied ;
+   - légère bascule latérale du buste et de la capuche vers la jambe d'appui ;
+   - **petit hochement de capuche** à chaque pas.
+3. **Jambes** : flexion du genou visible sous la cape, le pied qui se décolle (talon d'abord), passe et se repose. Posture légèrement fléchie (marche furtive).
+4. **Cape** : l'ourlet **se balance en retard** sur les jambes (inertie), les plis suivent la jambe avant, et la cape se tasse quand le personnage s'arrête.
+5. **Bras** : la lanterne garde son balancement. Le bras libre, s'il est visible, balance en opposition.
+6. **Arrêt** : le personnage se fige en posture d'arrêt furtif (genoux fléchis, immobile), et la cape termine son mouvement en 200 à 300 ms avec un léger rebond amorti. Le décor, lui, s'arrête toujours net.
+7. **Finitions** :
+   - remplacer le **trapèze sombre** visible dans le dos, sous la capuche, par des plis de tissu (l'ouverture du visage ne se voit pas de dos) ;
+   - la **main** devient un poing ganté sombre refermé sur l'anse.
+
+### Preuves
+
+Une **vidéo courte** (WebM ou GIF, 3 à 4 s) d'un solo vu de la caméra de jeu, avec une marche puis un arrêt ; une **bande de 12 images** d'un cycle ; un gros plan de la capuche de dos et de la main ; `npm test` ; cadence. Commit, puis arrêt.
+
+## Audit du superviseur — E5.2 accepté — 8 décembre 2026
+
+**E5.2 est accepté** (commit `567071c`). La caméra suit le joueur : la silhouette garde 303 px tandis que la ligne et l'œil s'approchent. Le décor s'arrête au relâchement, vérifié au pixel. En duel, le retardataire est suivi et la plus petite silhouette mesure 109 px. Les jambes alternent avec un appui vertical et reviennent sous le corps en 100 ms ; la manche rejoint la main et la lanterne se balance. 50 tests, 143 images/s.
+
+**Finitions notées pour plus tard, non bloquantes** :
+- un **trapèze sombre** reste visible au dos, sous la capuche (l'ouverture du visage ne devrait pas se voir de dos) : le remplacer par des plis de capuche ;
+- la **main** est une simple pastille beige : lui donner une forme de poing refermé sur l'anse, dans la teinte de la manche ou en gant sombre.
+
+**Prochaine étape** : recette de Laïd sur la version E5.2 (solo, HARD, duel, à deux si possible). Ensuite, ouverture d'E6 : finitions ci-dessus si Laïd les confirme, puis préparation de la soumission.
+
 ## Livraison Codex — E5.2, caméra de poursuite et marche — 8 décembre 2026
 
 ### Vérifié — caméra et arrivée en solo

@@ -1,0 +1,214 @@
+{
+  "build": "./assets/index-BbFOGYkC.js",
+  "browserVersion": "159.0.8154.34",
+  "cycle": [
+    {
+      "ms": 0,
+      "distance": 11.52,
+      "stance": "walking",
+      "headY": 710.502973429362,
+      "headX": 950.5810862223307,
+      "headLocal": 17.85
+    },
+    {
+      "ms": 80,
+      "distance": 12.8,
+      "stance": "walking",
+      "headY": 710.7044759114583,
+      "headX": 943.5176104227702,
+      "headLocal": 17.425
+    },
+    {
+      "ms": 160,
+      "distance": 14.08,
+      "stance": "walking",
+      "headY": 703.918505859375,
+      "headX": 938.8086265563965,
+      "headLocal": 15.3
+    },
+    {
+      "ms": 240,
+      "distance": 15.36,
+      "stance": "walking",
+      "headY": 699.8727945963542,
+      "headX": 936.4541346232097,
+      "headLocal": 14.45
+    },
+    {
+      "ms": 320,
+      "distance": 16.64,
+      "stance": "walking",
+      "headY": 702.5397888183594,
+      "headX": 938.8086265563965,
+      "headLocal": 15.3
+    },
+    {
+      "ms": 400,
+      "distance": 17.92,
+      "stance": "walking",
+      "headY": 709.0484483506945,
+      "headX": 943.5176104227702,
+      "headLocal": 17
+    },
+    {
+      "ms": 480,
+      "distance": 19.2,
+      "stance": "walking",
+      "headY": 711.7154296875,
+      "headX": 950.5810862223307,
+      "headLocal": 17.85
+    },
+    {
+      "ms": 560,
+      "distance": 20.48,
+      "stance": "walking",
+      "headY": 707.6697184244791,
+      "headX": 958.233185005188,
+      "headLocal": 17
+    },
+    {
+      "ms": 640,
+      "distance": 21.76,
+      "stance": "walking",
+      "headY": 702.0609619140625,
+      "headX": 962.9421688715618,
+      "headLocal": 15.3
+    },
+    {
+      "ms": 720,
+      "distance": 23.04,
+      "stance": "walking",
+      "headY": 701.0852637396919,
+      "headX": 964.7080378214519,
+      "headLocal": 14.45
+    },
+    {
+      "ms": 800,
+      "distance": 24.32,
+      "stance": "walking",
+      "headY": 704.818408203125,
+      "headX": 962.9421688715618,
+      "headLocal": 15.3
+    },
+    {
+      "ms": 880,
+      "distance": 25.6,
+      "stance": "walking",
+      "headY": 708.6273600260416,
+      "headX": 958.233185005188,
+      "headLocal": 17
+    }
+  ],
+  "arret": [
+    {
+      "ms": -40,
+      "distance": 32.64,
+      "stance": "walking",
+      "headY": 705.7588623046875,
+      "headX": 939.9858725229899,
+      "headLocal": 16.575,
+      "floor": "776a61cbf074437ebd71479772e97b9a262627f190e974b8e394ba2c33e1ea67",
+      "cape": "bedd22365289284e962067a44e33574ea6bf4fd2a0be079f725b2e44fc808c68"
+    },
+    {
+      "ms": 0,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 706.7698160807291,
+      "headX": 943.5176104227702,
+      "headLocal": 17,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "d7fef84bc62203beb20cee4df960b9d460d736ff9b09da77e39450c8e4c39336"
+    },
+    {
+      "ms": 40,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 706.7698160807291,
+      "headX": 946.4607253392537,
+      "headLocal": 17,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "6428d3430baac201ed211bd05ab6e6384791fd1919d5cf7b3e7fd7fd2c03dc1e"
+    },
+    {
+      "ms": 80,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 705.5926025390625,
+      "headX": 950.5810862223307,
+      "headLocal": 16.575,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "77a63dc50d3665fa0ce6f2e4f1a57764b1f0addf05c95a4025e482dadcb1a1c7"
+    },
+    {
+      "ms": 120,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 705.5926025390625,
+      "headX": 950.5810862223307,
+      "headLocal": 16.575,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "a0967e001ff1f21246086a7957a14876987cc2e5b819f1eb1d26e065baa37781"
+    },
+    {
+      "ms": 200,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 705.5926025390625,
+      "headX": 950.5810862223307,
+      "headLocal": 16.575,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "659d001b1da28ffa3b02fd43b5437850d27c67a5aeec02145719a17ceebc88bf"
+    },
+    {
+      "ms": 240,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 705.5926025390625,
+      "headX": 950.5810862223307,
+      "headLocal": 16.575,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "0c09b4124d5d4bc0c14e0d431ae713be584ca1087bfc2a29046896061dc05315"
+    },
+    {
+      "ms": 260,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 705.5926025390625,
+      "headX": 950.5810862223307,
+      "headLocal": 16.575,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "1d5030345d1401b9ce79d8b8c3c20ac37a3350c6b0ac4b51fd4e876e50440174"
+    },
+    {
+      "ms": 280,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 705.5926025390625,
+      "headX": 950.5810862223307,
+      "headLocal": 16.575,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "1d5030345d1401b9ce79d8b8c3c20ac37a3350c6b0ac4b51fd4e876e50440174"
+    },
+    {
+      "ms": 320,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 705.5926025390625,
+      "headX": 950.5810862223307,
+      "headLocal": 16.575,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "1d5030345d1401b9ce79d8b8c3c20ac37a3350c6b0ac4b51fd4e876e50440174"
+    },
+    {
+      "ms": 360,
+      "distance": 33.28,
+      "stance": "still",
+      "headY": 705.5926025390625,
+      "headX": 950.5810862223307,
+      "headLocal": 16.575,
+      "floor": "7daad3ac1b95d5a2cca4da60adc31abfb1ad093f835c46b260186a73567616fd",
+      "cape": "1d5030345d1401b9ce79d8b8c3c20ac37a3350c6b0ac4b51fd4e876e50440174"
+    }
+  ]
+}

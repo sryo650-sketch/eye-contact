@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { idlePose, nextGesture } from '../src/render/attract'
-import { chaseCamera, projectWorld, projectEye, footfall, strideLength } from '../src/render/chase'
+import { chaseCamera, projectWorld, projectEye } from '../src/render/chase'
+import { clothAfterStop, footfall, strideLength } from '../src/render/gait'
+import { SPEED } from '../src/engine/settings'
 
 describe('Mise en scène du couloir', () => {
   it('suit le retardataire et conserve la taille du personnage suivi', () => {
@@ -25,7 +27,7 @@ describe('Mise en scène du couloir', () => {
   })
   it('alterne les appuis et ancre chaque semelle sur une dalle pendant sa demi-foulée', () => {
     for(const leg of [0,1]){
-      const strike=2*strideLength+leg*strideLength/2
+      const strike=(1.75+leg/2)*strideLength
       const first=footfall(strike,leg)
       expect(first.depth).toBeCloseTo((strike+strideLength/4)/100)
       for(const fraction of [.1,.25,.49]) {
@@ -35,6 +37,21 @@ describe('Mise en scène du couloir', () => {
         expect(footfall(strike+strideLength*fraction,1-leg).lift).toBeGreaterThan(0)
       }
     }
+  })
+  it('part pieds joints et déroule le talon avant le décollage sur un cycle de 960 ms', () => {
+    expect(strideLength/SPEED).toBeCloseTo(960)
+    for (const leg of [0,1]) expect(footfall(0,leg).depth).toBeCloseTo(0)
+    const contact=footfall((1.75+.48)*strideLength,0)
+    expect(contact.heel).toBeGreaterThan(.9)
+    expect(contact.lift).toBe(0)
+    expect(footfall(2.5*strideLength,0).lift).toBeCloseTo(1)
+  })
+  it('laisse rebondir la cape et termine son amorti en 260 ms', () => {
+    expect(clothAfterStop(0)).toBe(1)
+    expect(clothAfterStop(120)).toBeLessThan(0)
+    expect(Math.abs(clothAfterStop(240))).toBeLessThan(.01)
+    expect(clothAfterStop(260)).toBeCloseTo(0)
+    expect(clothAfterStop(1000)).toBeCloseTo(0)
   })
   it('propose six séquences, exclut la précédente et fait varier leur durée', () => {
     const names=new Set<string>()

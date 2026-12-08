@@ -1,0 +1,11 @@
+{
+  "build": "./assets/index-BbFOGYkC.js",
+  "browserVersion": "159.0.8154.34",
+  "elapsed": 14000.5,
+  "frames": 2001,
+  "fps": 142.92346701903503,
+  "movingFrames": 1089,
+  "movingMs": 7583.199999999999,
+  "movingFps": 143.60692056124066,
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}
