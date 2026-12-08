@@ -2,6 +2,63 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E7.3 — bancs de brume et sillage des personnages — 8 décembre 2026
+
+### Vérifié — bancs et trouées
+
+Au pied des piliers, le long des banquettes et près de l’arrivée, des volutes de hauteurs différentes se chevauchent. Des langues plus basses débordent sur la piste et laissent les dalles apparaître entre les amas. Chaque banc dérive en travers et vers la caméra à sa propre vitesse, tandis que sa crête ondule. La ligne d’arrivée et les lanternes teintent la vapeur à proximité. Sur la capture, à 1,40 s, au moins 10 % des pixels de la zone de sol mesurée sont entièrement dégagés et les 5 % les plus denses atteignent au moins 73,7 % d’opacité. [Capture fixe, 1 280 × 720](docs/proofs/E7.3/bancs.png) · [Prélèvements](docs/proofs/E7.3/passage.json)
+
+### Vérifié — dérive, sillage et visibilité des personnages
+
+Dans le duel filmé, P2 reste au départ, ce qui garde la caméra fixe. À 0,40 s, P1 commence à marcher dans la voie gauche. Il s’arrête à 1,53 s, à 18,13 m. Le sillage se referme tandis que les bancs continuent à dériver des deux côtés. Le GIF dure 4,34 s, avec 65 images. [Séquence de la marche et de l’arrêt](docs/proofs/E7.3/derive-sillage.gif)
+
+Pour isoler le sillage, le contrôle redessine le même instant avec le même éclairage en neutralisant uniquement la trace du passage. À 1,40 s, le passage éclaircit de plus de trois points d’opacité **1 923 pixels** de la zone suivie dans le tampon de brume. Il en reste **297** à 0,47 s après l’arrêt et **aucun** à 1,13 s après l’arrêt. À droite, entre 3,33 et 4,07 s, l’écart absolu moyen d’opacité atteint encore **3,49 points** alors que les deux joueurs sont immobiles. Les tests couvrent aussi l’effacement complet de la trace en 1,65 s et le retour d’un seul joueur au départ. [Relevé horodaté](docs/proofs/E7.3/passage.json) · [Scénario de capture](scripts/check-mist.mjs) · [Tests du sillage](tests/mist-wake.test.ts)
+
+Sur les sept instants prélevés, l’opacité moyenne dans un carré de 5 × 5 pixels centré au contact des pieds atteint au maximum **6,04 %**. Après la séquence, Chrome a affiché P1 pétrifié à 68,53 m, devant la brume. [Relevé des pieds et de la pétrification](docs/proofs/E7.3/passage.json)
+
+### Vérifié — cadence
+
+Build de production, Chrome 159, GPU AMD Radeon intégré. Chaque passe dure dix secondes en 1 920 × 1 080, après échauffement, avec des marches et des arrêts au clavier. Les quatre passes dépassent les seuils E7 de 60 images/s en CPU normal et 50 images/s en CPU ralenti 4×. [Cadence par seconde](docs/proofs/E7.3/cadence.json)
+
+| CPU | Mode | Moyenne (images/s) | Pendant la marche | Seconde la plus lente |
+|---|---|---:|---:|---:|
+| Normal | Solo | 138,79 | 138,61 | 133,00 |
+| Normal | Duel | 138,30 | 134,25 | 122,00 |
+| Ralenti 4× | Solo | 140,09 | 138,39 | 125,99 |
+| Ralenti 4× | Duel | 136,60 | 133,35 | 127,11 |
+
+### Vérifié — npm test
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+ Test Files  11 passed (11)
+      Tests  66 passed (66)
+   Start at  23:53:14
+   Duration  306ms (import 37%, tests 26%, transform 22%, worker 15%)
+```
+
+### Non vérifié
+
+La lisibilité depuis la file d’attente et la cadence sur le matériel physique du stand restent à vérifier sur place.
+
+## Audit E7.2 — ouverture d'E7.3 : la brume au sol doit vivre — 8 décembre 2026
+
+**E7.2 est accepté.** Les flaques reflètent au lieu de faire des trous, et l'accueil reprend la planche avec un œil vivant et grand, les deux cartes de mode et le top 3. Rien à reprendre.
+
+Remarque de Laïd : la brume au sol fait un film droit. Il la voulait mouvante, et plus épaisse par endroits. Corrections attendues :
+- des **bancs** de brume plutôt qu'une couche continue : des amas aux bords flous et irréguliers, dont la hauteur varie (bosses, volutes qui roulent), avec des trouées où la dalle réapparaît ;
+- des amas épais au pied des piliers, le long des banquettes et autour de la ligne d'arrivée, plus clairsemés au centre de la piste ;
+- un mouvement visible : chaque banc dérive lentement en travers et vers la caméra, et les couches n'ont pas la même vitesse, ce qui donne du volume. Le bord supérieur des bancs ondule ;
+- **le joueur trouble la brume** : quand un personnage marche, la nappe s'écarte légèrement autour de ses pieds et se referme derrière lui en une à deux secondes ;
+- la lanterne et la ligne d'arrivée teintent les bancs qu'elles touchent ;
+- les bottes restent lisibles : la brume peut lécher le bas de la cape, sans jamais masquer les pieds ni la pétrification.
+
+Piste d'implémentation, au choix de Codex : des volutes procédurales générées une fois au chargement, posées dans le monde au ras des dalles, projetées avec la perspective et animées, plutôt qu'une couche plein écran. Le budget de performances d'E7 reste valable. Preuves : une capture fixe montrant des amas épais et des trouées, une courte séquence (GIF ou suite de 5 images) montrant la dérive et le sillage d'un personnage, et la cadence.
+
 ## Livraison E7.2 — reflets des flaques et écran d’accueil — 8 décembre 2026
 
 ### Vérifié — flaques

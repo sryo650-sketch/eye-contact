@@ -6,6 +6,7 @@ import { eyePose, fearPose, type EyeRenderer } from './eye'
 import type { Floor } from './corridor'
 import { drawCrypt } from './crypt'
 import { chaseCamera, projectEye, type ChaseCamera } from './chase'
+import { MistWake } from './mist-wake'
 import { createWalker } from './walker'
 
 export const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -15,6 +16,7 @@ export class PlayView {
   constructor(private renderer: EyeRenderer, private step: (pan: number) => void) {}
   private walkers: ReturnType<typeof createWalker>[] = []
   private positions: number[] = []
+  private wake = new MistWake()
   private floor?: Floor
   private camera?: ChaseCamera
   private lampDepths: number[] = []
@@ -31,6 +33,7 @@ export class PlayView {
     this.lastLevel = g.level
     this.returnStart = -Infinity
     this.floor = undefined
+    this.wake = new MistWake()
     this.fearShown = false
     for (const id of ['signal','message','foot','sound']) byId(id).hidden = g.hard
   }
@@ -81,7 +84,7 @@ export class PlayView {
       this.camera = camera
     }
     const floor = this.floor
-    floor.drawMist?.(time)
+    floor.drawMist?.(time,this.wake.sample(this.positions,time))
     g.players.forEach((p,i) => {
       const stone = g.stage === 'scare' && g.seen.includes(i)
       const moving = g.stage === 'play' && held.has(p.key) && !p.blocked

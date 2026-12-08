@@ -1,57 +1,44 @@
 precision highp float;
 varying vec2 uv;
+varying vec2 ground;
+varying vec2 characterFloor;
+varying vec2 detail;
+varying float strength;
 uniform sampler2D grain;
-uniform vec3 camera;
-uniform vec2 horizon;
+uniform sampler2D wake;
 uniform vec4 lamps;
+uniform vec2 lanes;
 uniform vec2 lit;
-uniform float time;
 
-vec4 stratum(float height, float weight) {
-  // Intersection du rayon de vue avec une strate horizontale dans le repère des dalles.
-  float below=1.-.58*uv.y-horizon.x-camera.z;
-  if(below<.025)return vec4(0.);
-  float ray=(horizon.y-height)/below;
-  vec2 ground=vec2((uv.x-.5)*ray/.66,camera.x+camera.y*(ray-1.));
-  float inside=(1.-smoothstep(.88,1.015,abs(ground.x)))*(1.-smoothstep(2.6,3.8,ground.y));
-  vec2 p=ground*vec2(.65,4.7);
-  float shear=texture2D(grain,p*.31+vec2(time*.0017,-time*.0009)).g;
-  p+=vec2(.28*shear,.56*shear);
-  float banks=texture2D(grain,p*.66+vec2(-time*.0033,time*.0012)).g;
-  float threads=texture2D(grain,p*vec2(1.25,2.1)+vec2(time*.0021,-time*.0008)).g;
-  float vapor=smoothstep(.35,.64,.59*banks+.41*threads);
-  float wall=smoothstep(.45,.86,abs(ground.x));
-  float depth=smoothstep(.03,1.5,ground.y-camera.x);
-  vec2 d1=(ground-lamps.xy)*vec2(1.,3.8),d2=(ground-lamps.zw)*vec2(1.,3.8);
-  float l1=exp(-dot(d1,d1)*17.),l2=exp(-dot(d2,d2)*17.);
-  float proximity=max(l1,l2);
-  float thin=1.-.85*sqrt(proximity);
-  float density=weight*inside*thin*(.11+.31*wall+.31*depth)*(.15+.85*vapor);
-  // La nappe s'accumule derrière l'arrivée et au pied des piles. Des trouées
-  // restent ouvertes autour des joueurs, y compris au dernier mètre.
-  float bay=.5+.5*cos((ground.y-.035)*22.05+2.3*(shear-.5));
-  float banksAtPiers=wall*(.22+.56*bay)*smoothstep(.08,.64,ground.y-camera.x);
-  float bank=max(smoothstep(.86,1.6,ground.y+.15*(banks-.5)),banksAtPiers);
-  float clearing=1.-smoothstep(.06,.68,proximity);
-  float milk=bank*clearing;
-  density+=weight*inside*milk*(.18+.43*vapor);
-  vec3 tint=mix(vec3(.39,.48,.51),vec3(.64,.73,.75),milk);
-  tint=mix(tint,vec3(.25,.78,.85),l1*.93*lit.x);
-  tint=mix(tint,vec3(.93,.59,.31),l2*.93*lit.y);
-  tint=mix(tint,vec3(.95,.60,.34),.75*exp(-abs(ground.y-1.)*17.));
-  return vec4(tint*density,density);
-}
 void main() {
-  vec4 mist=stratum(.012,.43)+stratum(.038,.35)+stratum(.074,.22);
-  // Les trois strates se superposent devant la semelle. Limiter aussi leur
-  // opacité cumulée dans son empreinte projetée, même pour le joueur éloigné.
-  float below=1.-.58*uv.y-horizon.x-camera.z;
-  if(below>.025 && mist.a>.026) {
-    float ray=horizon.y/below;
-    vec2 floorPoint=vec2((uv.x-.5)*ray/.66,camera.x+camera.y*(ray-1.));
-    vec2 d1=(floorPoint-lamps.xy)*vec2(1.,3.8),d2=(floorPoint-lamps.zw)*vec2(1.,3.8);
-    float outside=smoothstep(.004,.045,min(dot(d1,d1),dot(d2,d2)));
-    mist*=mix(.026/mist.a,1.,outside);
-  }
-  gl_FragColor=mist;
+  vec2 age=texture2D(wake,vec2(clamp(ground.y,0.,1.)*(255./256.)+.5/256.,.5)).rg;
+  age*=smoothstep(-.018,0.,ground.y)*(1.-smoothstep(1.,1.02,ground.y));
+  vec2 dx=ground.x-lanes;
+  vec2 spread=age*exp(-dx*dx*95.);
+  float opening=max(spread.x,spread.y);
+  float push=dot(spread,clamp(dx*16.,-1.,1.));
+  // Les filets sont repoussés vers les bords du passage puis se rejoignent.
+  vec2 p=uv-vec2(push*.11,0.);
+  vec2 noiseUV=p*vec2(.57,.40)+detail.x*vec2(.277,.159);
+  float curl=texture2D(grain,noiseUV*.68+vec2(-.047,.031)*detail.y).g;
+  vec2 bent=noiseUV+vec2(curl*.28,.14*sin(curl*7.+detail.y*.32));
+  float billow=texture2D(grain,bent+vec2(-.021,.009)*detail.y).g;
+  float wisps=texture2D(grain,2.1*bent+vec2(.013,-.009)*detail.y).g;
+  float crown=.52+.17*sin(p.x*7.+detail.y)+.65*(billow-.5);
+  vec2 outline=vec2((p.x-.5)*2.,(p.y-crown)*2.12);
+  float body=1.-dot(outline,outline)+1.4*(billow-.49)+.45*(wisps-.49);
+  float edge=smoothstep(.0,.13,uv.x)*(1.-smoothstep(.86,1.,uv.x))
+    *smoothstep(.04,.21,uv.y)*(1.-smoothstep(.79,1.,uv.y));
+  float alpha=strength*smoothstep(.06,.91,body)*edge*(.40+.60*wisps)*(1.-.88*opening);
+  alpha*=1.-smoothstep(.85,1.015,abs(ground.x));
+  vec2 feetZ=vec2(lamps.y,lamps.w);
+  vec2 feet=characterFloor.x-lanes, along=(characterFloor.y-feetZ)*3.8;
+  vec2 feetDist=feet*feet+along*along;
+  alpha*=mix(.045,1.,smoothstep(.003,.040,min(feetDist.x,feetDist.y)));
+  vec2 d1=(ground-lamps.xy)*vec2(1.,3.8),d2=(ground-lamps.zw)*vec2(1.,3.8);
+  vec3 tint=mix(vec3(.39,.47,.49),vec3(.70,.77,.77),clamp(.24+.65*billow+.24*uv.y,0.,1.));
+  tint=mix(tint,vec3(.90,.59,.35),.76*exp(-abs(ground.y-1.)*16.));
+  tint=mix(tint,vec3(.29,.80,.89),lit.x*.91*exp(-dot(d1,d1)*17.));
+  tint=mix(tint,vec3(.98,.65,.37),lit.y*.91*exp(-dot(d2,d2)*17.));
+  gl_FragColor=vec4(tint*alpha,alpha);
 }

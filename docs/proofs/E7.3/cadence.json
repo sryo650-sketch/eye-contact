@@ -1,0 +1,103 @@
+{
+  "browser": "159.0.8154.34",
+  "results": [
+    {
+      "throttle": 1,
+      "mode": "solo",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 1080,
+      "drawingWidth": 1920,
+      "frames": 1388,
+      "ms": 10000.4,
+      "fps": 138.79,
+      "movingFrames": 824,
+      "movingFps": 138.61,
+      "oneSecondBins": [
+        140.99,
+        143.01,
+        144,
+        135,
+        143.99,
+        144,
+        143.99,
+        133,
+        135.05
+      ]
+    },
+    {
+      "throttle": 1,
+      "mode": "duel",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 1080,
+      "drawingWidth": 1920,
+      "frames": 1383,
+      "ms": 10000.3,
+      "fps": 138.3,
+      "movingFrames": 730,
+      "movingFps": 134.25,
+      "oneSecondBins": [
+        135,
+        144,
+        140.99,
+        134,
+        137.99,
+        137,
+        144,
+        143.99,
+        144,
+        122
+      ]
+    },
+    {
+      "throttle": 4,
+      "mode": "solo",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 1080,
+      "drawingWidth": 1920,
+      "frames": 1401,
+      "ms": 10000.400000000001,
+      "fps": 140.09,
+      "movingFrames": 914,
+      "movingFps": 138.39,
+      "oneSecondBins": [
+        142,
+        142.99,
+        143,
+        135,
+        143.99,
+        144,
+        143,
+        125.99,
+        139,
+        141.99
+      ]
+    },
+    {
+      "throttle": 4,
+      "mode": "duel",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 1080,
+      "drawingWidth": 1920,
+      "frames": 1366,
+      "ms": 10000.3,
+      "fps": 136.6,
+      "movingFrames": 902,
+      "movingFps": 133.35,
+      "oneSecondBins": [
+        134.99,
+        144.01,
+        137.97,
+        130.2,
+        137.99,
+        136,
+        144,
+        127.11,
+        135
+      ]
+    }
+  ]
+}

@@ -76,7 +76,7 @@ function renderer(canvas: HTMLCanvasElement) {
     const depth=(i:number)=>distances[i]!==undefined && !dark[i]?distances[i]/100:-4
     gl.uniform4f(lamps,(two?-.48:0)+offset,depth(0),.48+offset,depth(1))
     mist?.place(w,h,cam,(two?-.48:0)+offset,distances[0]===undefined?-4:distances[0]/100,
-      .48+offset,distances[1]===undefined?-4:distances[1]/100,dark)
+      .48+offset,distances[1]===undefined?-4:distances[1]/100,dark,two)
     gl.drawArrays(gl.TRIANGLES,0,mesh.length/7)
     pen.clearRect(0,0,480,270)
     for(const [x,y,z,s] of motes) {

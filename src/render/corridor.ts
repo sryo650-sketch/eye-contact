@@ -8,7 +8,7 @@ export function project(w: number, h: number, side: number, elevation: number, d
 }
 
 type Point = { x: number; y: number }
-export interface Floor { w: number; h: number; litSeams: Path2D; drawMist?(now:number): void }
+export interface Floor { w: number; h: number; litSeams: Path2D; drawMist?(now:number,wake?:Uint8Array<ArrayBuffer>): void }
 
 // Grain de pierre déterministe, calculé une fois et échantillonné à trois échelles.
 let patina: HTMLCanvasElement | undefined
