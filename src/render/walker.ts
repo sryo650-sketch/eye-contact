@@ -132,24 +132,30 @@ export function createWalker(index: number) {
     g.bezierCurveTo(rightEdge-2,-17,16,-44,15.5,-59)
     g.quadraticCurveTo(15,-77,5,-80); g.closePath()
     g.fillStyle=wool; g.fill(); g.clip()
-    // La poussée alterne sous le tissu. Son relief arrondi se prolonge en pli
-    // jusqu’à l’ourlet, avec le même retard que le balancement de la cape.
+    // Le pli du genou suit la poussée avec le même retard que le tissu.
     for (const leg of [0,1]) {
       const side=leg===0 ? -1 : 1
       const push=clothWeight*(1-side*Math.cos(phase-.65))*.5
       const kneeX=side*(6+2.2*push)+sway*.5, kneeY=-29-5*push
       const endX=side*12+sway, endY=hem[leg]+1
-      g.save(); g.translate(kneeX,kneeY); g.scale(1,1.45)
-      const relief=g.createRadialGradient(-1,-1,0,0,0,10)
-      relief.addColorStop(0,'rgba(164,172,174,'+Math.max(0,.31*push)+')')
-      relief.addColorStop(1,'rgba(164,172,174,0)')
-      g.fillStyle=relief; g.fillRect(-11,-11,22,22); g.restore()
       g.beginPath(); g.moveTo(side*7,-66)
       g.quadraticCurveTo(kneeX-side*3,kneeY-6,kneeX,kneeY)
       g.quadraticCurveTo(kneeX+side*2,kneeY+8,endX,endY)
       g.quadraticCurveTo(endX-side*3,endY+1,kneeX-side*1.6,kneeY+3)
       g.quadraticCurveTo(kneeX-side*2,kneeY-7,side*7,-66)
       g.fillStyle=stone?'#929892':side<0?'#4c5964':'#424e59'; g.fill()
+
+      const tension=weight*Math.max(0,(push-.2)/.8)
+      if (tension>0) {
+        const fold=new Path2D()
+        fold.moveTo(kneeX+side*2,kneeY)
+        fold.quadraticCurveTo(kneeX-side*(4-2*tension),kneeY+4,
+          sway*.5+side*(2.5-2*tension),kneeY+(endY-kneeY)*(.38+.34*tension))
+        g.save(); g.globalAlpha=.72*tension; g.lineCap='round'; g.lineWidth=.55
+        g.strokeStyle='#59646b'; g.stroke(fold)
+        g.translate(side*.5,.75); g.strokeStyle='#1c2633'; g.stroke(fold)
+        g.restore()
+      }
     }
     g.strokeStyle=stone?'#acafa8':'#59646b'; g.lineWidth=.6
     g.beginPath(); g.moveTo(leftEdge,leftSide-1.1)

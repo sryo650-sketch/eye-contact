@@ -2,6 +2,60 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison Codex — E5.5, pli du genou — 8 décembre 2026
+
+### Vérifié — pli en marche et au repos
+
+Le dégradé rond du genou a été remplacé par deux traits fins, une arête gris bleu et son ombre juste en dessous. La courbe descend vers l’ourlet, s’allonge quand le genou tend le tissu, puis s’efface quand la jambe repart en arrière. À 560 ms, le pli droit est le plus tendu des trois gros plans. [Cape à 320, 560 et 800 ms](preuves/E5.5/cape-320-560-800ms.png)
+
+Le solo a été joué au clavier sur le build de production dans Chrome 159, avec les requêtes externes bloquées. Les douze poses ont été capturées tous les 80 ms sur une foulée de 960 ms. À 320 ms après le relâchement, le relevé des commandes de dessin confirme que le pli du genou a disparu. La vidéo cadrée sur le personnage contient 90 images décodées à 25 images/s, soit 3,60 s de marche puis d’arrêt. [Bande des douze poses](preuves/E5.5/cycle-12-poses.png) · [Vidéo](preuves/E5.5/marche-et-arret.webm)
+
+### Vérifié — build et tests
+
+`npm run build` passe. La seule modification du code du jeu depuis E5.4 porte sur le dessin du pli dans `src/render/walker.ts`.
+
+Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  8 passed (8)
+      Tests  53 passed (53)
+   Start at  20:16:18
+   Duration  283ms (import 43%, tests 21%, transform 20%, worker 15%)
+```
+
+### Non vérifié
+
+Le contraste du pli à distance de la file reste à apprécier sur l’écran du stand.
+
+## Ouverture du superviseur — E5.5 : remplacer la tache du genou par un pli — 8 décembre 2026
+
+**Constat de Laïd** : la tache claire et floue au milieu de la cape, censée montrer le genou qui pousse le tissu, « n'est pas folle ». À corriger.
+
+### À livrer, et rien d'autre
+
+1. **Supprimer le dégradé rond clair** qui figure le genou.
+2. **Le remplacer par un pli** : deux traits fins et nets (une arête claire très discrète et une ombre fine juste en dessous), en forme de V ouvert ou de courbe, qui partent de la hauteur du genou et descendent vers l'ourlet. Ce pli **se déplace et se tend** avec la jambe qui avance, puis s'efface quand elle repasse en arrière.
+3. Mêmes teintes que les plis existants de la cape, sans halo ni flou. Contraste faible : le pli doit se remarquer en mouvement, pas à l'arrêt.
+4. À l'arrêt, aucun pli de genou : la cape pend droite.
+5. Le reste d'E5.4 est inchangé. Aucune règle, aucun réglage, aucun son ne change.
+
+### Preuves
+
+Bande de 12 poses ; gros plan de la cape à 320, 560 et 800 ms ; vidéo courte cadrée sur le personnage ; `npm test`. Commit, puis arrêt.
+
+## Audit du superviseur — E5.4 accepté — 8 décembre 2026
+
+**E5.4 est accepté** (commit `6e2da31`). La cape forme une cloche étroite jusqu'aux chevilles. Les bottes, avec leurs ombres de contact, apparaissent à tour de rôle sous l'ourlet. À l'arrêt, les semelles se rangent côte à côte. Il n'y a plus de jambes en « O » ni de pied qui flotte. 53 tests, 143 images/s.
+
+**Point à faire juger par Laïd** : le relief du genou qui pousse le tissu se lit, sur certaines poses (de 320 à 880 ms), comme une **tache claire floue** au milieu de la cape. Si Laïd la remarque, la remplacer par un pli net qui se déplace (ombre et lumière fines) plutôt qu'un dégradé rond.
+
 ## Livraison Codex — E5.4, des jambes qui touchent le sol — 8 décembre 2026
 
 ### Vérifié — marche et arrêt
