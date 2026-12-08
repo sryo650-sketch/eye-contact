@@ -1,85 +1,93 @@
-import type { Cue } from '../engine/game'
+import type { Cue, Game } from '../engine/game'
 
+interface Voice { source: OscillatorNode; level: GainNode }
+
+// Trois voix continues partagent le même bus que les sons brefs. Le dernier
+// étage borne tous les échantillons, même si plusieurs événements coïncident.
 export class Sound {
   private ctx?: AudioContext
+  private limiter?: WaveShaperNode
+  private mix?: GainNode
   private master?: GainNode
+  private bed: Voice[] = []
   muted = false
 
   unlock() {
     try {
       if (!this.ctx) {
-        this.ctx = new AudioContext()
-        this.master = this.ctx.createGain()
+        const ctx = new AudioContext()
+        this.ctx = ctx
+        const limiter = ctx.createWaveShaper()
+        this.limiter = limiter
+        limiter.curve = Float32Array.from({ length: 2049 }, (_, i) => .88 * Math.tanh(1.7 * (i / 1024 - 1)))
+        this.mix = ctx.createGain()
+        this.master = ctx.createGain()
         this.master.gain.value = this.muted ? 0 : 1
-        this.master.connect(this.ctx.destination)
+        this.mix.connect(limiter).connect(this.master).connect(ctx.destination)
       }
       if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => {})
-    } catch { /* Le jeu accepte les navigateurs sans sortie audio. */ }
+    } catch { /* Le stand accepte une sortie audio indisponible. */ }
   }
   toggle() {
     this.muted = !this.muted
     if (this.master) this.master.gain.value = this.muted ? 0 : 1
   }
-  silence() {
-    if (!this.ctx || !this.master) return
-    // Isole les sons de la partie quittée, y compris les notes programmées.
-    this.master.disconnect()
-    this.master = this.ctx.createGain()
-    this.master.gain.value = this.muted ? 0 : 1
-    this.master.connect(this.ctx.destination)
-  }
-  private tone(hz: number, duration: number, type: OscillatorType, volume: number, slide = 0, delay = 0) {
+  private voice(hz: number, type: OscillatorType) {
     const ctx = this.ctx!
-    const start = ctx.currentTime + delay
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.type = type
-    osc.frequency.setValueAtTime(hz, start)
-    if (slide) osc.frequency.exponentialRampToValueAtTime(hz + slide, start + duration)
-    gain.gain.setValueAtTime(volume, start)
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration)
-    osc.connect(gain).connect(this.master!)
-    osc.start(start)
-    osc.stop(start + duration)
+    const source = ctx.createOscillator()
+    const level = ctx.createGain()
+    source.type = type
+    source.frequency.value = hz
+    level.gain.value = 0
+    source.connect(level).connect(this.mix!)
+    source.onended = () => { source.disconnect(); level.disconnect() }
+    source.start()
+    return { source, level }
   }
-  play(cue: Cue, warn: number) {
-    if (!this.ctx || this.muted) return
-    switch (cue) {
-      case 'opening': this.tone(70, warn / 1000, 'sawtooth', 0.12, 90); break
-      case 'open':
-        this.tone(55, 0.5, 'square', 0.18, -10)
-        this.tone(1800, 0.18, 'sine', 0.06, -900)
-        break
-      case 'closing': this.tone(160, 0.15, 'triangle', 0.12, -80); break
-      case 'step': this.tone(240 + Math.random() * 40, 0.03, 'square', 0.03); break
-      case 'level':
-        this.tone(523, 0.1, 'triangle', 0.2)
-        this.tone(784, 0.2, 'triangle', 0.22, 0, 0.11)
-        break
-      case 'scare': this.scare(); break
+  update(game: Game, pulse: number) {
+    if (!this.ctx || !this.mix) return
+    const active = game.stage === 'play' && !game.hard
+    if (!active && !this.bed.length) return
+    if (!this.bed.length) this.bed = [this.voice(76, 'triangle'), this.voice(46, 'sawtooth'), this.voice(104, 'sine')]
+    const { lid, elapsed, duration } = game.eye
+    const away = active && (lid === 'closed' || lid === 'fake')
+    const turn = active && lid === 'opening' ? elapsed / duration : 0
+    this.bed[0].level.gain.value = away ? .056 + .015 * Math.sin(elapsed / 470) : 0
+    this.bed[1].source.frequency.value = 46 + 45 * turn
+    this.bed[1].level.gain.value = turn * turn * .21
+    this.bed[2].level.gain.value = active ? .24 * pulse ** 2 : 0
+  }
+  silence() {
+    for (const voice of this.bed) voice.source.stop()
+    this.bed = []
+    // Les sons brefs déjà engagés finissent sur un bus débranché.
+    if (this.ctx && this.mix) {
+      this.mix.disconnect()
+      const next = this.ctx.createGain()
+      next.connect(this.limiter!)
+      this.mix = next
     }
   }
-  private scare() {
-    const ctx = this.ctx!
-    const t = ctx.currentTime
-    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 1.1), ctx.sampleRate)
-    const data = buf.getChannelData(0)
-    for (let i = 0; i < data.length; i++) data[i] = (2 * Math.random() - 1) * (1 - i / data.length) ** 1.5
-    const noise = ctx.createBufferSource()
-    noise.buffer = buf
-    const filter = ctx.createBiquadFilter()
-    filter.type = 'bandpass'
-    filter.Q.value = 6
-    filter.frequency.setValueAtTime(2600, t)
-    filter.frequency.exponentialRampToValueAtTime(700, t + 1)
-    const gain = ctx.createGain()
-    gain.gain.setValueAtTime(0.9, t)
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 1.1)
-    noise.connect(filter).connect(gain).connect(this.master!)
-    noise.start()
-    this.tone(1480, 0.7, 'sawtooth', 0.12, -500)
-    this.tone(1567, 0.7, 'sawtooth', 0.1, -540)
-    this.tone(65, 1.2, 'sine', 0.5, -30)
-    this.tone(48, 1.2, 'square', 0.15, -10)
+  private hit(hz: number, endHz: number, duration: number, volume: number, type: OscillatorType, attack: number) {
+    const t = this.ctx!.currentTime
+    const { source, level } = this.voice(hz, type)
+    source.frequency.setValueAtTime(hz, t)
+    source.frequency.exponentialRampToValueAtTime(endHz, t + duration)
+    level.gain.setValueAtTime(0, t)
+    level.gain.linearRampToValueAtTime(volume, t + attack)
+    level.gain.exponentialRampToValueAtTime(.0001, t + duration)
+    source.stop(t + duration)
+  }
+  play(cue: Cue) {
+    if (!this.ctx || !this.mix || this.muted) return
+    if (cue === 'step') {
+      this.hit(156, 63, .085, .082, 'triangle', .008)
+      this.hit(710, 245, .032, .021, 'triangle', .003)
+    } else if (cue === 'scare') {
+      this.hit(96, 38, 1.12, .37, 'sine', .019)
+      this.hit(530, 172, .89, .22, 'sawtooth', .055)
+      this.hit(814, 238, .74, .17, 'triangle', .095)
+      this.hit(1960, 620, .38, .11, 'sawtooth', .012)
+    }
   }
 }

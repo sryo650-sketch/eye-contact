@@ -1,0 +1,139 @@
+{
+  "checks": {
+    "hardText": "THE EYE\nLEVEL 1\n9 M\nYOU",
+    "result": "SOLO RESULT HARD\n2,291 PTS\n\nLevel 2 · Nerve 100% · #1 today\n\nTODAY’S TOP 10\nRANK\tTAG\tLEVEL\tNERVE\tSCORE\n01\tHRD HARD\t2\t100%\t2,291 pts\n02\tSOL\t1\t100%\t38 pts\n\nSPACE BACK TO TITLE",
+    "board": "THE EYE\n2026-12-07\nDAILY BOARD\nTODAY’S TOP 10\nRANK\tTAG\tLEVEL\tNERVE\tSCORE\n01\tHRD HARD\t2\t100%\t2,291 pts\n02\tSOL\t1\t100%\t38 pts\nLAST GAME\n2,291 PTS\n\nHRD / LEVEL 2 HARD",
+    "tripleDefault": [
+      5.8992,
+      5.8992
+    ],
+    "blur": "Retour accueil, classement et dernière partie identiques",
+    "tripleAlternative": [
+      5.6848,
+      5.6848
+    ],
+    "reload": "Retour accueil, classement et dernière partie identiques",
+    "iris": [
+      {
+        "angle": 0,
+        "changed": 7393,
+        "width": 101
+      },
+      {
+        "angle": 45,
+        "changed": 5157,
+        "width": 71
+      },
+      {
+        "angle": 65,
+        "changed": 3043,
+        "width": 42
+      },
+      {
+        "angle": 75,
+        "changed": 1868,
+        "width": 26
+      },
+      {
+        "angle": 85,
+        "changed": 637,
+        "width": 9
+      },
+      {
+        "angle": 89,
+        "changed": 14,
+        "width": 2
+      },
+      {
+        "angle": 90,
+        "changed": 0,
+        "width": 0
+      },
+      {
+        "angle": 120,
+        "changed": 0,
+        "width": 0
+      },
+      {
+        "angle": 180,
+        "changed": 0,
+        "width": 0
+      }
+    ],
+    "audio": {
+      "ambiance": {
+        "peak": 0.08341,
+        "rms": 0.04829,
+        "after150ms": 0.08341
+      },
+      "rotation25": {
+        "peak": 0.01947,
+        "rms": 0.00962,
+        "after150ms": 0.01947
+      },
+      "rotation90": {
+        "peak": 0.24426,
+        "rms": 0.12294,
+        "after150ms": 0.24426
+      },
+      "battement": {
+        "peak": 0.33287,
+        "rms": 0.18781,
+        "after150ms": 0.33287
+      },
+      "pas": {
+        "peak": 0.12646,
+        "rms": 0.00592,
+        "after150ms": 0
+      },
+      "cri": {
+        "peak": 0.67908,
+        "rms": 0.10157,
+        "after150ms": 0.40528
+      },
+      "superposition": {
+        "peak": 0.69808,
+        "rms": 0.20818,
+        "after150ms": 0.55994
+      },
+      "sourdine": {
+        "peak": 0,
+        "rms": 0,
+        "after150ms": 0
+      },
+      "retourAccueil": {
+        "peak": 0,
+        "rms": 0,
+        "after150ms": 0
+      },
+      "hardSansPas": {
+        "peak": 0,
+        "rms": 0,
+        "after150ms": 0
+      },
+      "hardAvecPas": {
+        "peak": 0.12646,
+        "rms": 0.00592,
+        "after150ms": 0
+      },
+      "mPendantCri": {
+        "peak": 0.67908,
+        "rms": 0.08984,
+        "after150ms": 0
+      }
+    },
+    "focusNavigateur": {
+      "events": [
+        {
+          "event": "blur",
+          "trusted": true,
+          "hidden": false
+        }
+      ],
+      "accueil": true,
+      "classementIdentique": true
+    }
+  },
+  "errors": [],
+  "external": []
+}

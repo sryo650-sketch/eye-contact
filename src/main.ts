@@ -2,7 +2,8 @@ import './render/style.css'
 import { advance, nervePercent, release, score, start, type Game, type Mode } from './engine/game'
 import { Keyboard } from './engine/keyboard'
 import type { Turn } from './engine/eye'
-import { levelParams } from './engine/settings'
+import { pupilCue } from './engine/eye'
+import { vascularCue } from './render/eye'
 import { Sound } from './audio/sound'
 import { liveBoard, rank, type Solo } from './booth/leaderboard'
 import { installStand } from './booth/stand'
@@ -10,7 +11,7 @@ import { installFullscreen } from './booth/fullscreen'
 import { attractView } from './render/attract'
 import { createEyeRenderer } from './render/eye'
 import { byId, PlayView } from './render/play'
-import { nerveLabel, showRanks } from './render/ranking'
+import { addHardBadge, nerveLabel, showRanks } from './render/ranking'
 
 const keyboard = new Keyboard()
 const sound = new Sound()
@@ -23,6 +24,16 @@ const dialog = byId<HTMLDialogElement>('reset')
 const tag = byId<HTMLInputElement>('tag')
 const form = byId<HTMLFormElement>('tag-form')
 const now = () => performance.now()
+const layouts = [['a', 'l'], ['d', 'arrowright']] as const
+const layoutKey = 'the-eye:duel-layout'
+let layout = 0
+try { layout = localStorage.getItem(layoutKey) === '1' ? 1 : 0 } catch { /* Stockage facultatif. */ }
+function showLayout() {
+  document.querySelectorAll<HTMLElement>('[data-duel]').forEach(label => {
+    label.textContent = layouts[layout][Number(label.dataset.duel)].toUpperCase()
+  })
+}
+showLayout()
 let game: Game | undefined
 let previousTurn: Turn | undefined
 let pending: Solo | undefined
@@ -32,6 +43,7 @@ let shownDay = gameDay
 
 function screen(id: string) {
   for (const name of ['title', 'game', 'results']) byId(name).hidden = name !== id
+  byId('sound').hidden = false
   byId('foot').hidden = id === 'title'
   byId('scare').hidden = true
 }
@@ -54,10 +66,10 @@ function home() {
   refreshRanks()
 }
 
-function begin(mode: Mode) {
+function begin(mode: Mode | 'hard') {
   sound.unlock()
   pending = undefined
-  game = start(mode, Math.random, game?.eye.turn ?? previousTurn)
+  game = start(mode, Math.random, game?.eye.turn ?? previousTurn, layouts[layout])
   lastFrame = now()
   screen('game')
   play.setup(game)
@@ -69,10 +81,11 @@ function result(g: Game) {
   gameDay = board.today()
   const id = crypto.randomUUID()
   byId('result-mode').textContent = g.mode + ' result'
+  addHardBadge(byId('result-mode'), g.hard)
   form.hidden = true
   byId('result-keys').textContent = 'SPACE  Back to title'
   if (g.mode === 'solo') {
-    const run: Solo = { mode: 'solo', id, tag: '', score: score(g), level: g.level, nerve: nervePercent(g) }
+    const run: Solo = { mode: 'solo', id, tag: '', score: score(g), level: g.level, nerve: nervePercent(g), ...(g.hard && { hard: true }) }
     const position = rank(board.read().top, run.score)
     board.record(run, gameDay)
     byId('result-title').textContent = run.score.toLocaleString('en-US') + ' pts'
@@ -90,7 +103,7 @@ function result(g: Game) {
     board.record({ mode: 'duel', id, rounds }, gameDay)
     byId('result-title').textContent = 'P' + (g.winner + 1) + ' wins'
     byId('result-detail').textContent = 'Rounds  ' + rounds.join(' – ')
-    byId('result-keys').textContent = 'SPACE  Back to title  /  A + L  Rematch'
+    byId('result-keys').textContent = 'SPACE  Back to title  /  ' + layouts[layout].join(' + ').toUpperCase() + '  Rematch'
   }
   showRanks(byId('result-board'), board)
 }
@@ -102,7 +115,8 @@ function tick(t: number) {
   lastFrame = t
   const next = advance(game, dt, keyboard.down, Math.random)
   game = next.game
-  for (const cue of next.cues) sound.play(cue, levelParams(game.level).warn)
+  sound.update(game, vascularCue(pupilCue(game.eye, game.level), game.level).pulse)
+  for (const cue of next.cues) sound.play(cue)
   if (game.stage === 'result') result(game)
   else play.draw(game, keyboard.down)
 }
@@ -127,15 +141,24 @@ window.addEventListener('keydown', e => {
   if (e.repeat) { e.preventDefault(); return }
   if (dialog.open) return
   tick(now())
+  if (!game && e.ctrlKey && e.shiftKey && key === 'k') {
+    e.preventDefault()
+    clearKeys()
+    layout = 1 - layout
+    try { localStorage.setItem(layoutKey, String(layout)) } catch { /* Variante en mémoire. */ }
+    showLayout()
+    return
+  }
   if (e.ctrlKey || e.metaKey || e.altKey) return
   if (e.target === tag) return
   if (key === 'm') { toggleSound(); return }
   if (key === ' ' && e.target instanceof HTMLButtonElement) return
   if (!keyboard.press(key, e.repeat)) return
   if (key === ' ') e.preventDefault()
-  const duel = keyboard.down.has('a') && keyboard.down.has('l')
+  const duel = layouts[layout].every(k => keyboard.down.has(k))
   if (!game) {
     if (key === ' ') begin('solo')
+    else if (key === 'h') begin('hard')
     else if (duel) begin('duel')
   } else if (game.stage === 'result' && !pending) {
     if (key === ' ') home()
@@ -148,8 +171,12 @@ window.addEventListener('keyup', e => {
   keyboard.release(keyName(e))
   if (game) game = release(game, keyName(e))
 })
-window.addEventListener('blur', clearKeys)
-document.addEventListener('visibilitychange', () => { clearKeys(); lastFrame = now(); checkDay() })
+function leavePlay() {
+  if (game && game.stage !== 'result') home()
+  else clearKeys()
+}
+window.addEventListener('blur', leavePlay)
+document.addEventListener('visibilitychange', () => { if (document.hidden) leavePlay(); lastFrame = now(); checkDay() })
 byId('solo').onclick = () => begin('solo')
 byId('duel').onclick = () => begin('duel')
 byId('sound').onclick = () => { toggleSound(); byId('sound').blur() }

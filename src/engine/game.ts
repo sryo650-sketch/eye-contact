@@ -6,6 +6,7 @@ export type Cue = 'opening' | 'open' | 'closing' | 'step' | 'scare' | 'level'
 interface Player { key: string; distance: number; wins: number; blocked: boolean }
 export interface Game {
   mode: Mode
+  hard: boolean
   stage: 'play' | 'scare' | 'between' | 'result'
   level: number
   players: Player[]
@@ -23,9 +24,11 @@ export interface Game {
   }
 }
 
-export function start(mode: Mode, random: Random, previousTurn?: Turn): Game {
-  const keys = mode === 'solo' ? [' '] : ['a', 'l']
-  return { mode, stage: 'play', level: 1, eye: firstEye(random, 1, previousTurn), pause: 0,
+export function start(selection: Mode | 'hard', random: Random, previousTurn?: Turn, duelKeys: readonly [string, string] = ['a', 'l']): Game {
+  const hard = selection === 'hard'
+  const mode = hard ? 'solo' : selection
+  const keys = mode === 'duel' ? duelKeys : [hard ? 'h' : ' ']
+  return { mode, hard, stage: 'play', level: 1, eye: firstEye(random, 1, previousTurn), pause: 0,
     players: keys.map(key => ({ key, distance: 0, wins: 0, blocked: false })),
     winner: -1, seen: [], stepTime: 0,
     nerve: { safeMs: 0, movingMs: 0, clearedSafeMs: 0, clearedMovingMs: 0, clearedPoints: 0 } }
@@ -42,7 +45,8 @@ export function nervePercent(g: Game) {
 }
 
 export function score(g: Game) {
-  return g.nerve.clearedPoints + (g.stage === 'between' ? 0 : Math.floor(g.players[0].distance))
+  const levelPoints = Math.round(g.nerve.clearedPoints * (g.hard ? 1.5 : 1))
+  return levelPoints + (g.stage === 'between' ? 0 : Math.floor(g.players[0].distance))
 }
 
 export function release(g: Game, key?: string): Game {

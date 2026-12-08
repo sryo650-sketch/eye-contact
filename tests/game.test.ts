@@ -28,8 +28,12 @@ describe('Cycle et réglages du prototype', () => {
   })
   it('respecte les plages et les bornes de difficulté', () => {
     expect(firstEye(max).duration).toBe(1800)
-    expect(levelParams(1)).toEqual({ sleep: [2250, 3420], warn: 690, stare: [1100, 1520], grace: 205, fakes: 0 })
+    expect(levelParams(1)).toEqual({ sleep: [2250, 3420], warn: 690, stare: [1100, 1520], grace: 375, fakes: 0 })
     expect(levelParams(99)).toEqual({ sleep: [700, 1400], warn: 220, stare: [1100, 2600], grace: 90, fakes: 0.45 })
+  })
+  it('réduit la tolérance de 45 ms par niveau et atteint son plancher au niveau 8', () => {
+    expect(Array.from({ length: 9 }, (_, i) => levelParams(i + 1).grace))
+      .toEqual([375, 330, 285, 240, 195, 150, 105, 90, 90])
   })
   it('réserve le tressaillement au niveau 3 et aux tirages éligibles', () => {
     expect(nextEye(firstEye(min, 2), 2, min).lid).toBe('opening')
@@ -53,7 +57,7 @@ describe('Déplacement, tolérance et niveaux', () => {
     expect(initial.eye.elapsed).toBe(0)
   })
   it('accorde toute la tolérance après ouverture complète', () => {
-    const atGrace = run(solo(), openAt + 205, ' ')
+    const atGrace = run(solo(), openAt + 375, ' ')
     expect(atGrace.stage).toBe('play')
     expect(run(atGrace, 1).stage).toBe('play')
     const caught = run(atGrace, 1, ' ')
@@ -61,7 +65,7 @@ describe('Déplacement, tolérance et niveaux', () => {
     expect(run(caught, 1699).stage).toBe('result')
   })
   it('détecte une nouvelle pression pendant le regard sans gain de mètres', () => {
-    const watching = run(solo(), openAt + 210)
+    const watching = run(solo(), openAt + 380)
     const g = run(watching, 1, ' ')
     expect(g.stage).toBe('scare')
     expect(score(g)).toBe(0)
@@ -95,7 +99,7 @@ describe('Déplacement, tolérance et niveaux', () => {
 describe('Duel', () => {
   it('fige les deux joueurs puis exige le relâchement du joueur pris', () => {
     let g = run(duel(), 1000, 'a', 'l')
-    g = run(g, openAt + 206 - 1000, 'a')
+    g = run(g, openAt + 376 - 1000, 'a')
     expect(g.seen).toEqual([0])
     expect(g.players.map(p => p.distance)).toEqual([0, 16])
     const frozen = run(g, 700, 'l')
@@ -108,12 +112,12 @@ describe('Duel', () => {
     expect(g.players[0].distance).toBeCloseTo(1.6)
   })
   it('traite les deux touches vues dans la même image', () => {
-    const g = run(duel(), openAt + 206, 'a', 'l')
+    const g = run(duel(), openAt + 376, 'a', 'l')
     expect(g.seen).toEqual([0, 1])
     expect(g.players.every(p => p.blocked && p.distance === 0)).toBe(true)
   })
   it('accepte le relâchement pendant la peur sans progression anticipée', () => {
-    const g = release(run(duel(), openAt + 206, 'a'), 'a')
+    const g = release(run(duel(), openAt + 376, 'a'), 'a')
     expect(run(g, 1099, 'a').players[0].distance).toBe(0)
     expect(run(g, 1199, 'a').players[0].distance).toBeCloseTo(1.6)
   })

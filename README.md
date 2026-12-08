@@ -16,13 +16,14 @@ Open the local URL printed by Vite. Run `npm test` for the deterministic rules a
 ## Play
 
 - **Solo** — Press and hold **Space**. Each finish clears a level. The eye gets faster and can twitch from level 3. A top-ten finish lets you enter three letters and press **Enter**.
+- **HARD solo** — Hold **H** to start and move. Watch the globe and its veins for the turn. The level and metres stay visible. Only footsteps and the catch sound play in this mode.
 - **Duel** — Press **A** and **L** together to start. P1 holds **A**, P2 holds **L**. A caught runner returns to the start, then must release their key before moving again. The race pauses during the scare. Win two rounds to take the match.
 - **Sound** — Press **M** or use the sound button. While entering initials, M types a letter.
 - **Return** — **Esc** returns to the title. From the results, **Space** also returns after tag entry. After a duel, **A + L** starts a rematch.
 
 ## Solo score and Nerve
 
-Nerve measures how much of the safe time you spent moving. Safe time includes the turned-away phase and the feint. Each cleared level earns 1,000 points plus 500 times that level’s Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
+Nerve measures how much of the safe time you spent moving. Safe time includes the turned-away phase and the feint. Each cleared level earns 1,000 points plus 500 times that level’s Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. In HARD, multiply the sum of all cleared levels and their Nerve bonuses by 1.5, then round once to the nearest point. Both solo modes share the daily ranking. HARD runs carry a badge. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
 
 ## Install on an offline booth PC
 
@@ -40,6 +41,12 @@ The booth needs a keyboard, a desktop browser with local storage and fullscreen 
 - **M** toggles game audio. **Esc** returns to the title in the game. The title also returns after 25 seconds without input, including at the tag prompt.
 - **Ctrl + Shift + X** in the game opens the reset confirmation with **Cancel** selected. Confirm **Clear board** to erase today’s ranking and last game.
 - **Ctrl + C** in the server terminal stops the local server.
+
+Losing focus or reloading during a race returns the game to the title. The previous completed result and saved tags stay on the board.
+
+At the title, **Ctrl + Shift + K** switches both duel keys between **A + L** and **D + Right Arrow**. The title shows the selected pair. The browser remembers it for the next launch when local storage is available.
+
+The automated Chrome check held **A + L + X**, then **D + Right Arrow + X** after changing the layout. Both runners moved with the third key down. Before opening the booth, repeat the check on its physical keyboard. If either runner stalls, switch layouts and check again.
 
 The idle title alternates the controls and today’s top three. The second window shows the ten best solo scores and the latest finished game, including duels. The ranking follows the PC’s local date. If browser storage is unavailable, scores stay in the game window’s memory until it closes.
 

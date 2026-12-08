@@ -4,6 +4,14 @@ function cell(row: HTMLTableRowElement, text: string) {
   row.insertCell().textContent = text
 }
 
+export function addHardBadge(host: Element, hard?: boolean) {
+  if (hard !== true) return
+  const badge = document.createElement('span')
+  badge.className = 'hard-badge'
+  badge.textContent = 'HARD'
+  host.append(' ', badge)
+}
+
 export function nerveLabel(nerve?: number) {
   return typeof nerve === 'number' && Number.isInteger(nerve) && nerve >= 0 && nerve <= 100 ? nerve + '%' : '—'
 }
@@ -33,6 +41,7 @@ export function showRanks(host: HTMLElement, board: Leaderboard, current = '', l
     if (entry.id === current) row.className = 'current'
     cell(row, String(i + 1).padStart(2, '0'))
     cell(row, entry.tag)
+    addHardBadge(row.cells[1], entry.hard)
     cell(row, String(entry.level))
     cell(row, nerveLabel(entry.nerve))
     cell(row, entry.score.toLocaleString('en-US') + ' pts')

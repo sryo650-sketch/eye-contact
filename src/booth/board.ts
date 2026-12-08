@@ -1,7 +1,7 @@
 import '../render/style.css'
 import { liveBoard } from './leaderboard'
 import { installFullscreen } from './fullscreen'
-import { showRanks } from '../render/ranking'
+import { addHardBadge, showRanks } from '../render/ranking'
 
 const board = liveBoard()
 installFullscreen()
@@ -27,7 +27,9 @@ function refresh() {
     detail = 'DUEL  /  ' + last.rounds.join(' – ')
   }
   document.querySelector('#last')!.textContent = headline
-  document.querySelector('#detail')!.textContent = detail
+  const caption = document.querySelector('#detail')!
+  caption.textContent = detail
+  if (last?.mode === 'solo') addHardBadge(caption, last.hard)
 }
 refresh()
 window.addEventListener('storage', refresh)

@@ -21,11 +21,7 @@ mat2 inverseRotation(float a) {
   float c=cos(a), s=sin(a);
   return mat2(c,-s,s,c);
 }
-void main() {
-  vec2 xy = plane * 1.045;
-  float d = dot(xy,xy);
-  if (d >= 1.) { gl_FragColor = vec4(0.); return; }
-  vec3 n = vec3(xy,sqrt(1.-d));
+vec3 objectSpace(vec3 n) {
   float cy=cos(rotation.x), sy=sin(rotation.x), cx=cos(rotation.y), sx=sin(rotation.y);
   vec3 o = vec3(cy*n.x-sy*n.z,n.y,sy*n.x+cy*n.z);
   o.yz = mat2(cx,-sx,sx,cx)*o.yz;
@@ -38,6 +34,14 @@ void main() {
     o.xz = inverseRotation(-turn.y)*o.xz;
     o.xy = inverseRotation(turn.z)*o.xy;
   }
+  return o;
+}
+void main() {
+  vec2 xy = plane * 1.045;
+  float d = dot(xy,xy);
+  if (d >= 1.) { gl_FragColor = vec4(0.); return; }
+  vec3 n = vec3(xy,sqrt(1.-d));
+  vec3 o = objectSpace(n);
   float phi = acos(clamp(o.z,-1.,1.));
   vec2 radial = o.xy / max(.0001,length(o.xy));
   vec2 atlas = .5 + .495 * (1.-phi/3.141593) * radial;
@@ -56,20 +60,26 @@ void main() {
   float veins = max(tree.r*(.79+.18*fear+.28*cue),tree.g*(.18+.82*invasion+.54*cue));
   col = mix(col,mix(vec3(.45,.16,.17),vec3(.23,.042,.065),cue),min(1.,veins));
   col *= 1.-.095*invasion;
-  float r = phi/.55;
-  if (r < 1.055) {
-    float a=atan(o.y,o.x);
-    float warp=.045*sin(7.*a+4.*r)+.025*sin(13.*a-8.*r);
-    float fiber=.5+.5*cos(107.*(a+warp)+3.6*sin(a*19.)+1.6*sin(8.*r+31.*a));
-    float thin=.5+.5*sin(a*219.+4.*sin(43.*a+r*6.)+2.7*r);
-    float fleck=grain(vec3(radial*36.,r*3.));
-    float strands=.42*fiber+.25*thin+.48*fleck;
-    vec3 iris=mix(vec3(.085,.18,.21),vec3(.43,.64,.65),strands);
-    float collarette=1.-smoothstep(pupil+.035,pupil+.16+.09*fiber,r);
-    iris=mix(iris,vec3(.68,.46,.21)*(.46+.72*strands),.82*collarette);
-    iris=mix(iris,vec3(.065,.098,.11),smoothstep(.82,.99,r)*.92);
-    iris=mix(vec3(.014,.019,.022),iris,smoothstep(pupil-.012,pupil+.016,r));
-    col=mix(iris,col,smoothstep(.99,1.05,r));
+  // Le disque sous la cornée se projette en ellipse. À l'horizon son aire tend vers zéro.
+  vec3 ray = objectSpace(vec3(0.,0.,1.));
+  if (ray.z > .001) {
+    vec2 disc = o.xy + ray.xy * ((.855-o.z)/ray.z);
+    float r = length(disc)/.51;
+    if (r < 1.05) {
+      float a=atan(disc.y,disc.x);
+      float warp=.045*sin(7.*a+4.*r)+.025*sin(13.*a-8.*r);
+      float fiber=.5+.5*cos(107.*(a+warp)+3.6*sin(a*19.)+1.6*sin(8.*r+31.*a));
+      float thin=.5+.5*sin(a*219.+4.*sin(43.*a+r*6.)+2.7*r);
+      float fleck=grain(vec3(disc/max(.0001,length(disc))*36.,r*3.));
+      float strands=.42*fiber+.25*thin+.48*fleck;
+      vec3 iris=mix(vec3(.085,.18,.21),vec3(.43,.64,.65),strands);
+      float collarette=1.-smoothstep(pupil+.035,pupil+.16+.09*fiber,r);
+      iris=mix(iris,vec3(.68,.46,.21)*(.46+.72*strands),.82*collarette);
+      iris=mix(iris,vec3(.065,.098,.11),smoothstep(.82,.99,r)*.92);
+      iris=mix(vec3(.014,.019,.022),iris,smoothstep(pupil-.012,pupil+.016,r));
+      float coverage=(1.-smoothstep(.97,1.05,r))*smoothstep(.002,.09,ray.z);
+      col=mix(col,iris,coverage);
+    }
   }
   // Lumière fixe en coordonnées caméra. La cornée porte un seul reflet doux.
   vec3 light=normalize(vec3(-.53,.61,.72));

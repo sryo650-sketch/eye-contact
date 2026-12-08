@@ -17,8 +17,8 @@ describe('Score Nerve', () => {
 
   it('exclut ouverture, tolérance, regard et fermeture même si le joueur avance', () => {
     const g = run(solo(), 600, true)
-    const open = run(run(g, 600), 690 + 205, true)
-    const closing = run(open, 1100 - 205)
+    const open = run(run(g, 600), 690 + 375, true)
+    const closing = run(open, 1100 - 375)
     const next = run(closing, 250, true)
     expect(next.eye.lid).toBe('closed')
     expect(next.nerve.safeMs).toBe(1200)
@@ -48,7 +48,7 @@ describe('Score Nerve', () => {
     const draws = [.5, 0, 1, 1]
     g = advance(g, 1200, new Set([' ']), () => draws.shift()!).game
     const still = new Set<string>()
-    g = advance(g, 250 + 1200 + 570 + 200, still, () => 1).game
+    g = advance(g, 250 + 1200 + 570 + 285, still, () => 1).game
     expect(g.eye.lid).toBe('open')
     g = run(g, 1701, true)
     expect(g.stage).toBe('result')

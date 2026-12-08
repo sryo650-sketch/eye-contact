@@ -2,6 +2,176 @@
 
 Entrées les plus récentes en haut.
 
+## Clôture E4 — 8 décembre 2026
+
+La tolérance après ouverture complète suit désormais `max(90, 420 − 45 × niveau)` ms en solo, HARD et duel. Elle vaut 375 ms au niveau 1, 105 ms au niveau 7 et 90 ms dès le niveau 8. La vitesse reste de 16 m/s.
+
+### Vérifié — les trois critères de difficulté
+
+| Critère arbitré | Mesure sur le moteur final | Verdict |
+|---|---|---|
+| Audacieux à 350 ms, médiane ≥ 20 s ou niveau ≥ 2 | 26,40 s et niveau 3, contre 4,25 s et niveau 1 avant arbitrage | Atteint |
+| Mélange à 250 ms, médiane de 60 à 120 s | 66,17 s sur 2 000 parties, avec 1 000 de chaque stratégie | Atteint |
+| Moins de 5 % de parties au-delà de 180 s | 3 sur 6 000, soit 0,05 % | Atteint |
+
+Simulation relancée avec les mêmes graines et les mêmes stratégies. Les 6 000 parties se sont terminées. Le niveau médian du mélange à 250 ms est 6. [Rapport final de simulation](preuves/E4/simulation-finale.json) · [Script de reproduction](scripts/simulation.mjs)
+
+| Réaction | Stratégie | Durée médiane | Niveau médian | Parties > 180 s sur 1 000 |
+|---:|---|---:|---:|---:|
+| 180 ms | Prudente | 116,01 s | 9 | 3 |
+| 180 ms | Audacieuse | 58,23 s | 6 | 0 |
+| 250 ms | Prudente | 94,96 s | 7 | 0 |
+| 250 ms | Audacieuse | 46,70 s | 5 | 0 |
+| 350 ms | Prudente | 88,50 s | 7 | 0 |
+| 350 ms | Audacieuse | 26,40 s | 3 | 0 |
+
+### Rapport final d’endurance
+
+**2 h 00 min 44 s réelles**, du 7 décembre à 23 h 53 au 8 décembre à 1 h 54 (Paris). Chrome 159, GPU AMD Radeon intégré sous ANGLE/D3D11, fenêtre de 1 920 × 1 080. Le même onglet a achevé **123 solos, 123 HARD, 123 duels et 123 retours par inactivité**. Le scénario a franchi minuit. Il s’est terminé avec un code de sortie 0, sans erreur de page, plantage ni requête externe observés. [Relevés du navigateur](preuves/E4/endurance.json) · [Mémoire des processus](preuves/E4/memoire-processus.json)
+
+| Mesure | Après échauffement | Fin |
+|---|---:|---:|
+| Dessins WebGL/s en solo, canevas de 637 px | 143,97 | 130,58 |
+| Dessins WebGL/s à l’accueil, canevas de 324 px | 137,24 | 130,98 |
+| Tas JavaScript après collecte | 2,73 Mio | 2,85 Mio |
+| Documents / nœuds DOM / écouteurs | 1 / 403 / 44 | 1 / 431 / 44 |
+| Mémoire privée des 9 processus Chrome | 517,14 Mio | 488,50 Mio |
+
+Les relevés WebGL couvrent cinq secondes par scène. La cadence en jeu baisse d’environ 9,3 % entre les deux extrémités. À partir du relevé de la 45ᵉ minute, elle reste comprise entre 130,33 et 131,25 dessins/s. Le nombre de nœuds reste alors à 431 et le tas reste proche de 2,85 Mio sur les trois derniers relevés. Les 125 mesures de mémoire privée, de la 7ᵉ minute aux dix dernières secondes, varient de 482,50 à 652,45 Mio.
+
+### Vérifié — jeu et tests
+
+Le build final passe `npm run build`. Les tests couvrent la progression de la tolérance jusqu’au plancher, la prise juste après son expiration, le score HARD et le stockage du badge. Les captures et la recette visuelle ont été réalisées sur le build E4 avant l’arbitrage. [Accueil](preuves/E4/01-accueil.png) · [HARD en jeu](preuves/E4/02-hard.png) · [Résultat](preuves/E4/03-resultat.png) · [Classement](preuves/E4/04-board.png) · [Iris de face à dos](preuves/E4/05-continuite.png) · [Mesures sonores et clavier](preuves/E4/recette.json)
+
+#### Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  7 passed (7)
+      Tests  46 passed (46)
+   Start at  00:15:42
+   Duration  289ms (transform 39%, import 36%, worker 13%, tests 11%)
+```
+
+### Non vérifié
+
+L’endurance engagée avant l’arbitrage a exercé le build `index-R8q8g4T6.js`, avec la tolérance précédente. La nouvelle tolérance a été vérifiée par les tests et la simulation sur le moteur final. La cause du changement de cadence reste indéterminée. Le clavier physique du stand, ses enceintes en hall et la réaction de visiteurs réels restent à éprouver sur place.
+
+## Audit du superviseur — E4 (en attente de commit) et arbitrage de difficulté — 8 décembre 2026
+
+**Constat** : E4 est livré dans l'arbre de travail **mais pas encore commité**, et l'endurance de 2 heures est en cours (premier relevé sain : 2,7 Mio de tas, 144 images/s, aucune erreur). Mode HARD, badge, iris en ellipse (zéro colonne affectée à 90°), sons mesurés sans écrêtage, clavier A + L + X et persistance opérateur : conformes. 45 tests.
+
+**Arbitrage de difficulté.** Le chiffre décisif pour un stand est le joueur ordinaire qui découvre le jeu : à 350 ms en audacieux, la médiane est de **4,25 s, niveau 1**. Un visiteur sur deux serait éliminé en quatre secondes dès sa première partie. C'est inacceptable pour une première impression.
+- **Retenu : la proposition 2**, une tolérance de `max(90, 420 − 45 × niveau)` ms (375 ms au niveau 1, 90 ms dès le niveau 8). Elle pardonne aux débutants et garde la difficulté pour les bons.
+- **Écarté : 14 m/s.** Ça rallonge les parties des joueurs prudents rapides (130 s) sans aider ceux qui relâchent tard.
+- **Critères à vérifier par simulation avec la nouvelle tolérance** (6 profils, mêmes graines) : 350 ms audacieux, médiane ≥ 20 s ou niveau ≥ 2 ; mélange 250 ms, médiane de 60 à 120 s ; moins de 5 % au-delà de 180 s, tous profils confondus. Si un critère échoue, ne retouche rien d'autre : rends le tableau et arrête-toi.
+
+**Pour clore E4** : appliquer la tolérance retenue dans `settings.ts` (et mettre à jour les tests), relancer la simulation, attendre la fin de l'endurance de 2 heures, coller le rapport final, puis **commiter**.
+
+## Livraison intermédiaire Codex — E4 avant arbitrage — 8 décembre 2026
+
+Le solo HARD démarre avec **H**, qui sert aussi à avancer. Le niveau, les mètres et la piste restent visibles. Le joueur lit le retournement dans l’œil et ses vaisseaux. En HARD, seuls les pas et le cri sont audibles. Le multiplicateur s’applique une fois à la somme des niveaux terminés et de leurs bonus Nerve. L’arrondi précède l’ajout des mètres entiers du dernier niveau.
+
+### Vérifié
+
+1. **Partie et classement.** Sur le build de production à 1 920 × 1 080, saisie au clavier d’un résultat normal puis d’un HARD après passage au niveau 2. Le résultat HARD de 2 291 points et son badge sont apparus sur les deux pages du même profil. [Accueil](preuves/E4/01-accueil.png) · [Partie HARD](preuves/E4/02-hard.png) · [Résultat](preuves/E4/03-resultat.png) · [Classement du jour](preuves/E4/04-board.png)
+2. **Iris.** Le disque sous la cornée se projette en ellipse. Sur un rendu WebGL de 220 px, changer la dilatation affecte 101 colonnes de face, 26 à 75°, 9 à 85°, 2 à 89° et zéro à 90°, 120° et 180°. Le relevé retient les colonnes ayant au moins trois pixels dont la somme des écarts RVB dépasse 16 sur 765. Les deux rangées montrent la vue normale et la peur. [Planche de continuité](preuves/E4/05-continuite.png)
+3. **Son.** Le battement utilise la même enveloppe que les vaisseaux. En rendu Web Audio mono à 48 kHz, le grondement passe de 0,010 à 0,123 RMS entre 25 % et 90 % de la rotation. Sur une pleine échelle de 1, le pas culmine à 0,126, le cri à 0,679 et leur superposition avec l’ambiance et le battement à 0,698. Le bus de sortie borne le mixage. La coupure en plein cri, le retour à l’accueil et le HARD immobile donnent un signal nul. [Mesures audio et navigateur](preuves/E4/recette.json)
+4. **Stand.** Chrome a transmis A + L + X et D + Flèche droite + X. Les deux pions ont avancé avec les trois touches enfoncées. Le choix de l’opérateur par Ctrl + Maj + K a survécu au rechargement. Un changement d’onglet émettant un événement de perte de focus natif et un rechargement en duel ont ramené à l’accueil avec le même classement enregistré, dernière partie comprise. [Commandes opérateur](README.md#booth-controls)
+5. **Endurance.** La session de deux heures est en cours. Après cinq cycles, le premier relevé donne 2,73 Mio de tas JavaScript et 143,97 dessins WebGL/s en jeu. [Rapport brut](preuves/E4/endurance.json) · [Scénario de recette](scripts/endurance.mjs)
+
+### Simulation de difficulté
+
+Chaque ligne représente 1 000 parties de solo avec le moteur livré. Le chronomètre part du premier appui et s’arrête à l’écran de résultat, pauses et peur comprises. Le niveau indiqué est celui atteint.
+
+| Réaction | Stratégie | Durée médiane | Niveau médian | Plus de 180 s |
+|---:|---|---:|---:|---:|
+| 180 ms | Prudente | 117,03 s | 9 | 3 / 1 000 |
+| 180 ms | Audacieuse | 47,80 s | 5 | 0 / 1 000 |
+| 250 ms | Prudente | 96,79 s | 7 | 0 / 1 000 |
+| 250 ms | Audacieuse | 20,80 s | 2 | 0 / 1 000 |
+| 350 ms | Prudente | 88,33 s | 7 | 0 / 1 000 |
+| 350 ms | Audacieuse | 4,25 s | 1 | 0 / 1 000 |
+
+Le bot prudent relâche quand l’enveloppe vasculaire atteint 0,42 ou que la rotation atteint 25 % de son amplitude. L’audacieux attend 70 % de la rotation. Les deux recommencent à avancer quand l’œil se referme. La réaction varie uniformément de ±25 % autour de la valeur du profil. Dans 8 % des décisions, un délai supplémentaire de 150 à 650 ms s’ajoute à la réaction. Ce sont des hypothèses de comportement. Le moteur avance par pas de 25 ms. Le joueur et l’œil ont chacun leur suite pseudo-aléatoire. Les graines sont identiques d’une variante à l’autre. Toutes les parties se terminent avant le plafond de simulation de 900 s. Reproduction depuis la racine avec `node scripts/simulation.mjs`. [Résultats des trois scénarios](preuves/E4/simulation.json)
+
+### Propositions soumises à arbitrage
+
+Pour représenter le joueur moyen, les deux stratégies à 250 ms ont été pondérées à parts égales. Avec les valeurs livrées, la médiane des 2 000 parties est de **57,69 s**, au **niveau 5**. La cible de durée commence à 60 s. Chaque variante ci-dessous a été appliquée uniquement au moteur chargé en mémoire par le simulateur.
+
+1. **Essayer 14 m/s en solo au lieu de 16 m/s** (−12,5 %). La médiane à 250 ms passe à **65,00 s**, niveau **5**, avec **0 / 2 000** au-delà de trois minutes. C’est le premier essai proposé. Le profil prudent à 180 ms atteint cependant 129,97 s de médiane et l’audacieux à 350 ms reste à 4,25 s.
+2. **Si la priorité est d’aider les joueurs qui relâchent tard**, essayer une tolérance de `max(90, 420 − 45 × niveau)` ms au lieu de `max(90, 220 − 15 × niveau)`, à vitesse actuelle. Cela donne 375 ms au premier niveau au lieu de 205 ms. À 250 ms, l’audacieux passe de 20,80 s au niveau 2 à 46,70 s au niveau 5. Les deux styles réunis atteignent 66,17 s et le niveau 6, au-dessus de la cible de niveau. Les essais sont indépendants.
+
+### Sortie de `npm test`
+
+```text
+> the-eye@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  7 passed (7)
+      Tests  45 passed (45)
+   Start at  00:00:31
+   Duration  216ms (import 45%, transform 20%, worker 17%, tests 17%)
+```
+
+### Non vérifié
+
+La matrice du clavier physique du stand, le volume sur ses enceintes dans un hall occupé et la lisibilité du signal auprès de joueurs humains restent à vérifier sur place. L’endurance porte sur Chrome et le GPU indiqués dans le rapport. Le tas JavaScript et les compteurs DOM ne mesurent pas toute la mémoire native ou vidéo.
+
+## Ouverture du superviseur — jalon E4 : mode HARD, sons, solidité de stand, difficulté — 7 décembre 2026
+
+### 1. Mode HARD (décision de Laïd, 7 décembre)
+
+- Solo uniquement. Lancement par la touche **H** à l'accueil (ESPACE reste le mode normal ; A + L le duel). L'écran d'attente l'annonce : « Hold H: HARD mode · ×1.5 points ».
+- **Aucun texte d'aide pendant la partie** : ni MOVE, ni FREEZE, ni consignes. L'œil, sa rotation et l'indice des vaisseaux restent les seuls signaux. Les éléments de score (niveau, mètres) restent affichés.
+- **Score ×1,5** (points de niveau et bonus Nerve), arrondi à l'entier.
+- **Même classement du jour**, avec un badge **HARD** dans le jeu et sur `board.html`.
+- Le moteur reçoit le mode en paramètre ; tests du multiplicateur, du badge et du stockage.
+
+### 2. Défaut de l'iris à 90°
+
+Voir l'audit d'E3.1 : l'iris doit s'amincir en ellipse puis disparaître derrière l'horizon du globe, sans bord droit. Nouvelle planche de continuité dans `preuves/E4/`.
+
+### 3. Sons définitifs (originaux, synthétisés, aucune musique ni son sous droits)
+
+- Une **ambiance** sourde et inquiétante quand l'œil est retourné. Un **grondement** qui monte pendant la rotation vers le joueur. Un **battement** synchronisé avec l'indice des vaisseaux. Un **son de pas** discret pendant le déplacement. Un **cri** final de la peur plus travaillé.
+- Pensés pour un **hall bruyant** : graves présents, volumes normalisés, aucun écrêtage. Le jeu reste parfaitement jouable sans le son, l'indice visuel suffit.
+- La touche M coupe toujours tout.
+
+### 4. Solidité de stand
+
+- **Endurance** : 2 heures de parties automatisées enchaînées (solo, HARD, duel, inactivité), avec mesure de la mémoire et de la cadence au début et à la fin. Aucune fuite, aucun ralentissement.
+- **Clavier à deux** : documenter dans le README les combinaisons testées (A + L tenues ensemble avec une troisième touche), et prévoir une variante de touches configurable par l'opérateur si un clavier ignore les touches simultanées.
+- Rechargement de page ou perte de focus en pleine partie : retour propre à l'accueil, sans classement corrompu.
+
+### 5. Réglage de la difficulté par simulation
+
+- Simuler des joueurs types (temps de réaction de 180, 250 et 350 ms, prudents ou audacieux) sur 1 000 parties par profil.
+- Cibles proposées : partie solo médiane **entre 60 et 120 secondes** ; niveau médian atteint entre 3 et 5 pour un joueur moyen ; moins de 5 % des parties au-delà de 3 minutes.
+- **Ne modifie pas les réglages toi-même** : rends le tableau des résultats et propose des ajustements chiffrés dans `SUIVI.md`. Le superviseur arbitre.
+
+### Preuves
+
+`npm test` ; captures du mode HARD (accueil, partie sans texte, résultat avec badge, `board.html`) ; nouvelle planche de continuité ; rapport d'endurance ; tableau de simulation. Sépare « vérifié (comment) » et « non vérifié ». Commit, puis arrêt.
+
+## Audit du superviseur — E3.1 accepté — 7 décembre 2026
+
+**E3.1 est accepté** (commit `801fcb4`). Planche de continuité vérifiée : une seule matière, une teinte qui rosit progressivement vers l'arrière, des vaisseaux continus qui convergent sans pincement marqué. L'indice se lit de dos. Les sens de rotation varient (gauche, droite, haut, bas). Le globe occupe 56 % de la hauteur. 41 tests, 144 images/s.
+
+**Un défaut à corriger en E4** : à 90° (vue normale comme peur), l'iris apparaît comme une **tranche coupée net**, avec un bord vertical rectiligne au ras de la silhouette. Il doit se réduire en ellipse de plus en plus fine, puis disparaître derrière l'horizon du globe sans arête droite. C'est exactement le type de rupture que Laïd a demandé d'éviter.
+
+**Prochaine étape** : recette de Laïd sur cette version (solo et duel, lisibilité de l'indice, peur), puis jalon E4 (sons définitifs, solidité de stand, réglage de la difficulté, défaut de l'iris à 90°).
+
 ## Livraison Codex — E3.1 — 7 décembre 2026
 
 Les vaisseaux du dos annoncent le retournement par des battements de plus en plus rapprochés. Le globe frissonne, puis pivote suivant l’un des quatre axes obliques. La [planche de continuité](preuves/E3.1/continuite.png) réunit les 14 vues demandées, de 0° à 180° par pas de 30°, en rendu normal et en peur.

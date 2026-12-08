@@ -1,3 +1,4 @@
+.hard-badge { display:inline-block; padding:.12em .45em; border:1px solid #e1aa67; border-radius:.25em; color:#f3c88e; font-size:.75em; font-weight:700; letter-spacing:.06em; vertical-align:middle }
 :root{color-scheme:dark;--bg:#090b10;--surface:#141923;--line:#303640;--text:#f2f1ef;--muted:#a2aab7;--red:#ff415a;--blue:#43d8ff;--orange:#ff9657;--gold:#ffcb60;--green:#57ed9d;font:16px/1.45 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 24%,#20101666,transparent 42%),var(--bg)}

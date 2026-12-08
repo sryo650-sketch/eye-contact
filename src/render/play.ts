@@ -12,11 +12,15 @@ export class PlayView {
   setup(g: Game) {
     const field = byId('field')
     field.replaceChildren()
+    byId('signal').hidden = g.hard
+    byId('message').hidden = g.hard
+    byId('foot').hidden = g.hard
+    byId('sound').hidden = g.hard
     this.pawns = g.players.map((p, i) => {
       const lane = document.createElement('div')
       lane.className = 'lane p' + (i + 1)
       lane.innerHTML = '<div class="lane-tag"></div><div class="track"><div class="finish"></div><div class="runway"><i class="pawn"></i></div></div>'
-      lane.firstElementChild!.textContent = g.mode === 'solo' ? 'YOU  /  SPACE' : 'P' + (i + 1) + '  /  ' + p.key.toUpperCase()
+      lane.firstElementChild!.textContent = g.hard ? 'YOU' : g.mode === 'solo' ? 'YOU  /  SPACE' : 'P' + (i + 1) + '  /  ' + p.key.toUpperCase()
       field.append(lane)
       return lane.querySelector<HTMLElement>('.pawn')!
     })
@@ -30,7 +34,7 @@ export class PlayView {
     const signal = byId('signal')
     signal.dataset.lid = g.eye.lid
     signal.textContent = g.eye.lid === 'open' ? 'Freeze' : g.eye.lid === 'opening' ? '…' : 'Move'
-    let hint = solo ? 'Hold SPACE to move.' : 'Hold A or L to move.'
+    let hint = solo ? 'Hold SPACE to move.' : 'Hold ' + g.players.map(p => p.key.toUpperCase()).join(' or ') + ' to move.'
     if (g.seen.length) hint = g.seen.map(i => 'P' + (i + 1)).join(' & ') + ' seen. Release your key to restart.'
     if (g.stage === 'between') {
       signal.textContent = solo ? 'Level cleared' : 'P' + (g.winner + 1) + ' wins round ' + g.level

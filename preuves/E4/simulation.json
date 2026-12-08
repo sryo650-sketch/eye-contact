@@ -1,0 +1,214 @@
+{
+  "stepMs": 25,
+  "gamesPerProfile": 1000,
+  "scenarios": [
+    {
+      "name": "Référence livrée",
+      "replacements": [],
+      "rows": [
+        {
+          "reaction": 180,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 117.03,
+          "medianLevel": 9,
+          "over180": 3,
+          "censored900": 0
+        },
+        {
+          "reaction": 180,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 47.8,
+          "medianLevel": 5,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 250,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 96.79,
+          "medianLevel": 7,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 250,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 20.8,
+          "medianLevel": 2,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 350,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 88.33,
+          "medianLevel": 7,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 350,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 4.25,
+          "medianLevel": 1,
+          "over180": 0,
+          "censored900": 0
+        }
+      ],
+      "medium": {
+        "games": 2000,
+        "medianSec": 57.69,
+        "medianLevel": 5,
+        "over180": 0
+      }
+    },
+    {
+      "name": "Hypothèse A : plus de temps pour relâcher aux premiers niveaux",
+      "replacements": [
+        [
+          "220 - level * 15",
+          "420 - level * 45"
+        ]
+      ],
+      "rows": [
+        {
+          "reaction": 180,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 116.01,
+          "medianLevel": 9,
+          "over180": 3,
+          "censored900": 0
+        },
+        {
+          "reaction": 180,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 58.23,
+          "medianLevel": 6,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 250,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 94.96,
+          "medianLevel": 7,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 250,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 46.7,
+          "medianLevel": 5,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 350,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 88.5,
+          "medianLevel": 7,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 350,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 26.4,
+          "medianLevel": 3,
+          "over180": 0,
+          "censored900": 0
+        }
+      ],
+      "medium": {
+        "games": 2000,
+        "medianSec": 66.17,
+        "medianLevel": 6,
+        "over180": 0
+      }
+    },
+    {
+      "name": "Hypothèse B : déplacement à 14 m/s",
+      "replacements": [
+        [
+          "16 / 1000",
+          "14 / 1000"
+        ]
+      ],
+      "rows": [
+        {
+          "reaction": 180,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 129.97,
+          "medianLevel": 9,
+          "over180": 4,
+          "censored900": 0
+        },
+        {
+          "reaction": 180,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 51.74,
+          "medianLevel": 5,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 250,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 107.33,
+          "medianLevel": 7,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 250,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 21.45,
+          "medianLevel": 2,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 350,
+          "style": "prudent",
+          "games": 1000,
+          "medianSec": 99.75,
+          "medianLevel": 7,
+          "over180": 0,
+          "censored900": 0
+        },
+        {
+          "reaction": 350,
+          "style": "audacieux",
+          "games": 1000,
+          "medianSec": 4.25,
+          "medianLevel": 1,
+          "over180": 0,
+          "censored900": 0
+        }
+      ],
+      "medium": {
+        "games": 2000,
+        "medianSec": 65,
+        "medianLevel": 5,
+        "over180": 0
+      }
+    }
+  ]
+}

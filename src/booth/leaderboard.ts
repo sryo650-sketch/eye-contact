@@ -1,4 +1,4 @@
-export interface Solo { mode: 'solo'; id: string; tag: string; score: number; level: number; nerve?: number }
+export interface Solo { mode: 'solo'; id: string; tag: string; score: number; level: number; nerve?: number; hard?: boolean }
 export interface Duel { mode: 'duel'; id: string; rounds: [number, number] }
 export type Result = Solo | Duel
 interface Board { top: Solo[]; last: Result | null }
