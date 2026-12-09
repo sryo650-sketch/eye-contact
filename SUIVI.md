@@ -2,6 +2,90 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E8.1 — le nouvel habit du personnage — 9 décembre 2026
+
+### Vérifié — habit et mouvement
+
+La cape en tissu anthracite porte cinq plis verticaux et deux déchirures dans l’ourlet effiloché. La pèlerine couvre le haut des bras. Son col reste fixé aux épaules tandis que son bord libre suit le buste avec un léger retard. La pointe de la capuche se replie sur le dos et laisse voir sa doublure noire. À la taille, la bande est cyan pour P1 et ocre orangé pour P2. Le liseré côté main suit le verre de la lanterne et la teinte se diffuse au bas de la cape.
+
+La séquence couvre 1,33 s de marche au clavier puis 1 s après le relâchement. Les 70 images du GIF à 30 images/s montrent les bottes, l’appui du genou sur le tissu et la retombée des deux épaisseurs. Les tests de pas comparent les sons aux contacts des semelles sur cinq secondes de marche et à quatre instants de relâchement. [Gros plan en marche](docs/proofs/E8.1/habit-en-marche.png) · [Marche puis arrêt](docs/proofs/E8.1/marche-arret.gif)
+
+### Vérifié — captures avant et après
+
+Chrome a rejoué les mêmes commandes avec la même graine sur le build E8 (`fa43e24`) et sur E8.1, en 1 920 × 1 080. Le contrôle compare l’image de simulation, le temps, la distance et la posture de chaque joueur ainsi que l’état de l’œil.
+
+| Scène | Temps et position | E8 | E8.1 |
+|---|---|---|---|
+| Solo au départ | 33 ms · 0 m, à l’arrêt | [Avant](docs/proofs/E8.1/avant-depart.jpg) | [Après](docs/proofs/E8.1/apres-depart.jpg) |
+| Solo à mi-parcours | 4 233 ms · 50,13 m, en marche | [Avant](docs/proofs/E8.1/avant-milieu.jpg) | [Après](docs/proofs/E8.1/apres-milieu.jpg) |
+| Duel | 1 633 ms · P1 à 26,13 m, P2 à 9,07 m, tous deux en marche | [Avant](docs/proofs/E8.1/avant-duel.jpg) | [Après](docs/proofs/E8.1/apres-duel.jpg) |
+| Première image de la prise en solo | 2 483 ms · 39,61 m, pétrifié | [Avant](docs/proofs/E8.1/avant-pierre.jpg) | [Après](docs/proofs/E8.1/apres-pierre.jpg) |
+
+En duel, une prise simultanée à 2 483 ms fige P1 et P2 à 39,47 m. Le contrôle compare les deux rendus RGBA en pierre, lanterne éteinte et fissures comprises. Les **172 800 pixels** sont identiques, y compris ceux de la ceinture, du liseré et de la pèlerine. [Relevé E8.1](docs/proofs/E8.1/apres.json)
+
+### Vérifié — contraste sur le décor réel
+
+Pour chaque pose, le contrôle prend deux captures PNG de la même image de jeu, l’une avec les personnages, l’autre avec le décor seul. Dix coupes horizontales vont de la capuche au bas de la cape. Sur chaque bord, le contrôle relève le contraste de luminance le plus élevé dans les trois unités de dessin qui suivent le contour opaque. Le tableau donne le **minimum de ces vingt mesures** par silhouette. La valeur la plus basse en E8.1 est **3,011:1** en solo à mi-parcours. [Mesures E8](docs/proofs/E8.1/avant.json) · [Mesures E8.1](docs/proofs/E8.1/apres.json) · [Script de vérification](scripts/check-outfit.mjs)
+
+| Pose | Minimum E8 | Minimum E8.1 |
+|---|---:|---:|
+| Solo au départ | 1,045:1 | 3,874:1 |
+| Solo à 50,13 m | 1,033:1 | 3,011:1 |
+| Duel au départ, P1 / P2 | 1,062 / 1,027 | 4,996 / 3,913 |
+| Duel à 50,13 m, P1 / P2 | 1,031 / 1,102 | 4,379 / 4,662 |
+| Duel à deux distances, P1 / P2 | 1,008 / 1,117 | 4,307 / 4,467 |
+
+### Vérifié — cadence
+
+Quatre passes de dix secondes après échauffement, en 1 920 × 1 080, avec Chrome 159.0.8154.59 et le GPU AMD Radeon intégré. La colonne de droite donne la seconde complète la plus lente. [Relevé de cadence](docs/proofs/E8.1/cadence.json)
+
+| Mode | CPU | Moyenne (im/s) | En marche (im/s) | Minimum sur une seconde (im/s) |
+|---|---|---:|---:|---:|
+| Solo | Normal | 139,79 | 140,33 | 129,40 |
+| Duel | Normal | 139,89 | 137,54 | 135,07 |
+| Solo | Ralentissement 4× | 141,29 | 140,14 | 125,99 |
+| Duel | Ralentissement 4× | 139,79 | 137,41 | 137,00 |
+
+### Vérifié — compilation et tests
+
+`npm run build` a compilé TypeScript et produit les deux pages du jeu. Sortie de `npm test` :
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+ Test Files  12 passed (12)
+      Tests  74 passed (74)
+   Start at  21:37:56
+   Duration  458ms (tests 44%, import 24%, transform 23%, worker 9%)
+```
+
+### Non vérifié
+
+La lisibilité depuis la file d’attente, la reconnaissance immédiate des joueurs par le public et la cadence sur le matériel physique du stand restent à vérifier sur place.
+
+## Audit E8 — ouverture d'E8.1 : le personnage — 9 décembre 2026
+
+**E8 est accepté.** Les trois cibles de simulation sont tenues (26,40 s pour le joueur hardi, médiane de 67,40 s, 2 parties sur 6 000 au-delà de 180 s), l'œil ne donne aucun faux signal pendant un long regard, et 74 tests passent. Les robots ne s'impatientent pas : l'effet voulu (le joueur qui repart trop tôt) se vérifiera avec de vrais joueurs.
+
+### E8.1 — habiller le personnage, et rien d'autre
+
+Validé par Laïd. Ne changent pas : la démarche, la foulée de 960 ms, les contacts et les pas sonores, le pli, la lanterne, la pétrification, la taille à l'écran et l'ancrage au sol. On ne touche qu'à l'habit et à sa lumière.
+
+1. **Tissu** : sombre, mat et désaturé (gris anthracite tirant sur le brun ou le bleu nuit), avec des plis verticaux ombrés qui suivent le mouvement de la cape. Bas effiloché conservé, plus deux ou trois déchirures irrégulières.
+2. **Silhouette en deux couches** : une courte pèlerine sur les épaules, jusqu'à mi-bras environ, par-dessus la longue cape. Elle a son propre léger retard de mouvement.
+3. **Capuche** : plus profonde et pointue, la pointe retombant légèrement vers l'arrière. L'intérieur est noir.
+4. **Lumière de la lanterne sur l'habit** : un liseré de lumière cyan (P1) ou orange (P2) sur le côté qui porte la lanterne, qui suit le balancement de la lanterne. Le bas de la cape prend la teinte de la brume éclairée.
+5. **Couleur du joueur** : une bande de tissu cyan (P1) ou orange (P2) à la taille, visible de dos, assez sombre pour rester dans le ton.
+6. **Pétrification** : la nouvelle silhouette (pèlerine, capuche, bande) se pétrifie comme le reste, sans couleur de joueur une fois en pierre.
+7. **Lisibilité** : en duel, les deux personnages se distinguent au premier coup d'œil, de dos et en mouvement. Le personnage reste détaché du décor sombre : contraste de sa silhouette d'au moins 3:1 sur le fond réel, au départ et à mi-parcours.
+
+Contraintes d'E7 valables : rendu procédural, aucune image générée, performances, pas de réenregistrement vidéo.
+
+Preuves : captures avant/après aux mêmes instants (solo au départ, solo à mi-parcours, duel, prise avec pétrification), un gros plan du personnage en marche, une courte séquence de marche puis d'arrêt, le contraste de la silhouette, la cadence et `npm test`. Commit, puis arrêt.
+
 ## Livraison E8 — le long regard — 9 décembre 2026
 
 ### Vérifié — règle et équité

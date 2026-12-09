@@ -1,0 +1,101 @@
+{
+  "browser": "159.0.8154.59",
+  "results": [
+    {
+      "throttle": 1,
+      "mode": "solo",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 1080,
+      "drawingWidth": 1920,
+      "frames": 1398,
+      "ms": 10000.4,
+      "fps": 139.79,
+      "movingFrames": 958,
+      "movingFps": 140.33,
+      "oneSecondBins": [
+        142.99,
+        143.99,
+        143.99,
+        137.05,
+        143.99,
+        144.01,
+        129.4,
+        134.06,
+        136
+      ]
+    },
+    {
+      "throttle": 1,
+      "mode": "duel",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 1080,
+      "drawingWidth": 1920,
+      "frames": 1399,
+      "ms": 10000.4,
+      "fps": 139.89,
+      "movingFrames": 789,
+      "movingFps": 137.54,
+      "oneSecondBins": [
+        142,
+        143,
+        141.96,
+        135.07,
+        143,
+        142.03,
+        143,
+        142.97,
+        139.01
+      ]
+    },
+    {
+      "throttle": 4,
+      "mode": "solo",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 1080,
+      "drawingWidth": 1920,
+      "frames": 1413,
+      "ms": 10000.5,
+      "fps": 141.29,
+      "movingFrames": 984,
+      "movingFps": 140.14,
+      "oneSecondBins": [
+        143.99,
+        144,
+        144,
+        136.99,
+        143.99,
+        143.99,
+        144.02,
+        125.99,
+        142.99
+      ]
+    },
+    {
+      "throttle": 4,
+      "mode": "duel",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 1080,
+      "drawingWidth": 1920,
+      "frames": 1398,
+      "ms": 10000.4,
+      "fps": 139.79,
+      "movingFrames": 752,
+      "movingFps": 137.41,
+      "oneSecondBins": [
+        137.99,
+        144.02,
+        142.99,
+        137,
+        141,
+        141,
+        144,
+        142.97,
+        144
+      ]
+    }
+  ]
+}
