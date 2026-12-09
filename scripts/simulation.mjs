@@ -66,11 +66,11 @@ const beginner = rows.find(row => row.reaction === 350 && row.style === 'audacie
 const games = rows.reduce((total, row) => total + row.games, 0)
 const over180 = rows.reduce((total, row) => total + row.over180, 0)
 const criteria = {
-  debutant: beginner.medianSec >= 20 || beginner.medianLevel >= 2,
+  debutant: beginner.medianSec >= 20,
   dureeMediane250: medium.medianSec >= 60 && medium.medianSec <= 120,
   partiesLongues: over180 / games < .05,
 }
 const report = { stepMs: step, gamesPerProfile: counts, rows, medium, games, over180, criteria }
 console.log({ medium, games, over180, criteria })
-await writeFile('docs/proofs/E4/simulation-finale.json', JSON.stringify(report, null, 2) + '\n')
+await writeFile(process.argv[2] ?? 'docs/proofs/E8/simulation-apres.json', JSON.stringify(report, null, 2) + '\n')
 if (Object.values(criteria).includes(false)) process.exitCode = 1

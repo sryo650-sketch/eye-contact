@@ -4,6 +4,10 @@ export const SPEED = 16 / 1000
 export const FIRST_SLEEP = [1200, 1800] as const
 export const TWITCH = [250, 450] as const
 export const AFTER_TWITCH = [400, 1200] as const
+export const LONG_STARE = {
+  minLevel: 4, firstDuelOpening: 3, chance: 1/8,
+  duration: [4000, 5000], normalOpeningsBetween: 3,
+} as const
 export const CLOSING = 250
 export const AFTER_SCARE = 300
 export const SCARE = { solo: 1700, duel: 1100 }

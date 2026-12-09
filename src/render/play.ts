@@ -1,8 +1,7 @@
 import type { Game } from '../engine/game'
 import { meters } from '../engine/game'
-import { openness, pupilCue } from '../engine/eye'
 import { BETWEEN, SCARE } from '../engine/settings'
-import { eyePose, fearPose, type EyeRenderer } from './eye'
+import { playEyePose, fearPose, type EyeRenderer } from './eye'
 import type { Floor } from './corridor'
 import { drawCrypt } from './crypt'
 import { chaseCamera, projectEye, type ChaseCamera } from './chase'
@@ -104,7 +103,7 @@ export class PlayView {
     eye.style.top = globe.y + 'px'
     eye.style.transform = 'translate(-50%,-50%) scale(' + globe.diameter/eye.clientWidth + ')'
     eye.style.opacity = String(1-.84*wound)
-    const pose = eyePose(openness(g.eye), direction, pupilCue(g.eye, g.level), time, g.eye.turn, g.level)
+    const pose = playEyePose(g.eye, direction, time, g.level)
     this.renderer.draw(eye, { ...pose, wound })
     return false
   }

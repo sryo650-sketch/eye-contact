@@ -1,5 +1,5 @@
 import { webglGlobe } from './globe'
-import type { Turn } from '../engine/eye'
+import { openness, pupilCue, type Eye, type Turn } from '../engine/eye'
 import { pupilCueParams } from '../engine/settings'
 
 export interface EyePose {
@@ -45,6 +45,19 @@ export function eyePose(facing: number, gaze: number, cue: number, time: number,
     yaw: away * (-.12 + .075 * breath) + gaze * facing,
     pitch: away * .09 * Math.sin(time / 1800) + shiver,
     pupil: .61 - .17 * facing - .23 * lock + .025 * breath }
+}
+
+export function playEyePose(e: Eye, gaze: number, time: number, level: number) {
+  const pose = eyePose(openness(e), gaze, pupilCue(e, level), time, e.turn, level)
+  // Revenir au regard ordinaire avant que le globe commence son vrai pivot.
+  const scanStart = 2600, scanEnd = e.duration - 160
+  if (e.lid === 'open' && e.longStare && e.elapsed > scanStart && e.elapsed < scanEnd) {
+    const phase = Math.PI * (e.elapsed - scanStart) / (scanEnd - scanStart)
+    const envelope = Math.sin(phase)
+    pose.yaw += .19 * Math.sin(2*phase) * envelope
+    pose.pupil -= .048 * envelope**2
+  }
+  return pose
 }
 
 export function fearPose(elapsed: number, time: number): EyePose {

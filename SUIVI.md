@@ -2,6 +2,90 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E8 — le long regard — 9 décembre 2026
+
+### Vérifié — règle et équité
+
+Réglage retenu après simulation : **1 chance sur 8** à chaque ouverture admissible, pour **4 000 à 5 000 ms** de regard. En solo et en HARD, le tirage commence au niveau 4. En duel, le moteur compte les ouvertures complètes de la manche : la troisième est la première admissible. Une feinte ne fait pas avancer ce compteur. Une prise le conserve et une nouvelle manche le remet à zéro. Après un long regard, trois ouvertures normales sont requises, y compris si le niveau ou la manche change entre-temps. [Réglage](src/engine/settings.ts) · [Transitions du moteur](src/engine/game.ts)
+
+Le test de fréquence sélectionne 1 000 longs regards sur 8 000 tirages admissibles régulièrement espacés. Les tests couvrent les bornes de durée, l’espacement, le passage du niveau 3 au niveau 4, la reprise après une prise en duel et le début de la manche suivante. Pendant un long regard immobile, les compteurs du Nerve, son pourcentage et le score conservent leurs valeurs. [Tests du long regard](tests/long-stare.test.ts)
+
+### Vérifié — séquence en jeu
+
+En solo au niveau 8, Chrome a rendu environ **4,20 s d’œil ouvert**. Après 2,6 s commence un balayage horizontal lent, jusqu’à environ **8,4° de chaque côté** dans cette séquence. La pupille se resserre légèrement, puis retrouve sa respiration ordinaire. Le mouvement de recherche se termine 160 ms avant la vraie fermeture. Sur toutes les images ouvertes du relevé WebGL, le pivot de fermeture et l’indice vasculaire sont à zéro. Le GIF dure 4,50 s à 20 images/s et inclut le vrai retournement final. [Séquence du long regard](docs/proofs/E8/long-regard.gif) · [Capture en jeu](docs/proofs/E8/long-regard.png) · [Relevé image par image](docs/proofs/E8/sequence.json)
+
+### Vérifié — simulation avant et après
+
+Les deux versions ont joué les six profils du simulateur, avec les mêmes graines, 1 000 parties par profil et un pas de 25 ms. La colonne « > 180 s » donne le nombre de parties qui dépassent strictement trois minutes. Toutes les parties sont allées jusqu’au résultat. [Simulation avant E8](docs/proofs/E8/simulation-avant.json) · [Simulation E8](docs/proofs/E8/simulation-apres.json)
+
+| Réaction | Profil | Durée médiane avant | Durée médiane après | Niveau médian avant / après | > 180 s avant / après |
+|---|---|---:|---:|---:|---:|
+| 180 ms | Prudent | 116,01 s | 119,40 s | 9 / 9 | 3 / 2 |
+| 180 ms | Audacieux | 58,23 s | 58,29 s | 6 / 6 | 0 / 0 |
+| 250 ms | Prudent | 94,96 s | 98,33 s | 7 / 7 | 0 / 0 |
+| 250 ms | Audacieux | 46,70 s | 47,19 s | 5 / 5 | 0 / 0 |
+| 350 ms | Prudent | 88,50 s | 90,51 s | 7 / 7 | 0 / 0 |
+| 350 ms | Audacieux | 26,40 s | 26,40 s | 3 / 3 | 0 / 0 |
+
+Les trois cibles sont atteintes. Le joueur audacieux à 350 ms tient **26,40 s** en médiane, pour un minimum de 20 s. Sur les 2 000 parties à 250 ms réunies, la médiane passe de **66,17 à 67,40 s**, dans la plage de 60 à 120 s. Enfin, **2 parties sur 6 000 (0,033 %)** dépassent 180 s, contre 3 (0,050 %) avant E8, pour un plafond strict de 5 %.
+
+### Vérifié — npm test
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+ Test Files  12 passed (12)
+      Tests  74 passed (74)
+   Start at  21:26:33
+   Duration  395ms (tests 50%, import 27%, transform 14%, worker 10%)
+```
+
+### Non vérifié
+
+L’effet du long regard sur l’impatience de joueurs réels et leur lecture de la fermeture depuis la file restent à évaluer sur le stand.
+
+## Ouverture d'E8 — le long regard — 9 décembre 2026
+
+Décision de Laïd (arbitrage du superviseur, donc réglage autorisé). Aujourd'hui, l'œil ouvert observe entre 1,1 s et au plus 2,6 s (`levelParams().stare`, appliqué dans `src/engine/eye.ts`, ligne 63). C'est trop court pour créer le doute. On ajoute un **long regard** rare : l'œil fixe beaucoup plus longtemps, et le piège devient l'impatience du joueur.
+
+### E8 — à livrer, et rien d'autre
+
+1. **Règle**, dans `settings.ts` sous un nom explicite (par exemple `LONG_STARE`) :
+   - à partir du **niveau 4**, solo et HARD ;
+   - probabilité de **1/8** à chaque ouverture ;
+   - durée tirée entre **4 000 et 5 000 ms**, à la place de la durée normale ;
+   - jamais deux longs regards de suite : au moins trois ouvertures normales entre deux ;
+   - en duel, même règle à partir de la troisième ouverture de la manche (le duel n'a pas de niveau qui monte). Codex indique comment il l'a branché.
+2. **Équité** : rien pendant un long regard ne doit ressembler au signal de fermeture ni à l'indice des vaisseaux. Les paupières ne bougent pas avant la vraie fermeture, et la fermeture garde exactement les mêmes indices qu'aujourd'hui.
+3. **Animation** : passé 2,6 s, l'œil montre qu'il cherche. Un lent balayage du regard de faible amplitude, et la pupille qui se resserre un peu, puis revient avant la fermeture. Rendu seulement, sans effet sur les règles.
+4. **Nerve et score** : inchangés. Le temps où l'œil regarde ne compte déjà pas dans le Nerve, c'est à vérifier par un test.
+5. **Simulation** : relancer `scripts/simulation.mjs` (6 profils × 1 000 parties), avec un tableau avant/après. Cibles inchangées : joueur hardi à 350 ms ≥ 20 s ; médiane du joueur moyen entre 60 et 120 s ; **moins de 5 % des parties au-delà de 180 s**. Si une cible saute, réduire d'abord la probabilité (1/10), puis la durée (3,5 à 4,5 s), et rendre compte du réglage retenu.
+6. **Tests** : niveau minimal, fréquence sur un tirage déterministe, absence de deux longs regards consécutifs, durée bornée, Nerve inchangé.
+
+Preuves : simulation avant/après, une courte séquence d'un long regard (balayage et pupille), `npm test`. Pas de réenregistrement vidéo. Commit, puis arrêt.
+
+## Premier test réel — 9 décembre 2026
+
+Une jeune enfant qui découvrait le jeu, sans aucune explication, sur la version d'E7.5 :
+- elle a compris le principe du premier coup ;
+- elle a repéré seule les vaisseaux qui annoncent le retournement ;
+- elle a voulu rejouer d'elle-même ;
+- elle a atteint le niveau 10 ;
+- **elle n'a pas eu peur** de la séquence « IT SAW YOU », son allumé.
+
+Lecture du superviseur : la boucle de jeu et la lisibilité tiennent. La peur, voulue par Laïd comme signature du jeu, ne fonctionne pas encore. C'est un seul témoignage, et celui d'une enfant : le stand accueille aussi des familles, donc la peur ne doit pas être réglée sur sa réaction. **Décision : on ne touche pas à la séquence de peur avant d'avoir l'avis d'adolescents et d'adultes.** Qu'une enfant comprenne seule, atteigne le niveau 10 et veuille rejouer valide en revanche l'accessibilité du jeu.
+
+## Audit E7.5 — 9 décembre 2026
+
+**E7.5 est accepté.** « IT SAW YOU » passe devant l'œil et les personnages pétrifiés dans les quatre cas (contraste minimal de 4,75:1), et le sillage ne s'ouvre plus devant la botte (0 px sur 483 observations). 67 tests.
+
+Remarque pour une passe de finition, à ne pas traiter seule : le fond sombre derrière le texte est un rectangle aux bords visibles, qui fait encadré d'interface. Il deviendra un voile flou aux bords évanouis lors de la prochaine retouche graphique.
+
+Pas de nouveau jalon tant que Laïd n'a pas joué la version en ligne.
+
 ## Livraison E7.5 — texte de la peur au premier plan et départ du sillage sous les pieds — 9 décembre 2026
 
 ### Vérifié — quatre prises et contraste de « IT SAW YOU »

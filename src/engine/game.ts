@@ -1,5 +1,5 @@
 import { eye, firstEye, nextEye, type Eye, type Random, type Turn } from './eye'
-import { AFTER_SCARE, BETWEEN, SCARE, SPEED, TRACK, levelParams } from './settings'
+import { AFTER_SCARE, BETWEEN, LONG_STARE, SCARE, SPEED, TRACK, levelParams } from './settings'
 
 export type Mode = 'solo' | 'duel'
 export type Cue = 'opening' | 'open' | 'closing' | 'scare' | 'level'
@@ -10,6 +10,8 @@ export interface Game {
   stage: 'play' | 'scare' | 'between' | 'result'
   level: number
   players: Player[]
+  openingsThisRound: number
+  normalStaresDue: number
   eye: Eye
   pause: number
   winner: number
@@ -28,6 +30,7 @@ export function start(selection: Mode | 'hard', random: Random, previousTurn?: T
   const mode = hard ? 'solo' : selection
   const keys = mode === 'duel' ? duelKeys : [hard ? 'h' : ' ']
   return { mode, hard, stage: 'play', level: 1, eye: firstEye(random, 1, previousTurn), pause: 0,
+    openingsThisRound: 0, normalStaresDue: 0,
     players: keys.map(key => ({ key, distance: 0, wins: 0, blocked: false })),
     winner: -1, seen: [],
     nerve: { safeMs: 0, movingMs: 0, clearedSafeMs: 0, clearedMovingMs: 0, clearedPoints: 0 } }
@@ -60,6 +63,7 @@ function endPause(g: Game, random: Random) {
     g.stage = 'result'
   } else {
     g.level++
+    g.openingsThisRound = 0
     g.stage = 'play'
     g.eye = firstEye(random, g.level, g.eye.turn)
     g.seen = []
@@ -133,7 +137,14 @@ export function advance(previous: Game, delta: number, down: ReadonlySet<string>
       win(g, g.players.indexOf(moving[finishIn.indexOf(first)]))
       cues.push('level')
     } else if (g.eye.elapsed >= g.eye.duration) {
-      g.eye = nextEye(g.eye, g.level, random)
+      const eligible = g.mode === 'duel'
+        ? g.openingsThisRound + 1 >= LONG_STARE.firstDuelOpening
+        : g.level >= LONG_STARE.minLevel
+      g.eye = nextEye(g.eye, g.level, random, eligible && g.normalStaresDue === 0)
+      if (g.eye.lid === 'open') {
+        g.openingsThisRound++
+        g.normalStaresDue = g.eye.longStare ? LONG_STARE.normalOpeningsBetween : Math.max(0, g.normalStaresDue - 1)
+      }
       const lid = g.eye.lid
       if (lid === 'opening' || lid === 'open' || lid === 'closing') cues.push(lid)
     }

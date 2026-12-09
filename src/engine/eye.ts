@@ -1,4 +1,4 @@
-import { AFTER_TWITCH, CLOSING, FIRST_SLEEP, TWITCH, levelParams, pupilCueParams } from './settings'
+import { AFTER_TWITCH, CLOSING, FIRST_SLEEP, LONG_STARE, TWITCH, levelParams, pupilCueParams } from './settings'
 
 export type Random = () => number
 type Lid = 'closed' | 'opening' | 'open' | 'closing' | 'fake'
@@ -18,6 +18,7 @@ export interface Eye {
   lid: Lid
   elapsed: number
   duration: number
+  longStare?: true
   plan?: { fake: boolean; showCue: boolean }
   afterFake?: Eye
   turn?: Turn
@@ -48,7 +49,7 @@ export function pupilCue(e: Eye, level: number) {
   return cueStrength * progress * (2 - progress)
 }
 
-export function nextEye(current: Eye, level: number, random: Random): Eye {
+export function nextEye(current: Eye, level: number, random: Random, allowLongStare = false): Eye {
   const p = levelParams(level)
   switch (current.lid) {
     case 'closed': {
@@ -60,7 +61,11 @@ export function nextEye(current: Eye, level: number, random: Random): Eye {
       return twitch
     }
     case 'fake': return current.afterFake!
-    case 'opening': return { ...eye('open', range(p.stare, random)), turn: current.turn }
+    case 'opening':
+      if (allowLongStare && random() < LONG_STARE.chance) {
+        return { ...eye('open', range(LONG_STARE.duration, random)), turn: current.turn, longStare: true }
+      }
+      return { ...eye('open', range(p.stare, random)), turn: current.turn }
     case 'open': return { ...eye('closing', CLOSING), turn: current.turn }
     case 'closing': return { ...away(range(p.sleep, random), level, random), turn: current.turn }
   }
