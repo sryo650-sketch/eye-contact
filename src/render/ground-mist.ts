@@ -37,7 +37,7 @@ export function groundMist(host: HTMLCanvasElement) {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
   const loc=(name:string)=>gl.getUniformLocation(program,name)
   const camera=loc('camera'),horizon=loc('horizon'),lamps=loc('lamps'),lit=loc('lit'),time=loc('time')
-  const lanes=loc('lanes'),finishBand=loc('finishBand')
+  const lanes=loc('lanes'),finishBand=loc('finishBand'),front=loc('frontFeet')
   gl.activeTexture(gl.TEXTURE1)
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,wakeCells,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
@@ -62,7 +62,8 @@ export function groundMist(host: HTMLCanvasElement) {
       gl.uniform4f(lamps,x1,z1,x2,z2)
       gl.uniform2f(lit,Number(!dark[0]),Number(!dark[1]))
     },
-    draw(now:number,wake?:Uint8Array<ArrayBuffer>) {
+    draw(now:number,wake?:Uint8Array<ArrayBuffer>,frontFeet?:readonly number[]) {
+      gl.uniform2f(front,frontFeet?.[0] ?? 2,frontFeet?.[1] ?? 2)
       if(wake)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,wakeCells,1,gl.RGBA,gl.UNSIGNED_BYTE,wake)
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.uniform1f(time,now/1000)

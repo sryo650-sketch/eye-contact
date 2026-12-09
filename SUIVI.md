@@ -2,6 +2,80 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E7.5 — texte de la peur au premier plan et départ du sillage sous les pieds — 9 décembre 2026
+
+### Vérifié — quatre prises et contraste de « IT SAW YOU »
+
+Dans Chrome, les quatre prises ont été déclenchées au clavier. Chaque capture mesure **1 440 × 1 080** et montre la peur **667 ms après le surgissement de l’œil**, une fois le texte entièrement apparu. Le test interroge le navigateur aux points où le texte chevauche l’œil et chacun des canvas pétrifiés. Dans les quatre cas, le texte est devant. Rétablir temporairement son ancien ordre d’empilement reproduit le défaut pour chaque personnage pris. [Test d’empilement et de contraste](scripts/check-scare.mjs) · [Relevé des quatre prises](docs/proofs/E7.5/peur.json)
+
+| Prise | Contraste minimal sur le fond réel | Capture |
+|---|---:|---|
+| Solo | 4,75:1 | [Solo](docs/proofs/E7.5/peur-solo.png) |
+| Duel, P1 pris | 4,86:1 | [P1](docs/proofs/E7.5/peur-duel-p1.png) |
+| Duel, P2 pris | 4,86:1 | [P2](docs/proofs/E7.5/peur-duel-p2.png) |
+| Duel, les deux pris | 4,86:1 | [P1 et P2](docs/proofs/E7.5/peur-duel-deux.png) |
+
+Le changement d’empilement seul donnait encore **1,00:1** sur certaines zones de l’œil. Un fond sombre limité au lettrage et un halo rouge atténué portent le minimum au-dessus de 4,5:1. Le relevé compare la couleur rouge aux pixels du rectangle de texte, glyphes masqués, fond et ombres conservés à la même image. La pétrification, le mouvement de l’œil, l’animation du texte, les durées et le son gardent les paramètres d’E7.4.
+
+### Vérifié — cause de l’ouverture anticipée
+
+Avant correction, la texture marquait à pleine intensité une tranche située jusqu’à **0,392 m devant** la position parcourue. À cela s’ajoutaient le filtrage linéaire et la lecture de la profondeur du banc en hauteur, qui peut projeter la trace devant les bottes. Une éclaircie circulaire autour des pieds se déplaçait aussi vers l’avant. Deux rendus du même instant ont permis d’isoler leurs effets. En solo, la trace seule avançait jusqu’à **20,29 px** et l’éclaircie jusqu’à **32,68 px**. En duel côte à côte, ces maxima étaient de **31,88 px** et **15,04 px**. Le contrôle indépendant de la projection de la dalle au pied du personnage donnait un écart inférieur à **0,04 px** sur les trois parcours. [Mesure avant correction en solo](docs/proofs/E7.5/sillage-avant-solo.json) · [Duel côte à côte](docs/proofs/E7.5/sillage-avant-duel.json) · [Duel avec écart](docs/proofs/E7.5/sillage-avant-duel-ecart.json)
+
+### Vérifié — bord avant, déplacement latéral et fermeture
+
+Chaque voie date le franchissement des tranches déjà parcourues. L’effet monte en **200 ms**, écarte les filets et les resserre sur les côtés, puis la tranche se referme à **1,65 s**. Le rendu utilise la profondeur de la dalle sous le pixel et la position projetée de la semelle avant, avec une marge pour le filtrage. À 23,20 m en solo, le maximum de la trace se situe **3,20 m derrière** le personnage. Au même instant, le banc s’épaissit sur 1 311 des 2 660 pixels modifiés. [Tests de franchissement, de montée et de fermeture](tests/mist-wake.test.ts)
+
+Le contrôle à 1 280 × 720 lit la hauteur des semelles au moment où elles sont tracées. Il compare le tampon de brume réel à celui du même instant avec l’action d’une seule voie neutralisée. Le bord mesuré inclut l’extension possible du filtrage à l’écran. Sur **483 observations** en marche, entre 0,27 m et 99,20 m, **aucun pixel affecté ne précède la botte avant**. Le contrôle détecte un changement d’opacité sur 419 observations. Les autres tombent dans des trouées ou à des instants sans différence d’opacité mesurable. Sur les planches, le trait blanc repère la semelle et le trait cyan le bord du sillage. [Marche en solo](docs/proofs/E7.5/marche-solo.jpg) · [Marche en duel](docs/proofs/E7.5/marche-duel.jpg)
+
+| Parcours | Observations | Avance maximale avant | Avance maximale après |
+|---|---:|---:|---:|
+| Solo | 100 | 32,68 px | [0 px](docs/proofs/E7.5/sillage-apres-solo.json) |
+| Duel, deux voies côte à côte | 200 | 31,88 px | [0 px](docs/proofs/E7.5/sillage-apres-duel.json) |
+| Duel, changement de meneur | 183 | 28,55 px | [0 px](docs/proofs/E7.5/sillage-apres-duel-ecart.json) |
+
+### Vérifié — npm test
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+ Test Files  11 passed (11)
+      Tests  67 passed (67)
+   Start at  08:20:31
+   Duration  345ms (tests 45%, import 28%, transform 17%, worker 10%)
+```
+
+### Non vérifié
+
+La lisibilité depuis la file d’attente et la perception du sillage sur l’écran physique du stand restent à vérifier sur place.
+
+## Audit E7.4 — ouverture d'E7.5 : « IT SAW YOU » passe derrière le personnage — 9 décembre 2026
+
+**E7.4 est accepté.** La brume est enfin juste : basse, gris bleuté, on devine les dalles à travers, et la ligne d'arrivée reste lisible (perte de contraste maximale de 1,86 %).
+
+**Défaut signalé par Laïd : pendant la peur, le texte « IT SAW YOU » passe derrière le personnage pétrifié.** Cause relevée par le superviseur : dans `#scare`, les canvas `.walker` des joueurs pris sont ajoutés après `<strong>` (`play.ts`, ligne 64) et portent `z-index:1` (`style.css`, ligne 51), alors que `#scare strong` n'a pas de `z-index`. Le personnage est donc peint par-dessus le texte.
+
+### E7.5 — à livrer, et rien d'autre
+
+- Le texte « IT SAW YOU » passe toujours au premier plan de la peur, devant l'œil géant et devant les personnages pétrifiés, en solo comme en duel, pour P1, pour P2 et pour les deux joueurs pris ensemble.
+- Si le texte chevauche un personnage, il reste lisible : contraste d'au moins 4,5:1 sur le fond réel, mesuré comme en E7.
+- Rien d'autre ne change dans la séquence de peur : durée, animation, son, pétrification.
+- Un test vérifie l'ordre d'empilement (texte au-dessus des personnages).
+
+**Deuxième point d'E7.5, remarque de Laïd : la brume disparaît avant le passage du personnage.** Le sillage s'ouvre devant lui au lieu de s'ouvrir sous ses pieds et derrière lui. Pistes relevées par le superviseur, à confirmer par mesure avant de corriger :
+- `mist-wake.ts` marque les tranches jusqu'à `Math.ceil(current)`, et l'ouverture y est immédiatement totale ; le filtrage linéaire de la texture étale encore cette ouverture vers l'avant ;
+- la conversion distance → `ground.y` dans `ground-mist.frag` est peut-être décalée par rapport à la projection de la caméra de poursuite (`back` et `follow`, modifiés en E7.1), surtout en duel.
+
+Attendu :
+- **rien ne s'ouvre devant la botte avant.** L'ouverture commence sous les pieds, grandit en 150 à 250 ms pendant le passage (la brume est poussée de côté, pas effacée), atteint son maximum juste derrière le personnage, puis se referme comme aujourd'hui ;
+- même comportement en solo, en duel (deux voies) et à toute distance de la piste.
+
+Preuve : sur une suite d'images en marche, solo et duel, la position à l'écran du bord avant de l'ouverture comparée à celle de la botte avant. Écart toléré : 0 px devant la botte, quelle que soit la distance. Plus un test automatique sur `MistWake` (aucune tranche marquée au-delà de la position courante).
+
+Preuves du premier point : captures de la peur en solo, en duel avec P1 pris, avec P2 pris et avec les deux pris, au moment où le texte est entièrement apparu ; contraste ; `npm test`. Commit, puis arrêt.
+
 ## Livraison E7.4 — dosage de la brume et lisibilité de l’arrivée — 9 décembre 2026
 
 ### Vérifié — même instant, mêmes positions

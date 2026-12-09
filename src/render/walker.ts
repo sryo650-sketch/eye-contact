@@ -216,6 +216,7 @@ export function createWalker(index: number, onContact: () => void) {
     g.stroke(base('M -4 -3 Q -2 -4 0 -2 M 2 -2 Q 0 -2 -.8 0 Q -.7 1.5 .4 1.8 M 2.7 .1 Q 1.5 0 1.2 1.3 M 2.5 2 Q 1.7 2.8 .8 2.6'))
     g.restore()
     g.restore()
+    return (y+unit*Math.min(feet[0].y,feet[1].y))/floor.h
   }
   return { canvas, draw }
 }

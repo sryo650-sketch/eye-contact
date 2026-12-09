@@ -70,7 +70,9 @@ footer{margin-top:26px;text-transform:none;letter-spacing:.04em}
 .action kbd{font-size:.67rem;padding:3px 5px}
 #scare{position:fixed;inset:0;z-index:5;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse,#340910,#050205 73%)}
 #scare-eye{position:absolute;width:min(144vmin,180vw);animation:lunge .22s cubic-bezier(.2,1.6,.4,1) both,quake .09s linear .22s 10}
-#scare strong{position:absolute;bottom:9vh;color:var(--red);font-size:clamp(40px,7.8vw,114px);letter-spacing:.1em;text-shadow:0 0 34px #ff304750;animation:appear .3s ease .35s both}
+#scare strong{position:absolute;z-index:2;bottom:9vh;color:var(--red);font-size:clamp(40px,7.8vw,114px);letter-spacing:.1em;text-shadow:0 0 34px #ff304726;animation:appear .3s ease .35s both}
+/* Assise sombre limitée au lettrage sur la sclère et la pierre. */
+#scare strong::before{content:"";position:absolute;z-index:-1;inset:-.36em -.30em;border-radius:.20em;background:#100910eb;box-shadow:0 0 .26em .15em #100910eb;filter:blur(.095em)}
 @keyframes lunge{from{transform:scale(.25)}to{transform:scale(1)}}
 @keyframes quake{25%{translate:-14px 9px}50%{translate:12px -10px}75%{translate:-9px -6px}}
 @keyframes appear{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:scale(1)}}

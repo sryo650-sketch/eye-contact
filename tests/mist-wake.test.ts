@@ -2,26 +2,45 @@ import { describe, expect, it } from 'vitest'
 import { MistWake, wakeCells } from '../src/render/mist-wake'
 
 describe('sillage de la brume', () => {
-  const offset = (m:number, lane=0) => 4*Math.round(m*(wakeCells-1)/100)+lane
-  it('suit la voie parcourue puis se referme à l’arrêt', () => {
-    const wake = new MistWake()
-    wake.sample([0,0],500)
-    const fresh = wake.sample([16,0],1500)
-    expect(fresh[offset(16)]).toBeGreaterThan(245)
-    expect(fresh[offset(16,1)]).toBe(0)
-    const fading = wake.sample([16,8],2400)
-    expect(fading[offset(16)]).toBeGreaterThan(0)
-    expect(fading[offset(16)]).toBeLessThan(128)
-    expect(fading[offset(8,1)]).toBeGreaterThan(245)
-    expect(wake.sample([16,8],3151)[offset(16)]).toBe(0)
+  const meter = (cell:number) => cell*100/(wakeCells-1)
+  const value = (pixels:Uint8Array, cell:number, lane=0) => pixels[4*cell+lane]
+
+  it('ne marque aucune tranche avant son franchissement, dans les deux voies', () => {
+    const wake=new MistWake()
+    wake.sample([0,0],0)
+    for(let i=1;i<wakeCells;i++){
+      const positions=[i-.31, Math.max(0,i-26.63)]
+      wake.sample(positions.map(meter),i*250)
+      const pixels=wake.sample(positions.map(meter),i*250+200)
+      for(const [lane,front] of positions.entries()){
+        for(let cell=Math.floor(front)+1;cell<wakeCells;cell++)
+          expect(value(pixels,cell,lane)).toBe(0)
+        if(front>0)expect(value(pixels,Math.floor(front),lane)).toBeGreaterThan(0)
+      }
+    }
   })
+
+  it('monte progressivement pendant 200 ms puis se referme à 1,65 s sans nouvel appui', () => {
+    const wake=new MistWake()
+    wake.sample([0,0],0)
+    const position=[meter(51),0]
+    const start=1000
+    const sample=(age:number)=>value(wake.sample(position,start+age),51)
+    expect(sample(0)).toBe(0)
+    expect(sample(100)).toBe(128)
+    expect(sample(200)).toBe(255)
+    expect(sample(920)).toBeGreaterThan(120)
+    expect(sample(1000)).toBeLessThan(128)
+    expect(sample(1650)).toBe(0)
+  })
+
   it('un retour au départ efface seulement la voie du joueur repris', () => {
-    const wake = new MistWake()
+    const wake=new MistWake()
     wake.sample([0,0],0)
     wake.sample([14,12],900)
-    const reset = wake.sample([0,12],910)
-    expect(reset[offset(7)]).toBe(0)
-    expect(reset[offset(0)]).toBe(0)
-    expect(reset[offset(10,1)]).toBeGreaterThan(0)
+    const reset=wake.sample([0,12],910)
+    expect(value(reset,17)).toBe(0)
+    expect(value(reset,0)).toBe(0)
+    expect(value(reset,25,1)).toBeGreaterThan(0)
   })
 })

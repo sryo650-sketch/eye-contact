@@ -10,9 +10,11 @@ varying vec2 ground;
 varying vec2 characterFloor;
 varying vec2 detail;
 varying float strength;
+varying float bankWidth;
 
 void main() {
   uv=corner;
+  bankWidth=bank.z;
   float seed=variation.x;
   float speed=.043+.043*fract(seed);
   float phase=fract(time*speed+fract(seed*.723));
