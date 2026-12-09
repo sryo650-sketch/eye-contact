@@ -2,6 +2,104 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E8.2 — l’habit éclairé par le shader — 9 décembre 2026
+
+### Vérifié — silhouette et matière
+
+La capuche présente un dos plein, avec une pointe repliée sur le pli central. Le contre-jour froid accroche la pointe, les épaules et des portions du bord de la pèlerine. La cape s’évase jusqu’à l’ourlet et la bande de taille reste visible de dos en duel. La hauteur opaque au départ mesure **293,13 px sur les deux builds**, aux mêmes lignes du canvas. Dans le dessin au repos, la pointe et le bas de la pèlerine sont séparés d’environ 33 unités sur 108, soit 31 % de la hauteur nominale.
+
+Le personnage fournit le masque animé, la phase de foulée, le balancement, la hauteur de l’ourlet et la position du verre. Un seul contexte WebGL sert les deux habits. Le shader calcule les normales des volumes et des plis, le grain de laine, l’usure du bas de cape et la lumière ambiante de la brume. La prise fait passer ce même matériau à la pierre fissurée. Lors d’une prise simultanée à 2 483 ms, les deux rendus de 480 × 360 pixels coïncident sur les **172 800 pixels**. [Masque et animation](src/render/walker.ts) · [Contexte partagé](src/render/cloak.ts) · [Shader de l’habit](src/render/cloak.frag)
+
+### Vérifié — captures et marche
+
+Chrome a rejoué les mêmes commandes avec la même graine en 1 920 × 1 080 sur E8.1 (`f84b6be`) et E8.2. Le contrôle a comparé les temps, les distances, les postures et l’état de l’œil. Les quatre scènes E8.2 utilisent le shader WebGL.
+
+| Scène | Instant | E8.1 | E8.2 |
+|---|---|---|---|
+| Solo au départ, à l’arrêt | 33 ms · 0 m | [Avant](docs/proofs/E8.2/avant-depart.jpg) | [Après](docs/proofs/E8.2/apres-depart.jpg) |
+| Solo à mi-parcours, en marche | 4 233 ms · 50,13 m | [Avant](docs/proofs/E8.2/avant-milieu.jpg) | [Après](docs/proofs/E8.2/apres-milieu.jpg) |
+| Duel, les deux joueurs en marche | 1 633 ms · 26,13 m et 9,07 m | [Avant](docs/proofs/E8.2/avant-duel.jpg) | [Après](docs/proofs/E8.2/apres-duel.jpg) |
+| Première image de pétrification en solo | 2 483 ms · 39,61 m | [Avant](docs/proofs/E8.2/avant-pierre.jpg) | [Après](docs/proofs/E8.2/apres-pierre.jpg) |
+
+En marche, l’écart horizontal mesuré entre le centre du verre et le bord de la cape à la même hauteur passe de **4,26 à 10,04 unités**. Un troisième gros plan reprend exactement la pose proche et coupe uniquement la contribution ponctuelle au shader. La cage reste allumée, la tache cyan sur le pan droit disparaît. Le GIF couvre 1,33 s de marche puis 1 s après le relâchement, soit 70 images à 30 images/s. [Gros plan en marche](docs/proofs/E8.2/habit-en-marche.png) · [Lanterne proche](docs/proofs/E8.2/lanterne-proche.png) · [Lanterne éloignée](docs/proofs/E8.2/lanterne-eloignee.png) · [Même pose, apport ponctuel coupé](docs/proofs/E8.2/lanterne-sans-apport.png) · [Marche puis arrêt](docs/proofs/E8.2/marche-arret.gif)
+
+### Vérifié — lisibilité sur captures et contraste indicatif
+
+Au départ et à mi-parcours, le sommet éclairé, les épaules puis l’évasement permettent de suivre la silhouette. Des portions de l’ourlet se fondent dans les dalles. En duel, la ceinture et la lumière sur le pan droit distinguent P1 cyan de P2 orange. La méthode E8.1 compare chaque capture au décor seul au même instant. Elle relève le meilleur contraste de bord sur trois unités de dessin, à gauche et à droite de dix hauteurs. Les valeurs suivantes résument ces vingt rapports de luminance par personnage. [Relevé avant](docs/proofs/E8.2/avant.json) · [Relevé après](docs/proofs/E8.2/apres.json)
+
+| Silhouette E8.2 | Minimum | Médiane | Maximum |
+|---|---:|---:|---:|
+| Solo au départ | 1,15:1 | 1,55:1 | 3,39:1 |
+| Solo à mi-parcours | 1,14:1 | 1,60:1 | 5,62:1 |
+| Duel P1 | 1,06:1 | 2,05:1 | 2,86:1 |
+| Duel P2 | 1,03:1 | 2,26:1 | 3,25:1 |
+
+### Vérifié — cadence
+
+Quatre passes de dix secondes après échauffement, avec des marches et des arrêts au clavier, en 1 920 × 1 080 sur GPU AMD Radeon intégré dans Chrome 159.0.8154.59. En duel, la seconde complète la plus lente atteint **134,07 im/s** en CPU normal et **120,98 im/s** en CPU ralenti 4×, pour des seuils respectifs de 60 et 50 im/s. [Relevé de cadence](docs/proofs/E8.2/cadence.json)
+
+| Mode | CPU | Moyenne (im/s) | En marche (im/s) | Minimum sur une seconde (im/s) |
+|---|---|---:|---:|---:|
+| Solo | Normal | 139,89 | 140,27 | 126,00 |
+| Duel | Normal | 138,19 | 134,43 | 134,07 |
+| Solo | Ralentissement 4× | 141,60 | 140,07 | 127,00 |
+| Duel | Ralentissement 4× | 137,29 | 134,63 | 120,98 |
+
+### Vérifié — repli et tests
+
+Le test Vitest refuse la création du contexte WebGL et vérifie que le rendu Canvas compose l’habit, applique la couleur de ceinture puis dessine les fissures à la prise. Dans Chrome, la perte forcée du contexte de l’habit pendant un duel fait passer les **deux joueurs** de WebGL à Canvas dès l’image suivante. La compilation TypeScript et le build de production ont réussi. [Test du repli](tests/cloak-fallback.test.ts) · [Contrôle en navigateur](scripts/check-outfit.mjs)
+
+Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+ Test Files  13 passed (13)
+      Tests  75 passed (75)
+   Start at  22:00:15
+   Duration  491ms (tests 41%, import 27%, transform 23%, worker 10%)
+```
+
+### Non vérifié
+
+La lisibilité depuis la file d’attente, l’appréciation de Laïd en jeu et la cadence sur le matériel physique du stand restent à vérifier sur place.
+
+## Audit E8.1 — ouverture d'E8.2 : le personnage rendu comme l'œil — 9 décembre 2026
+
+**E8.1 est accepté techniquement** (74 tests, 139 images/s, joueurs distincts, pétrification identique), **mais Laïd trouve le rendu étrange.** Diagnostic du superviseur sur le gros plan et les captures :
+
+1. **Le contour clair autour de la silhouette** fait un autocollant posé sur un décor peint. C'est la cause principale. Il vient en partie de l'exigence de contraste de 3:1 posée par le superviseur, qui est retirée sous cette forme.
+2. **La capuche montre son ouverture noire alors que le personnage est vu de dos.** L'œil ne sait plus s'il le voit de face ou de dos.
+3. **Les proportions de figurine** : la capuche et la pèlerine occupent près de la moitié de la hauteur, la cape descend en rectangle à bords verticaux, sans épaules.
+4. **Le rendu en aplats à bords nets** jure avec le décor peint et l'œil réaliste.
+
+### E8.2 — le personnage rendu comme l'œil, et rien d'autre
+
+**Décision de Laïd (9 décembre) : l'habit passe d'un dessin vectoriel Canvas 2D à un rendu WebGL par pixel, sur le modèle de `globe.frag`.** Objectif : un seul langage visuel pour l'œil et le personnage, et un personnage détaché du décor par la lumière, pas par un contour.
+
+**Architecture imposée**
+- La **silhouette et l'animation restent calculées comme aujourd'hui** dans `walker.ts` et `gait.ts` : démarche, foulée, contacts et pas sonores, balancement et ourlet de cape, pli, bras, lanterne, ancrage au sol, pétrification. Elles produisent un masque et des paramètres (phase de foulée, balancement, côté de la lanterne, état pierre).
+- Un **shader de fragment** (par exemple `src/render/cloak.frag`) calcule l'intérieur du masque pixel par pixel :
+  - **volume** : normales d'un corps sous une cape (cône évasé pour la cape, ellipsoïde pour la capuche, arrondi des épaules sous la pèlerine) ;
+  - **plis** : relief procédural vertical qui part des épaules et s'élargit vers l'ourlet, animé par la phase de foulée et le balancement, et qui se pose à l'arrêt comme le fait l'ourlet aujourd'hui ;
+  - **matière** : grain de laine usée par bruit procédural, plus sombre et plus élimé vers le bas ;
+  - **lumières** : (a) contre-jour froid venu du fond, qui dessine un liseré sur la capuche, les épaules et le bord de la pèlerine ; (b) lanterne en lumière ponctuelle, cyan pour P1 et orange pour P2, atténuée avec la distance et qui suit son balancement ; (c) faible lumière ambiante reprise de la brume ;
+  - **pierre** : à la pétrification, le même shader passe en matériau pierre (grain minéral, fissures), éclairé par les mêmes lumières, sans couleur de joueur. Les deux joueurs pétrifiés dans la même pose restent identiques.
+- **Un seul contexte WebGL** pour tous les personnages, ou une solution qui ne multiplie pas les contextes. Repli SVG/Canvas si WebGL échoue, comme pour l'œil.
+
+**Corrections de forme (silhouette)**
+1. **Aucun contour.**
+2. **Capuche vue de dos** : pleine, pointe qui retombe vers l'arrière. Aucune ouverture ni zone noire visible de dos.
+3. **Proportions** : capuche et pèlerine sur environ 30 % de la hauteur, épaules lisibles, cape **évasée en A** jusqu'à l'ourlet effiloché. Hauteur totale à l'écran inchangée.
+4. Ceinture de couleur du joueur conservée, un peu plus fine, éclairée par le shader comme le reste.
+
+**Contraintes** : 60 images/s tenues en 1080p et au moins 50 images/s en CPU ralenti 4×, en duel ; aucune image ni texture externe ; aucune modification de `src/engine/` ; pas de réenregistrement vidéo. La silhouette doit se lire au premier coup d'œil au départ, à mi-parcours et en duel (jugement sur captures, plus contraste mesuré à titre indicatif).
+
+**Preuves** : mêmes captures qu'E8.1 (avant/après aux mêmes instants, dont la pétrification), gros plan en marche avec et sans lanterne proche du tissu, séquence de marche puis d'arrêt, cadence normale et ralentie, `npm test` avec un test du repli. Commit, puis arrêt.
+
 ## Livraison E8.1 — le nouvel habit du personnage — 9 décembre 2026
 
 ### Vérifié — habit et mouvement

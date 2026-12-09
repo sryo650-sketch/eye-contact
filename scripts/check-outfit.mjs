@@ -4,7 +4,9 @@ import {createRequire} from 'node:module'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {preview} from 'vite'
 
-const output='docs/proofs/E8.1',before=process.argv.includes('--before'),tag=before?'avant':'apres'
+const e82=process.argv.includes('--e82')
+const output=e82?'docs/proofs/E8.2':'docs/proofs/E8.1'
+const before=process.argv.includes('--before'),tag=before?'avant':'apres'
 const server=await preview({build:{outDir:process.env.OUTFIT_DIST || 'dist'},preview:{host:'127.0.0.1',port:0}})
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 let browser
@@ -17,6 +19,90 @@ function clock(){
   window.tick=()=>{time+=1000/60;const pending=queue;queue=[];pending.forEach(cb=>cb(time))}
   window.key=(key,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',
     {key,code:key===' '?'Space':'Key'+key.toUpperCase(),bubbles:true}))
+}
+
+async function closeup(page,file){
+  const box=await page.locator('#field .walker').boundingBox()
+  const u=box.height/153
+  const clip={x:Math.floor(box.x+66*u),y:Math.floor(box.y+2*u),width:Math.ceil(82*u),height:Math.min(Math.ceil(151*u),1080-Math.floor(box.y+2*u))}
+  const cdp=await page.context().newCDPSession(page)
+  const png=await cdp.send('Page.captureScreenshot',{format:'png',clip:{...clip,scale:2}})
+  await writeFile(file,Buffer.from(png.data,'base64'))
+}
+
+// Observer le masque et la source réellement transmis au GPU, sans modifier les commandes du jeu.
+function observeLamp(){
+  const gl=WebGLRenderingContext.prototype, locate=gl.getUniformLocation, upload=gl.texSubImage2D, vec4=gl.uniform4f
+  const locations=new WeakMap()
+  let mask
+  gl.getUniformLocation=function(program,name){
+    const loc=locate.call(this,program,name)
+    if(loc && this.canvas.className==='cloth-surface')locations.set(loc,name)
+    return loc
+  }
+  gl.texSubImage2D=function(...args){
+    if(this.canvas.className==='cloth-surface')mask=args.at(-1)
+    return upload.apply(this,args)
+  }
+  gl.uniform4f=function(loc,x,y,z,w){
+    if(locations.get(loc)==='bounds')window.clothBounds={x,y,width:z,height:w}
+    if(locations.get(loc)==='lamp'){
+      const b=window.clothBounds,k=mask.width/b.width,row=Math.floor((y-b.y)*k)
+      const line=mask.getContext('2d').getImageData(0,row,mask.width,1).data
+      let edge=-1
+      for(let i=0;i<mask.width;i++)if(line[4*i]<10 && line[4*i+3]>245)edge=i
+      if(edge<0)throw Error('Cape absente à la hauteur du verre')
+      window.lamp={x,y,gap:x-(b.x+(edge+.5)/k),intensity:w}
+      window.clothGL=this
+      if(window.lampOff)w=0
+    }
+    return vec4.call(this,loc,x,y,z,w)
+  }
+}
+
+async function lampProof(browser,url){
+  async function scene(){
+    const page=await browser.newPage({viewport:{width:1920,height:1080}})
+    await page.addInitScript(clock);await page.addInitScript(observeLamp)
+    await page.goto(url);await page.keyboard.down('Space')
+    return page
+  }
+  const sweep=await scene()
+  const samples=await sweep.evaluate(()=>{
+    const samples=[]
+    for(let frame=1;frame<=85;frame++){
+      window.tick()
+      if(frame>10)samples.push({frame,...window.lamp})
+    }
+    return samples
+  })
+  await sweep.close()
+  const sorted=samples.sort((a,b)=>a.gap-b.gap)
+  const near=sorted[0],far=sorted.at(-1)
+  assert(far.gap-near.gap>2)
+  for(const [name,pose] of [['proche',near],['eloignee',far],['sans-apport',near]]){
+    const page=await scene()
+    await page.evaluate(({frame,off})=>{
+      window.lampOff=off
+      for(let f=0;f<frame;f++)window.tick()
+    },{frame:pose.frame,off:name==='sans-apport'})
+    await closeup(page,output+'/lanterne-'+name+'.png')
+    await page.close()
+  }
+  // Forcer la perte du contexte commun dans un vrai duel et vérifier la reprise des deux habits.
+  const lost=await browser.newPage({viewport:{width:1920,height:1080}})
+  await lost.addInitScript(clock);await lost.addInitScript(observeLamp);await lost.goto(url)
+  const recovery=await lost.evaluate(()=>{
+    window.key('a',true);window.key('l',true);window.tick();window.tick()
+    const modes=()=>[...document.querySelectorAll('#field .walker')].map(p=>p.dataset.cloth)
+    const before=modes()
+    window.clothGL.getExtension('WEBGL_lose_context').loseContext()
+    window.tick()
+    return {before,after:modes()}
+  })
+  assert.deepEqual(recovery,{before:['webgl','webgl'],after:['canvas','canvas']})
+  await lost.close()
+  return {near,far,recovery}
 }
 
 async function contours({foreground,background}){
@@ -61,7 +147,7 @@ try{
   browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-gpu','--force_low_power_gpu']})
   const url='http://127.0.0.1:'+server.httpServer.address().port
   const states={},contrast={}
-  let stoneDifference
+  let stoneDifference,standingHeight,lighting
   for(const name of ['depart','milieu','duel','pierre','duel-depart','duel-milieu','duel-pierre']){
     const page=await browser.newPage({viewport:{width:1920,height:1080}})
     await page.addInitScript(clock);await page.goto(url)
@@ -86,6 +172,23 @@ try{
       throw Error(name)
     },name)
     states[name]=state
+    if(e82 && !before){
+      const modes=await page.locator('#field .walker').evaluateAll(players=>players.map(p=>p.dataset.cloth))
+      assert(modes.every(mode=>mode==='webgl'),'Le shader doit fonctionner dans chaque scène')
+    }
+    if(e82 && name==='depart'){
+      standingHeight=await page.locator('#field .walker').evaluate(canvas=>{
+        const {width,height}=canvas
+        const data=canvas.getContext('2d').getImageData(0,0,width,height).data
+        let first=height,last=-1
+        for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+          if(data[4*(y*width+x)+3]<250)continue
+          first=Math.min(first,y);last=y;break
+        }
+        const cssPerPixel=canvas.getBoundingClientRect().height/height
+        return {firstRow:first,lastRow:last,heightPx:+((last-first+1)*cssPerPixel).toFixed(2)}
+      })
+    }
     if(!name.startsWith('duel-'))await page.screenshot({path:output+'/'+tag+'-'+name+'.jpg',quality:94})
     if(name==='duel-pierre'){
       stoneDifference=await page.locator('#field .walker').evaluateAll(players=>{
@@ -106,18 +209,16 @@ try{
       contrast[name]=await page.evaluate(contours,{foreground:foreground.toString('base64'),background:background.toString('base64')})
     }
     if(!before && name==='milieu'){
-      const box=await page.locator('#field .walker').boundingBox()
-      const u=box.height/153
-      const clip={x:Math.floor(box.x+66*u),y:Math.floor(box.y+2*u),width:Math.ceil(82*u),height:Math.min(Math.ceil(151*u),1080-Math.floor(box.y+2*u))}
-      const cdp=await page.context().newCDPSession(page)
-      const png=await cdp.send('Page.captureScreenshot',{format:'png',clip:{...clip,scale:2}})
-      await writeFile(output+'/habit-en-marche.png',Buffer.from(png.data,'base64'))
+      await closeup(page,output+'/habit-en-marche.png')
     }
     await page.close()
   }
   if(!before){
     const old=JSON.parse(await readFile(output+'/avant.json','utf8'))
     assert.deepEqual(states,old.states)
+    if(e82)assert(Math.abs(standingHeight.heightPx-old.standingHeight.heightPx)<=2,
+      JSON.stringify({before:old.standingHeight,after:standingHeight}))
+    if(e82)lighting=await lampProof(browser,url)
     const page=await browser.newPage({viewport:{width:1920,height:1080}})
     await page.addInitScript(clock);await page.goto(url);await page.keyboard.down('Space')
     const frames=[], poses=[]
@@ -134,7 +235,7 @@ try{
       '-loop','0',output+'/marche-arret.gif'],{input:Buffer.concat(frames)})
     await page.close()
   }
-  await writeFile(output+'/'+tag+'.json',JSON.stringify({states,stoneDifference,contrast},null,2)+'\n')
+  await writeFile(output+'/'+tag+'.json',JSON.stringify({states,stoneDifference,contrast,...(e82?{standingHeight,lighting}:{})},null,2)+'\n')
   for(const [name,players] of Object.entries(contrast))console.log(name,players.map(p=>p.minimum))
-  if(!before)assert(Object.values(contrast).flat().every(p=>p.minimum>=3))
+  if(!before && !e82)assert(Object.values(contrast).flat().every(p=>p.minimum>=3))
 }finally{await browser?.close();await server.close()}

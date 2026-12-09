@@ -1,3 +1,4 @@
+import { cloakShader, clothBounds } from './cloak'
 import type { Floor } from './corridor'
 import { projectWorld, type ChaseCamera } from './chase'
 import { bootPlacement, clothAfterStop, phaseAt } from './gait'
@@ -12,25 +13,21 @@ export function createWalker(index: number, onContact: () => void) {
   const tint=index===0 ? '68,213,242' : '255,160,79'
   const color=(alpha: number) => 'rgba('+tint+','+alpha+')'
   const base=(path: string) => new Path2D(path)
-  const hood=base('M -16 -79 Q -17 -90 -10 -98 L -15 -94 Q -12 -102 -5 -106 Q -2 -109 1 -106 L 4 -103 Q 15 -98 16 -84 Q 18 -77 14 -72 Q 4 -68 -5 -72 Q -13 -73 -16 -79 Z')
-  const hoodLining=base('M -1 -77 Q 6 -81 10 -90 Q 13 -94 14 -87 Q 16 -77 12 -74 Q 6 -71 0 -73 Q 6 -76 8 -82 Q 2 -77 -1 -77 Z')
-  const hoodPeak=base('M -15 -94 Q -11 -104 -3 -107 Q 1 -106 3 -102 Q -2 -100 -5 -96 Q -10 -89 -13 -86 Q -11 -92 -8 -98 Z')
-  const hoodFold=base('M -15 -82 Q -10 -78 -3 -84 Q 3 -88 6 -94 Q 5 -86 -3 -80 Q -10 -74 -14 -78 Z M -6 -74 Q 4 -74 10 -81 Q 12 -84 13 -87 Q 14 -81 10 -77 Q 4 -71 -6 -74 Z')
-  const pleats=[[-13,-16,3],[-7,-9,4],[-1,-3,3],[3,5,4],[10,14,3]]
-  const sash=base('M -15.5 -50 Q -2 -47 16 -52 L 16.3 -45 Q 0 -40 -16 -44 Z')
-  const sashTail=base('M -11 -46 Q -8 -47 -6 -45 L -9 -35 -10 -37 -13 -35 Z')
-  const sashStitch=base('M -14 -48 Q -2 -45 15 -50 M -5 -44 Q 5 -44 13 -47')
-  const mantle=base('M -8 -82 Q -16 -81 -18 -74 Q -18 -68 -22 -60 Q -18 -58 -13 -59 Q -7 -54 -1 -57 Q 6 -55 10 -58 Q 16 -57 21 -62 Q 17 -70 15 -75 Q 13 -81 6 -82 Z')
-  const mantlePleats=base('M -11 -78 Q -12 -67 -20 -60 Q -14 -61 -9 -68 L -5 -76 Z M -5 -74 Q -4 -66 -9 -58 Q -1 -64 1 -73 Z M 5 -74 Q 8 -66 7 -58 Q 12 -63 10 -74 Z')
-  const mantleStitch=base('M -21 -62 Q -17 -60 -13 -61 Q -7 -56 -1 -59 Q 6 -57 10 -60 Q 15 -59 19 -63')
-  const peakStitch=base('M -2 -106 Q -6 -102 -9 -96 L -12 -89 M -12 -76 Q -6 -73 2 -80')
-  const gloveRim=base('M 2 -3 Q 4 -2 3.6 0 L 3 2 Q 2 4 0 3')
+  const hood=base('M -.4 -108.7 C 1.9 -108.4 7 -104 8 -100 C 9 -97 7.8 -94 9.2 -91 Q 9 -88 5 -86.8 Q .5 -84.5 -6 -87.5 Q -10 -89 -9 -93.8 C -8 -96 -9.5 -99 -7.3 -102 Q -5.7 -105.9 -3 -107.5 Z')
+  const hangingTip=base('M -7.3 -101.7 Q -5.2 -106 -.4 -108.7 Q 2.9 -106.5 4.9 -104.4 C 4.2 -102.6 1.4 -100.2 .2 -97 Q -.9 -94.4 -2.7 -92.8 Q -3.1 -96.6 -4.8 -98.6 Z')
+  const mantle=base('M -5 -91 Q -8 -89 -12.7 -88 Q -17.5 -87.6 -18.3 -84 Q -19.3 -80 -20.6 -77.4 Q -18.4 -77 -16.3 -78.3 Q -14.1 -78.9 -12.6 -77.5 Q -9 -74.8 -5.6 -75.4 Q -1 -76.7 2 -75.8 Q 7.6 -74.8 11 -77 Q 12.7 -78.1 15 -77.8 Q 17.8 -77.5 19.8 -79.8 Q 17.8 -82.8 16.8 -85.1 Q 15.6 -87.6 12.6 -88.3 L 4.7 -91 Z')
+  const sash=base('M -14.2 -61.7 Q -3 -59.3 14.6 -62.5 L 15.1 -58.6 Q .2 -55.4 -14.8 -57.6 Z')
+  const sashTail=base('M -9 -59 L -5 -59 Q -6.4 -53 -9.4 -50.8 L -9 -53.1 -11.2 -52 Z')
   const glove=base('M -5 -4 Q -2 -5 0 -3 L 2 -3 Q 4 -2 3.6 0 L 3 2 Q 2 4 0 3 Q -2 4 -3 2 L -5 0 Q -6 -2 -5 -4 Z')
   const fissures=base('M -10 -98 l 7 11 -4 5 9 10 M -3 -87 l 8 -4 M -16 -57 l 12 9 -5 11 7 12 -5 11 M -4 -48 l 9 -5 7 4 M 17 -27 l -7 4 -2 6')
   const pane=base('M -4 -13 L 4 -13 3 0 -3 0 Z')
   const boot=base('M -3.4 -.8 Q -3.6 -3 -2.6 -5 Q 0 -6.4 2.6 -5 Q 3.6 -3 3.4 -.8 Q 2 .3 0 .2 Q -2 .3 -3.4 -.8 Z')
   const sole=base('M -3.4 -1.6 Q 0 -.5 3.4 -1.6 L 3.4 -.6 Q 0 .6 -3.4 -.6 Z')
   function fill(path: Path2D, paint: string | CanvasGradient) { g.fillStyle=paint; g.fill(path) }
+  const mask=document.createElement('canvas'), bounds=clothBounds
+  mask.width=bounds.width*bounds.scale; mask.height=bounds.height*bounds.scale
+  const cloth=mask.getContext('2d')!
+  const lampGlove=base('M 2 -3 Q 4 -2 3.6 0 L 3 2 Q 2 4 0 3')
   let active = false, changeTime = -Infinity, startWeight = 0, weight = 0
   let startCloth = 0, clothWeight = 0
   const extension=[0,0], startFeet=[0,0]
@@ -119,18 +116,19 @@ export function createWalker(index: number, onContact: () => void) {
       g.restore()
     }
     g.save(); g.translate(shift,bodyY-33); g.rotate(lean); g.translate(0,33)
-    const wool=g.createLinearGradient(-24,-75,18,-30)
-    wool.addColorStop(0,stone?'#b6b4aa':'#514e4b')
-    wool.addColorStop(.28,stone?'#909391':'#39383a')
-    wool.addColorStop(.65,stone?'#666d70':'#212329')
-    wool.addColorStop(1,stone?'#94918a':'#34353a')
-    // La source suit le centre du verre dans le repère du vêtement.
-    const glassX=handX-16.5*Math.sin(pendulum), glassY=handY+16.5*Math.cos(pendulum)
-    const rim=g.createRadialGradient(glassX,glassY,1,glassX,glassY,45)
-    rim.addColorStop(0,stone?'#b4b6af':index===0?'#abebef':'#ffd0a1')
-    rim.addColorStop(.51,stone?'#a6aaa6':index===0?'#94bfc4':'#c6ad99')
-    rim.addColorStop(1,stone?'#a4a8a3':'#a2a4a2')
-    g.save()
+    const shader=cloakShader()
+    const renderer=shader?'webgl':'canvas'
+    if(canvas.dataset.cloth!==renderer)canvas.dataset.cloth=renderer
+    cloth.setTransform(1,0,0,1,0,0); cloth.clearRect(0,0,mask.width,mask.height)
+    cloth.setTransform(bounds.scale,0,0,bounds.scale,-bounds.x*bounds.scale,-bounds.y*bounds.scale)
+    // En WebGL, le rouge désigne la pièce et l’alpha conserve son bord anticrénelé.
+    // Le repli peint exactement ces mêmes chemins dans la même surface.
+    function material(id:number,top:string,bottom:string,y1:number,y2:number) {
+      if(shader)return 'rgb('+id*51+',0,0)'
+      const grad=cloth.createLinearGradient(-5,y1,5,y2)
+      grad.addColorStop(0,top);grad.addColorStop(1,bottom);return grad
+    }
+    const lampX=handX-16.5*Math.sin(pendulum),lampY=handY+16.5*Math.cos(pendulum)
     // Les chevilles gouvernent le bas du vêtement ; les épaules, le haut.
     // Revenir dans le repère du buste empêche son rebond de soulever l’ourlet.
     const ankles=feet.map(foot => (foot.y-bodyY+33)*Math.cos(lean)
@@ -142,118 +140,53 @@ export function createWalker(index: number, onContact: () => void) {
     const [leftHem,rightHem]=hem
     const middle=(leftHem+rightHem)/2
     const sway=2.2*clothSwing
-    const leftEdge=-19+sway, rightEdge=19+sway
+    const leftEdge=-25+sway, rightEdge=25+sway
     const leftSide=leftHem*.7+middle*.3-1.8, rightSide=rightHem*.7+middle*.3-1.8
-    g.beginPath()
-    g.moveTo(-3,-80)
-    g.quadraticCurveTo(-15,-79,-15.5,-59)
-    g.bezierCurveTo(-16,-42,leftEdge+2,-17,leftEdge,leftSide)
+    cloth.beginPath()
+    cloth.moveTo(0,-90)
+    cloth.quadraticCurveTo(-10,-88,-12,-77)
+    cloth.bezierCurveTo(-13,-58,leftEdge+6,-21,leftEdge,leftSide)
     // Les mèches effilochées suivent l’ourlet et la poussée existante du genou.
-    for (const [x,fray] of [[-18,0],[-16,2],[-15,.1],[-13,3.8],[-11,.4],[-9,-4.6],[-8,1.4],[-6,.2],[-4,2.4],[-2,0],[1,.9],[3,.1],[6,2.8],[8,.3],[10,-5.7],[10.8,1.5],[12,0],[14,2.1],[16,.3],[18,1]]) {
+    for (const [x,fray] of [[-18,0],[-16,2],[-15,.1],[-13,4.1],[-11,.4],[-9,-4.6],[-8,1.4],[-6,.2],[-4,2.4],[-2,0],[1,.9],[3,.1],[6,2.8],[8,.3],[10,-5.7],[10.8,1.5],[12,0],[14,2.1],[16,.3],[18,1]]) {
       const y=x<0 ? leftHem+(middle-leftHem)*(x+18)/18 : middle+(rightHem-middle)*x/18
-      g.lineTo(x+sway*.5,y+fray)
+      cloth.lineTo(x*1.32+sway*.5,y+fray)
     }
-    g.lineTo(rightEdge,rightSide)
-    g.bezierCurveTo(rightEdge-2,-17,16,-44,15.5,-59)
-    g.quadraticCurveTo(15,-77,5,-80); g.closePath()
-    g.fillStyle=wool; g.fill(); g.clip()
-    for (const [waist,ankle,width] of pleats) {
-      const tip=ankle+sway*.7
-      const fold=g.createLinearGradient(tip-width,-12,tip+width*.7,-12)
-      fold.addColorStop(0,stone?'#6c7372':'#212126')
-      fold.addColorStop(.62,stone?'#a3a6a0':'#48464a')
-      fold.addColorStop(1,stone?'#808583':'#37363b')
-      g.fillStyle=fold; g.beginPath(); g.moveTo(waist,-52)
-      g.quadraticCurveTo(waist+1,-34,tip+width*.6,middle+4)
-      g.lineTo(tip-width,middle+4); g.quadraticCurveTo(ankle-width,-27,waist,-52); g.fill()
-    }
-    // Le pli du genou suit la poussée avec le même retard que le tissu.
-    for (const leg of [0,1]) {
-      const side=leg===0 ? -1 : 1
-      const push=clothWeight*(1-side*Math.cos(phase-.65))*.5
-      const kneeX=side*(6+2.2*push)+sway*.5, kneeY=-29-5*push
-      const endX=side*12+sway, endY=hem[leg]+1
-      g.beginPath(); g.moveTo(side*7,-66)
-      g.quadraticCurveTo(kneeX-side*3,kneeY-6,kneeX,kneeY)
-      g.quadraticCurveTo(kneeX+side*2,kneeY+8,endX,endY)
-      g.quadraticCurveTo(endX-side*3,endY+1,kneeX-side*1.6,kneeY+3)
-      g.quadraticCurveTo(kneeX-side*2,kneeY-7,side*7,-66)
-      g.fillStyle=stone?'#929892':side<0?'#514d4d':'#444347'; g.fill()
-
-      const tension=weight*Math.max(0,(push-.2)/.8)
-      if (tension>0) {
-        const fold=new Path2D()
-        fold.moveTo(kneeX+side*2,kneeY)
-        fold.quadraticCurveTo(kneeX-side*(4-2*tension),kneeY+4,
-          sway*.5+side*(2.5-2*tension),kneeY+(endY-kneeY)*(.38+.34*tension))
-        g.save(); g.globalAlpha=.72*tension; g.lineCap='round'; g.lineWidth=.55
-        g.strokeStyle='#59646b'; g.stroke(fold)
-        g.translate(side*.5,.75); g.strokeStyle='#1c2633'; g.stroke(fold)
-        g.restore()
-      }
-    }
-    g.strokeStyle=stone?'#acafa8':'#59646b'; g.lineWidth=.6
-    g.beginPath(); g.moveTo(leftEdge,leftSide-1.1)
-    g.bezierCurveTo(leftEdge+1,leftSide,-9,leftHem-.2,-5,leftHem-1.1)
-    g.bezierCurveTo(-1,leftHem-1.1,1,rightHem-1.1,5,rightHem-1.1)
-    g.quadraticCurveTo(12,rightHem-.1,rightEdge,rightSide-1.1); g.stroke()
-    if(!stone){
-      const mist=g.createLinearGradient(0,middle-22,0,middle+2)
-      mist.addColorStop(0,color(0)); mist.addColorStop(1,color(.19*flicker))
-      g.fillStyle=mist; g.fillRect(-24,middle-22,50,28)
-    }
-    const weave=g.createLinearGradient(-16,-49,14,-43)
-    weave.addColorStop(0,stone?'#797e7a':index===0?'#245860':'#71482f')
-    weave.addColorStop(.43,stone?'#adb0a7':index===0?'#41868e':'#ac754e')
-    weave.addColorStop(1,stone?'#686e6c':index===0?'#2a606a':'#794c32')
-    fill(sash,weave); fill(sashTail,weave)
-    g.lineWidth=.6; g.strokeStyle=stone?'#c2c2b9':index===0?'#67949a':'#c3946d'
-    g.stroke(sashStitch)
-    g.restore()
-    // La lumière accroche les crêtes latérales et se perd dans l’ourlet effiloché.
-    g.strokeStyle=rim; g.lineWidth=1.3; g.lineJoin='round'
-    g.beginPath(); g.moveTo(-15.5,-59)
-    g.bezierCurveTo(-16,-42,leftEdge+2,-17,leftEdge,leftSide)
-    g.moveTo(rightEdge,rightSide); g.bezierCurveTo(rightEdge-2,-17,16,-44,15.5,-59); g.stroke()
-    // La manche sort sous la capuche. Les deux courbes du coude accompagnent
-    // la main, et le revers reprend la lumière du pli voisin de la cape.
-    g.beginPath(); g.moveTo(5,-78)
-    g.bezierCurveTo(13,-81,17,-73,18,-65)
-    g.quadraticCurveTo(19,-58,handX-1,handY-5)
-    g.quadraticCurveTo(handX+1,handY-2,handX-4,handY+1)
-    g.quadraticCurveTo(15,-49,12,-56)
-    g.bezierCurveTo(8,-62,5,-69,5,-78); g.fillStyle=wool; g.fill(); g.strokeStyle=rim; g.lineWidth=1.4; g.stroke()
-    g.lineCap='round'; g.lineWidth=1.1; g.strokeStyle=stone?'#b3b4ac':color(.34)
-    g.beginPath(); g.moveTo(16,-66); g.quadraticCurveTo(17,-58,handX-1,handY-5); g.stroke()
-    g.lineWidth=1.6; g.strokeStyle=stone?'#737977':'#29343f'
-    g.beginPath(); g.moveTo(12,-57); g.quadraticCurveTo(15,-59,17,-59); g.stroke()
-    // Le col reste fixé aux épaules. Le bord libre suit le buste avec son propre retard.
+    cloth.lineTo(rightEdge,rightSide)
+    cloth.bezierCurveTo(rightEdge-6,-21,14,-58,12.5,-77)
+    cloth.quadraticCurveTo(10,-88,0,-90); cloth.closePath()
+    cloth.fillStyle=material(0,stone?'#a1a5a0':'#58585e',stone?'#676d6d':'#26262c',-88,2)
+    cloth.fill()
+    cloth.save(); cloth.clip()
+    cloth.fillStyle=material(1,stone?'#969d96':index===0?'#427d86':'#a37555',
+      stone?'#737977':index===0?'#284850':'#654636',-63,-54)
+    cloth.fill(sash); cloth.fill(sashTail)
+    cloth.restore()
+    // La manche conserve les courbes du coude et l’attache du poing.
+    cloth.beginPath(); cloth.moveTo(5,-78)
+    cloth.bezierCurveTo(13,-81,17,-73,18,-65)
+    cloth.quadraticCurveTo(19,-58,handX-1,handY-5)
+    cloth.quadraticCurveTo(handX+1,handY-2,handX-4,handY+1)
+    cloth.quadraticCurveTo(15,-49,12,-56)
+    cloth.bezierCurveTo(8,-62,5,-69,5,-78)
+    cloth.fillStyle=material(2,stone?'#969d96':'#51515a',stone?'#646b6b':'#303139',-77,-44)
+    cloth.fill()
     const trailing=1.45*clothWeight*Math.sin(phase-1.10)
-    g.save()
-    g.transform(1,0,trailing/28,1,82*trailing/28,0)
-    const nap=g.createLinearGradient(-12,-79,8,-55)
-    nap.addColorStop(0,stone?'#b2b4ac':'#66615b'); nap.addColorStop(.43,stone?'#8f9591':'#484441')
-    nap.addColorStop(1,stone?'#656c6c':'#2b2b2d')
-    fill(mantle,nap)
-    fill(mantlePleats,stone?'#777d7a':'#333133')
-    g.lineWidth=.7; g.strokeStyle=stone?'#b1b2a9':'#817c72'
-    g.stroke(mantleStitch)
-    g.strokeStyle=rim; g.lineWidth=1.35; g.stroke(mantle); g.restore()
-    g.save(); g.translate(0,-74+.18*impact*weight); g.scale(1,1-.006*weight*(1+impact)); g.rotate(-.015*step); g.translate(0,74)
-    const crown=g.createLinearGradient(-11,-98,11,-77)
-    crown.addColorStop(0,stone?'#aeb2aa':'#5c5958'); crown.addColorStop(.54,stone?'#929793':'#403e40'); crown.addColorStop(1,stone?'#656d6a':'#22242a')
-    fill(hood,crown)
-    fill(hoodLining,stone?'#555c5b':'#0c0d10')
-    const tipShade=g.createLinearGradient(-10,-103,-1,-95)
-    tipShade.addColorStop(0,stone?'#bebfb6':'#76716a')
-    tipShade.addColorStop(.59,stone?'#939891':'#555252')
-    tipShade.addColorStop(1,stone?'#68706e':'#313034')
-    fill(hoodPeak,tipShade)
-    fill(hoodFold,stone?'#979d97':'#504c4b')
-    g.lineWidth=.75; g.strokeStyle=stone?'#c2c4b9':'#817b74'
-    g.stroke(peakStitch)
-    g.strokeStyle=rim; g.lineWidth=1.35; g.stroke(hood); g.restore()
-    if(stone){g.strokeStyle='#444b4c'; g.lineWidth=1.5; g.stroke(fissures)}
+    cloth.save(); cloth.transform(1,0,trailing/15,1,90*trailing/15,0)
+    cloth.fillStyle=material(3,stone?'#b4b8af':'#747880',stone?'#686f6f':'#333339',-90,-75)
+    cloth.fill(mantle); cloth.restore()
+    cloth.save(); cloth.translate(0,-74+.18*impact*weight); cloth.scale(1,1-.006*weight*(1+impact))
+    cloth.rotate(-.015*step); cloth.translate(0,74)
+    cloth.fillStyle=material(4,stone?'#b9bdb4':'#757b82',stone?'#737b78':'#39393e',-107,-86)
+    cloth.fill(hood); cloth.clip(hood)
+    cloth.fillStyle=material(5,stone?'#b0b6ac':'#70747a',stone?'#808882':'#4a494e',-107,-93)
+    cloth.fill(hangingTip); cloth.restore()
+    if(!shader && stone){
+      cloth.save(); cloth.globalCompositeOperation='source-atop'
+      cloth.strokeStyle='#444b4c'; cloth.lineWidth=1.5; cloth.stroke(fissures); cloth.restore()
+    }
+    const surface=shader?.draw(mask,{phase,weight:clothWeight,sway,hem:middle,trailing,
+      lampX,lampY,player:index,intensity:flicker,stone}) ?? mask
+    g.drawImage(surface,bounds.x,bounds.y,bounds.width,bounds.height)
     // La main, l’anse et la cage restent lisibles lorsque la flamme s’éteint.
     g.save(); g.translate(handX,handY); g.rotate(pendulum); g.translate(0,23)
     if(!stone){
@@ -270,8 +203,7 @@ export function createWalker(index: number, onContact: () => void) {
     g.save(); g.translate(handX,handY)
     fill(glove,stone?'#636966':'#28323c')
     if(!stone){
-      g.strokeStyle=rim; g.lineWidth=1.1
-      g.stroke(gloveRim)
+      g.strokeStyle=color(.37*flicker); g.lineWidth=.7; g.stroke(lampGlove)
     }
     g.strokeStyle=stone?'#afb2aa':'#596673'; g.lineWidth=.8
     g.stroke(base('M -4 -3 Q -2 -4 0 -2 M 2 -2 Q 0 -2 -.8 0 Q -.7 1.5 .4 1.8 M 2.7 .1 Q 1.5 0 1.2 1.3 M 2.5 2 Q 1.7 2.8 .8 2.6'))
