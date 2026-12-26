@@ -47,8 +47,10 @@ export function eyePose(facing: number, gaze: number, cue: number, time: number,
     pupil: .61 - .17 * facing - .23 * lock + .025 * breath }
 }
 
-export function playEyePose(e: Eye, gaze: number, time: number, level: number) {
-  const pose = eyePose(openness(e), gaze, pupilCue(e, level), time, e.turn, level)
+export function playEyePose(e: Eye, gaze: number, time: number, level: number, hard = false) {
+  // En HARD, garder le pivot et la respiration, sans annoncer le tirage du moteur.
+  const cue = hard ? 0 : pupilCue(e, level)
+  const pose = eyePose(openness(e), gaze, cue, time, e.turn, level)
   // Revenir au regard ordinaire avant que le globe commence son vrai pivot.
   const scanStart = 2600, scanEnd = e.duration - 160
   if (e.lid === 'open' && e.longStare && e.elapsed > scanStart && e.elapsed < scanEnd) {

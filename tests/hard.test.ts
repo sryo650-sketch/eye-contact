@@ -1,11 +1,47 @@
 import { describe, expect, it, vi } from 'vitest'
 import { advance, score, start } from '../src/engine/game'
+import { eye, nextEye } from '../src/engine/eye'
+import { pupilCueParams } from '../src/engine/settings'
+import { playEyePose } from '../src/render/eye'
 import { Leaderboard, type Solo } from '../src/booth/leaderboard'
 import { addHardBadge } from '../src/render/ranking'
 
 const fixed = () => .5
 
 describe('Solo HARD', () => {
+  it('masque les vrais et faux indices à tous les paliers, sans modifier la pose du globe', () => {
+    // Au-delà du niveau 9, durée et force de l'indice ont atteint leur plancher.
+    for (const level of [1,2,3,4,5,6,7,8,9,10,100]) {
+      const { cueLead } = pupilCueParams(level)
+      for (const fake of [false, true]) {
+        const closed = { ...eye('closed', 1500), plan: { fake, showCue: true } }
+        let pulse = 0, shiver = 0
+        for (let remaining = cueLead; remaining >= 0; remaining -= 10) {
+          const e = { ...closed, elapsed: closed.duration - remaining }
+          const hard = playEyePose(e, 0, e.elapsed, level, true)
+          const solo = playEyePose(e, 0, e.elapsed, level)
+          const quiet = playEyePose({ ...e, plan: undefined }, 0, e.elapsed, level)
+          expect(hard).toEqual(quiet)
+          expect(hard.cue).toBe(0)
+          expect(hard.shiver).toBe(0)
+          pulse = Math.max(pulse, solo.cue)
+          shiver = Math.max(shiver, Math.abs(solo.shiver))
+        }
+        expect(pulse).toBeGreaterThan(0)
+        expect(shiver).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('masque aussi un avertissement qui commence pendant le retour d’une feinte', () => {
+    const draws = [.5, 0, 0, .9] // Repos de 400 ms puis vrai pivot.
+    const fake = nextEye({ ...eye('closed', 900), plan: { fake: true, showCue: false } }, 3, () => draws.shift()!)
+    fake.elapsed = fake.duration - 50
+    const hard = playEyePose(fake, 0, 1000, 3, true)
+    expect(hard).toEqual(playEyePose({ ...fake, afterFake: undefined }, 0, 1000, 3))
+    expect(hard.facing).toBeGreaterThan(0)
+    expect(playEyePose(fake, 0, 1000, 3).cue).toBeGreaterThan(0)
+  })
   it('utilise H et le même cycle que le solo normal', () => {
     const hard = start('hard', fixed)
     expect(hard.eye).toEqual(start('solo', fixed).eye)

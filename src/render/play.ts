@@ -105,7 +105,7 @@ export class PlayView {
     eye.style.top = globe.y + 'px'
     eye.style.transform = 'translate(-50%,-50%) scale(' + globe.diameter/eye.clientWidth + ')'
     eye.style.opacity = String(1-.84*wound)
-    const pose = playEyePose(g.eye, direction, time, g.level)
+    const pose = playEyePose(g.eye, direction, time, g.level, g.hard)
     this.renderer.draw(eye, { ...pose, wound })
     return false
   }

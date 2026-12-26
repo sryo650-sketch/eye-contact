@@ -1,0 +1,146 @@
+{
+  "stepMs": 25,
+  "gamesPerProfile": 1000,
+  "solo": {
+    "rows": [
+      {
+        "reaction": 180,
+        "style": "prudent",
+        "games": 1000,
+        "medianSec": 119.4,
+        "medianLevel": 9,
+        "over180": 2,
+        "censored900": 0
+      },
+      {
+        "reaction": 180,
+        "style": "audacieux",
+        "games": 1000,
+        "medianSec": 58.29,
+        "medianLevel": 6,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 250,
+        "style": "prudent",
+        "games": 1000,
+        "medianSec": 98.33,
+        "medianLevel": 7,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 250,
+        "style": "audacieux",
+        "games": 1000,
+        "medianSec": 47.19,
+        "medianLevel": 5,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 350,
+        "style": "prudent",
+        "games": 1000,
+        "medianSec": 90.51,
+        "medianLevel": 7,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 350,
+        "style": "audacieux",
+        "games": 1000,
+        "medianSec": 26.4,
+        "medianLevel": 3,
+        "over180": 0,
+        "censored900": 0
+      }
+    ],
+    "medium": {
+      "games": 2000,
+      "medianSec": 67.4,
+      "medianLevel": 6,
+      "over180": 0
+    },
+    "games": 6000,
+    "over180": 2,
+    "criteria": {
+      "debutant": true,
+      "dureeMediane250": true,
+      "partiesLongues": true
+    }
+  },
+  "hard": {
+    "rows": [
+      {
+        "reaction": 180,
+        "style": "prudent",
+        "games": 1000,
+        "medianSec": 90.95,
+        "medianLevel": 8,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 180,
+        "style": "audacieux",
+        "games": 1000,
+        "medianSec": 58.29,
+        "medianLevel": 6,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 250,
+        "style": "prudent",
+        "games": 1000,
+        "medianSec": 73.92,
+        "medianLevel": 7,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 250,
+        "style": "audacieux",
+        "games": 1000,
+        "medianSec": 47.19,
+        "medianLevel": 5,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 350,
+        "style": "prudent",
+        "games": 1000,
+        "medianSec": 58.51,
+        "medianLevel": 5,
+        "over180": 0,
+        "censored900": 0
+      },
+      {
+        "reaction": 350,
+        "style": "audacieux",
+        "games": 1000,
+        "medianSec": 26.4,
+        "medianLevel": 3,
+        "over180": 0,
+        "censored900": 0
+      }
+    ],
+    "medium": {
+      "games": 2000,
+      "medianSec": 51.16,
+      "medianLevel": 5,
+      "over180": 0
+    },
+    "games": 6000,
+    "over180": 0,
+    "criteria": {
+      "debutant": true,
+      "dureeMediane250": false,
+      "partiesLongues": true
+    }
+  }
+}

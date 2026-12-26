@@ -26,7 +26,7 @@ Open the local URL printed by Vite. Run `npm test` for the deterministic rules a
 ## How to play
 
 - **Solo** — Hold **Space** to start and move. Each 100-metre crossing clears a level. The eye turns faster as you advance and can feint from level 3. Getting caught ends your run. For a top-ten score, type three letters and press **Enter**.
-- **HARD solo** — Hold **H** to start and move. The level and distance stay visible, but the movement prompts and warning sounds disappear. Watch for pulsing veins and a shiver before the eye turns. You can still hear footsteps and the scare.
+- **HARD solo** — Hold **H** to start and move. Watch the eye itself and release as it turns. There are no pulsing veins, shivers, movement prompts or warning sounds. You can still see the level and distance and hear the wind, footsteps and scare.
 - **Duel** — Either player can start. By default, P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). The race pauses during the scare. A caught runner goes back to the start and must release their key before moving again. Win two rounds to take the match.
 - **Sound** — Press **M** or use the sound button. While entering initials, M types a letter.
 - **Return** — **Esc** returns to the title. On the results screen, save your tag if prompted, then press **Space** to return. After a duel, press both players’ keys together for a rematch.

@@ -1,0 +1,43 @@
+{
+  "chrome": "159.0.8154.59",
+  "equalHardFrames": 59,
+  "stepMs": 20,
+  "compared": [
+    "rotation",
+    "turn",
+    "cue",
+    "pupil",
+    "fear",
+    "wound"
+  ],
+  "runs": {
+    "hard": {
+      "peakCue": 0,
+      "voices": [],
+      "turnMs": 1200
+    },
+    "hardLater": {
+      "peakCue": 0,
+      "voices": [],
+      "turnMs": 1800
+    },
+    "solo": {
+      "peakCue": 0.9762458205223083,
+      "voices": [
+        76,
+        46,
+        104
+      ],
+      "turnMs": 1200
+    },
+    "duel": {
+      "peakCue": 0.9762458205223083,
+      "voices": [
+        76,
+        46,
+        104
+      ],
+      "turnMs": 1200
+    }
+  }
+}
