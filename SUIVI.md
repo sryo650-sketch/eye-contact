@@ -2,6 +2,98 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.1 quater — carrure, bottes brunes et flamme vivante — 26 décembre 2026
+
+### Vérifié
+
+**Carrure.** Le [bras gauche](src/render/cape.ts) occupe quatre volumes sous le tissu. L’épaule et le coude sont arrondis, le bras et l’avant-bras suivent deux segments de longueur constante. Le coude reste légèrement fléchi et le balancement est opposé à celui du bras droit. Aucune manche ni main gauche n’est dessinée. Le patron élargi et la pèlerine suivent l’épaule. Un pli sépare le bras du dos et s’atténue vers la taille. La hauteur du personnage, la capuche et la coupe de l’ourlet sont conservées.
+
+[Dos avant/après](docs/proofs/E9.1-quater/dos.png) · [Gros plan des épaules](docs/proofs/E9.1-quater/epaules.png) · [Huit poses sur une foulée](docs/proofs/E9.1-quater/foulee.png) · [GIF de marche, 2,40 s à 25 images/s](docs/proofs/E9.1-quater/marche.gif).
+
+Le [script de capture](scripts/check-shoulders.mjs) compare le build de `5f0081d` et celui de ce jalon, au clavier en 1 920 × 1 080. Les [largeurs](docs/proofs/E9.1-quater/carrure.json) sont mesurées de l’axe du buste à chaque bord, juste sous la pèlerine, à Y = −73. Le masque compte 2,5 pixels par unité de dessin. Les pixels de bord sont pondérés par leur opacité.
+
+| Pose | Avant gauche | Avant droite | Après gauche | Après droite |
+| --- | ---: | ---: | ---: | ---: |
+| Départ à 0 m | 12,20 | 17,50 | 17,30 | 17,50 |
+| Marche à 720 ms, 11,52 m | 12,11 | 17,34 | 17,17 | 17,35 |
+
+L’écart entre les deux côtés ne dépasse pas 0,26 unité sur les huit poses, relevées de 240 à 1 080 ms par pas de 120 ms.
+
+**Bottes.** Le [cuir brun](src/render/boots.ts) est commun aux deux joueurs. La boucle est du côté extérieur. Les reflets reprennent le contre-jour et la couleur de la lanterne. La semelle et le talon restent foncés. La pétrification conserve le relief en gris. La position, la taille au sol et les ombres des bottes sont inchangées.
+
+- [Bottes en jeu, agrandies et à taille réelle en 1080p](docs/proofs/E9.1-quater/bottes.png). L’ourlet recouvre une grande partie de la tige. La sangle et sa boucle se voient surtout sur le pied en appui.
+- [Vue de contrôle avant superposition de la cape](docs/proofs/E9.1-quater/bottes-diagnostic.png). Ce prélèvement intermédiaire du canvas montre aussi la couture arrière et les plis de cheville normalement cachés.
+- [Duel](docs/proofs/E9.1-quater/duel.jpg) · [Marche et pétrification en WebGL et Canvas](docs/proofs/E9.1-quater/rendus.png). Les deux joueurs sont pris à 2 480 ms, à 39,36 m, dans les deux rendus.
+
+**Flamme.** Le point 4 ajouté pendant le jalon est inclus. [Huit gros plans par joueur à l’arrêt puis huit en marche](docs/proofs/E9.1-quater/flamme.png), espacés de 120 ms. Les deux touches sont enfoncées à 960 ms. La [pointe](src/render/flame.ts) oscille autour d’une mèche fixe, avec un rythme propre à chaque joueur. L’inclinaison s’oppose à la vitesse latérale de la cage, avec une constante de temps de 82 ms. Elle s’amortit à l’arrêt pendant que la flamme continue d’onduler. La vitre limite le dessin dans les deux rendus. À la prise, la flamme et son éclairage s’éteignent.
+
+Les [tests de flamme](tests/flame.test.ts) couvrent le repos, le déphasage, la réponse aux deux sens de déplacement, le retour au repos et l’extinction. Sur 60 s simulées à 60 images/s pour les deux joueurs, le coefficient lumineux commun au tissu, au gant et aux dalles varie de 0,8420 à 0,9580. L’écart du maximum au minimum, rapporté au minimum, est de 13,77 % pour une limite de 15 %. Le plus grand écart relatif entre deux images consécutives est de 1,26 % au plus.
+
+**Contrôles d’E9.1 bis et ter.** [Tests de la cape](tests/cape.test.ts) · [Relevé de physique](docs/proofs/E9.1-quater/physique.json) · [Contrôle de la manche droite](docs/proofs/E9.1-quater/masques.json) · [Appuis et sons](docs/proofs/E9.1-quater/contacts.json).
+
+| Essai | Résultat |
+| --- | --- |
+| 10 min simulées, 72 001 poses | Les deux attaches de gauche reposent sur l’épaule. Les points du tissu touchent le bras gauche 1 545 fois, le coude 18 882 fois et l’avant-bras 7 071 fois. Aucune pénétration mesurable sur les 110 points, avec une tolérance numérique de 10⁻⁸ unité. |
+| Longueur des fils et géométrie | Variation maximale de 0,62 % en colonne et 0,66 % en rangée, sous les 3 %. Aucun triangle inversé sur 720 poses. Écart nul aux attaches. |
+| Arrêt et cadence simulée | Stabilisation à 550 ms pour les huit relâchements. Forme figée à la prise. Écart nul aux 31 instants communs à 30, 60 et 144 images/s. |
+| Bras droit | Sur 122 masques, la partie visible de l’avant-bras mesure 49,36 % en moyenne. Aucun débordement au-dessus du coude. Gant et lanterne intacts. Replis Canvas et `simulateCape=false` exécutés. |
+| Contacts sonores | Les 34 appuis et déclenchements ont les mêmes horodatages qu’en E9.1 ter en solo, HARD et duel. Écart audio maximal de 2,042 ms. |
+
+**[Cadence en duel](docs/proofs/E9.1-quater/cadence.json).** Chrome 159, Radeon intégrée, 1 920 × 1 080. Le [script de mesure](scripts/crypt-fps.mjs) relève dix secondes par essai après échauffement. Les deux seuils sont dépassés, y compris sur la seconde la plus lente.
+
+| Processeur | Moyenne | En déplacement | Seconde la plus lente | Seuil |
+| --- | ---: | ---: | ---: | ---: |
+| Normal | 137,70 images/s | 134,04 | 133,00 | 60 |
+| Ralenti 4× dans Chrome | 137,70 images/s | 133,76 | 134,00 | 50 |
+
+La compilation TypeScript et Vite réussit. Les empreintes des fichiers produits par une seconde compilation concordent avec celles de la version mesurée.
+
+### Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  16 passed (16)
+      Tests  89 passed (89)
+   Start at  14:04:15
+   Duration  6.38s (tests 87%, transform 6%, import 5%, worker 2%)
+```
+
+### Non vérifié
+
+Les essais portent sur Chrome local. La lisibilité sur un autre écran de stand et l’appréciation du mouvement par Laïd restent à vérifier. Aucune vidéo de soumission réenregistrée, aucune endurance lancée. E9.2 reste en attente.
+
+## Ouverture d'E9.1 quater, avant E9.2 — carrure à gauche, bottes brunes et flamme vivante — 26 décembre 2026
+
+Remarques de Laïd et d'une jeune joueuse. Le bras gauche n'a pas à être visible, mais il doit prendre de la place sous la cape : aujourd'hui, le côté gauche tombe à plat depuis l'épaule, comme si le bras manquait. Et le personnage mérite de vraies bottes, brunes et un peu plus détaillées.
+
+### E9.1 quater — à livrer, et rien d'autre
+
+1. **Bras gauche sous la cape.** Ajouter dans `cape.ts` un volume de collision pour l'épaule, le bras, le coude et l'avant-bras gauches : bras détendu le long du corps, coude à peine plié. **Rien de ce bras n'est dessiné**, ni manche ni main.
+   - Le tissu repose dessus : épaule plus large, arrondi visible dans le dos et sur le bord gauche, léger creux entre le bras et la colonne, puis la cape retombe. Volume plus discret que la bosse du coude droit, qui porte la lanterne.
+   - Balancement faible, opposé à celui du bras droit. Élargir le patron à gauche si le tissu manque, sans l'étirer.
+   - **Épaules équilibrées** : largeurs gauche et droite proches sous la pèlerine, qui suit la nouvelle carrure. Le personnage ne doit pas devenir trapu : hauteur, capuche et évasement en A inchangés.
+2. **Bottes brunes.** Cuir brun usé, plus sombre vers la semelle, avec : tige et pied distincts, talon et semelle foncés, couture arrière, une sangle avec une petite boucle de métal, un ou deux plis à la cheville.
+   - Même brun pour P1 et P2, accordé au gant. Elles prennent le contre-jour et la lumière de la lanterne, comme le reste.
+   - Rester sobre : on n'en voit qu'un petit morceau sous la cape. Les détails doivent se lire à la taille du jeu en 1080p, sans fourmiller en marchant.
+   - Ne pas raccourcir la cape pour les montrer. Position, taille au sol, ombres et contacts sonores inchangés.
+3. **Pétrification** : bottes en pierre comme aujourd'hui, avec leur nouveau relief et sans couleur. Même silhouette dans le repli Canvas. Avec `simulateCape` à `false`, la carrure peut rester celle d'E9.1.
+4. **Flamme vivante** (remarque d'une jeune joueuse : la flamme ne bouge pas). Dans `cloak.frag`, sa forme est fixe : seule son intensité varie un peu.
+   - La forme ondule en continu : pointe qui monte, descend et se penche, base stable sur la mèche. Mouvement irrégulier, sans boucle visible.
+   - Elle réagit à la marche : elle se couche légèrement à l'opposé du déplacement de la lanterne, avec un petit retard, puis se redresse à l'arrêt.
+   - Elle reste dans la vitre et continue de vivre quand le joueur est immobile. Les deux flammes d'un duel ne bougent pas ensemble.
+   - La lumière sur le tissu, le gant et les dalles suit la même variation, douce. **Aucun clignotement** : variation d'intensité de 15 % au plus, sans saut brusque.
+   - À la pétrification, elle s'éteint comme aujourd'hui. Repli Canvas : une ondulation simple suffit.
+   - Preuve : suite de huit images de la vitre en gros plan, à l'arrêt puis en marche.
+5. Seuils et tests d'E9.1 bis et ter toujours valables, avec le bras gauche ajouté aux collisions.
+
+**Preuves** : avant/après de dos au départ et en marche, largeur des deux épaules, planche de huit poses, gros plan des bottes, duel, pétrification, GIF court, cadence en duel, `npm test`. Ni vidéo ni endurance. Commit, puis arrêt.
+
 ## Livraison E9.1 ter — le bras sous la cape — 26 décembre 2026
 
 ### Vérifié

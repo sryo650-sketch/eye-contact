@@ -75,7 +75,12 @@ export class CapeMesh {
     const v=this.vertices, top=stride+vertexSize, bottom=(height-2)*stride+vertexSize, span=(width-3)*vertexSize
     ctx.beginPath()
     ctx.moveTo(v[top],v[top+1]-4)
-    for(let i=top;i<bottom;i+=stride)ctx.lineTo(v[i],v[i+1])
+    ctx.lineTo(v[top],v[top+1])
+    // Lisser la rondeur du bras sous le drap, puis garder la tombée libre.
+    for(let i=top+stride;i<bottom;i+=stride){
+      if(i>top+8*stride)ctx.lineTo(v[i],v[i+1])
+      else ctx.quadraticCurveTo(v[i],v[i+1],(v[i]+v[i+stride])*.5,(v[i+1]+v[i+stride+1])*.5)
+    }
     // Les effilochures restent au même endroit du patron quand l’ourlet s’incline.
     for(let k=0;k<fringe.length;k++){
       const u=(fringe[k][0]+25)*(width-3)/50, col=Math.min(width-4,Math.floor(u))

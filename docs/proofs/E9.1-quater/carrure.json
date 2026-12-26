@@ -1,0 +1,125 @@
+{
+  "browser": "159.0.8154.59",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "axis": 0,
+  "y": -73,
+  "maskPixelsPerUnit": 2.5,
+  "samples": [
+    {
+      "time": 40,
+      "distance": 0,
+      "before": {
+        "left": 12.2,
+        "right": 17.5
+      },
+      "after": {
+        "left": 17.3,
+        "right": 17.5
+      }
+    },
+    {
+      "time": 240,
+      "distance": 3.84,
+      "before": {
+        "left": 12.5,
+        "right": 17.3
+      },
+      "after": {
+        "left": 17.4,
+        "right": 17.3
+      }
+    },
+    {
+      "time": 360,
+      "distance": 5.76,
+      "before": {
+        "left": 12.4,
+        "right": 17.2
+      },
+      "after": {
+        "left": 17.4,
+        "right": 17.2
+      }
+    },
+    {
+      "time": 480,
+      "distance": 7.68,
+      "before": {
+        "left": 12.31,
+        "right": 17.18
+      },
+      "after": {
+        "left": 17.32,
+        "right": 17.2
+      }
+    },
+    {
+      "time": 600,
+      "distance": 9.6,
+      "before": {
+        "left": 12.17,
+        "right": 17.24
+      },
+      "after": {
+        "left": 17.21,
+        "right": 17.25
+      }
+    },
+    {
+      "time": 720,
+      "distance": 11.52,
+      "before": {
+        "left": 12.11,
+        "right": 17.34
+      },
+      "after": {
+        "left": 17.17,
+        "right": 17.35
+      }
+    },
+    {
+      "time": 840,
+      "distance": 13.44,
+      "before": {
+        "left": 12.15,
+        "right": 17.45
+      },
+      "after": {
+        "left": 17.2,
+        "right": 17.46
+      }
+    },
+    {
+      "time": 960,
+      "distance": 15.36,
+      "before": {
+        "left": 12.29,
+        "right": 17.45
+      },
+      "after": {
+        "left": 17.43,
+        "right": 17.46
+      }
+    },
+    {
+      "time": 1080,
+      "distance": 17.28,
+      "before": {
+        "left": 12.46,
+        "right": 17.43
+      },
+      "after": {
+        "left": 17.51,
+        "right": 17.43
+      }
+    }
+  ],
+  "duel": {
+    "walkMs": 720,
+    "stoneMs": 2480,
+    "stoneDistance": 39.36
+  }
+}

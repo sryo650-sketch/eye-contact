@@ -5,7 +5,7 @@ varying vec4 woolNormal;
 uniform float pass;
 uniform sampler2D mask;
 uniform vec4 bounds, lamp, arm, pattern;
-uniform vec3 hand, gait;
+uniform vec3 hand, gait, flameShape;
 uniform vec2 seams;
 uniform float stone, trailing;
 
@@ -160,14 +160,22 @@ vec3 lantern(vec2 q,vec3 flame){
   iron+=vec3(.30,.34,.36)*(.52+.48*facing)*(bevel+.85*lip);
   iron+=vec3(.19,.21,.23)*bell((q.x+1.6)/1.35)*bell((q.y+15.)/1.94);
   iron+=flame*lamp.w*(.36*bell((paneEdge+.31)/.36)+.12*bell((rail-.15)/.52));
-  // La lumière traverse le verre bombé, avec un reflet latéral et une mèche chaude au centre.
+  // La base reste sur la mèche. La courbure se propage dans le ventre
+  // de la flamme. La pointe s’incline à l’opposé du mouvement de la cage.
   float height=q.y+6.5;
-  float wick=1.19+.45*smoothstep(-2.2,2.,height);
-  float core=bell((q.x+.18+.32*bell((height+2.)/1.94))/wick)*bell((height-.55)/4.3);
+  float h=(-q.y-1.46)/flameShape.y;
+  float v=clamp(h,0.,1.);
+  float axis=flameShape.x*v*v+flameShape.z*4.*v*(1.-v);
+  float radius=1.62*(1.-.94*pow(v,1.5))*smoothstep(-.04,.21,h);
+  float ends=smoothstep(-.025,.04,h)*(1.-smoothstep(.95,1.025,h));
+  float core=ends*(1.-smoothstep(radius-.27,radius+.27,abs(q.x-axis)));
+  float wick=bell(q.x/.33)*smoothstep(-1.9,-1.4,q.y);
   float rim=bell((q.x+2.55+.05*height)/.29)*bell(height/5.);
-  vec3 light=flame*lamp.w*(.77+.49*bell(height/6.7)+.09*grain);
-  light=mix(light,vec3(1.,.915,.68),smoothstep(.10,.82,core));
-  light+=vec3(.23,.25,.27)*rim+vec3(.3,.22,.11)*core;
+  vec3 light=flame*lamp.w*(.64+.5*bell(height/6.7)+.09*grain);
+  light*=1.-.68*wick;
+  light+=flame*lamp.w*.32*bell((q.x-axis)/2.1)*bell((h-.52)/.51);
+  light=mix(light,vec3(1.,.96,.79)*(.8+.33*lamp.w),core);
+  light+=vec3(.23,.25,.27)*rim;
   light*=.66+.34*smoothstep(0.,.84,paneEdge);
   return mix(iron,light,glass);
 }

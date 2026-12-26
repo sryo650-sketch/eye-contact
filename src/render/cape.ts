@@ -9,15 +9,17 @@ const stride=columns*3, size=stride*rows, dt2=(stepMs/1000)**2
 const floor=-1.05 // réserve pour les pointes effilochées
 type Stance='walking'|'still'|'stone'
 
-// Le pan droit s’élargit de l’épaule au coude et revient sur l’avant-bras.
-// Les coordonnées des fibres reprennent la même coupe entre deux rangées.
-const panel=[3.9,6.45,7.8,1.8,0]
+// Même carrure aux attaches. À gauche, le tissu enveloppe aussi l’avant-bras
+// au lieu de s’ouvrir vers la lanterne. Les fibres suivent la même coupe.
+const leftPanel=[3.9,5.9,4.9,2.9,.7,0]
+const rightPanel=[3.9,6.45,7.8,1.8,0]
 export function patternX(u:number,row:number) {
   const width=12+13*(Math.max(0,row)/(rows-1))**1.45
+  const panel=u<0 ? leftPanel : rightPanel
   const i=Math.max(0,Math.floor(row))
-  if(u<=0 || i>=panel.length-1)return u*width
+  if(i>=panel.length-1)return u*width
   const extra=panel[i]+Math.max(0,row-i)*(panel[i+1]-panel[i])
-  return u*width+u*u*extra
+  return u*width+u*Math.abs(u)*extra
 }
 
 // Le drap quitte le bras sur la face intérieure de la manche.
@@ -25,17 +27,51 @@ export function sleeveExit(pose:ReturnType<typeof drape>) {
   return {x:(pose.elbow.x+pose.wrist.x)*.5-4.75,y:(pose.elbow.y+pose.wrist.y)*.5}
 }
 
-// Capsule de l’épaule au coude et saillie arrondie du coude lui-même.
-// L’axe suit les deux articulations dans le repère du buste.
-function armSurface(x:number,y:number,elbow:typeof restElbow) {
-  if(x<7 || y>elbow.y+5)return -12
-  const dx=elbow.x-shoulder.x, dy=elbow.y-shoulder.y
-  const u=x-shoulder.x, v=y-shoulder.y
-  const t=Math.max(0,Math.min(1,(u*dx+v*dy)/(dx*dx+dy*dy)))
-  const arm=4.5**2-(u-t*dx)**2-(v-t*dy)**2
-  const joint=5**2-(x-elbow.x)**2-(y-elbow.y)**2
-  return Math.max(arm>0 ? .8+Math.sqrt(arm) : -12,
-    joint>0 ? 1.3+Math.sqrt(joint) : -12)
+type Point={x:number,y:number}
+const leftShoulder={x:-12.5,y:shoulder.y,z:1.5}
+
+// Repères de collision uniquement. Le bras libre oscille en sens inverse
+// du bras droit et se replie légèrement vers la hanche.
+export function leftArm(step:number) {
+  const angle=.12+.024*step, swing=.105*step
+  const c=Math.cos(swing), s=Math.sin(swing)
+  const elbow={x:leftShoulder.x-17*c*Math.sin(angle),y:leftShoulder.y+17*c*Math.cos(angle),z:leftShoulder.z+17*s}
+  const wrist={x:elbow.x+16.8*c*Math.sin(.19-angle),y:elbow.y+16.8*c*Math.cos(.19-angle),z:elbow.z+16.8*s}
+  return {shoulder:leftShoulder,elbow,wrist}
+}
+const relaxed=leftArm(0)
+
+// Enveloppe arrière d’une capsule, dans le repère du buste.
+function capsule(x:number,y:number,a:Point,b:Point,r:number,z:number,endZ=z) {
+  const dx=b.x-a.x, dy=b.y-a.y
+  const u=x-a.x, v=y-a.y
+  const span=dx*dx+dy*dy, dz=endZ-z
+  const t=(u*dx+v*dy)/span
+  const d=r*r-(u-t*dx)**2-(v-t*dy)**2
+  if(d<=0)return -12
+  // La section à X,Y fixes s’allonge quand l’axe s’incline vers la caméra.
+  // Au-delà du tronçon, la demi-sphère de l’articulation prend le relais.
+  const rise=Math.sqrt(d*(1+dz*dz/span))
+  const along=t+dz*rise/(span+dz*dz)
+  if(along<0)return sphere(x,y,a,r,z)
+  if(along>1)return sphere(x,y,b,r,endZ)
+  return z+dz*t+rise
+}
+
+function sphere(x:number,y:number,center:Point,r:number,z:number) {
+  const d=r*r-(x-center.x)**2-(y-center.y)**2
+  return d>0 ? z+Math.sqrt(d) : -12
+}
+
+function armSurface(x:number,y:number,elbow:Point,left:ReturnType<typeof leftArm>) {
+  if(x>=7 && y<=elbow.y+5){
+    return Math.max(capsule(x,y,shoulder,elbow,4.5,.8),sphere(x,y,elbow,5,1.3))
+  }
+  if(x>-7 || y>left.wrist.y+4)return -12
+  return Math.max(sphere(x,y,leftShoulder,5.2,leftShoulder.z),
+    capsule(x,y,leftShoulder,left.elbow,4.4,leftShoulder.z,left.elbow.z),
+    sphere(x,y,left.elbow,4.7,left.elbow.z),
+    capsule(x,y,left.elbow,left.wrist,3.8,left.elbow.z,left.wrist.z))
 }
 
 // X latéral, Y vers le sol, Z vers la caméra. Le patron inclut le volume
@@ -48,8 +84,13 @@ function pattern() {
       const u=2*col/(columns-1)-1, i=row*stride+3*col
       rest[i]=patternX(u,row)
       rest[i+1]=3.1+shoulder.y+(hem-shoulder.y)*t
-      const fold=8.6*Math.sqrt(1-.91*u*u)+(.65+1.25*t)*Math.cos(12*u)
-      rest[i+2]=Math.max(fold,armSurface(rest[i],rest[i+1]-3.1,restElbow)+.15)
+      // Le pli rentre entre l’omoplate et le bras puis s’efface à la taille.
+      const crease=col===2 ? 2.45*Math.max(0,1-(row/5)**2) : 0
+      const fold=8.6*Math.sqrt(1-.91*u*u)+(.65+1.25*t)*Math.cos(12*u)-crease
+      // Aux attaches de gauche, seule une marge d’arrondi sépare
+      // le tissu de l’épaule lors du changement de repère.
+      const padding=u>=0 ? .15 : row===0 ? 1e-9 : .02
+      rest[i+2]=Math.max(fold,armSurface(rest[i],rest[i+1]-3.1,restElbow,relaxed)+padding)
     }
   }
   return rest
@@ -90,7 +131,7 @@ function constrain(p:Float64Array,links:Float64Array) {
   }
 }
 
-// Enveloppe arrière du buste, du bras et des jambes. Deux tronçons relient
+// Enveloppe arrière du buste, des bras et des jambes. Deux tronçons relient
 // hanche, genou et cheville. La profondeur suit les appuis réels du marcheur.
 class Body {
   x=0
@@ -98,6 +139,7 @@ class Body {
   c=1
   s=0
   elbow=restElbow
+  left=relaxed
   exitX=0
   knees=[0,0]
   ankles=[0,0]
@@ -109,6 +151,7 @@ class Body {
     this.c=Math.cos(pose.lean)
     this.s=Math.sin(pose.lean)
     this.elbow=pose.elbow
+    this.left=leftArm(pose.step)
     this.exitX=sleeveExit(pose).x
     for(let leg=0;leg<2;leg++){
       const foot=footfall(distance,leg)
@@ -134,8 +177,8 @@ class Body {
     const u=(x-this.x)*this.c+(y-this.y+33)*this.s
     const v=(y-this.y+33)*this.c-(x-this.x)*this.s-33
     const torso=1-(u/13)**2-((v+61)/26)**2
-    let z=torso>0 ? 6.6*Math.sqrt(torso) : -12
-    if(v < -50)return Math.max(z,armSurface(u,v,this.elbow))
+    let z=Math.max(torso>0 ? 6.6*Math.sqrt(torso) : -12,armSurface(u,v,this.elbow,this.left))
+    if(v < -50)return z
     const leg=u<0?0:1, knee=-27-3*this.lift[leg]
     const upper=v<knee
     const t=Math.max(0,Math.min(1,upper ? (v+46)/(knee+46) : (v-knee)/(-5-knee)))

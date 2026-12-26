@@ -1,8 +1,10 @@
+import { bootPainter } from './boots'
 import { Cape, simulateCape, sleeveExit } from './cape'
 import { CapeMesh } from './cape-mesh'
 import { cloakShader, clothBounds } from './cloak'
 import type { Floor } from './corridor'
 import { projectWorld, type ChaseCamera } from './chase'
+import { Flame } from './flame'
 import { bootPlacement, phaseAt } from './gait'
 import { drape, fringe, hem, shoulder, sleevePoint } from './drape'
 
@@ -21,15 +23,14 @@ export function createWalker(index: number, onContact: () => void) {
   const base=(path: string) => new Path2D(path)
   const hood=base('M -.4 -108.7 C 1.9 -108.4 7 -104 8 -100 C 9 -97 7.8 -94 9.2 -91 Q 9 -88 5 -86.8 Q .5 -84.5 -6 -87.5 Q -10 -89 -9 -93.8 C -8 -96 -9.5 -99 -7.3 -102 Q -5.7 -105.9 -3 -107.5 Z')
   const hangingTip=base('M -7.3 -101.7 Q -5.2 -106 -.4 -108.7 Q 2.9 -106.5 4.9 -104.4 C 4.2 -102.6 1.4 -100.2 .2 -97 Q -.9 -94.4 -2.7 -92.8 Q -3.1 -96.6 -4.8 -98.6 Z')
-  const mantle=base('M -5 -91 Q -8 -89 -12.7 -88 Q -17.5 -87.6 -18.3 -84 Q -19.3 -80 -20.6 -77.4 Q -18.4 -77 -16.3 -78.3 Q -14.1 -78.9 -12.6 -77.5 Q -9 -74.8 -5.6 -75.4 Q -1 -76.7 2 -75.8 Q 7.6 -74.8 11 -77 Q 12.7 -78.1 15 -77.8 Q 17.8 -77.5 19.8 -79.8 Q 17.8 -82.8 16.8 -85.1 Q 15.6 -87.6 12.6 -88.3 L 4.7 -91 Z')
+  const mantle=base('M -5 -91 Q -9 -89 -13.1 -88 C -18 -87.1 -18.7 -83.5 -20 -79.2 Q -18.3 -77.4 -15.8 -77.6 Q -14 -77.9 -12.6 -77.1 Q -9 -74.8 -5.6 -75.4 Q -1 -76.7 2 -75.8 Q 7.6 -74.8 11 -77 Q 12.7 -78.1 15 -77.8 Q 17.8 -77.5 19.8 -79.8 Q 17.8 -82.8 16.8 -85.1 Q 15.6 -87.6 12.6 -88.3 L 4.7 -91 Z')
   const handle=base('M -4 -15 Q -4 -26 0 -23 Q 5 -21 4 -15')
   const frame=base('M -6 -14 L 0 -18 6 -14 4 1 0 3 -4 1 Z')
   const glove=base('M -5 -4 Q -2 -5 0 -3 L 2 -3 Q 4 -2 3.6 0 L 3 2 Q 2 4 0 3 Q -2 4 -3 2 L -5 0 Q -6 -2 -5 -4 Z')
   const fissures=base('M -10 -98 l 7 11 -4 5 9 10 M -3 -87 l 8 -4 M -16 -57 l 12 9 -5 11 7 12 -5 11 M -4 -48 l 9 -5 7 4 M 17 -27 l -7 4 -2 6')
   const pane=base('M -4 -13 L 4 -13 3 0 -3 0 Z')
-  const boot=base('M -3.4 -.8 Q -3.6 -3 -2.9 -8 Q 0 -9 2.9 -8 Q 3.6 -3 3.4 -.8 Q 2 .3 0 .2 Q -2 .3 -3.4 -.8 Z')
-  const sole=base('M -3.4 -1.6 Q 0 -.5 3.4 -1.6 L 3.4 -.6 Q 0 .6 -3.4 -.6 Z')
-  function fill(path: Path2D, paint: string | CanvasGradient) { g.fillStyle=paint; g.fill(path) }
+  const paintBoot=bootPainter(g)
+  const flame=new Flame(index)
   const mask=document.createElement('canvas'), bounds=clothBounds
   mask.width=bounds.width*bounds.scale; mask.height=bounds.height*bounds.scale
   const cloth=mask.getContext('2d')!
@@ -69,7 +70,10 @@ export function createWalker(index: number, onContact: () => void) {
     weight=pose.weight
     clothWeight=pose.clothWeight
     const {step,impact,shift,lean,bodyY,trailing,pendulum,wrist:{x:handX,y:handY}}=pose
-    const flicker=.90+.08*Math.sin(time*.015+index)*Math.cos(time*.007)
+    const lampX=handX-16.5*Math.sin(pendulum),lampY=handY+16.5*Math.cos(pendulum)
+    const cageX=shift+lampX*Math.cos(lean)-(lampY+33)*Math.sin(lean)
+    const fire=flame.update(time,cageX,moving,stone)
+    const flicker=fire.intensity
     const lamp=shift+handX-22*Math.sin(pendulum)-handY*Math.sin(lean)
     if(!stone){
       g.save(); g.translate(lamp,0); g.scale(1,.27)
@@ -111,11 +115,8 @@ export function createWalker(index: number, onContact: () => void) {
     }
     for (const foot of feet) {
       g.save(); g.translate(foot.x,foot.y); g.scale(foot.size,foot.size*(1+.12*foot.heel))
-      const leather=g.createLinearGradient(-3.4,-5,2.5,0)
-      leather.addColorStop(0,stone?'#858985':'#47525b')
-      leather.addColorStop(.52,stone?'#6c7370':'#35404a')
-      leather.addColorStop(1,stone?'#4c5454':'#202b34')
-      fill(boot,leather); fill(sole,stone?'#3f4747':'#101920')
+      const intensity=.8*flicker/(1+((lamp-foot.x)/25)**2)
+      paintBoot(stone,foot.x<0,color(intensity))
       g.restore()
     }
     g.save(); g.translate(shift,bodyY-33); g.rotate(lean); g.translate(0,33)
@@ -131,7 +132,6 @@ export function createWalker(index: number, onContact: () => void) {
       const grad=cloth.createLinearGradient(-5,y1,5,y2)
       grad.addColorStop(0,top);grad.addColorStop(1,bottom);return grad
     }
-    const lampX=handX-16.5*Math.sin(pendulum),lampY=handY+16.5*Math.cos(pendulum)
     // Le bord du drap recouvre la manche. Sur le masque GPU, le bas
     // du canal bleu code l’ombre de contact, en dessous du seuil du gant.
     const sleeve=(x:number,y:number)=>sleevePoint(pose,x,y)
@@ -207,14 +207,30 @@ export function createWalker(index: number, onContact: () => void) {
     if(!shader){
       cloth.fillStyle=stone?'#939996':color(flicker)
       cloth.fill(pane)
-      if(!stone){cloth.fillStyle='#fff5cd'; cloth.fillRect(-1.6,-10,2.2,8)}
+      if(!stone){
+        cloth.clip(pane)
+        const {height,tip,curl}=fire
+        cloth.translate(0,-1.46)
+        cloth.fillStyle='#604328'
+        cloth.fillRect(-.25,-.2,.5,1.66)
+        cloth.beginPath(); cloth.moveTo(0,0)
+        cloth.bezierCurveTo(-2.2,-1,curl-1,-height*.55,tip,-height)
+        cloth.bezierCurveTo(curl+1,-height*.52,2.2,-1,0,0)
+        cloth.fillStyle='#fff5cd'; cloth.fill()
+      }
     }
     cloth.restore()
     cloth.rotate(pose.forearm)
     cloth.fillStyle=shader?'#6600ff':stone?'#878d89':'#382e28'
     cloth.fill(glove)
+    if(!shader && !stone){
+      cloth.clip(glove)
+      const reflection=cloth.createLinearGradient(0,0,0,4)
+      reflection.addColorStop(0,color(0)); reflection.addColorStop(1,color(.38*flicker))
+      cloth.fillStyle=reflection; cloth.fillRect(-6,0,11,4)
+    }
     cloth.restore()
-    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,intensity:flicker,stone},mesh) ?? mask
+    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,stone,...fire},mesh) ?? mask
     g.drawImage(surface,bounds.x,bounds.y,bounds.width,bounds.height)
     g.restore()
     return (y+unit*Math.min(feet[0].y,feet[1].y))/floor.h

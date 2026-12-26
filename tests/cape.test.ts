@@ -1,8 +1,8 @@
 import { afterAll, expect, it } from 'vitest'
 import { SPEED } from '../src/engine/settings'
-import { Cape, columns, rows, stepMs } from '../src/render/cape'
+import { Cape, columns, leftArm, rows, stepMs } from '../src/render/cape'
 import { CapeMesh, vertexSize } from '../src/render/cape-mesh'
-import { shoulder } from '../src/render/drape'
+import { restElbow, shoulder } from '../src/render/drape'
 
 const rowSize=3*columns
 const hem=(rows-1)*rowSize
@@ -21,6 +21,17 @@ function length3D(points:Float64Array, start:number, stride:number, count:number
   return length
 }
 
+type Joint=ReturnType<typeof leftArm>['elbow']
+
+// Distance à un segment en 3D, y compris pour un avant-bras incliné en Z.
+function gap(x:number,y:number,z:number,a:Joint,b:Joint,radius:number) {
+  const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z
+  const length2=dx*dx+dy*dy+dz*dz
+  const along=((x-a.x)*dx+(y-a.y)*dy+(z-a.z)*dz)
+  const t=length2 ? Math.min(1,Math.max(0,along/length2)) : 0
+  return Math.hypot(x-a.x-t*dx,y-a.y-t*dy,z-a.z-t*dz)-radius
+}
+
 function measures() {
   const rest=new Cape().rest
   const threads=Array.from({length:columns+rows},(_,i)=>{
@@ -31,9 +42,16 @@ function measures() {
   })
   let floor=Infinity, body=Infinity, samples=0
   let armGap=Infinity, elbowGap=Infinity, armContacts=0, elbowContacts=0
+  const left=['épaule','bras','coude','avant-bras'].map(name=>({name,minGap:Infinity,contacts:0}))
+  function record(index:number,distance:number) {
+    const part=left[index]
+    part.minGap=Math.min(part.minGap,distance)
+    if(Math.abs(distance)<1e-8)part.contacts++
+  }
   function sample(c:Cape) {
     samples++
     const {lean,shift,bodyY,elbow}=c.pose
+    const {shoulder:a,elbow:b,wrist:d}=leftArm(c.pose.step)
     const cos=Math.cos(lean), sin=Math.sin(lean)
     const dx=elbow.x-shoulder.x, dy=elbow.y-shoulder.y
     for(let i=0;i<rows*columns;i++){
@@ -42,7 +60,12 @@ function measures() {
       // Distance euclidienne aux volumes, indépendante du calcul de
       // profondeur du solveur. Compter aussi les appuis effectifs du drap.
       const x=c.points[3*i]-shift, y=c.points[3*i+1]-bodyY+33, z=c.points[3*i+2]
-      const u=x*cos+y*sin-shoulder.x, v=y*cos-x*sin-33-shoulder.y
+      const localX=x*cos+y*sin,localY=y*cos-x*sin-33
+      record(0,gap(localX,localY,z,a,a,5.2))
+      record(1,gap(localX,localY,z,a,b,4.4))
+      record(2,gap(localX,localY,z,b,b,4.7))
+      record(3,gap(localX,localY,z,b,d,3.8))
+      const u=localX-shoulder.x, v=localY-shoulder.y
       const t=Math.max(0,Math.min(1,(u*dx+v*dy)/(dx*dx+dy*dy)))
       const arm=Math.hypot(u-dx*t,v-dy*t,z-.8)-4.5
       const joint=Math.hypot(u-dx,v-dy,z-1.3)-5
@@ -62,6 +85,7 @@ function measures() {
     expect(body,'marge au corps et aux jambes').toBeGreaterThanOrEqual(0)
     expect(armGap,'marge au bras').toBeGreaterThanOrEqual(-1e-8)
     expect(elbowGap,'marge au coude').toBeGreaterThanOrEqual(-1e-8)
+    for(const part of left)expect(part.minGap,'à gauche, '+part.name).toBeGreaterThanOrEqual(-1e-8)
     const lengths=threads.map(({rest,min,max},i)=>{
       const label=i<columns ? 'colonne '+i : 'ligne '+(i-columns)
       const variationPct=100*(max/min-1)
@@ -71,7 +95,7 @@ function measures() {
       expect(deviationPct,'écart au repos de la '+label).toBeLessThan(3)
       return {rest,min,max,variationPct,deviationPct}
     })
-    return {samples,minFloorClearance:floor,minBodyClearance:body,armGap,elbowGap,armContacts,elbowContacts,
+    return {samples,minFloorClearance:floor,minBodyClearance:body,armGap,elbowGap,armContacts,elbowContacts,left,
       lengths:lengths.slice(0,columns),widths:lengths.slice(columns)}
   }
   return {sample,check}
@@ -112,7 +136,21 @@ it('tient les longueurs 3D et les collisions à chaque pas de dix minutes de mar
   const stats=m.check()
   expect(stats.armContacts,'le bras porte le pan droit').toBeGreaterThan(0)
   expect(stats.elbowContacts,'le coude repousse le tissu').toBeGreaterThan(0)
+  for(const part of stats.left)expect(part.contacts,part.name+' gauche').toBeGreaterThan(0)
   report.walk={durationMs,distanceM:durationMs*SPEED,maxHemDepthGain:maxDepth,kneeContacts,...stats}
+})
+
+it('garde le bras gauche détendu et le balance en sens opposé au bras droit',()=>{
+  const c=new Cape(), rest=leftArm(0)
+  for(let tick=0;tick<=120;tick++){
+    const t=tick*stepMs
+    c.update(t,t*SPEED,'walking')
+    const {shoulder:a,elbow:b,wrist:d}=leftArm(c.pose.step)
+    expect(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)).toBeCloseTo(17,8)
+    expect(Math.hypot(b.x-d.x,b.y-d.y,b.z-d.z)).toBeCloseTo(16.8,8)
+    expect((b.x-rest.elbow.x)*(c.pose.elbow.x-restElbow.x)).toBeLessThanOrEqual(0)
+    expect(Math.abs(d.x-rest.wrist.x)).toBeLessThan(1)
+  }
 })
 
 it('laisse l’ourlet finir sa course et se poser en 600 ms quelle que soit la phase du pas',()=>{
