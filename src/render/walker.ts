@@ -16,8 +16,8 @@ export function createWalker(index: number, onContact: () => void) {
   const hood=base('M -.4 -108.7 C 1.9 -108.4 7 -104 8 -100 C 9 -97 7.8 -94 9.2 -91 Q 9 -88 5 -86.8 Q .5 -84.5 -6 -87.5 Q -10 -89 -9 -93.8 C -8 -96 -9.5 -99 -7.3 -102 Q -5.7 -105.9 -3 -107.5 Z')
   const hangingTip=base('M -7.3 -101.7 Q -5.2 -106 -.4 -108.7 Q 2.9 -106.5 4.9 -104.4 C 4.2 -102.6 1.4 -100.2 .2 -97 Q -.9 -94.4 -2.7 -92.8 Q -3.1 -96.6 -4.8 -98.6 Z')
   const mantle=base('M -5 -91 Q -8 -89 -12.7 -88 Q -17.5 -87.6 -18.3 -84 Q -19.3 -80 -20.6 -77.4 Q -18.4 -77 -16.3 -78.3 Q -14.1 -78.9 -12.6 -77.5 Q -9 -74.8 -5.6 -75.4 Q -1 -76.7 2 -75.8 Q 7.6 -74.8 11 -77 Q 12.7 -78.1 15 -77.8 Q 17.8 -77.5 19.8 -79.8 Q 17.8 -82.8 16.8 -85.1 Q 15.6 -87.6 12.6 -88.3 L 4.7 -91 Z')
-  const sash=base('M -14.2 -61.7 Q -3 -59.3 14.6 -62.5 L 15.1 -58.6 Q .2 -55.4 -14.8 -57.6 Z')
-  const sashTail=base('M -9 -59 L -5 -59 Q -6.4 -53 -9.4 -50.8 L -9 -53.1 -11.2 -52 Z')
+  const handle=base('M -4 -15 Q -4 -26 0 -23 Q 5 -21 4 -15')
+  const frame=base('M -6 -14 L 0 -18 6 -14 4 1 0 3 -4 1 Z')
   const glove=base('M -5 -4 Q -2 -5 0 -3 L 2 -3 Q 4 -2 3.6 0 L 3 2 Q 2 4 0 3 Q -2 4 -3 2 L -5 0 Q -6 -2 -5 -4 Z')
   const fissures=base('M -10 -98 l 7 11 -4 5 9 10 M -3 -87 l 8 -4 M -16 -57 l 12 9 -5 11 7 12 -5 11 M -4 -48 l 9 -5 7 4 M 17 -27 l -7 4 -2 6')
   const pane=base('M -4 -13 L 4 -13 3 0 -3 0 Z')
@@ -27,7 +27,6 @@ export function createWalker(index: number, onContact: () => void) {
   const mask=document.createElement('canvas'), bounds=clothBounds
   mask.width=bounds.width*bounds.scale; mask.height=bounds.height*bounds.scale
   const cloth=mask.getContext('2d')!
-  const lampGlove=base('M 2 -3 Q 4 -2 3.6 0 L 3 2 Q 2 4 0 3')
   let active = false, changeTime = -Infinity, startWeight = 0, weight = 0
   let startCloth = 0, clothWeight = 0
   const extension=[0,0], startFeet=[0,0]
@@ -121,7 +120,7 @@ export function createWalker(index: number, onContact: () => void) {
     if(canvas.dataset.cloth!==renderer)canvas.dataset.cloth=renderer
     cloth.setTransform(1,0,0,1,0,0); cloth.clearRect(0,0,mask.width,mask.height)
     cloth.setTransform(bounds.scale,0,0,bounds.scale,-bounds.x*bounds.scale,-bounds.y*bounds.scale)
-    // En WebGL, le rouge désigne la pièce et l’alpha conserve son bord anticrénelé.
+    // Le rouge identifie les pans de tissu, le vert la lanterne et le bleu le gant.
     // Le repli peint exactement ces mêmes chemins dans la même surface.
     function material(id:number,top:string,bottom:string,y1:number,y2:number) {
       if(shader)return 'rgb('+id*51+',0,0)'
@@ -154,13 +153,8 @@ export function createWalker(index: number, onContact: () => void) {
     cloth.lineTo(rightEdge,rightSide)
     cloth.bezierCurveTo(rightEdge-6,-21,14,-58,12.5,-77)
     cloth.quadraticCurveTo(10,-88,0,-90); cloth.closePath()
-    cloth.fillStyle=material(0,stone?'#a1a5a0':'#58585e',stone?'#676d6d':'#26262c',-88,2)
+    cloth.fillStyle=material(0,stone?'#a1a5a0':'#33373b',stone?'#676d6d':'#171a1f',-88,2)
     cloth.fill()
-    cloth.save(); cloth.clip()
-    cloth.fillStyle=material(1,stone?'#969d96':index===0?'#427d86':'#a37555',
-      stone?'#737977':index===0?'#284850':'#654636',-63,-54)
-    cloth.fill(sash); cloth.fill(sashTail)
-    cloth.restore()
     // La manche conserve les courbes du coude et l’attache du poing.
     cloth.beginPath(); cloth.moveTo(5,-78)
     cloth.bezierCurveTo(13,-81,17,-73,18,-65)
@@ -168,46 +162,46 @@ export function createWalker(index: number, onContact: () => void) {
     cloth.quadraticCurveTo(handX+1,handY-2,handX-4,handY+1)
     cloth.quadraticCurveTo(15,-49,12,-56)
     cloth.bezierCurveTo(8,-62,5,-69,5,-78)
-    cloth.fillStyle=material(2,stone?'#969d96':'#51515a',stone?'#646b6b':'#303139',-77,-44)
+    cloth.fillStyle=material(2,stone?'#969d96':'#33383d',stone?'#646b6b':'#24272b',-77,-44)
     cloth.fill()
     const trailing=1.45*clothWeight*Math.sin(phase-1.10)
     cloth.save(); cloth.transform(1,0,trailing/15,1,90*trailing/15,0)
-    cloth.fillStyle=material(3,stone?'#b4b8af':'#747880',stone?'#686f6f':'#333339',-90,-75)
+    cloth.fillStyle=material(3,stone?'#b4b8af':'#535c62',stone?'#686f6f':'#272a30',-90,-75)
     cloth.fill(mantle); cloth.restore()
     cloth.save(); cloth.translate(0,-74+.18*impact*weight); cloth.scale(1,1-.006*weight*(1+impact))
     cloth.rotate(-.015*step); cloth.translate(0,74)
-    cloth.fillStyle=material(4,stone?'#b9bdb4':'#757b82',stone?'#737b78':'#39393e',-107,-86)
+    cloth.fillStyle=material(4,stone?'#b9bdb4':'#535d65',stone?'#737b78':'#26292e',-107,-86)
     cloth.fill(hood); cloth.clip(hood)
-    cloth.fillStyle=material(5,stone?'#b0b6ac':'#70747a',stone?'#808882':'#4a494e',-107,-93)
+    cloth.fillStyle=material(5,stone?'#b0b6ac':'#434a50',stone?'#808882':'#2a2d32',-107,-93)
     cloth.fill(hangingTip); cloth.restore()
     if(!shader && stone){
       cloth.save(); cloth.globalCompositeOperation='source-atop'
       cloth.strokeStyle='#444b4c'; cloth.lineWidth=1.5; cloth.stroke(fissures); cloth.restore()
     }
-    const surface=shader?.draw(mask,{phase,weight:clothWeight,sway,hem:middle,trailing,
-      lampX,lampY,player:index,intensity:flicker,stone}) ?? mask
-    g.drawImage(surface,bounds.x,bounds.y,bounds.width,bounds.height)
-    // La main, l’anse et la cage restent lisibles lorsque la flamme s’éteint.
-    g.save(); g.translate(handX,handY); g.rotate(pendulum); g.translate(0,23)
-    if(!stone){
-      const halo=g.createRadialGradient(0,-7,0,0,-7,20)
+    // Le gant reste fixé au poignet. L’anse et la cage tournent ensemble autour du poing.
+    cloth.save(); cloth.translate(handX,handY)
+    cloth.save(); cloth.rotate(pendulum); cloth.translate(0,23)
+    if(!shader && !stone){
+      const halo=cloth.createRadialGradient(0,-7,0,0,-7,20)
       halo.addColorStop(0,color(.78*flicker)); halo.addColorStop(.34,color(.35*flicker)); halo.addColorStop(1,color(0))
-      g.fillStyle=halo; g.fillRect(-21,-28,42,42)
+      cloth.fillStyle=halo; cloth.fillRect(-21,-28,42,42)
     }
-    g.strokeStyle=stone?'#535a5c':'#a7a391'; g.lineWidth=1.2
-    g.stroke(base('M -4 -15 Q -4 -26 0 -23 Q 5 -21 4 -15'))
-    fill(base('M -6 -14 L 0 -18 6 -14 4 1 0 3 -4 1 Z'),stone?'#4c5458':'#18232c')
-    fill(pane,stone?'#626869':color(flicker))
-    if(!stone){g.fillStyle='#fff5cd'; g.fillRect(-1.6,-10,2.2,8)}
-    g.restore()
-    g.save(); g.translate(handX,handY)
-    fill(glove,stone?'#636966':'#28323c')
-    if(!stone){
-      g.strokeStyle=color(.37*flicker); g.lineWidth=.7; g.stroke(lampGlove)
+    cloth.strokeStyle=shader?'#ffff00':stone?'#777d7a':'#a7a391'
+    cloth.lineWidth=1.2; cloth.stroke(handle)
+    cloth.fillStyle=shader?'#ffff00':stone?'#666d6e':'#18232c'
+    cloth.fill(frame)
+    if(!shader){
+      cloth.fillStyle=stone?'#939996':color(flicker)
+      cloth.fill(pane)
+      if(!stone){cloth.fillStyle='#fff5cd'; cloth.fillRect(-1.6,-10,2.2,8)}
     }
-    g.strokeStyle=stone?'#afb2aa':'#596673'; g.lineWidth=.8
-    g.stroke(base('M -4 -3 Q -2 -4 0 -2 M 2 -2 Q 0 -2 -.8 0 Q -.7 1.5 .4 1.8 M 2.7 .1 Q 1.5 0 1.2 1.3 M 2.5 2 Q 1.7 2.8 .8 2.6'))
-    g.restore()
+    cloth.restore()
+    cloth.fillStyle=shader?'#6600ff':stone?'#878d89':'#382e28'
+    cloth.fill(glove)
+    cloth.restore()
+    const surface=shader?.draw(mask,{phase,weight:clothWeight,sway,hem:middle,trailing,
+      handX,handY,pendulum,lampX,lampY,player:index,intensity:flicker,stone}) ?? mask
+    g.drawImage(surface,bounds.x,bounds.y,bounds.width,bounds.height)
     g.restore()
     return (y+unit*Math.min(feet[0].y,feet[1].y))/floor.h
   }

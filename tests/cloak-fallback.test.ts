@@ -3,12 +3,16 @@ import { chaseCamera } from '../src/render/chase'
 
 afterEach(()=>vi.unstubAllGlobals())
 
-it('affiche la cape, la ceinture et la pierre en Canvas quand WebGL est indisponible',async()=>{
+it('affiche la cape sombre, la lanterne et le gant puis les pétrifie en repli Canvas',async()=>{
   const blit=vi.fn(), stops=vi.fn()
   const stroke=vi.fn(function(this:{globalCompositeOperation:string},path?:{data:string}){
     return this.globalCompositeOperation==='source-atop' && path?.data.startsWith('M -10 -98')
   })
+  const fills: {path:string,paint:string}[]=[]
   const ctx=new Proxy({
+    fill(this:{fillStyle:string},path?:{data:string}){
+      if(path)fills.push({path:path.data,paint:this.fillStyle})
+    },
     drawImage:blit, stroke,
     createRadialGradient:()=>({addColorStop:stops}), createLinearGradient:()=>({addColorStop:stops}),
   },{get:(target,key)=>Reflect.get(target,key) ?? (()=>{})})
@@ -21,11 +25,18 @@ it('affiche la cape, la ceinture et la pierre en Canvas quand WebGL est indispon
   const player=createWalker(1,()=>{})
   player.draw(floor,0,true,'walking',0,chaseCamera([0,0]))
   expect(player.canvas.dataset.cloth).toBe('canvas')
-  expect(stops).toHaveBeenCalledWith(0,'#a37555')
+  expect(stops).toHaveBeenCalledWith(0,'#33373b')
+  const pane=()=>fills.find(f=>f.path.startsWith('M -4 -13'))?.paint
+  const glove=()=>fills.find(f=>f.path.startsWith('M -5 -4'))?.paint
+  expect(pane()).toMatch(/^rgba\(255,160,79,/)
+  expect(glove()).toBe('#382e28')
+  fills.length=0
   expect(stroke.mock.results.some(call=>call.value===true)).toBe(false)
   player.draw(floor,0,true,'stone',17,chaseCamera([0,0]))
   expect(blit).toHaveBeenCalledTimes(2)
-  expect(stops).toHaveBeenCalledWith(0,'#969d96')
+  expect(stops).toHaveBeenCalledWith(0,'#a1a5a0')
+  expect(pane()).toBe('#939996')
+  expect(glove()).toBe('#878d89')
   expect(stroke.mock.results.some(call=>call.value===true)).toBe(true)
   expect(getContext.mock.calls.filter(([kind])=>kind==='webgl')).toHaveLength(1)
 })

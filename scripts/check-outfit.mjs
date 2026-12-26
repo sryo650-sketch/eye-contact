@@ -5,7 +5,8 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {preview} from 'vite'
 
 const e82=process.argv.includes('--e82')
-const output=e82?'docs/proofs/E8.2':'docs/proofs/E8.1'
+const e83=process.argv.includes('--e83')
+const output=e83?'docs/proofs/E8.3':e82?'docs/proofs/E8.2':'docs/proofs/E8.1'
 const before=process.argv.includes('--before'),tag=before?'avant':'apres'
 const server=await preview({build:{outDir:process.env.OUTFIT_DIST || 'dist'},preview:{host:'127.0.0.1',port:0}})
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
@@ -67,6 +68,20 @@ async function lampProof(browser,url){
     await page.goto(url);await page.keyboard.down('Space')
     return page
   }
+  if(e83){
+    // Même instant du balancement qu’en E8.2, même si le masque inclut désormais le métal.
+    const page=await scene()
+    const near=await page.evaluate(()=>{
+      for(let f=0;f<68;f++)window.tick()
+      const player=document.querySelector('#field .walker')
+      return {frame:68,ms:Math.round(performance.now()),pose:player.dataset.pose,
+        distance:Number(player.dataset.distance),x:window.lamp.x,y:window.lamp.y}
+    })
+    assert.equal(near.pose,'walking')
+    await closeup(page,output+'/'+tag+'-lanterne-proche.png')
+    await page.close()
+    return {near,recovery:await checkRecovery(browser,url)}
+  }
   const sweep=await scene()
   const samples=await sweep.evaluate(()=>{
     const samples=[]
@@ -89,7 +104,11 @@ async function lampProof(browser,url){
     await closeup(page,output+'/lanterne-'+name+'.png')
     await page.close()
   }
-  // Forcer la perte du contexte commun dans un vrai duel et vérifier la reprise des deux habits.
+  return {near,far,recovery:await checkRecovery(browser,url)}
+}
+
+// Forcer la perte du contexte commun dans un vrai duel et vérifier la reprise des deux habits.
+async function checkRecovery(browser,url){
   const lost=await browser.newPage({viewport:{width:1920,height:1080}})
   await lost.addInitScript(clock);await lost.addInitScript(observeLamp);await lost.goto(url)
   const recovery=await lost.evaluate(()=>{
@@ -102,7 +121,7 @@ async function lampProof(browser,url){
   })
   assert.deepEqual(recovery,{before:['webgl','webgl'],after:['canvas','canvas']})
   await lost.close()
-  return {near,far,recovery}
+  return recovery
 }
 
 async function contours({foreground,background}){
@@ -172,11 +191,11 @@ try{
       throw Error(name)
     },name)
     states[name]=state
-    if(e82 && !before){
+    if(e83 || (e82 && !before)){
       const modes=await page.locator('#field .walker').evaluateAll(players=>players.map(p=>p.dataset.cloth))
       assert(modes.every(mode=>mode==='webgl'),'Le shader doit fonctionner dans chaque scène')
     }
-    if(e82 && name==='depart'){
+    if((e82 || e83) && name==='depart'){
       standingHeight=await page.locator('#field .walker').evaluate(canvas=>{
         const {width,height}=canvas
         const data=canvas.getContext('2d').getImageData(0,0,width,height).data
@@ -201,24 +220,30 @@ try{
       })
       assert.equal(stoneDifference.differentPixels,0)
     }
-    if(!name.endsWith('pierre')){
+    if(!e83 && !name.endsWith('pierre')){
       const foreground=await page.screenshot()
       const hidden=await page.addStyleTag({content:'#field .walker{visibility:hidden}'})
       const background=await page.screenshot()
       await hidden.evaluate(el=>el.remove())
       contrast[name]=await page.evaluate(contours,{foreground:foreground.toString('base64'),background:background.toString('base64')})
     }
-    if(!before && name==='milieu'){
+    if(!e83 && !before && name==='milieu'){
       await closeup(page,output+'/habit-en-marche.png')
     }
     await page.close()
   }
+  if(e83 || (e82 && !before))lighting=await lampProof(browser,url)
   if(!before){
     const old=JSON.parse(await readFile(output+'/avant.json','utf8'))
     assert.deepEqual(states,old.states)
     if(e82)assert(Math.abs(standingHeight.heightPx-old.standingHeight.heightPx)<=2,
       JSON.stringify({before:old.standingHeight,after:standingHeight}))
-    if(e82)lighting=await lampProof(browser,url)
+    if(e83){
+      assert.deepEqual(standingHeight,old.standingHeight)
+      assert.deepEqual(lighting.near,old.lighting.near)
+    }
+  }
+  if(!before && !e83){
     const page=await browser.newPage({viewport:{width:1920,height:1080}})
     await page.addInitScript(clock);await page.goto(url);await page.keyboard.down('Space')
     const frames=[], poses=[]
@@ -235,7 +260,8 @@ try{
       '-loop','0',output+'/marche-arret.gif'],{input:Buffer.concat(frames)})
     await page.close()
   }
-  await writeFile(output+'/'+tag+'.json',JSON.stringify({states,stoneDifference,contrast,...(e82?{standingHeight,lighting}:{})},null,2)+'\n')
+  const proof={states,stoneDifference,...(!e83?{contrast}:{}),...(e82 || e83?{standingHeight,lighting}:{})}
+  await writeFile(output+'/'+tag+'.json',JSON.stringify(proof,null,2)+'\n')
   for(const [name,players] of Object.entries(contrast))console.log(name,players.map(p=>p.minimum))
-  if(!before && !e82)assert(Object.values(contrast).flat().every(p=>p.minimum>=3))
+  if(!before && !e82 && !e83)assert(Object.values(contrast).flat().every(p=>p.minimum>=3))
 }finally{await browser?.close();await server.close()}

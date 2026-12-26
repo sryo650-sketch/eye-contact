@@ -2,6 +2,7 @@ precision highp float;
 varying vec2 uv;
 uniform sampler2D mask;
 uniform vec4 bounds, gait, lamp;
+uniform vec3 hand;
 uniform float stone, trailing;
 
 float hash(vec2 p){
@@ -16,6 +17,22 @@ float noise(vec2 p){
 }
 float bell(float x){return exp(-x*x);}
 float dome(vec2 p){return sqrt(max(.012,1.-dot(p,p)));}
+
+// Le coude retient le tissu sur la face interne, puis la manche se tend vers le poignet.
+float sleeve(vec2 p){
+  float t=clamp((p.y+77.)/(hand.y+77.),0.,1.);
+  float axis=mix(11.9,hand.x-2.1,t)-1.9*sin(3.14159*t);
+  float x=p.x-axis;
+  float radius=mix(6.6,3.8,t);
+  float side=x/radius;
+  float elbow=p.y+60.+.45*x+.08*x*x;
+  float gathered=1.04*bell((elbow+2.)/2.5)-.83*bell((elbow-.9)/1.44)
+                +.54*bell((elbow-3.-.45*x)/1.9);
+  float fall=bell((x+1.6-.13*(p.y+65.))/2.1);
+  float crease=bell((x-1.6+.24*(p.y+63.))/1.3)*bell((p.y+65.)/8.);
+  return radius*sqrt(max(.025,1.-side*side))+.86*fall-.6*crease
+       +gathered*(1.-smoothstep(-2.,4.,x));
+}
 
 // Profondeur du tissu en unités du buste. Les dérivées donnent les normales
 // du volume et des plis dans le même repère que la source ponctuelle.
@@ -33,11 +50,7 @@ float relief(vec2 p,float part){
     float drape=1.2*cos(p.x*.62+.18*(p.y+80.))*smoothstep(-89.,-76.,p.y);
     return 4.6*dome(vec2(p.x/22.,(p.y+81.)/15.))+shoulder+.5*drape;
   }
-  if(part>1.5){
-    float axis=12.+.37*(p.y+77.);
-    float radial=clamp((p.x-axis)/5.5,-1.,1.);
-    return 4.8*sqrt(max(.02,1.-radial*radial))+.7*cos(.61*p.y+.4*p.x);
-  }
+  if(part>1.5)return sleeve(p);
   float drop=clamp((p.y+84.)/(84.+gait.w),0.,1.);
   float width=mix(11.6,25.,drop);
   float across=(p.x-gait.z*drop)/width;
@@ -73,11 +86,93 @@ float fracture(vec2 p){
   d=min(d,segment(p,vec2(17,-27),vec2(10,-23)));
   return min(d,segment(p,vec2(10,-23),vec2(8,-17)));
 }
+// Les empreintes des doigts dans le cuir se resserrent au contact de l’anse.
+float grip(vec2 q){
+  float palm=3.1*dome((q+vec2(.9,.6))/vec2(4.9,4.35));
+  float thumb=1.23*bell((q.y+.64*q.x+1.3)/1.15)*bell((q.x+.6)/3.3);
+  float knuckles=.31*bell((q.x-1.6)/1.7)*cos(3.1*q.y+.6*q.x);
+  float cuff=bell((q.x+.73*q.y+3.46)/.54);
+  return palm+thumb+knuckles+.58*cuff;
+}
+
+vec3 glove(vec2 q,vec3 flame){
+  vec2 stepX=vec2(.21,0.);
+  vec3 n=normalize(vec3(grip(q-stepX)-grip(q+stepX),grip(q-stepX.yx)-grip(q+stepX.yx),.42));
+  float diffuse=max(0.,dot(n,normalize(vec3(-.5,-.72,.59))));
+  float shine=pow(max(0.,dot(n,normalize(vec3(-.3,-.48,.8)))),13.);
+  float grain=noise(q*3.1);
+  if(stone>.5)return vec3(.51,.535,.52)*(.61+.51*diffuse+.31*grain);
+  vec3 hide=vec3(.166,.130,.105)*(.47+.72*diffuse+.46*grain);
+  vec3 reflection=vec3(.16,.18,.21)*shine+vec3(.044,.067,.088)*diffuse;
+  return hide+reflection+flame*lamp.w*.36*max(n.y,0.)*smoothstep(-2.,2.8,q.y);
+}
+
+// Coordonnées de la cage avant sa rotation autour de l’anse.
+vec3 lantern(vec2 q,vec3 flame){
+  float x=abs(q.x);
+  float rail=x-(4.-q.y/13.);
+  float roof=q.y+18.-x*.6667;
+  float foot=q.y-3.+.5*x;
+  float paneEdge=min(min(q.y+13.,-q.y),-.97*(rail+1.));
+  float glass=smoothstep(-.24,.24,paneEdge);
+  float bevel=bell((rail-.47)/.35)+bell((roof-.62)/.46)+bell((foot+.63)/.45);
+  float grain=noise(2.4*q);
+  bool handle=roof<-.15;
+  if(stone>.5){
+    float value=handle ? .39 : .43+.092*bevel+.13*glass-.095*smoothstep(-1.,1.,q.x);
+    float split=segment(q,vec2(-3.8,-11.4),vec2(.7,-7.2));
+    split=min(split,segment(q,vec2(.7,-7.2),vec2(-.8,-2.3)));
+    return vec3(.97,1.,.98)*(value+.16*(grain-.5))*(.60+.40*smoothstep(0.,.54,split));
+  }
+  // Les arêtes froides du fer captent le contre-jour et les bords intérieurs reflètent la vitre.
+  float patina=.73+.34*grain;
+  if(handle){
+    float glint=bell((x-3.82)/.32);
+    return vec3(.145,.156,.17)*patina+vec3(.34,.38,.4)*glint+flame*.28*bell((q.y+15.)/3.);
+  }
+  float facing=1.-smoothstep(-1.6,.6,q.x);
+  vec3 iron=vec3(.086,.109,.123)*patina*(.73+.95*facing);
+  float lip=bell((q.y+13.8)/.33)+bell((q.y-.65)/.3);
+  iron+=vec3(.30,.34,.36)*(.52+.48*facing)*(bevel+.85*lip);
+  iron+=vec3(.19,.21,.23)*bell((q.x+1.6)/1.35)*bell((q.y+15.)/1.94);
+  iron+=flame*lamp.w*(.36*bell((paneEdge+.31)/.36)+.12*bell((rail-.15)/.52));
+  // La lumière traverse le verre bombé, avec un reflet latéral et une mèche chaude au centre.
+  float height=q.y+6.5;
+  float wick=1.19+.45*smoothstep(-2.2,2.,height);
+  float core=bell((q.x+.18+.32*bell((height+2.)/1.94))/wick)*bell((height-.55)/4.3);
+  float rim=bell((q.x+2.55+.05*height)/.29)*bell(height/5.);
+  vec3 light=flame*lamp.w*(.77+.49*bell(height/6.7)+.09*grain);
+  light=mix(light,vec3(1.,.915,.68),smoothstep(.10,.82,core));
+  light+=vec3(.23,.25,.27)*rim+vec3(.3,.22,.11)*core;
+  light*=.66+.34*smoothstep(0.,.84,paneEdge);
+  return mix(iron,light,glass);
+}
+
 void main(){
   vec4 m=texture2D(mask,uv);
-  if(m.a<.004){gl_FragColor=vec4(0.);return;}
-  float part=floor(5.*m.r+.5);
   vec2 p=bounds.xy+uv*bounds.zw;
+  vec3 flame=mix(vec3(.25,.79,.90),vec3(1.,.55,.24),lamp.z);
+  vec2 delta=p-lamp.xy;
+  float halo=0.;
+  if(stone<.5)halo=.44*lamp.w*exp(-dot(delta,delta)/85.);
+  if(m.a<.004){
+    gl_FragColor=vec4(flame*halo,halo);
+    return;
+  }
+  if(m.g>.5 || m.b>.5){
+    vec3 surface;
+    if(m.b>.5){
+      surface=glove(p-hand.xy,flame);
+    }else{
+      float c=cos(hand.z),s=sin(hand.z);
+      vec2 local=mat2(c,-s,s,c)*(p-hand.xy)-vec2(0.,23.);
+      surface=lantern(local,flame);
+    }
+    float spill=halo*(1.-m.a);
+    gl_FragColor=vec4(surface*m.a+flame*spill,m.a+spill);
+    return;
+  }
+  float part=floor(5.*m.r+.5);
   float z=relief(p,part);
   vec2 slope=vec2(relief(p+vec2(.32,0),part)-relief(p-vec2(.32,0),part),
                   relief(p+vec2(0,.32),part)-relief(p-vec2(0,.32),part))/.64;
@@ -91,17 +186,14 @@ void main(){
   vec2 fibre=p-vec2(gait.z*drop,0.);
   float nap=noise(fibre*vec2(2.9,1.45));
   float patch=noise(fibre*.33)*.68+noise(fibre*.11)*.32;
-  vec3 dye=mix(vec3(.18,.46,.50),vec3(.62,.373,.21),lamp.z);
-  vec3 base=mix(vec3(.405,.394,.407),vec3(.257,.248,.263),drop);
+  vec3 base=mix(vec3(.218,.222,.236),vec3(.131,.134,.15),drop);
   if(part==3.)base*=1.13;
   if(part>4.5)base*=mix(1.09,.86,smoothstep(-102.,-93.,p.y));
-  if(part==1.)base=dye;
   base*=.86+.25*patch+(.09+.09*drop)*(nap-.5);
-  float crack=0.;
   if(stone>.5){
-    crack=1.-smoothstep(.15,.83,fracture(p));
+    float crack=1.-smoothstep(.15,.83,fracture(p));
     base=mix(vec3(.37,.40,.405),vec3(.69,.70,.66),.48*nap+.52*patch);
-    base*=(1.-.62*crack)*(part==1.?.84:1.);
+    base*=1.-.62*crack;
   }
   vec3 sky=normalize(vec3(-.25,-.85,-.46));
   float upper=part>=3.?1.:.34;
@@ -119,10 +211,10 @@ void main(){
   vec3 ray=vec3(lamp.xy-p,13.-z);
   float d2=dot(ray,ray);
   vec3 l=ray*inversesqrt(max(d2,.01));
-  vec3 flame=mix(vec3(.25,.79,.90),vec3(1.,.55,.24),lamp.z);
   if(stone<.5){
     col+=flame*lamp.w*(.14+.68*max(dot(n,l),0.))/(1.+d2/115.);
   }
   col+=vec3(.029,.044,.052)*drop*(.45+.55*max(n.y,0.));
-  gl_FragColor=vec4(col*m.a,m.a);
+  float spill=halo*(1.-m.a);
+  gl_FragColor=vec4(col*m.a+flame*spill,m.a+spill);
 }

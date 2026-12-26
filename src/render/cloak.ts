@@ -1,9 +1,11 @@
 import fragment from './cloak.frag?raw'
 
 // Repère du buste, en unités de dessin. Les deux joueurs utilisent la même surface GPU.
-export const clothBounds={x:-32,y:-112,width:64,height:160,scale:2.5}
+// À droite, réserver la place du halo jusqu'au bout du balancement.
+export const clothBounds={x:-32,y:-112,width:84,height:136,scale:2.5}
 export interface ClothPose {
   phase:number; weight:number; sway:number; hem:number; trailing:number
+  handX:number; handY:number; pendulum:number
   lampX:number; lampY:number; player:number; intensity:number; stone:boolean
 }
 
@@ -36,13 +38,15 @@ function setup() {
   for(const param of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,param,gl.NEAREST)
   const uniform=(name:string)=>gl.getUniformLocation(program,name)
   gl.uniform4f(uniform('bounds'),x,y,width,height)
-  const gait=uniform('gait'),lamp=uniform('lamp'),stone=uniform('stone'),trailing=uniform('trailing')
+  const gait=uniform('gait'),lamp=uniform('lamp'),hand=uniform('hand')
+  const stone=uniform('stone'),trailing=uniform('trailing')
   return {
     available:()=>!gl.isContextLost(),
     draw(mask:HTMLCanvasElement,pose:ClothPose){
       gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,mask)
       gl.uniform4f(gait,pose.phase,pose.weight,pose.sway,pose.hem)
       gl.uniform4f(lamp,pose.lampX,pose.lampY,pose.player,pose.intensity)
+      gl.uniform3f(hand,pose.handX,pose.handY,pose.pendulum)
       gl.uniform1f(stone,Number(pose.stone));gl.uniform1f(trailing,pose.trailing)
       gl.drawArrays(gl.TRIANGLES,0,3)
       return surface

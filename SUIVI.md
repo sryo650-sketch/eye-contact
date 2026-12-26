@@ -2,6 +2,80 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E8.3 — finitions du personnage — 26 décembre 2026
+
+### Vérifié — rendu en jeu
+
+La ceinture a disparu. En duel, la lumière cyan de P1 et la lumière orange de P2 se retrouvent dans la vitre, sur la cape anthracite et sur les dalles. Les plis de la manche se resserrent au creux du coude et s’allongent vers le poignet. Le shader commun à l’habit, à la lanterne et au gant calcule les reflets du métal sombre, le verre lumineux à cœur chaud, le halo et le relief du cuir. À la prise, l’ensemble passe à la pierre claire et la lanterne s’éteint. [Masque animé](src/render/walker.ts) · [Shader](src/render/cloak.frag)
+
+Sur les captures en 1 920 × 1 080, le niveau de gris médian du dos sur 255 passe de **72 à 43 au départ** et de **76 à 45 à mi-parcours**. Les dalles à gauche donnent respectivement 56 et 55. La pierre passe de 102 à 103. Mesure sur les JPEG convertis en niveaux de gris, dans deux rectangles de 44 × 92 pixels partant de (938, 834) pour le dos et de (818, 834) pour le sol.
+
+### Vérifié — captures avant et après
+
+Chrome a rejoué les mêmes commandes avec la même graine sur E8.2 (`18fa55a`) et E8.3. Les temps, distances, postures et états de l’œil concordent dans les sept scènes contrôlées. La hauteur opaque au départ reste de 293,13 px. Sur l’image 68, le centre du verre retrouve exactement les mêmes coordonnées dans le repère du buste. [Relevé avant](docs/proofs/E8.3/avant.json) · [Relevé après](docs/proofs/E8.3/apres.json) · [Script de capture](scripts/check-outfit.mjs)
+
+| Scène | Instant et distance | E8.2 | E8.3 |
+|---|---|---|---|
+| Solo au départ | 33 ms · 0 m | [Avant](docs/proofs/E8.3/avant-depart.jpg) | [Après](docs/proofs/E8.3/apres-depart.jpg) |
+| Solo à mi-parcours | 4 233 ms · 50,13 m | [Avant](docs/proofs/E8.3/avant-milieu.jpg) | [Après](docs/proofs/E8.3/apres-milieu.jpg) |
+| Duel en marche | 1 633 ms · 26,13 m et 9,07 m | [Avant](docs/proofs/E8.3/avant-duel.jpg) | [Après](docs/proofs/E8.3/apres-duel.jpg) |
+| Première image de pétrification | 2 483 ms · 39,61 m | [Avant](docs/proofs/E8.3/avant-pierre.jpg) | [Après](docs/proofs/E8.3/apres-pierre.jpg) |
+| Gros plan en marche, lanterne proche | 1 133 ms · 18,13 m | [Avant](docs/proofs/E8.3/avant-lanterne-proche.png) | [Après](docs/proofs/E8.3/apres-lanterne-proche.png) |
+
+Lors d’une prise simultanée en duel, les rendus RGBA des deux joueurs pétrifiés sont identiques sur les 172 800 pixels, gant et lanterne compris. Pendant un autre duel, la perte forcée du contexte WebGL commun a déclenché le repli Canvas des deux joueurs dès l’image suivante.
+
+### Vérifié — cadence
+
+Quatre passes de dix secondes après échauffement, avec des marches et des arrêts au clavier, en 1 920 × 1 080 sur GPU AMD Radeon intégré dans Chrome 159.0.8154.59. En duel, la seconde complète la plus lente atteint **126,13 im/s** en CPU normal et **126,99 im/s** en CPU ralenti 4×, pour des seuils respectifs de 60 et 50 im/s. [Relevé de cadence](docs/proofs/E8.3/cadence.json)
+
+| Mode | CPU | Moyenne (im/s) | En marche (im/s) | Minimum sur une seconde (im/s) |
+|---|---|---:|---:|---:|
+| Solo | Normal | 140,10 | 140,06 | 135,97 |
+| Duel | Normal | 137,30 | 134,68 | 126,13 |
+| Solo | Ralentissement 4× | 141,39 | 139,69 | 136,99 |
+| Duel | Ralentissement 4× | 137,29 | 134,65 | 126,99 |
+
+### Vérifié — compilation et tests
+
+La compilation TypeScript et le build de production ont réussi. Le test du repli Canvas vérifie les teintes de la cape, du gant et de la vitre en marche puis en pierre, ainsi que l’apparition des fissures. Les tests de pas contrôlent les contacts des semelles sur cinq secondes de marche et à quatre instants de relâchement. [Test du repli](tests/cloak-fallback.test.ts) · [Tests des pas](tests/footsteps.test.ts)
+
+Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  13 passed (13)
+      Tests  75 passed (75)
+   Start at  10:29:14
+   Duration  495ms (tests 45%, import 27%, transform 18%, worker 10%)
+```
+
+### Non vérifié
+
+La reconnaissance des joueurs depuis la file d’attente et la cadence sur le matériel physique du stand restent à vérifier sur place.
+
+## Audit E8.2 — ouverture d'E8.3 : finir le personnage — 9 décembre 2026
+
+**E8.2 est accepté.** Le saut est net : le volume, les plis et le contre-jour font enfin un personnage du même monde que l'œil et la crypte. 75 tests, 121 images/s au plus lent en duel ralenti 4×, repli Canvas vérifié.
+
+Quatre défauts restent visibles sur les captures.
+
+### E8.3 — à livrer, et rien d'autre
+
+1. **Supprimer la ceinture de couleur** (remarque de Laïd : elle fait motif dessiné sur la cape). En duel, la couleur de la lanterne et sa lumière sur le tissu et le sol suffisent à distinguer les joueurs.
+2. **Tissu plus sombre.** La cape est aujourd'hui gris clair, presque blanche : elle fait drap de fantôme, et surtout **elle ressemble trop à la pierre de la pétrification**, qui est elle aussi gris clair. Le tissu devient anthracite (valeur proche de celle des dalles éclairées), et c'est le contre-jour et la lanterne qui le dessinent. La pierre reste claire : le passage du tissu sombre à la pierre claire doit sauter aux yeux.
+3. **La manche** est rayée de bandes régulières, comme un bâton. Elle reçoit le même modelé que la cape : plis souples, plus serrés au coude.
+4. **La lanterne et le gant sont restés en dessin vectoriel** (aplats et contour noir), et jurent maintenant avec l'habit. Les rendre avec le même shader : armature de métal sombre qui accroche la lumière, vitre lumineuse avec un cœur plus chaud et un léger halo, gant de cuir. À la pétrification, la lanterne devient pierre comme aujourd'hui.
+
+Rien d'autre ne change : silhouette, proportions, animation, pas, ancrage, performances.
+
+Preuves : mêmes captures qu'E8.2 (avant/après, dont la pétrification), gros plan lanterne proche, `npm test`, cadence. Commit, puis arrêt.
+
 ## Livraison E8.2 — l’habit éclairé par le shader — 9 décembre 2026
 
 ### Vérifié — silhouette et matière

@@ -1,0 +1,118 @@
+{
+  "states": {
+    "depart": {
+      "frame": 2,
+      "ms": 33,
+      "distances": [
+        0
+      ],
+      "pose": [
+        "still"
+      ],
+      "signal": "closed"
+    },
+    "milieu": {
+      "frame": 254,
+      "ms": 4233,
+      "distances": [
+        50.13
+      ],
+      "pose": [
+        "walking"
+      ],
+      "signal": "closed"
+    },
+    "duel": {
+      "frame": 98,
+      "ms": 1633,
+      "distances": [
+        26.13,
+        9.07
+      ],
+      "pose": [
+        "walking",
+        "walking"
+      ],
+      "signal": "opening"
+    },
+    "pierre": {
+      "frame": 149,
+      "ms": 2483,
+      "distances": [
+        39.61
+      ],
+      "pose": [
+        "stone"
+      ],
+      "signal": "open"
+    },
+    "duel-depart": {
+      "frame": 2,
+      "ms": 33,
+      "distances": [
+        0,
+        0
+      ],
+      "pose": [
+        "still",
+        "still"
+      ],
+      "signal": "closed"
+    },
+    "duel-milieu": {
+      "frame": 265,
+      "ms": 4417,
+      "distances": [
+        50.13,
+        50.13
+      ],
+      "pose": [
+        "walking",
+        "walking"
+      ],
+      "signal": "closed"
+    },
+    "duel-pierre": {
+      "frame": 149,
+      "ms": 2483,
+      "distances": [
+        39.47,
+        39.47
+      ],
+      "pose": [
+        "stone",
+        "stone"
+      ],
+      "signal": "open"
+    }
+  },
+  "stoneDifference": {
+    "totalPixels": 172800,
+    "differentPixels": 0
+  },
+  "standingHeight": {
+    "firstRow": 40,
+    "lastRow": 288,
+    "heightPx": 293.13
+  },
+  "lighting": {
+    "near": {
+      "frame": 68,
+      "ms": 1133,
+      "pose": "walking",
+      "distance": 18.13,
+      "x": 23.661473913878865,
+      "y": -30.96895887528488
+    },
+    "recovery": {
+      "before": [
+        "webgl",
+        "webgl"
+      ],
+      "after": [
+        "canvas",
+        "canvas"
+      ]
+    }
+  }
+}
