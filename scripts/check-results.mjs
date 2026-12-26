@@ -8,7 +8,7 @@ import {preview} from 'vite'
 
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const outDir=process.env.RESULTS_DIST || 'dist'
-const output=process.env.RESULTS_PROOFS || 'docs/proofs/E9.2'
+const output=process.env.RESULTS_PROOFS || 'docs/proofs/E9.2-bis'
 const sizes=[[1920,1080],[360,640],[844,390]]
 const screens=[]
 
@@ -159,6 +159,24 @@ async function play(page,session,mode,mobile){
   if(mode==='duel')assert.match(await page.locator('#result-title').innerText(),/P1 wins/i)
 }
 
+async function shortcuts(page,mode,mobile){
+  const pending=await page.locator('#tag-form').isVisible()
+  const keys=await page.locator('#foot kbd:visible').evaluateAll(nodes=>nodes.map(el=>{
+    const r=el.getBoundingClientRect(), style=getComputedStyle(el)
+    return {key:el.textContent,y:r.top+r.height/2,style:[style.font,style.color,style.backgroundColor,style.border]}
+  }))
+  const expected=mobile?[]:pending?['ESC']:mode==='duel'?['SPACE','ESC','A','L']:['SPACE','ESC']
+  assert.deepEqual(keys.map(k=>k.key),expected)
+  for(const k of keys){
+    assert(Math.abs(k.y-keys[0].y)<1,'Raccourcis sur plusieurs lignes')
+    assert.deepEqual(k.style,keys[0].style)
+  }
+  const text=await page.locator('#results').innerText()
+  assert.equal(text.match(/Back to title/gi)?.length,1)
+  assert.equal(/Rematch/i.test(text),mode==='duel')
+  return keys.map(({key,y})=>({key,y}))
+}
+
 async function replay(browser,url,width,height){
   const mobile=width!==1920
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile})
@@ -182,10 +200,11 @@ async function replay(browser,url,width,height){
       assert.equal(await page.locator('#game-eye:visible,#cover-eye:visible,.walker:visible').count(),0)
       const fonts=await actualFonts(session,'#result-title')
       async function record(file,extra=[]){
+        const keys=await shortcuts(page,mode,mobile)
         const readings=[...extra,...await contrasts(page,file)]
         const worst=readings.reduce((a,b)=>a.minimum<b.minimum?a:b)
         console.log(file,readings.length+' textes',worst.name,worst.minimum.toFixed(2))
-        screens.push({file,mobile,fonts,minimum:worst.minimum,readings})
+        screens.push({file,mobile,fonts,keys,minimum:worst.minimum,readings})
       }
       if(mode!=='duel'){
         const placeholder=await contrasts(page)
@@ -200,11 +219,24 @@ async function replay(browser,url,width,height){
         else await page.keyboard.press('Enter')
         assert((await page.locator('#result-board .current').innerText()).includes(tag))
       }
-      if(!mobile)assert.match(await page.locator('#result-keys').innerText(),/SPACE/i)
       await record(base+'.png')
       if(mobile)await page.locator('#foot button').tap()
-      else await page.keyboard.press('Space')
+      else if(mode==='duel'){
+        await page.keyboard.down('a')
+        await page.keyboard.press('l')
+        await page.keyboard.up('a')
+        assert.equal(await page.locator('#game .walker:visible').count(),2,'Revanche du duel')
+        assert.equal(await page.locator('#foot kbd:visible').count(),1)
+        await page.keyboard.press('Escape')
+      }else await page.keyboard.press(mode==='solo'?'Space':'Escape')
       assert(await page.locator('#title').isVisible(),'Retour à l’accueil')
+    }
+    if(!mobile){
+      await play(page,session,'solo',false)
+      await page.keyboard.press('Space')
+      assert(await page.locator('#tag-form').isVisible(),'Espace pendant la saisie')
+      await page.keyboard.press('Escape')
+      assert(await page.locator('#title').isVisible(),'Échap pendant la saisie')
     }
     assert.deepEqual(errors,[])
   }finally{await context.close()}

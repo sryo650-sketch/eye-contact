@@ -25,9 +25,11 @@
   <div class="result-head"><div class="eyebrow" id="result-mode"></div><h1 id="result-title"></h1><p id="result-detail" class="lead"></p></div>
   <form id="tag-form" hidden><label for="tag">Enter your 3-letter tag</label><div class="tag-row"><input id="tag" maxlength="3" pattern="[A-Za-z]{3}" required autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="done" spellcheck="false" placeholder="___"><button class="action">Save tag <kbd>ENTER</kbd></button></div></form>
   <div class="rank-section"><h2>Today’s top 10</h2><div id="result-board"></div></div>
-  <p id="result-keys" class="quiet"></p>
 </section>
-<footer id="foot" hidden><button type="button"><kbd>ESC</kbd> Back to title</button></footer>
+<footer id="foot" hidden>
+  <button type="button"><span id="result-keys"><kbd>SPACE</kbd> or </span><kbd>ESC</kbd> Back to title</button>
+  <span id="rematch" hidden><kbd data-duel="0">A</kbd> + <kbd data-duel="1">L</kbd> Rematch</span>
+</footer>
 </main>
 <div id="scare" hidden><div id="scare-eye"></div><strong>IT SAW YOU</strong></div>
 <div id="idle-warning" role="status" hidden></div>

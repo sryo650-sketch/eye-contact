@@ -67,6 +67,7 @@ function screen(id: string) {
   if (id === 'results') byId('results').append(foot)
   else byId('results').after(foot)
   foot.hidden = id === 'title'
+  byId('rematch').hidden = id !== 'results' || game?.mode !== 'duel'
   byId('scare').hidden = true
 }
 
@@ -114,7 +115,6 @@ function result(g: Game) {
   byId('result-mode').textContent = g.mode + ' result'
   addHardBadge(byId('result-mode'), g.hard)
   form.hidden = true
-  byId('result-keys').textContent = 'SPACE  Back to title'
   if (g.mode === 'solo') {
     const run: Solo = { mode: 'solo', id, tag: '', score: score(g), level: g.level, nerve: nervePercent(g), ...(g.hard && { hard: true }) }
     const position = rank(board.read().top, run.score)
@@ -127,14 +127,12 @@ function result(g: Game) {
       form.hidden = false
       tag.value = ''
       if (!tactile) tag.focus()
-      byId('result-keys').textContent = ''
     }
   } else {
     const rounds: [number, number] = [g.players[0].wins, g.players[1].wins]
     board.record({ mode: 'duel', id, rounds }, gameDay)
     byId('result-title').textContent = 'P' + (g.winner + 1) + ' wins'
     byId('result-detail').textContent = 'Rounds  ' + rounds.join(' – ')
-    byId('result-keys').textContent = 'SPACE  Back to title  /  ' + layouts[layout].join(' + ').toUpperCase() + '  Rematch'
   }
   enterStandScreen(pending ? 'tag' : 'result')
   showRanks(byId('result-board'), board)
@@ -246,7 +244,6 @@ form.addEventListener('submit', e => {
   pending = undefined
   form.hidden = true
   tag.blur()
-  byId('result-keys').textContent = 'SPACE  Back to title'
 })
 
 function refreshRanks() {

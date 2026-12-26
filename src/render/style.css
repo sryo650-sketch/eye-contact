@@ -9,7 +9,7 @@ button{color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .shell{width:min(1112px,90vw);margin:0 auto;padding-bottom:32px}
 .bar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.brand,.eyebrow,h2,time,footer,.lane-tag,.utility,.keys,.hud strong,.last-card p,#result-keys{font:700 .77rem/1.5 Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.11em}
+.brand,.eyebrow,h2,time,footer,.lane-tag,.utility,.keys,.hud strong,.last-card p{font:700 .77rem/1.5 Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.11em}
 .brand{display:inline-flex;align-items:center;gap:12px;letter-spacing:.22em}
 .brand i{width:24px;height:15px;border:2px solid var(--red);border-radius:80% 10%;transform:rotate(32deg);display:grid;place-items:center}
 .brand i:after{content:"";width:7px;height:7px;background:var(--red);border-radius:50%}
@@ -178,8 +178,10 @@ body:has(#title:not([hidden])) {
 #results .current td {color:var(--gold)}
 #tag-form {margin:0;background:#101b25e6;border-color:#516275;width:fit-content}
 #tag::placeholder {color:#b4c1cd;opacity:1}
-#result-keys {margin:0;line-height:2}
-#result-keys:empty,.touch #result-keys {display:none}
+#result-keys,.touch #rematch {display:none}
+html:not(.touch) #results:has(#tag-form[hidden]) #result-keys {display:inline}
+html:not(.touch) #results footer {display:flex;align-items:center;flex-wrap:wrap;gap:.6em 1.8em;
+  white-space:nowrap;font-size:clamp(13px,1vw,16px)}
 #foot button {border:none;background:none;padding:0;letter-spacing:inherit}
 #foot button:hover,.hard-hint:hover {color:#fff}
 

@@ -2,6 +2,84 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.2 bis — vent, retour au titre et isolation audio — 26 décembre 2026
+
+### Vérifié
+
+**Vent.** Sur dix tirages d’une minute, le niveau RMS global atteint **−37,01 dBFS**. Les moyennes par tirage vont de −37,42 à −36,67 dBFS, les secondes les plus fortes de −31,63 à −30,88 dBFS. Les dix tirages respectent la plage de −38 à −36 dBFS. [Niveaux et essais](docs/proofs/E9.2-bis/vent.json) · [Spectre et évolution sur 60 s](docs/proofs/E9.2-bis/vent.svg) · [Banc de mesure](scripts/check-wind.mjs).
+
+Le [synthétiseur](src/audio/sound.ts) conserve le fond grave et ajoute un souffle médium. Une résonance étroite monte dans les rafales puis disparaît. Leur durée varie de 8 à 16 s, avec une montée et une retombée asymétriques. Sur le tirage 92, l’énergie entre 60 et 300 Hz passe de 91 % dans [E9.2](docs/proofs/E9.2/vent.json) à **57,32 %**. La bande de 300 à 900 Hz en porte **30,65 %**, celle de 900 à 1 800 Hz, 8,81 %. La part moyenne de la bande du sifflement (990 à 1 190 Hz) passe de 3,23 % dans les secondes sous −40 dBFS à 4,56 % dans celles au-dessus de −34 dBFS. Spectre mono, 703 fenêtres de Blackman de 8 192 échantillons, recouvrement de 50 %.
+
+Mesures stéréo après limiteur dans Chrome 159 à 48 kHz, sons isolés. Le vent est seul en HARD, sans pas. Le tableau donne les niveaux RMS numériques en dBFS pour le tirage 92. La pondération A est normalisée à 1 kHz. Le coupe-bas Butterworth à 250 Hz atténue les graves de 12 dB par octave.
+
+| Son | RMS | Avec A | Coupe-bas 250 Hz | Coupe-bas et A |
+| --- | ---: | ---: | ---: | ---: |
+| Vent, 60 s | −36,67 | −42,36 | −39,86 | −42,96 |
+| Rafale, de 35 à 36 s | −31,20 | −36,89 | −34,51 | −37,47 |
+| Ronronnement | −24,88 | −46,43 | −43,05 | −53,29 |
+| Pulsation | −20,81 | −39,03 | −35,81 | −49,09 |
+| Retournement | −23,59 | −32,39 | −30,15 | −33,07 |
+| Pas solo, 85 ms | −32,88 | −45,42 | −41,69 | −48,68 |
+| Pas d’un joueur en duel, 85 ms | −35,88 | −48,42 | −44,68 | −51,68 |
+| Attaque solo, 15 ms | −26,40 | −38,51 | −34,80 | −41,36 |
+| Attaque duel, 15 ms | −29,41 | −41,51 | −37,79 | −44,36 |
+
+Les gains des pas et des trois sons de l’œil sont inchangés. Des creux fixes dans le spectre du vent leur laissent de la place. Sur les copies d’écoute filtrées à 250 Hz, les impacts, le ronronnement, les pulsations et le retournement se distinguent en solo et en duel. Le ronronnement reste le plus discret après filtrage. En HARD, seuls les pas accompagnent le vent.
+
+Avec le même bruit et des ouvertures différentes, les échantillons de vent sont identiques pendant 16 s dans les trois modes. Aucun tirage dans le hasard du moteur. Les fondus restent à 1,2 s et 350 ms. Le signal est nul à l’accueil, sous M et dès la prise en duel sans cri. Le vent reprend ensuite. En solo, l’écart maximal entre le cri avec coupure du vent et le cri seul vaut 1,79 × 10⁻⁷.
+
+**Extraits locaux pour Laïd.** Le [script d’écoute](scripts/sample-wind.mjs) restitue le mix du jeu sans normalisation, avec quatre ouvertures et douze pas par joueur, décalés de 224 ms entre joueurs en duel. Durées et format contrôlés par `ffprobe`, 20,000 s chacun, WAV PCM 16 bits stéréo à 48 kHz. Les trois fichiers restent hors Git dans `docs/video-raw/`.
+
+| Fichier | RMS du mix |
+| --- | ---: |
+| `E9.2-bis-solo.wav` | −24,82 dBFS |
+| `E9.2-bis-hard.wav` | −37,54 dBFS |
+| `E9.2-bis-duel.wav` | −24,91 dBFS |
+
+**Retour au titre.** Une seule ligne « SPACE or ESC Back to title » en [solo](docs/proofs/E9.2-bis/score-solo-1920x1080.png), en [HARD](docs/proofs/E9.2-bis/score-hard-1920x1080.png) et en [duel](docs/proofs/E9.2-bis/score-duel-1920x1080.png). Pendant la [saisie du tag](docs/proofs/E9.2-bis/score-solo-1920x1080-tag.png), seul Échap est proposé pour revenir. Le [contrôle au clavier](scripts/check-results.mjs) vérifie Espace, Échap et la revanche A + L. En duel, les quatre touches ont la même ordonnée et le même style. Contraste minimal de la ligne, revanche comprise, **10,45:1**. Les quatre captures en émulation tactile Chrome sont identiques octet pour octet à celles d’E9.2. [Neuf écrans et 178 relevés](docs/proofs/E9.2-bis/score-contrastes.json).
+
+**Pannes audio.** Le refus d’un tampon à 8 000 Hz bloquait la version précédente avant 10 m. Le [test dans Chrome](scripts/check-audio-errors.mjs) injecte trois pannes sur la version compilée. Dans les trois cas, la partie atteint 41,04 m, joue la peur, affiche 41 points, enregistre le tag EAR et revient à l’accueil sans exception non gérée. Le tampon refusé ne fait l’objet que d’un essai. Les trois voix de l’œil, cinq pas et le cri restent actifs. Si les oscillateurs sont refusés, le vent reste audible et se coupe à la prise. Si le contexte entier est refusé, la partie se déroule en silence. [Relevé des trois parties](docs/proofs/E9.2-bis/erreurs-audio.json) · [Tests unitaires](tests/sound.test.ts).
+
+`npm run build` réussi. Sortie de `npm test` reproduite ci-dessous.
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  19 passed (19)
+      Tests  107 passed (107)
+   Start at  16:53:19
+   Duration  5.04s (tests 82%, import 8%, transform 7%, worker 4%)
+```
+
+### Non vérifié
+
+Le coupe-bas simule l’atténuation des graves. L’écoute sur les haut-parleurs physiques du téléphone de Laïd et de l’ordinateur du stand reste à faire. Les pannes ont été provoquées dans Chrome. Aucun essai sur Safari ou Firefox. E9.3 n’a pas été commencé.
+
+## Audit E9.2 — ouverture d'E9.2 bis : un vent qu'on entend — 26 décembre 2026
+
+**E9.2 (`d6376b1`, `4df199b`) est accepté** : épaules et capuche stables, cape toujours vivante (96 % de son amplitude), solo au doigt lisible en 360 × 640, score dans la crypte. 104 tests. Deux réglages avant l'essai de Laïd.
+
+### E9.2 bis — à livrer, et rien d'autre
+
+1. **Le vent est trop faible et trop grave.** Mesuré à −48,8 dBFS en moyenne, il passe 24 dB sous le ronronnement, et 91 % de son énergie est entre 60 et 300 Hz : des haut-parleurs de portable ou de téléphone ne le rendront presque pas.
+   - Niveau : **−38 à −36 dBFS** en moyenne, rafales jusqu'à −31 environ.
+   - Timbre : garder un fond grave, ajouter un souffle moyen (300 à 900 Hz) qui porte la sensation d'air, et un léger sifflement de couloir qui apparaît et disparaît dans les rafales. Montées lentes, jamais régulières.
+   - Les pas et les trois sons de l'œil restent clairement identifiables. Relever les niveaux avec une pondération A en plus du RMS, et après un filtre coupe-bas à 250 Hz qui imite un petit haut-parleur.
+   - Inchangés : indépendance avec l'œil, fondus, silence à l'accueil, coupure nette à la prise, touche M.
+   - Livrer un extrait local de 20 s par mode, vent mélangé aux sons du jeu, dans `docs/video-raw/` (non versionné), pour que Laïd l'écoute.
+2. **Écran de score au clavier** : « SPACE Back to title » et « ESC Back to title » font doublon l'un sous l'autre. Les réunir sur une seule ligne, dans le même style. Fonctions inchangées.
+
+3. **Le son ne doit jamais bloquer le jeu.** `sound.update()` est appelé dans la boucle d'affichage sans protection, et crée le vent à ce moment-là. Si un navigateur refuse une de ces opérations audio (tampon à 8 000 Hz, par exemple), l'exception arrête la boucle et le jeu reste figé. Isoler tout l'audio : en cas d'échec, la partie continue, sans le son concerné. Test avec un `AudioContext` qui lève une erreur à la création du vent.
+
+**Essai de Laïd du 26 décembre, vrai téléphone, version en ligne : le solo au doigt fonctionne.** Au premier essai, il n'y avait pas de réaction ; la cause n'est pas établie (page en cache possible).
+
+Preuves : niveaux, spectre, capture du score, `npm test`. Commit, puis arrêt. **E9.3 attend l'accord de Laïd.**
+
 ## Livraison E9.2 — solo au doigt, score dans la crypte et vent — 26 décembre 2026
 
 ### Vérifié
