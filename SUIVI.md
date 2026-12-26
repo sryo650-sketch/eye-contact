@@ -2,6 +2,68 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.1 bis — physique de la cape et couleurs du tissu — 26 décembre 2026
+
+### Vérifié
+
+La [simulation](src/render/cape.ts) est activée. Elle utilise 11 colonnes et 10 rangées de points en trois dimensions. Les épaules entraînent la première rangée. Les 99 autres points réagissent à la gravité, à la résistance de l’air, aux tensions du tissu et aux contacts avec le buste, les jambes et le sol. Les genoux repoussent les plis au contact. L’intégration de Verlet avance par pas fixes de 1/120 s. Le [maillage](src/render/cape-mesh.ts) fournit les normales, la courbure et les coordonnées du grain au shader. Son contour sert aussi au repli Canvas.
+
+**Mouvement.** [GIF en gros plan](docs/proofs/E9.1-bis/cape.gif) · [Comparaison synchronisée avec E9.1](docs/proofs/E9.1-bis/comparaison.gif) · [Chronologie](docs/proofs/E9.1-bis/cape.json). Les deux GIF durent 10 s, soit 250 images à 25 images/s. Le jeu est piloté au clavier à 50 images/s. Le montage maintient la première image pendant 0,80 s supplémentaire et la dernière pendant 0,12 s. Les arrêts ont lieu à 32,64 et 61,44 m, la prise à 88,02 m. Dans chaque rendu, dix images de la statue comparées sur 360 ms donnent zéro pixel modifié. Les tests comparent aussi la grille avant la pétrification à celle de la statue.
+
+**Contrôles automatiques.** [Tests de la cape](tests/cape.test.ts) · [Mesures des fils et des collisions](docs/proofs/E9.1-bis/physique.json). Les longueurs mesurées additionnent les distances 3D entre voisins. La variation est le rapport du maximum au minimum, diminué de 1 et exprimé en pourcentage.
+
+| Essai | Résultat |
+| --- | --- |
+| 10 min simulées, 72 001 poses | Variation maximale de 0,83 % sur les 11 colonnes et 0,17 % sur les 10 rangées. Seuil de 3 %. |
+| Épaules et collisions | Écart nul aux attaches. Aucune pénétration du buste ou des jambes. Les deux genoux entrent en contact. Marge minimale de 1,05 unité entre les points et le sol. |
+| Huit relâchements | Le corps s’immobilise dès le relâchement. L’ourlet poursuit son mouvement et se pose à 550 ms dans les huit cas, sous les 600 ms demandées. |
+| 30, 60 et 144 images/s | Écart nul entre les coordonnées des 110 points aux 31 instants communs, arrêts et reprises compris. Aucun des 880 triangles ne se retourne sur les 720 poses contrôlées. |
+| Redémarrages et image tardive | Retour en duel et nouveau niveau identiques à un départ neuf. Un retard de 2 s produit le même état que 50 ms de jeu, y compris pendant les 60 pas suivants. |
+
+**Couleurs.** La capuche, la pèlerine, la manche et la cape sont bleu pétrole en solo, en HARD et pour P1, rouille pour P2. Le gant et la lanterne conservent leurs matériaux. Les couleurs de la colonne A ont été légèrement atténuées. Le fichier de référence est resté intact. La teinture disparaît à la prise et la pierre conserve ses fissures et son éclairage. Les nouveaux plis changent la répartition des ombres.
+
+| Scène en 1 920 × 1 080 | E9.1 | E9.1 bis |
+| --- | --- | --- |
+| Départ, 0 m | [Avant](docs/proofs/E9.1-bis/laine-avant-depart.jpg) | [Après](docs/proofs/E9.1-bis/laine-apres-depart.jpg) |
+| Mi-parcours, 50,13 m | [Avant](docs/proofs/E9.1-bis/laine-avant-milieu.jpg) | [Après](docs/proofs/E9.1-bis/laine-apres-milieu.jpg) |
+| Duel, 26,13 et 9,07 m | [Avant](docs/proofs/E9.1-bis/laine-avant-duel.jpg) | [Après](docs/proofs/E9.1-bis/laine-apres-duel.jpg) |
+| Prise, 39,61 m | [Avant](docs/proofs/E9.1-bis/laine-avant-pierre.jpg) | [Après](docs/proofs/E9.1-bis/laine-apres-pierre.jpg) |
+
+[Planche des 24 gros plans, WebGL et Canvas](docs/proofs/E9.1-bis/laine.png) · [Médianes RVB sur six zones](docs/proofs/E9.1-bis/laine.json). Les pixels opaques du pan gauche, à l’opposé de la lanterne, donnent en WebGL (37, 64, 76) au départ, (40,5, 71, 85) à mi-parcours, (34, 60, 71) en HARD et (92, 58, 42) pour P2 en duel. À la prise simultanée dans la même pose, les deux joueurs donnent (131, 141, 144). Les teintes ont aussi été contrôlées avec le contexte WebGL du vêtement désactivé.
+
+**Réglage de repli.** Dans `src/render/cape.ts`, passer `simulateCape` à `false` rétablit le mouvement d’E9.1 avec les nouvelles teintes. Une compilation séparée avec ce seul changement a passé les contrôles de couleur. À géométrie identique, la capture de la pierre a la même empreinte SHA-256 qu’en E9.1 et les six médianes de la pierre sont identiques en WebGL et Canvas. Le build livré garde la simulation active.
+
+**Cadence en duel.** Chrome 159 sur Radeon intégrée, 1 920 × 1 080, 10 s par mesure après échauffement. Les deux seuils sont dépassés, y compris sur la seconde la plus lente. [Relevé de cadence](docs/proofs/E9.1-bis/cadence.json).
+
+| Processeur | Moyenne | En déplacement | Seconde la plus lente | Seuil |
+| --- | ---: | ---: | ---: | ---: |
+| Normal | 137,69 images/s | 135,44 | 130,09 | 60 |
+| Ralenti 4× dans Chrome | 138,69 images/s | 134,86 | 124,00 | 50 |
+
+Les [34 contacts et déclenchements sonores](docs/proofs/E9.1-bis/contacts.json) ont les mêmes horodatages qu’en E9.1 en solo, HARD et duel. La projection des bottes reste à 14 %. Aucun changement dans le moteur, les scores, les fichiers audio ou les réglages de difficulté.
+
+La compilation TypeScript et Vite réussit. Les empreintes des fichiers produits par `npm run build` concordent avec celles du build mesuré. Les scripts [de mouvement](scripts/check-cape.mjs) et [de couleur](scripts/check-wool.mjs) utilisent le build de `957d7b2` comme référence, via `CAPE_BEFORE` et `WOOL_BEFORE`. Le relevé physique s’obtient avec `VITE_CAPE_REPORT=1` et `npm test -- tests/cape.test.ts --reporter=verbose --no-color`.
+
+### Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  15 passed (15)
+      Tests  86 passed (86)
+   Start at  11:35:53
+   Duration  4.61s (tests 86%, import 6%, transform 5%, worker 2%)
+```
+
+### Non vérifié et périmètre
+
+L’appréciation du poids de la laine et du glissement éventuel des bottes revient à Laïd. Les dix minutes sont simulées. Le matériel du stand et une session réelle de deux heures n’ont pas été testés ici. Aucun réenregistrement des séquences ni changement du README. E9.2 n’a pas été commencé.
+
 ## Livraison E9.1 — bras articulé et cape suspendue aux épaules — 26 décembre 2026
 
 ### Vérifié
@@ -54,6 +116,36 @@ Compilation TypeScript et construction Vite réussies avec `npm run build`.
 ### Non vérifié et périmètre
 
 Le mouvement de la cape reste lié à la foulée. L’appréciation de son naturel revient à Laïd. Le matériel du stand n’a pas été essayé. Aucun réenregistrement des séquences, aucune modification du README ni nouvelle endurance pour E9.1. Les jalons suivants n’ont pas été commencés.
+
+## Ouverture d'E9.1 bis, après E9.1 et avant E9.2 — une vraie physique pour la cape — 26 décembre 2026
+
+Demande de Laïd : une cape au mouvement plus naturel. E9.1 lui donne une longueur constante, mais son mouvement reste une formule liée à la foulée : elle se balance d'un bloc, toujours pareil. **Finir et commiter E9.1 d'abord** : le bras, le gant et le repère du tissu restent acquis.
+
+**Audit E9.1 (`957d7b2`) : accepté.** Bras, avant-bras et cape à longueur constante, 78 tests, 131 images/s au plus lent. Un point à surveiller par Laïd en jeu : les bottes ne sont plus dessinées à leur profondeur réelle (14 % de l'écart). Elles peuvent donc sembler glisser sur les dalles. Ne rien y changer sans sa demande.
+
+### E9.1 bis — à livrer, et rien d'autre
+
+1. **Tissu simulé.** Petite grille de points reliés (ordre de grandeur : 9 colonnes sur 10 rangs), intégration de Verlet et contraintes de distance, en **trois dimensions**. La première rangée est attachée aux épaules, le reste est libre. Module séparé, sans DOM, sans bibliothèque externe.
+2. **Forces** : gravité ; rebond et balancement du buste, transmis par les épaules ; résistance de l'air opposée à la marche, qui pousse la cape vers la caméra ; amortissement. **Collisions** avec le corps, les jambes et le sol : c'est le genou qui pousse le tissu, plus une formule.
+3. **Ce qu'on doit voir** : le bas suit avec retard, les plis se forment et se défont, deux pas ne se ressemblent jamais tout à fait. Au départ, la cape traîne puis se gonfle un peu. À l'arrêt, elle continue sur son élan, puis se pose. Laine épaisse et lourde : ni soie, ni drapeau.
+4. **Lisibilité du jeu** : à l'arrêt, bottes, buste, bras et capuche sont immobiles tout de suite. Seul le tissu finit sa course, et il est posé en **600 ms au plus**. Un joueur figé ne doit jamais sembler encore en marche.
+5. **Pétrification** : la cape se fige dans la forme exacte qu'elle avait à cet instant. L'identité au pixel près des deux joueurs n'est plus exigée ; la matière reste la même.
+6. **Rendu** : volumes et plis du shader calculés à partir de la grille. Le grain reste accroché au tissu. Le repli Canvas dessine la même silhouette.
+7. **Stabilité** : pas de temps fixe, indépendant de la cadence d'affichage. Remise à zéro propre à chaque départ, retour au départ en duel et changement de niveau. Après une image tardive ou un onglet masqué, aucun sursaut. Mêmes entrées, même résultat. Aucun effet sur le moteur, les pas ou les scores.
+
+8. **Couleur du vivant** (choix de Laïd, après la remarque d'une jeune joueuse : le gris donne l'impression que le personnage est déjà pétrifié). Référence locale, en lecture seule : `docs/style-ref/couleurs-cape.png`, **colonne A**.
+   - P1, solo et HARD : **bleu pétrole**. P2 : **rouille**. Capuche, pèlerine, cape et manche ; gant et lanterne inchangés.
+   - Teintes un peu plus sourdes que sur la planche : laine teinte et usée, plus sombre vers l'ourlet. Le contre-jour et la lanterne modèlent toujours le tissu.
+   - La cape doit rester franchement colorée au départ, à mi-parcours et loin de la lanterne, jamais grise.
+   - À la pétrification, toute couleur disparaît : la pierre actuelle ne change pas.
+   - Même traitement dans le repli Canvas. Ce point vaut **même si la simulation est abandonnée** au profit de la cape d'E9.1.
+   - Preuves : départ, mi-parcours, duel et prise, avant et après.
+
+**Seuils** : longueur du tissu, mesurée dans l'espace simulé, constante à 3 % près ; cela remplace le seuil à l'écran d'E9.1 pour la cape, car un tissu qui recule paraît plus court. Aucun point sous le sol ni dans le corps. 60 images/s en 1080p en duel, 50 avec le processeur ralenti 4×.
+
+**Porte de sortie** : garder la cape d'E9.1 derrière un réglage unique dans le code. Si la simulation tremble, traverse le corps ou ne tient pas la cadence, livrer E9.1 et le dire.
+
+**Preuves** : tests (longueur, stabilité sur 10 minutes simulées, arrêt sous 600 ms, remise à zéro, résultat identique à 30, 60 et 144 images/s), GIF en gros plan de dix secondes avec départ, marche, arrêt et prise, comparaison côte à côte avec E9.1, cadence, `npm test`. Pas de vidéo ni d'endurance ici : elles restent en fin d'E9.2. Commit, puis arrêt.
 
 ## Ouverture d'E9.1 — la cape et le bras ne doivent plus s'étirer — 26 décembre 2026
 

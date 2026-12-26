@@ -1,5 +1,8 @@
 precision highp float;
 varying vec2 uv;
+varying vec3 thread;
+varying vec4 woolNormal;
+uniform float pass;
 uniform sampler2D mask;
 uniform vec4 bounds, lamp, arm, pattern;
 uniform vec3 hand, gait;
@@ -168,6 +171,11 @@ vec3 lantern(vec2 q,vec3 flame){
 
 void main(){
   vec4 m=texture2D(mask,uv);
+  // La seconde passe ne recouvre ni les bras ni la pèlerine. Le contour,
+  // effilochures comprises, est celui du même masque qu’en repli Canvas.
+  bool wool=m.a>=.004 && m.g<=.5 && m.b<=.5 && m.r<.3;
+  if(pass>1.5 && !wool)discard;
+  if(pass==1. && wool){gl_FragColor=vec4(0.);return;}
   vec2 p=bounds.xy+uv*bounds.zw;
   vec3 flame=mix(vec3(.25,.79,.90),vec3(1.,.55,.24),lamp.z);
   vec2 delta=p-lamp.xy;
@@ -189,17 +197,26 @@ void main(){
     gl_FragColor=vec4(surface*m.a+flame*spill,m.a+spill);
     return;
   }
-  float part=floor(5.*m.r+.5);
-  float z=relief(p,part);
-  vec2 slope=vec2(relief(p+vec2(.32,0),part)-relief(p-vec2(.32,0),part),
-                  relief(p+vec2(0,.32),part)-relief(p-vec2(0,.32),part))/.64;
-  vec3 n=normalize(vec3(-slope,1.));
+  float part=pass>1.5 ? 0. : floor(5.*m.r+.5);
+  float z;
+  vec3 n;
+  vec2 fibre;
+  if(pass>1.5){
+    fibre=thread.xy;
+    z=thread.z;
+    n=normalize(woolNormal.xyz);
+  }else{
+    fibre=fabric(p,part);
+    z=relief(p,part);
+    vec2 slope=vec2(relief(p+vec2(.32,0),part)-relief(p-vec2(.32,0),part),
+                    relief(p+vec2(0,.32),part)-relief(p-vec2(0,.32),part))/.64;
+    n=normalize(vec3(-slope,1.));
+  }
   if(part>3.5){
     vec2 h=(p-vec2(-.2,-96.8))/vec2(9.4,11.8);
     vec3 roundHead=normalize(vec3(h,sqrt(max(.02,1.-dot(h,h)))));
     n=normalize(mix(n,roundHead,.42));
   }
-  vec2 fibre=fabric(p,part);
   float drop=clamp((fibre.y+81.)/(81.+seams.y),0.,1.);
   float nap=noise(fibre*vec2(2.9,1.45));
   float patch=noise(fibre*.33)*.68+noise(fibre*.11)*.32;
@@ -224,6 +241,14 @@ void main(){
   if(part==3.){
     float hem=-76.1-1.3*sin(fibre.x*.40)-.005*fibre.x*fibre.x;
     col+=vec3(.13,.16,.17)*bell((p.y-hem)/1.1)*smoothstep(.15,.95,abs(n.x));
+  }
+  // La laine usée conserve la teinte du joueur jusque dans le contre-jour.
+  // La lumière de la lanterne se dépose ensuite sur les reliefs.
+  if(stone<.5){
+    vec3 dye=mix(vec3(.69,1.24,1.49),vec3(1.74,1.055,.73),lamp.z);
+    float value=dot(col,vec3(.2126,.7152,.0722));
+    col=mix(col,dye*value,.95);
+    if(pass>1.5)col*=1.+.21*clamp(woolNormal.w,-1.55,1.05);
   }
   vec3 ray=vec3(lamp.xy-p,13.-z);
   float d2=dot(ray,ray);

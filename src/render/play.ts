@@ -86,7 +86,7 @@ export class PlayView {
     const frontFeet = g.players.map((p,i) => {
       const stone = g.stage === 'scare' && g.seen.includes(i)
       const moving = g.stage === 'play' && held.has(p.key) && !p.blocked
-      return this.walkers[i].draw(floor,this.positions[i],!solo,stone?'stone':moving?'walking':'still',time,camera)
+      return this.walkers[i].draw(floor,this.positions[i],!solo,stone?'stone':moving?'walking':'still',time,camera,g.level)
     })
     floor.drawMist?.(time,this.wake.sample(this.positions,time),frontFeet)
     const pause = !solo && g.players[g.winner]?.wins === 2 ? BETWEEN.victory : BETWEEN[g.mode]

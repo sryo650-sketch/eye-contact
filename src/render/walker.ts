@@ -1,3 +1,5 @@
+import { Cape, simulateCape } from './cape'
+import { CapeMesh } from './cape-mesh'
 import { cloakShader, clothBounds } from './cloak'
 import type { Floor } from './corridor'
 import { projectWorld, type ChaseCamera } from './chase'
@@ -12,6 +14,9 @@ export function createWalker(index: number, onContact: () => void) {
   canvas.height=360
   const g=canvas.getContext('2d')!
   const tint=index===0 ? '68,213,242' : '255,160,79'
+  const wool=index===0
+    ? {top:'#32596b',bottom:'#162b35',sleeve:'#203e4b',mantle:'#49798d',hood:'#53849a',tip:'#365e72'}
+    : {top:'#7d4932',bottom:'#38221b',sleeve:'#573427',mantle:'#a56644',hood:'#b8754e',tip:'#865038'}
   const color=(alpha: number) => 'rgba('+tint+','+alpha+')'
   const base=(path: string) => new Path2D(path)
   const hood=base('M -.4 -108.7 C 1.9 -108.4 7 -104 8 -100 C 9 -97 7.8 -94 9.2 -91 Q 9 -88 5 -86.8 Q .5 -84.5 -6 -87.5 Q -10 -89 -9 -93.8 C -8 -96 -9.5 -99 -7.3 -102 Q -5.7 -105.9 -3 -107.5 Z')
@@ -28,12 +33,14 @@ export function createWalker(index: number, onContact: () => void) {
   const mask=document.createElement('canvas'), bounds=clothBounds
   mask.width=bounds.width*bounds.scale; mask.height=bounds.height*bounds.scale
   const cloth=mask.getContext('2d')!
+  const cape=simulateCape ? new Cape() : undefined
+  const mesh=cape ? new CapeMesh() : undefined
   let active = false, changeTime = -Infinity, startWeight = 0, weight = 0
   let startCloth = 0, clothWeight = 0
   const extension=[0,0], startFeet=[0,0]
   const airborne = [false, false]
   let supportingLeg=0
-  function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number, camera: ChaseCamera) {
+  function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number, camera: ChaseCamera, level=1) {
     const lane=duel ? (index===0 ? -.48 : .48) : 0
     const {x,y,scale}=projectWorld(floor.w,floor.h,lane,0,distance/100,camera)
     const h=floor.h*.277*scale
@@ -55,7 +62,8 @@ export function createWalker(index: number, onContact: () => void) {
       supportingLeg=phaseAt(distance)%1<.5 ? 0 : 1
     }
     const age=time-changeTime
-    const pose=drape(distance,moving,age,stone ? 0 : startWeight,stone ? 0 : startCloth)
+    cape?.update(time,distance,stance,level)
+    const pose=cape?.pose ?? drape(distance,moving,age,stone ? 0 : startWeight,stone ? 0 : startCloth)
     weight=pose.weight
     clothWeight=pose.clothWeight
     const {step,impact,shift,lean,bodyY,trailing,pendulum,wrist:{x:handX,y:handY}}=pose
@@ -75,7 +83,7 @@ export function createWalker(index: number, onContact: () => void) {
       g.restore()
     }
     const feet = [0,1].map(leg => {
-      const foot=bootPlacement(distance,leg,moving,age,startFeet[leg],supportingLeg===leg)
+      const foot=bootPlacement(distance,leg,moving,cape && !moving ? 260 : age,startFeet[leg],supportingLeg===leg)
       extension[leg]=stone ? 0 : foot.extension
       // Le pas du jeu couvre 7,68 m. Ramener son écart apparent à l’échelle
       // d’une botte sous la cape, avec le même point pour la semelle et son ombre.
@@ -122,18 +130,23 @@ export function createWalker(index: number, onContact: () => void) {
       grad.addColorStop(0,top);grad.addColorStop(1,bottom);return grad
     }
     const lampX=handX-16.5*Math.sin(pendulum),lampY=handY+16.5*Math.cos(pendulum)
-    // Le patron pend des épaules. Le cisaillement déplace chaque fil en x,
-    // sans modifier sa hauteur ni décaler les deux côtés de l’ourlet.
     cloth.save()
-    cloth.transform(...pose.cape)
-    cloth.beginPath()
-    cloth.moveTo(0,-90)
-    cloth.quadraticCurveTo(-10,-88,-12,shoulder.y)
-    cloth.bezierCurveTo(-13,-58,-19,-21,-25,hem+fringe[0][1])
-    for(const [x,fray] of fringe)cloth.lineTo(x,hem+fray)
-    cloth.bezierCurveTo(19,-21,14,-58,12.5,shoulder.y)
-    cloth.quadraticCurveTo(10,-88,0,-90); cloth.closePath()
-    cloth.fillStyle=material(0,stone?'#a1a5a0':'#33373b',stone?'#676d6d':'#171a1f',-88,2)
+    if(cape && mesh){
+      mesh.update(cape.points,pose)
+      mesh.path(cloth)
+    }else{
+      // Le patron pend des épaules. Le cisaillement déplace chaque fil en x,
+      // sans modifier sa hauteur ni décaler les deux côtés de l’ourlet.
+      cloth.transform(...pose.cape)
+      cloth.beginPath()
+      cloth.moveTo(0,-90)
+      cloth.quadraticCurveTo(-10,-88,-12,shoulder.y)
+      cloth.bezierCurveTo(-13,-58,-19,-21,-25,hem+fringe[0][1])
+      for(const [x,fray] of fringe)cloth.lineTo(x,hem+fray)
+      cloth.bezierCurveTo(19,-21,14,-58,12.5,shoulder.y)
+      cloth.quadraticCurveTo(10,-88,0,-90); cloth.closePath()
+    }
+    cloth.fillStyle=material(0,stone?'#a1a5a0':wool.top,stone?'#676d6d':wool.bottom,-88,2)
     cloth.fill()
     cloth.restore()
     const sleeve=(x:number,y:number)=>sleevePoint(pose,x,y)
@@ -143,16 +156,16 @@ export function createWalker(index: number, onContact: () => void) {
     cloth.quadraticCurveTo(...sleeve(26,-48),...sleeve(21,-45))
     cloth.quadraticCurveTo(...sleeve(15,-49),...sleeve(12,-56))
     cloth.bezierCurveTo(...sleeve(8,-62),...sleeve(5,-69),...sleeve(5,-78))
-    cloth.fillStyle=material(2,stone?'#969d96':'#33383d',stone?'#646b6b':'#24272b',-77,-44)
+    cloth.fillStyle=material(2,stone?'#969d96':wool.top,stone?'#646b6b':wool.sleeve,-77,-44)
     cloth.fill()
     cloth.save(); cloth.transform(1,0,trailing/15,1,90*trailing/15,0)
-    cloth.fillStyle=material(3,stone?'#b4b8af':'#535c62',stone?'#686f6f':'#272a30',-90,-75)
+    cloth.fillStyle=material(3,stone?'#b4b8af':wool.mantle,stone?'#686f6f':wool.sleeve,-90,-75)
     cloth.fill(mantle); cloth.restore()
     cloth.save(); cloth.translate(0,-74+.18*impact*weight); cloth.scale(1,1-.006*weight*(1+impact))
     cloth.rotate(-.015*step); cloth.translate(0,74)
-    cloth.fillStyle=material(4,stone?'#b9bdb4':'#535d65',stone?'#737b78':'#26292e',-107,-86)
+    cloth.fillStyle=material(4,stone?'#b9bdb4':wool.hood,stone?'#737b78':wool.bottom,-107,-86)
     cloth.fill(hood); cloth.clip(hood)
-    cloth.fillStyle=material(5,stone?'#b0b6ac':'#434a50',stone?'#808882':'#2a2d32',-107,-93)
+    cloth.fillStyle=material(5,stone?'#b0b6ac':wool.tip,stone?'#808882':wool.bottom,-107,-93)
     cloth.fill(hangingTip); cloth.restore()
     if(!shader && stone){
       cloth.save(); cloth.globalCompositeOperation='source-atop'
@@ -180,7 +193,7 @@ export function createWalker(index: number, onContact: () => void) {
     cloth.fillStyle=shader?'#6600ff':stone?'#878d89':'#382e28'
     cloth.fill(glove)
     cloth.restore()
-    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,intensity:flicker,stone}) ?? mask
+    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,intensity:flicker,stone},mesh) ?? mask
     g.drawImage(surface,bounds.x,bounds.y,bounds.width,bounds.height)
     g.restore()
     return (y+unit*Math.min(feet[0].y,feet[1].y))/floor.h

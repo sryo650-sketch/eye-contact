@@ -1,0 +1,66 @@
+{
+  "browser": "159.0.8154.59",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "frameMs": 40,
+  "introMs": 800,
+  "events": [
+    {
+      "ms": 40,
+      "pose": "still",
+      "distance": 0
+    },
+    {
+      "ms": 240,
+      "pose": "walking",
+      "distance": 0.64
+    },
+    {
+      "ms": 2280,
+      "pose": "still",
+      "distance": 32.64
+    },
+    {
+      "ms": 4360,
+      "pose": "walking",
+      "distance": 33.28
+    },
+    {
+      "ms": 6160,
+      "pose": "still",
+      "distance": 61.44
+    },
+    {
+      "ms": 7080,
+      "pose": "walking",
+      "distance": 62.08
+    },
+    {
+      "ms": 8720,
+      "pose": "stone",
+      "distance": 88.02
+    }
+  ],
+  "lastFrameMs": 9080,
+  "holdMs": 120,
+  "stone": {
+    "startMs": 8720,
+    "webglFrames": 10,
+    "canvasFrames": 10,
+    "differentPixels": 0
+  },
+  "solo": {
+    "width": 272,
+    "height": 382,
+    "duration": "10.000000",
+    "nb_frames": "250"
+  },
+  "comparison": {
+    "width": 544,
+    "height": 410,
+    "duration": "10.000000",
+    "nb_frames": "250"
+  }
+}
