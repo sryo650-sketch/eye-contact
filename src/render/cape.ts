@@ -1,5 +1,5 @@
 import { SPEED, TRACK } from '../engine/settings'
-import { drape, hem, shoulder } from './drape'
+import { drape, hem, restElbow, shoulder } from './drape'
 import { footfall } from './gait'
 
 // Réglage unique de repli sur la cape d’E9.1.
@@ -9,17 +9,47 @@ const stride=columns*3, size=stride*rows, dt2=(stepMs/1000)**2
 const floor=-1.05 // réserve pour les pointes effilochées
 type Stance='walking'|'still'|'stone'
 
-// X latéral, Y vers le sol, Z vers la caméra. Le patron est plus large à
-// l’ourlet et les plis de laine lui donnent du mou entre deux attaches.
+// Le pan droit s’élargit de l’épaule au coude et revient sur l’avant-bras.
+// Les coordonnées des fibres reprennent la même coupe entre deux rangées.
+const panel=[3.9,6.45,7.8,1.8,0]
+export function patternX(u:number,row:number) {
+  const width=12+13*(Math.max(0,row)/(rows-1))**1.45
+  const i=Math.max(0,Math.floor(row))
+  if(u<=0 || i>=panel.length-1)return u*width
+  const extra=panel[i]+Math.max(0,row-i)*(panel[i+1]-panel[i])
+  return u*width+u*u*extra
+}
+
+// Le drap quitte le bras sur la face intérieure de la manche.
+export function sleeveExit(pose:ReturnType<typeof drape>) {
+  return {x:(pose.elbow.x+pose.wrist.x)*.5-4.75,y:(pose.elbow.y+pose.wrist.y)*.5}
+}
+
+// Capsule de l’épaule au coude et saillie arrondie du coude lui-même.
+// L’axe suit les deux articulations dans le repère du buste.
+function armSurface(x:number,y:number,elbow:typeof restElbow) {
+  if(x<7 || y>elbow.y+5)return -12
+  const dx=elbow.x-shoulder.x, dy=elbow.y-shoulder.y
+  const u=x-shoulder.x, v=y-shoulder.y
+  const t=Math.max(0,Math.min(1,(u*dx+v*dy)/(dx*dx+dy*dy)))
+  const arm=4.5**2-(u-t*dx)**2-(v-t*dy)**2
+  const joint=5**2-(x-elbow.x)**2-(y-elbow.y)**2
+  return Math.max(arm>0 ? .8+Math.sqrt(arm) : -12,
+    joint>0 ? 1.3+Math.sqrt(joint) : -12)
+}
+
+// X latéral, Y vers le sol, Z vers la caméra. Le patron inclut le volume
+// du bras au repos, sans tendre les fils dès la première image.
 function pattern() {
   const rest=new Float64Array(size)
   for(let row=0;row<rows;row++){
     const t=row/(rows-1)
     for(let col=0;col<columns;col++){
       const u=2*col/(columns-1)-1, i=row*stride+3*col
-      rest[i]=u*(12+13*t**1.45)
+      rest[i]=patternX(u,row)
       rest[i+1]=3.1+shoulder.y+(hem-shoulder.y)*t
-      rest[i+2]=8.6*Math.sqrt(1-.91*u*u)+(.65+1.25*t)*Math.cos(12*u)
+      const fold=8.6*Math.sqrt(1-.91*u*u)+(.65+1.25*t)*Math.cos(12*u)
+      rest[i+2]=Math.max(fold,armSurface(rest[i],rest[i+1]-3.1,restElbow)+.15)
     }
   }
   return rest
@@ -60,13 +90,15 @@ function constrain(p:Float64Array,links:Float64Array) {
   }
 }
 
-// Enveloppe arrière du buste et de chaque jambe. Deux tronçons relient
+// Enveloppe arrière du buste, du bras et des jambes. Deux tronçons relient
 // hanche, genou et cheville. La profondeur suit les appuis réels du marcheur.
 class Body {
   x=0
   y=3.1
   c=1
   s=0
+  elbow=restElbow
+  exitX=0
   knees=[0,0]
   ankles=[0,0]
   lift=[0,0]
@@ -76,6 +108,8 @@ class Body {
     this.y=pose.bodyY
     this.c=Math.cos(pose.lean)
     this.s=Math.sin(pose.lean)
+    this.elbow=pose.elbow
+    this.exitX=sleeveExit(pose).x
     for(let leg=0;leg<2;leg++){
       const foot=footfall(distance,leg)
       this.ankles[leg]=(distance-foot.depth*TRACK)*1.3*pose.weight
@@ -84,12 +118,24 @@ class Body {
     }
   }
 
+  // Le bord glisse sur le coude et s’appuie à mi-avant-bras. Il suit
+  // le balancement latéral avec du jeu, sans épingler le pan en Y ou Z.
+  wrap(p:Float64Array) {
+    for(let row=2;row<=3;row++){
+      const i=(row+1)*stride-3
+      const x=(p[i]-this.x)*this.c+(p[i+1]-this.y+33)*this.s
+      const dx=.18*((row===2 ? this.elbow.x+3.7 : this.exitX)-x)
+      p[i]+=this.c*dx
+      p[i+1]+=this.s*dx
+    }
+  }
+
   surface(x:number,y:number) {
     const u=(x-this.x)*this.c+(y-this.y+33)*this.s
     const v=(y-this.y+33)*this.c-(x-this.x)*this.s-33
     const torso=1-(u/13)**2-((v+61)/26)**2
     let z=torso>0 ? 6.6*Math.sqrt(torso) : -12
-    if(v < -50)return z
+    if(v < -50)return Math.max(z,armSurface(u,v,this.elbow))
     const leg=u<0?0:1, knee=-27-3*this.lift[leg]
     const upper=v<knee
     const t=Math.max(0,Math.min(1,upper ? (v+46)/(knee+46) : (v-knee)/(-5-knee)))
@@ -170,6 +216,7 @@ export class Cape {
     for(let pass=0;pass<8;pass++){
       constrain(p,pass<6 ? weaveLinks : threadLinks)
       if(pass%2===0)continue
+      body.wrap(p)
       for(let i=stride;i<size;i+=3){
         p[i+1]=Math.min(floor,p[i+1])
         p[i+2]=Math.max(p[i+2],body.surface(p[i],p[i+1]))

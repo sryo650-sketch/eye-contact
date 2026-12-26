@@ -30,11 +30,26 @@ function measures() {
     return {start,stride,count,rest:length3D(rest,start,stride,count),min:Infinity,max:-Infinity}
   })
   let floor=Infinity, body=Infinity, samples=0
+  let armGap=Infinity, elbowGap=Infinity, armContacts=0, elbowContacts=0
   function sample(c:Cape) {
     samples++
+    const {lean,shift,bodyY,elbow}=c.pose
+    const cos=Math.cos(lean), sin=Math.sin(lean)
+    const dx=elbow.x-shoulder.x, dy=elbow.y-shoulder.y
     for(let i=0;i<rows*columns;i++){
       floor=Math.min(floor,-c.points[3*i+1])
       body=Math.min(body,c.clearance(i))
+      // Distance euclidienne aux volumes, indépendante du calcul de
+      // profondeur du solveur. Compter aussi les appuis effectifs du drap.
+      const x=c.points[3*i]-shift, y=c.points[3*i+1]-bodyY+33, z=c.points[3*i+2]
+      const u=x*cos+y*sin-shoulder.x, v=y*cos-x*sin-33-shoulder.y
+      const t=Math.max(0,Math.min(1,(u*dx+v*dy)/(dx*dx+dy*dy)))
+      const arm=Math.hypot(u-dx*t,v-dy*t,z-.8)-4.5
+      const joint=Math.hypot(u-dx,v-dy,z-1.3)-5
+      armGap=Math.min(armGap,arm)
+      elbowGap=Math.min(elbowGap,joint)
+      if(Math.abs(arm)<1e-8)armContacts++
+      if(Math.abs(joint)<1e-8)elbowContacts++
     }
     for(const thread of threads){
       const length=length3D(c.points,thread.start,thread.stride,thread.count)
@@ -45,6 +60,8 @@ function measures() {
   function check() {
     expect(floor,'marge au sol').toBeGreaterThanOrEqual(0)
     expect(body,'marge au corps et aux jambes').toBeGreaterThanOrEqual(0)
+    expect(armGap,'marge au bras').toBeGreaterThanOrEqual(-1e-8)
+    expect(elbowGap,'marge au coude').toBeGreaterThanOrEqual(-1e-8)
     const lengths=threads.map(({rest,min,max},i)=>{
       const label=i<columns ? 'colonne '+i : 'ligne '+(i-columns)
       const variationPct=100*(max/min-1)
@@ -54,7 +71,7 @@ function measures() {
       expect(deviationPct,'écart au repos de la '+label).toBeLessThan(3)
       return {rest,min,max,variationPct,deviationPct}
     })
-    return {samples,minFloorClearance:floor,minBodyClearance:body,
+    return {samples,minFloorClearance:floor,minBodyClearance:body,armGap,elbowGap,armContacts,elbowContacts,
       lengths:lengths.slice(0,columns),widths:lengths.slice(columns)}
   }
   return {sample,check}
@@ -92,7 +109,10 @@ it('tient les longueurs 3D et les collisions à chaque pas de dix minutes de mar
   expect(maxDepth,'ourlet poussé vers la caméra').toBeGreaterThan(0)
   expect(difference(lastSecond,c.points,hem),'ourlet encore mobile à dix minutes').toBeGreaterThan(0)
   expect(Math.min(...kneeContacts)).toBeGreaterThan(durationMs/960)
-  report.walk={durationMs,distanceM:durationMs*SPEED,maxHemDepthGain:maxDepth,kneeContacts,...m.check()}
+  const stats=m.check()
+  expect(stats.armContacts,'le bras porte le pan droit').toBeGreaterThan(0)
+  expect(stats.elbowContacts,'le coude repousse le tissu').toBeGreaterThan(0)
+  report.walk={durationMs,distanceM:durationMs*SPEED,maxHemDepthGain:maxDepth,kneeContacts,...stats}
 })
 
 it('laisse l’ourlet finir sa course et se poser en 600 ms quelle que soit la phase du pas',()=>{

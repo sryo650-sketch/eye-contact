@@ -2,6 +2,76 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.1 ter — le bras sous la cape — 26 décembre 2026
+
+### Vérifié
+
+La [manche](src/render/walker.ts) passe sous la cape. La pèlerine, la capuche, la lanterne et le gant restent devant. Le [pan droit](src/render/cape.ts) s’élargit au coude. Une capsule suit le bras et une sphère protège le coude. Le bord arrondi accompagne l’avant-bras et projette une ombre douce sur la manche à la sortie. La lanterne continue d’éclairer les plis voisins. Aucun changement dans la foulée, les longueurs du bras, les couleurs des joueurs, le moteur, les sons ou la difficulté.
+
+**Captures au clavier, en 1 920 × 1 080.** Le [gros plan avant/après](docs/proofs/E9.1-ter/avant-apres.png) compare la version `6764c3f` et la nouvelle cape à 720 ms, à 11,52 m. Le [GIF de marche puis arrêt](docs/proofs/E9.1-ter/marche-arret.gif) dure 2,40 s, soit 60 images à 25 images/s.
+
+| Contrôle | Prise |
+| --- | --- |
+| [Huit poses sur une foulée](docs/proofs/E9.1-ter/foulee.png) | De 240 à 1 080 ms, tous les 120 ms |
+| [Arrêt](docs/proofs/E9.1-ter/arret.png) | Relâchement à 1 600 ms, à 25,60 m, puis 200 et 600 ms après |
+| [Duel](docs/proofs/E9.1-ter/duel.jpg) et [pétrification](docs/proofs/E9.1-ter/pierre.png) | P1 et P2 en marche à 720 ms, puis figés à 2 480 ms, à 39,36 m |
+| [WebGL et repli Canvas](docs/proofs/E9.1-ter/rendus.png) | Les mêmes poses dans les quatre combinaisons de rendu et de simulation. Une compilation séparée désactive uniquement `simulateCape`. La version livrée le garde actif. |
+
+**Recouvrement.** Le [contrôle des masques](scripts/check-sleeve.mjs) compare les pixels opaques transmis au shader en solo. Pour chaque ligne entre les hauteurs de repos du coude et du poignet, il vérifie si le milieu de la manche d’E9.1 bis reste visible. Sur [122 masques](docs/proofs/E9.1-ter/masques.json), la proportion moyenne est de 49,3 % et varie de 45,9 à 55,3 %. Aucun pixel opaque de manche détecté au-dessus du coude. Les pixels opaques du gant et de la lanterne occupent exactement les mêmes positions avant et après. La planche des rendus permet de vérifier visuellement le repli et les deux statues.
+
+**Physique.** Les [tests de la cape](tests/cape.test.ts) mesurent aussi les distances en 3D à l’axe du bras et au centre du coude, indépendamment de la correction de profondeur. Le [relevé complet](docs/proofs/E9.1-ter/physique.json) provient de `VITE_CAPE_REPORT=1` avec `npm test -- tests/cape.test.ts --reporter=verbose --no-color`.
+
+| Essai | Résultat |
+| --- | --- |
+| 10 min simulées, 72 001 poses de 110 points | 7 967 contacts ponctuels avec le bras et 28 114 avec le coude. Aucune pénétration mesurable. L’écart numérique minimal vaut −8,9 × 10⁻¹⁶ unité pour une tolérance de 10⁻⁸. Les genoux gauche et droit touchent le drap respectivement 10 951 et 1 068 fois. |
+| Longueurs des fils | Variation maximale de 0,76 % sur les colonnes et 0,68 % sur les rangées, sous le seuil de 3 %. Écart nul aux attaches. Aucun des 880 triangles ne se retourne sur les 720 poses contrôlées. |
+| Huit arrêts et pétrification | Stabilisation à 550 ms dans les huit cas, sous les 600 ms demandées. À la prise, les coordonnées du tissu restent exactement celles de la dernière pose. |
+| Cadences simulées et appuis | Écart nul entre les 31 poses communes à 30, 60 et 144 images/s. Les [34 appuis et déclenchements sonores](docs/proofs/E9.1-ter/contacts.json) ont les mêmes horodatages qu’en E9.1 bis en solo, HARD et duel. |
+
+**[Cadence en duel](docs/proofs/E9.1-ter/cadence.json).** Chrome 159, Radeon intégrée, 1 920 × 1 080. Le [script de mesure](scripts/crypt-fps.mjs) relève dix secondes par essai après échauffement. Les deux seuils sont dépassés, y compris sur la seconde la plus lente.
+
+| Processeur | Moyenne | En déplacement | Seconde la plus lente | Seuil |
+| --- | ---: | ---: | ---: | ---: |
+| Normal | 138,59 images/s | 135,11 | 133,99 | 60 |
+| Ralenti 4× dans Chrome | 138,30 images/s | 134,94 | 132,09 | 50 |
+
+La compilation TypeScript et Vite réussit. Les empreintes des fichiers produits par une seconde compilation concordent avec celles de la version mesurée. Pour reproduire les prises, `node scripts/check-sleeve.mjs` utilise le build d’E9.1 bis dans `SLEEVE_BEFORE`, le build courant dans `dist` et la variante sans simulation dans `SLEEVE_FALLBACK`.
+
+### Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  15 passed (15)
+      Tests  86 passed (86)
+   Start at  11:49:42
+   Duration  5.03s (tests 88%, import 6%, transform 4%, worker 2%)
+```
+
+### Non vérifié
+
+Contrôles effectués sous Chrome local. Pas d’essai sur une autre machine de stand ni de validation visuelle par Laïd. Aucune vidéo de soumission réenregistrée et aucune endurance lancée. E9.2 reste en attente.
+
+## Ouverture d'E9.1 ter, avant E9.2 — le bras passe sous la cape — 26 décembre 2026
+
+Remarque de Laïd : le bras devrait être en partie sous la cape. Aujourd'hui, `walker.ts` peint la manche **après** la cape : elle part de l'épaule et reste posée dessus sur toute sa longueur. Une cape couvre l'épaule et le haut du bras.
+
+### E9.1 ter — à livrer, et rien d'autre
+
+1. **Ordre** : la manche est peinte avant la cape. La pèlerine et la capuche restent au-dessus. **Le bras sort par le bord droit de la cape.** On voit le gant et environ la moitié basse de l'avant-bras. L'épaule, le bras et le coude sont couverts.
+2. **Le bras soulève le tissu** : inverser l'ordre ne suffit pas. Le bras et le coude deviennent des volumes de collision dans `cape.ts`, comme les jambes. La cape repose dessus, forme une bosse douce au coude et retombe de l'autre côté. Élargir le patron du côté droit si le tissu manque. Pas de second bras visible à gauche.
+3. **Bord de la cape** : il s'écarte autour de l'avant-bras et suit son balancement. Ombre portée douce de la cape sur la manche à l'endroit où elle sort, pour qu'on lise bien ce qui est dessous.
+4. **Lanterne et gant** : toujours entièrement visibles, devant la cape. La lanterne éclaire le bord du tissu proche.
+5. Même ordre et même silhouette dans le repli Canvas, à la pétrification et avec `simulateCape` à `false`.
+6. Longueurs du bras, foulée, sons, couleurs, arrêt en 600 ms au plus et moteur inchangés. Les seuils et les tests d'E9.1 bis restent valables, avec le bras ajouté aux collisions : aucun point de tissu dans le bras, aucun bout de manche qui traverse la cape.
+
+**Preuves** : gros plan avant/après, planche de huit poses sur une foulée, arrêt, pétrification, duel, GIF court, cadence en duel, `npm test`. Ni vidéo ni endurance. Commit, puis arrêt.
+
 ## Livraison E9.1 bis — physique de la cape et couleurs du tissu — 26 décembre 2026
 
 ### Vérifié

@@ -1,4 +1,4 @@
-import { columns, rows } from './cape'
+import { columns, patternX, rows } from './cape'
 import { fringe, hem, shoulder, type drape } from './drape'
 
 // Une subdivision par maille et une couronne de marge pour le masque anticrénelé.
@@ -24,7 +24,7 @@ export class CapeMesh {
     for(let y=0;y<height;y++)for(let x=0;x<width;x++){
       const a=y*width+x, b=a+width
       const u=2*(x-1)/(width-3)-1, t=(y-1)/(height-3)
-      this.vertices[a*vertexSize+3]=u*(12+13*Math.max(0,t)**1.45)
+      this.vertices[a*vertexSize+3]=patternX(u,(y-1)/2)
       this.vertices[a*vertexSize+4]=shoulder.y+(hem-shoulder.y)*t
       if(x===width-1 || y===height-1)continue
       this.indices[k++]=a; this.indices[k++]=a+1; this.indices[k++]=b
@@ -82,7 +82,12 @@ export class CapeMesh {
       const i=bottom+vertexSize*col, t=u-col
       ctx.lineTo(v[i]+t*(v[i+vertexSize]-v[i]),v[i+1]+t*(v[i+vertexSize+1]-v[i+1])+fringe[k][1])
     }
-    for(let i=bottom+span-stride;i>=top+span;i-=stride)ctx.lineTo(v[i],v[i+1])
+    // Arrondir le retour du tissu sur le coude entre les mailles.
+    for(let i=bottom+span-stride;i>top+span;i-=stride){
+      if(i>top+span+8*stride)ctx.lineTo(v[i],v[i+1])
+      else ctx.quadraticCurveTo(v[i],v[i+1],(v[i]+v[i-stride])*.5,(v[i+1]+v[i-stride+1])*.5)
+    }
+    ctx.lineTo(v[top+span],v[top+span+1])
     ctx.lineTo(v[top+span],v[top+span+1]-4)
     ctx.closePath()
   }

@@ -1,4 +1,4 @@
-import { Cape, simulateCape } from './cape'
+import { Cape, simulateCape, sleeveExit } from './cape'
 import { CapeMesh } from './cape-mesh'
 import { cloakShader, clothBounds } from './cloak'
 import type { Floor } from './corridor'
@@ -35,6 +35,7 @@ export function createWalker(index: number, onContact: () => void) {
   const cloth=mask.getContext('2d')!
   const cape=simulateCape ? new Cape() : undefined
   const mesh=cape ? new CapeMesh() : undefined
+  let lastPose:ReturnType<typeof drape>|undefined
   let active = false, changeTime = -Infinity, startWeight = 0, weight = 0
   let startCloth = 0, clothWeight = 0
   const extension=[0,0], startFeet=[0,0]
@@ -63,7 +64,8 @@ export function createWalker(index: number, onContact: () => void) {
     }
     const age=time-changeTime
     cape?.update(time,distance,stance,level)
-    const pose=cape?.pose ?? drape(distance,moving,age,stone ? 0 : startWeight,stone ? 0 : startCloth)
+    const pose=cape?.pose ?? (stone && lastPose ? lastPose : drape(distance,moving,age,startWeight,startCloth))
+    lastPose=pose
     weight=pose.weight
     clothWeight=pose.clothWeight
     const {step,impact,shift,lean,bodyY,trailing,pendulum,wrist:{x:handX,y:handY}}=pose
@@ -130,25 +132,8 @@ export function createWalker(index: number, onContact: () => void) {
       grad.addColorStop(0,top);grad.addColorStop(1,bottom);return grad
     }
     const lampX=handX-16.5*Math.sin(pendulum),lampY=handY+16.5*Math.cos(pendulum)
-    cloth.save()
-    if(cape && mesh){
-      mesh.update(cape.points,pose)
-      mesh.path(cloth)
-    }else{
-      // Le patron pend des épaules. Le cisaillement déplace chaque fil en x,
-      // sans modifier sa hauteur ni décaler les deux côtés de l’ourlet.
-      cloth.transform(...pose.cape)
-      cloth.beginPath()
-      cloth.moveTo(0,-90)
-      cloth.quadraticCurveTo(-10,-88,-12,shoulder.y)
-      cloth.bezierCurveTo(-13,-58,-19,-21,-25,hem+fringe[0][1])
-      for(const [x,fray] of fringe)cloth.lineTo(x,hem+fray)
-      cloth.bezierCurveTo(19,-21,14,-58,12.5,shoulder.y)
-      cloth.quadraticCurveTo(10,-88,0,-90); cloth.closePath()
-    }
-    cloth.fillStyle=material(0,stone?'#a1a5a0':wool.top,stone?'#676d6d':wool.bottom,-88,2)
-    cloth.fill()
-    cloth.restore()
+    // Le bord du drap recouvre la manche. Sur le masque GPU, le bas
+    // du canal bleu code l’ombre de contact, en dessous du seuil du gant.
     const sleeve=(x:number,y:number)=>sleevePoint(pose,x,y)
     cloth.beginPath(); cloth.moveTo(...sleeve(5,-78))
     cloth.bezierCurveTo(...sleeve(13,-81),...sleeve(17,-73),...sleeve(18,-65))
@@ -156,7 +141,43 @@ export function createWalker(index: number, onContact: () => void) {
     cloth.quadraticCurveTo(...sleeve(26,-48),...sleeve(21,-45))
     cloth.quadraticCurveTo(...sleeve(15,-49),...sleeve(12,-56))
     cloth.bezierCurveTo(...sleeve(8,-62),...sleeve(5,-69),...sleeve(5,-78))
-    cloth.fillStyle=material(2,stone?'#969d96':wool.top,stone?'#646b6b':wool.sleeve,-77,-44)
+    const exit=sleeveExit(pose)
+    const shade=cloth.createLinearGradient(exit.x,exit.y,exit.x+4,exit.y+2.2)
+    if(shader){
+      shade.addColorStop(0,'rgb(102,0,112)')
+      shade.addColorStop(1,'rgb(102,0,0)')
+    }else{
+      cloth.fillStyle=material(2,stone?'#969d96':wool.top,stone?'#646b6b':wool.sleeve,-77,-44)
+      cloth.fill()
+      shade.addColorStop(0,'rgba(6,9,13,.55)')
+      shade.addColorStop(1,'rgba(6,9,13,0)')
+    }
+    cloth.fillStyle=shade
+    cloth.fill()
+
+    if(cape && mesh){
+      mesh.update(cape.points,pose)
+      mesh.path(cloth)
+    }else{
+      // Le patron pend des épaules. Le cisaillement déplace chaque fil en x,
+      // sans modifier sa hauteur ni décaler les deux côtés de l’ourlet.
+      cloth.save(); cloth.transform(...pose.cape)
+      cloth.beginPath()
+      cloth.moveTo(0,-90)
+      cloth.quadraticCurveTo(-10,-88,-12,shoulder.y)
+      cloth.bezierCurveTo(-13,-58,-19,-21,-25,hem+fringe[0][1])
+      for(const [x,fray] of fringe)cloth.lineTo(x,hem+fray)
+      cloth.bezierCurveTo(19,-21,15,-39,16.3,-45)
+      cloth.restore()
+      // Au-dessus du pan libre, retrouver la même sortie sur le bras
+      // que dans le patron simulé, sans appliquer le retard de l’ourlet.
+      const {x,y}=pose.elbow
+      cloth.quadraticCurveTo(exit.x-1,exit.y+3,exit.x,exit.y)
+      cloth.bezierCurveTo(exit.x+1.1,exit.y-2.5,x+3.9,y+3,x+3.7,y)
+      cloth.bezierCurveTo(x+3.35,y-5,17.5,-73,15.9,shoulder.y)
+      cloth.quadraticCurveTo(13,-88,0,-90); cloth.closePath()
+    }
+    cloth.fillStyle=material(0,stone?'#a1a5a0':wool.top,stone?'#676d6d':wool.bottom,-88,2)
     cloth.fill()
     cloth.save(); cloth.transform(1,0,trailing/15,1,90*trailing/15,0)
     cloth.fillStyle=material(3,stone?'#b4b8af':wool.mantle,stone?'#686f6f':wool.sleeve,-90,-75)

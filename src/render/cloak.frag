@@ -85,7 +85,10 @@ float relief(vec2 point,float part){
     vec2 local=p-vec2(side*(6.+2.2*push),-29.-5.*push);
     knee+=push*3.1*bell((local.x+side*.20*local.y)/3.6)*bell(local.y/13.);
   }
-  return width*.47*sqrt(max(.015,1.-across*across))+folds+knee;
+  // En l’absence de maillage, modeler le drap posé sur le coude.
+  vec2 joint=(point-arm.xy)/vec2(5.4,8.);
+  float elbow=4.2*exp(-dot(joint,joint));
+  return width*.47*sqrt(max(.015,1.-across*across))+folds+knee+elbow;
 }
 
 float segment(vec2 p,vec2 a,vec2 b){
@@ -257,6 +260,7 @@ void main(){
     col+=flame*lamp.w*(.14+.68*max(dot(n,l),0.))/(1.+d2/115.);
   }
   col+=vec3(.029,.044,.052)*drop*(.45+.55*max(n.y,0.));
+  if(part==2.)col*=1.-1.25*m.b;
   float spill=halo*(1.-m.a);
   gl_FragColor=vec4(col*m.a+flame*spill,m.a+spill);
 }
