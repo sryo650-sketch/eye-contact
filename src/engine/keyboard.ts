@@ -1,3 +1,9 @@
+export function startMode(key: string, duelKeys: readonly [string, string]) {
+  if (key === ' ') return 'solo'
+  if (key === 'h') return 'hard'
+  if (duelKeys.includes(key)) return 'duel'
+}
+
 export class Keyboard {
   readonly down = new Set<string>()
 

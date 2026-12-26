@@ -1,6 +1,6 @@
 import './render/style.css'
-import { advance, nervePercent, release, score, start, type Game, type Mode } from './engine/game'
-import { Keyboard } from './engine/keyboard'
+import { advance, isMoving, nervePercent, release, score, start, type Game, type Mode } from './engine/game'
+import { Keyboard, startMode } from './engine/keyboard'
 import type { Turn } from './engine/eye'
 import { pupilCue } from './engine/eye'
 import { vascularCue } from './render/eye'
@@ -47,6 +47,7 @@ let shownDay = gameDay
 const backdrop = byId('backdrop')
 const cover = backdrop.parentElement!
 const foot = byId('foot')
+const hardButton = byId('hard')
 const duelCopy = byId('duel').querySelector('.mode-copy')!
 const roundsHint = duelCopy.textContent
 
@@ -182,14 +183,18 @@ window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return
   if (e.target === tag) return
   if (key === 'm') { toggleSound(); return }
-  if (key === ' ' && e.target instanceof HTMLButtonElement) return
+  // Le focus sur HARD ne doit pas transformer Entrée ou Espace en clic de lancement.
+  if (!game && e.target === hardButton && key === 'enter') { e.preventDefault(); return }
+  if (key === ' ' && e.target instanceof HTMLButtonElement) {
+    const hardPlay = game?.hard && game.stage !== 'result'
+    if (!hardPlay && e.target !== hardButton) return
+  }
   if (!keyboard.press(key, e.repeat)) return
   if (key === ' ') e.preventDefault()
   const duel = layouts[layout].every(k => keyboard.down.has(k))
   if (!game) {
-    if (key === ' ') begin('solo')
-    else if (key === 'h') begin('hard')
-    else if (layouts[layout].some(k => k === key)) begin('duel')
+    const mode = startMode(key, layouts[layout])
+    if (mode) begin(mode)
   } else if (game.stage === 'result' && !pending) {
     if (key === ' ') home()
     else if (duel && game.mode === 'duel') begin('duel')
@@ -198,8 +203,9 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => {
   if (e.repeat) return
   tick(now())
-  keyboard.release(keyName(e))
-  if (game) game = release(game, keyName(e))
+  const key = keyName(e)
+  keyboard.release(key)
+  if (game) game = release(game, key, keyboard.down)
 })
 function leavePlay() {
   if (game && game.stage !== 'result' && !(tactile && game.mode === 'solo')) home()
@@ -217,7 +223,7 @@ window.addEventListener('resize', () => {
 window.addEventListener('blur', leavePlay)
 document.addEventListener('visibilitychange', () => { if (document.hidden) leavePlay(); lastFrame = now(); checkDay() })
 byId('solo').onclick = () => begin('solo')
-byId('hard').onclick = () => begin('hard')
+hardButton.onclick = () => begin('hard')
 byId('duel').onclick = () => {
   if (tactile) {
     duelCopy.textContent = 'Duel needs a keyboard.'
@@ -228,7 +234,10 @@ foot.querySelector('button')!.onclick = home
 byId('sound').onclick = () => { toggleSound(); byId('sound').blur() }
 const enterStandScreen = installStand(dialog, byId('idle-warning'), {
   tactile: () => tactile,
-  holdingMove: () => game?.players.some(p => held().has(p.key) && !p.blocked) ?? false,
+  holdingMove: () => {
+    const current = game
+    return current?.players.some(p => isMoving(current, p, held())) ?? false
+  },
   home, clearBoard: () => board.clear(),
   releaseKeys: () => { clearKeys(); lastFrame = now() },
 })

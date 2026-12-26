@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { advance, score, start } from '../src/engine/game'
+import { advance, release, score, start } from '../src/engine/game'
+import { Keyboard, startMode } from '../src/engine/keyboard'
 import { eye, nextEye } from '../src/engine/eye'
 import { pupilCueParams } from '../src/engine/settings'
 import { playEyePose } from '../src/render/eye'
@@ -42,12 +43,47 @@ describe('Solo HARD', () => {
     expect(hard.facing).toBeGreaterThan(0)
     expect(playEyePose(fake, 0, 1000, 3).cue).toBeGreaterThan(0)
   })
-  it('utilise H et le même cycle que le solo normal', () => {
+  it('réserve le raccourci HARD à H et garde Espace pour le solo à l’accueil', () => {
+    const duel = ['a', 'l'] as const
+    expect(startMode('h', duel)).toBe('hard')
+    expect(startMode(' ', duel)).toBe('solo')
+    expect(startMode('a', duel)).toBe('duel')
+    expect(startMode('l', duel)).toBe('duel')
+    expect(startMode('x', duel)).toBeUndefined()
+    expect(advance(start('solo', fixed), 500, new Set(['h']), fixed).game.players[0].distance).toBe(0)
+    expect(start('duel', fixed, undefined, ['d', 'arrowright']).players.map(p => p.key)).toEqual(['d', 'arrowright'])
+  })
+  it('avance à la même vitesse avec H, Espace ou les deux, sur le cycle du solo', () => {
     const hard = start('hard', fixed)
     expect(hard.eye).toEqual(start('solo', fixed).eye)
-    expect(advance(hard, 500, new Set([' ']), fixed).game.players[0].distance).toBe(0)
-    expect(advance(hard, 500, new Set(['h']), fixed).game.players[0].distance).toBe(8)
-    expect(start('duel', fixed, undefined, ['d', 'arrowright']).players.map(p => p.key)).toEqual(['d', 'arrowright'])
+    const reference = advance(hard, 500, new Set(['h']), fixed)
+    expect(reference.game.players[0].distance).toBe(8)
+    expect(advance(hard, 500, new Set([' ']), fixed)).toEqual(reference)
+    expect(advance(hard, 500, new Set(['h', ' ']), fixed)).toEqual(reference)
+  })
+  it.each([['h', ' '], [' ', 'h']])('continue après avoir relâché %j et s’arrête au dernier relâchement', (first, last) => {
+    const keys = new Keyboard()
+    keys.press('h', false)
+    keys.press(' ', false)
+    let g = advance(start('hard', fixed), 250, keys.down, fixed).game
+    keys.release(first)
+    g = advance(release(g, first, keys.down), 250, keys.down, fixed).game
+    expect(g.players[0].distance).toBe(8)
+    keys.release(last)
+    g = advance(release(g, last, keys.down), 250, keys.down, fixed).game
+    expect(g.players[0].distance).toBe(8)
+  })
+  it.each([['h', ' '], [' ', 'h']])('reste bloqué après avoir relâché %j tant que l’autre touche est tenue', (first, last) => {
+    const g = start('hard', fixed)
+    g.players[0].blocked = true
+    const down = new Set([last])
+    const blocked = advance(release(g, first, down), 250, down, fixed).game
+    expect(blocked.players[0]).toMatchObject({ blocked: true, distance: 0 })
+    down.clear()
+    const ready = release(blocked, last, down)
+    expect(ready.players[0].blocked).toBe(false)
+    down.add(first)
+    expect(advance(ready, 250, down, fixed).game.players[0].distance).toBe(4)
   })
   it('multiplie les niveaux et leurs bonus, arrondit une seule fois puis ajoute les mètres entiers', () => {
     let g = start('hard', fixed)

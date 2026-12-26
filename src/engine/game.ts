@@ -51,7 +51,20 @@ export function score(g: Game) {
   return levelPoints + (g.stage === 'between' ? 0 : Math.floor(g.players[0].distance))
 }
 
-export function release(g: Game, key?: string): Game {
+function moveHeld(g: Game, p: Player, down: ReadonlySet<string>) {
+  return down.has(p.key) || (g.hard && down.has(' '))
+}
+
+export function isMoving(g: Game, p: Player, down: ReadonlySet<string>) {
+  return !p.blocked && moveHeld(g, p, down)
+}
+
+export function release(g: Game, key?: string, down?: ReadonlySet<string>): Game {
+  if (g.hard && key !== undefined) {
+    // H et Espace ne libèrent la commande qu'au dernier relâchement.
+    if (down && moveHeld(g, g.players[0], down)) return g
+    if (key === ' ') key = 'h'
+  }
   return { ...g, players: g.players.map(p => key === undefined || p.key === key ? { ...p, blocked: false } : p) }
 }
 
@@ -112,7 +125,7 @@ export function advance(previous: Game, delta: number, down: ReadonlySet<string>
       continue
     }
 
-    const moving = g.players.filter(p => down.has(p.key) && !p.blocked)
+    const moving = g.players.filter(p => isMoving(g, p, down))
     let dt = Math.min(left, g.eye.duration - g.eye.elapsed)
     if (g.eye.lid === 'open' && moving.length) {
       const safe = levelParams(g.level).grace - g.eye.elapsed

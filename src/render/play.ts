@@ -1,5 +1,5 @@
 import type { Game } from '../engine/game'
-import { meters } from '../engine/game'
+import { isMoving, meters } from '../engine/game'
 import { BETWEEN, SCARE } from '../engine/settings'
 import { playEyePose, fearPose, type EyeRenderer } from './eye'
 import type { Floor } from './corridor'
@@ -43,7 +43,7 @@ export class PlayView {
     const canvas = byId<HTMLCanvasElement>('floor')
     byId('level').textContent = (solo ? 'Level ' : 'Round ') + g.level
     byId('points').textContent = solo ? meters(g) + ' m' : 'P1  ' + g.players[0].wins + '  –  ' + g.players[1].wins + '  P2'
-    const mover = g.players.findIndex(p => held.has(p.key) && !p.blocked)
+    const mover = g.players.findIndex(p => isMoving(g, p, held))
     const direction = solo || mover < 0 ? 0 : mover === 0 ? -.38 : .38
     const signal = byId('signal')
     signal.dataset.lid = g.eye.lid
@@ -87,7 +87,7 @@ export class PlayView {
     const floor = this.floor
     const frontFeet = g.players.map((p,i) => {
       const stone = g.stage === 'scare' && g.seen.includes(i)
-      const moving = g.stage === 'play' && held.has(p.key) && !p.blocked
+      const moving = g.stage === 'play' && isMoving(g, p, held)
       return this.walkers[i].draw(floor,this.positions[i],!solo,stone?'stone':moving?'walking':'still',time,camera,g.level)
     })
     floor.drawMist?.(time,this.wake.sample(this.positions,time),frontFeet)

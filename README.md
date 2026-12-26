@@ -13,7 +13,7 @@ Play solo on a touchscreen or keyboard, or share a keyboard for a two-player due
 ## How to play
 
 - **Solo** — Hold **Space** to start and move. Each 100-metre crossing clears a level. The veins pulse and the eye shivers before it turns. From level 3 it can feint. Getting caught ends your run.
-- **HARD solo** — Hold **H**. Your lantern burns green. Watch the turn itself. There are no pulsing veins, shivers, movement prompts or warning sounds. You can still hear the wind, your footsteps and the scare.
+- **HARD solo** — Press **H** to start. Hold **H** or **Space** to move. Your lantern burns green. Watch the turn itself. There are no pulsing veins, shivers, movement prompts or warning sounds. You can still hear the wind, your footsteps and the scare.
 - **Touch** — Tap **Solo** or **HARD solo**, then press and hold the screen to move. Lift your finger to stop. The tap that starts the game leaves you standing still.
 - **Duel** — Either player can start. P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). The race pauses during the scare. A caught runner goes back to the start and must release their key before moving again. Win two rounds to take the match.
 - **Results** — For a top-ten solo score, enter three letters and press **Enter** or tap **Save tag**. Use **Back to title**, **Space** or **Esc** to return. After a duel, press both players’ keys together for a rematch.

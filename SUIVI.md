@@ -2,6 +2,65 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.5 — H et Espace en HARD — 27 décembre 2026
+
+### Vérifié
+
+**Commandes.** À l’accueil, H lance le HARD et Espace le solo normal. Quand le bouton « HARD solo » a le focus, Entrée reste à l’accueil et Espace lance le solo normal. Le clic lance toujours le HARD. En partie, le déplacement, l’animation de marche et le minuteur d’inactivité reconnaissent H et Espace comme une seule commande. Seule la ligne « HARD solo » du README a changé.
+
+**[23 contrôles dans Chrome 159](docs/proofs/E9.5/chrome.json)** avec [le script de recette](scripts/check-hard-keys.mjs), sur le build local en 1 280 × 720, profil isolé et horloge contrôlée. Aucune erreur de page ni requête extérieure.
+
+1. Après 4 m avec H puis un arrêt, [Espace fait reprendre la marche](docs/proofs/E9.5/reprise.png). Le joueur parcourt 4 m en 250 ms avec chaque touche seule, les deux ensemble ou celle qui reste enfoncée.
+2. Après un clic sur HARD, Espace fait parcourir 8 m en 500 ms. L’appui fonctionne aussi avec un événement envoyé directement au bouton. Un saut d’horloge de 46 s conserve la partie sous Espace. Après relâchement, le même saut ramène à l’accueil.
+3. Après la prise sous Espace, [le résultat reste affiché](docs/proofs/E9.5/resultat.png) pendant les répétitions, y compris après validation du tag. Relâcher Espace ne quitte pas le résultat. Un nouvel appui ramène à l’accueil.
+4. En solo normal, H ne déplace pas le joueur. En duel, A et L commandent chacun leur joueur, H et Espace ne déplacent personne. Le script existant `check-touch.mjs` passe aussi, avec 6 contrôles de mouvement sur ordinateur et 38 par format tactile émulé (360 × 640 et 844 × 390).
+
+**Blocage.** Seul le duel bloque normalement un joueur après une prise. Les tests de `tests/hard.test.ts` imposent donc cet état en HARD et vérifient les deux ordres de relâchement. Le joueur reste bloqué jusqu’au dernier relâchement, puis repart au prochain appui.
+
+**Tests et build.** Sortie de `npm test` (chemin local remplacé par `.`).
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  19 passed (19)
+      Tests  114 passed (114)
+   Start at  00:06:13
+   Duration  5.41s (tests 91%, import 4%, transform 3%, worker 1%)
+```
+
+`npm run build` réussi. Les neuf fichiers de `dist` ont les mêmes empreintes SHA-256 que ceux essayés dans Chrome.
+
+### Non vérifié
+
+Les essais dans Chrome ont été automatisés sans interface graphique. Aucun essai manuel sur le matériel du stand ni sur écran tactile physique. Le gel reprend à la livraison.
+
+## Jalon E9.5 — En HARD, la barre espace fait aussi avancer — ouvert le 26 décembre 2026
+
+**Exception au gel accordée par Laïd.** Constat du superviseur sur la version en ligne (`eb1d960`) : on lance le HARD avec H, puis on reprend la barre espace comme en solo, et le personnage reste sur place. Aucun texte à l'écran n'explique pourquoi. Un juge peut croire le jeu cassé.
+
+**À faire**
+
+1. En HARD, **H et la barre espace** font avancer. H reste la seule touche qui lance le HARD depuis l'accueil, et la barre espace seule lance toujours le solo normal.
+2. Les deux touches comptent pour un seul appui. Tenir les deux ne va pas plus vite. Relâcher l'une en gardant l'autre continue d'avancer. Un joueur bloqué ne repart qu'une fois **les deux** relâchées.
+3. Le lancement par un clic de souris sur « HARD solo » doit aussi répondre à la barre espace. Attention au retour anticipé quand la cible est un bouton.
+4. Le minuteur d'inactivité considère l'appui sur la barre espace comme une présence, comme pour H.
+5. README : ligne « HARD solo », indiquer que H lance la partie et que H ou la barre espace fait avancer. Rien d'autre dans le README.
+
+**Ne pas toucher** aux règles, réglages, scores, textes affichés dans le jeu, images, sons, solo normal, duel et tactile. Pas de message d'aide ajouté en HARD.
+
+**Preuves attendues**
+
+- Tests ajoutés pour les points 1 et 2. Le test actuel de `tests/hard.test.ts` qui vérifie que la barre espace n'avance pas en HARD est à remplacer, car la règle change.
+- Essai du build dans Chrome : H puis barre espace, clic souris puis barre espace, les deux touches ensemble, prise par l'œil avec la barre espace puis écran de résultat (rester appuyé ne doit ni renvoyer à l'accueil ni lancer une partie), solo et duel inchangés.
+- `npm test` et `npm run build` réussis.
+
+Un seul commit, sans envoi vers GitHub. Le gel reprend dès la livraison.
+
 ## Audit E9.4 — le jeu est clos, place à la soumission — 26 décembre 2026
 
 **E9.4 (`844ff7b`, `71801e9`) est accepté.** 328 signalements de WebStorm triés, 8 corrigés, jeu identique au pixel sur dix captures. Classement de stand dans la crypte, top 10 lisible. 109 tests, 28 cycles à deux fenêtres sans erreur. **Le gel reprend**, avec les seules exceptions prévues en E9.3.
