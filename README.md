@@ -104,7 +104,19 @@ Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manif
 
 ## JetBrains tools
 
+I run EYE CONTACT from WebStorm. The `dev` script in `package.json` starts the game so I can play it, and `test` runs the Vitest suite. I push to GitHub from the built-in terminal. The project settings are in `.idea/`.
+
+Codex wrote most of the code in its own desktop app. On December 26 I connected it to WebStorm's agent chat, and the last development pass was done there. Codex ran WebStorm's code inspection on the 89 files in `src`, `tests` and `scripts`. Of the 328 reports, 8 led to a fix. The [inspection report](docs/jetbrains/inspection.md) explains what happened to the others.
+
+![The test suite passing in WebStorm's Run window, earlier in development](docs/jetbrains/webstorm-tests-public.png)
+
+![A Codex session open in WebStorm](docs/jetbrains/webstorm-codex-session-public.png)
+
 ## AI-assisted workflow
+
+The game is my idea, and I play each version and decide what changes. Claude writes the briefs, builds quick prototypes and checks the deliveries. Codex writes and tests the code. They both report in [SUIVI.md](SUIVI.md), which is in French. [AI_SHOWCASE.md](AI_SHOWCASE.md) tells the story with examples.
+
+The game itself doesn't use AI, and it contains no generated images or sounds. The eye, the crypt, the cloak and the audio are all computed in the browser.
 
 ## License
 

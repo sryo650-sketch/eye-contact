@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## Audit E9.4 — le jeu est clos, place à la soumission — 26 décembre 2026
+
+**E9.4 (`844ff7b`, `71801e9`) est accepté.** 328 signalements de WebStorm triés, 8 corrigés, jeu identique au pixel sur dix captures. Classement de stand dans la crypte, top 10 lisible. 109 tests, 28 cycles à deux fenêtres sans erreur. **Le gel reprend**, avec les seules exceptions prévues en E9.3.
+
+Premier montage de la vidéo réalisé par le superviseur à partir des prises d'E9.3 et d'E9.4 : 71,75 s, 1080p à 60 images/s, textes à l'écran, sons du jeu. En attente de l'avis de Laïd. Aucun jalon ouvert pour Codex.
+
 ## Livraison E9.4 — Inspection WebStorm et classement dans la crypte — 26 décembre 2026
 
 ### Vérifié
