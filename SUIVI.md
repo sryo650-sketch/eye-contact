@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## Audit E9.5 — accepté, le gel reprend — 27 décembre 2026
+
+**E9.5 (`880ffdc`) est accepté.** Différences relues et tests relancés par le superviseur sur une copie propre : 114 réussis, build réussi. H et la barre espace comptent pour un seul appui, le blocage tient jusqu'au dernier relâchement, règles et scores inchangés. À rejouer en ligne après l'envoi par Laïd.
+
+Vidéo publiée : https://youtu.be/KNY4C4vWf7U, publique, 72 s, 1080p60. Elle annonce 109 tests, chiffre exact au tournage. Le README passe à 114 et reçoit le lien. Aucun jalon ouvert pour Codex.
+
 ## Livraison E9.5 — H et Espace en HARD — 27 décembre 2026
 
 ### Vérifié

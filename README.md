@@ -2,7 +2,7 @@
 
 **Move while it sleeps. Freeze when it turns.**
 
-[Play EYE CONTACT](https://sryo650-sketch.github.io/eye-contact/) · [Open the daily board](https://sryo650-sketch.github.io/eye-contact/board.html)
+[Play EYE CONTACT](https://sryo650-sketch.github.io/eye-contact/) · [Open the daily board](https://sryo650-sketch.github.io/eye-contact/board.html) · [Watch the video](https://youtu.be/KNY4C4vWf7U)
 
 Cross a misty crypt under a giant eye. Hold one key or one finger down to move while the eye looks away. Release as it turns toward you. A few extra steps can win you the race or turn you to stone.
 
@@ -70,7 +70,7 @@ TypeScript and Vite produce two static HTML entry points. WebGL shaders render t
 
 Web Audio synthesizes the wind from filtered stereo noise. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
 
-The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 109 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard and booth timeouts. Across six simulated player profiles, 2 of 6,000 solo runs and 0 of 6,000 HARD runs lasted more than three minutes. [Difficulty simulation](docs/proofs/E9.3/simulation.json) · [HARD rendering check](docs/proofs/E9.3/hard.json)
+The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 114 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard and booth timeouts. Across six simulated player profiles, 2 of 6,000 solo runs and 0 of 6,000 HARD runs lasted more than three minutes. [Difficulty simulation](docs/proofs/E9.3/simulation.json) · [HARD rendering check](docs/proofs/E9.3/hard.json)
 
 In a [two-hour offline test](docs/proofs/E9.3/endurance.json) at 1920 × 1080, Chrome completed 91 cycles of solo play, HARD, a duel and the automatic return to the title. The test recorded no errors, external requests or lost WebGL contexts. It detected all 182 solo and HARD scares in the audio output. [Browser memory samples](docs/proofs/E9.3/memoire-processus.json)
 
