@@ -12,15 +12,19 @@ Play solo on a touchscreen or keyboard, or share a keyboard for a two-player due
 
 ## How to play
 
-- **Solo** — Hold **Space** to start and move. Each 100-metre crossing clears a level. The veins pulse and the eye shivers before it turns. From level 3 it can feint. Getting caught ends your run.
-- **HARD solo** — Press **H** to start. Hold **H** or **Space** to move. Your lantern burns green. Watch the turn itself. There are no pulsing veins, shivers, movement prompts or warning sounds. You can still hear the wind, your footsteps and the scare.
-- **Touch** — Tap **Solo** or **HARD solo**, then press and hold the screen to move. Lift your finger to stop. The tap that starts the game leaves you standing still.
-- **Duel** — Either player can start. P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). The race pauses during the scare. A caught runner goes back to the start and must release their key before moving again. Win two rounds to take the match.
-- **Results** — For a top-ten solo score, enter three letters and press **Enter** or tap **Save tag**. Use **Back to title**, **Space** or **Esc** to return. After a duel, press both players’ keys together for a rematch.
+In solo, hold **Space** to start and move. Each 100-metre crossing clears a level, and getting caught ends your run. The veins pulse and the eye shivers before it turns. From level 3 it can also feint.
 
-**Long stare.** From level 4 in either solo mode, or from the third full stare of a duel round, the eye can watch you for four to five seconds. Its gaze sweeps sideways and its pupil narrows. Stay still until the whole eye starts to turn away.
+For HARD solo, press **H** to start, then hold **H** or **Space** to move. Your lantern burns green. The veins and the shiver no longer warn you, and neither do the on-screen prompts or the warning sounds, so watch the turn itself. You can still hear the wind, your footsteps and the scare.
 
-**Sound.** The wind rises and falls independently of the eye. It cuts out when you get caught, just before the full-screen scare. Use **M** or the sound button to mute the game.
+On a touchscreen, tap **Solo** or **HARD solo**, then press and hold the screen to move and lift your finger to stop. The tap that starts the game leaves you standing still.
+
+In a duel, P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). Either player can start. If the eye catches a runner, the race pauses during the scare. That runner goes back to the start and must release their key before moving again. The first to win two rounds takes the match.
+
+After a top-ten solo score, enter three letters and press **Enter** or tap **Save tag**. **Back to title**, **Space** or **Esc** takes you back. After a duel, press both players' keys together for a rematch.
+
+From level 4 in either solo mode, or from the third full stare of a duel round, the eye can watch you for four to five seconds. Its gaze sweeps sideways and its pupil narrows. Stay still until the whole eye starts to turn away.
+
+The wind rises and falls independently of the eye. It cuts out when you get caught, just before the full-screen scare. Use **M** or the sound button to mute the game.
 
 ![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.3/gameplay.gif)
 
@@ -37,11 +41,11 @@ Open the local URL printed by Vite. Run `npm test` for the Vitest suite.
 
 ## Solo score and Nerve
 
-Nerve measures how much of the safe time you spent moving. Safe time includes the turned-away phase and the feint. Each cleared level earns 1,000 points plus 500 times that level’s Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. In HARD, multiply the sum of all cleared levels and their Nerve bonuses by 1.5, then round once to the nearest point. Both solo modes share the daily ranking. HARD runs carry a badge. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
+Nerve measures how much of the safe time you spent moving. Safe time includes the turned-away phase and the feint. Each cleared level earns 1,000 points plus 500 times that level's Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. In HARD, multiply the sum of all cleared levels and their Nerve bonuses by 1.5, then round once to the nearest point. Both solo modes share the daily ranking. HARD runs carry a badge. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
 
 ## Booth setup
 
-The booth needs a keyboard, a desktop browser with local storage and fullscreen support, and Node.js with npm. The minimum project version is **Node.js 22.12.0**. Node.js 24 LTS is the tested line. Use a second display in extended desktop mode for the daily board.
+The booth needs a keyboard, a desktop browser with local storage and fullscreen support, and Node.js with npm. The project needs at least Node.js 22.12.0 and was tested on Node.js 24 LTS. Use a second display in extended desktop mode for the daily board.
 
 1. On a connected preparation computer, open the project directory. Run `npm ci`, then `npm test` and `npm run build`.
 2. On a USB drive, create a folder for the booth. Copy the complete `dist/` directory, `package.json`, and `scripts/stand.mjs` into it, keeping the `scripts/` subdirectory. If the booth lacks Node.js, also bring the offline Node.js installer for its operating system and processor.
@@ -53,7 +57,7 @@ The booth needs a keyboard, a desktop browser with local storage and fullscreen 
 
 - **F** toggles browser fullscreen in the focused game or board window. At the tag prompt, F types a letter.
 - **M** toggles game audio. At the tag prompt, M types a letter. **Esc** returns to the title. After 45 seconds of inactivity during play, 40 seconds at the tag prompt or 20 seconds on the results screen, the game returns to the title. A five-second countdown appears first. Press a key or tap the screen to continue. The title screen can remain idle indefinitely.
-- **Ctrl + Shift + X** in the game opens the reset confirmation with **Cancel** selected. Confirm **Clear board** to erase today’s ranking and last game.
+- **Ctrl + Shift + X** in the game opens the reset confirmation with **Cancel** selected. Confirm **Clear board** to erase today's ranking and last game.
 - **Ctrl + C** in the server terminal stops the local server.
 
 Losing focus during keyboard play returns the game to the title. In touch solo, it releases the movement input. Reloading returns to the title. The previous completed result and saved tags stay on the board.
@@ -62,11 +66,11 @@ At the title, **Ctrl + Shift + K** switches both duel keys between **A + L** and
 
 The automated Chrome check held **A + L + X**, then **D + Right Arrow + X** after changing the layout. Both runners moved with the third key down. Before opening the booth, repeat the check on its physical keyboard. If either runner stalls, switch layouts and check again.
 
-The idle title shows both modes and today’s top three together. The second window shows the ten best solo scores and the latest finished game, including duels. The ranking follows the PC’s local date. If browser storage is unavailable, scores stay in the game window’s memory until it closes.
+The idle title shows both modes and today's top three together. The second window shows the ten best solo scores and the latest finished game, including duels. The ranking follows the PC's local date. If browser storage is unavailable, scores stay in the game window's memory until it closes.
 
 ## How it was built
 
-TypeScript and Vite produce two static HTML entry points. WebGL shaders render the eye and its branching vessels, the stone vaults and the banks of mist. Each runner’s cloak hangs from the shoulders on a simulated 3D mesh that moves around the arms and legs. A shared shader lights the cloth, glove and lantern and turns the runner to cracked stone when caught.
+TypeScript and Vite produce two static HTML entry points. WebGL shaders render the eye and its branching vessels, the stone vaults and the banks of mist. Each runner's cloak hangs from the shoulders on a simulated 3D mesh that moves around the arms and legs. A shared shader lights the cloth, glove and lantern and turns the runner to cracked stone when caught.
 
 Web Audio synthesizes the wind from filtered stereo noise. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
 
@@ -76,7 +80,7 @@ In a [two-hour offline test](docs/proofs/E9.3/endurance.json) at 1920 × 1080, C
 
 ### GitHub Pages
 
-Set the repository’s Pages source to **GitHub Actions**. The workflow tests the project, builds both entry points and deploys `dist/`. It takes the path from the Pages configuration. To override it, set the repository variable `PAGES_BASE_PATH` to a path such as `/eye-contact/` or `/`. The default booth build uses relative asset URLs. [Pages workflow](.github/workflows/pages.yml) · [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+Set the repository's Pages source to **GitHub Actions**. The workflow tests the project, builds both entry points and deploys `dist/`. It takes the path from the Pages configuration. To override it, set the repository variable `PAGES_BASE_PATH` to a path such as `/eye-contact/` or `/`. The default booth build uses relative asset URLs. [Pages workflow](.github/workflows/pages.yml) · [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 To check the project path locally, run these commands from the repository root.
 

@@ -10,7 +10,7 @@ Most of the corrections started with me saying that something looked wrong, ofte
 
 ## A few examples
 
-The cloak is a good one. Both the wrist and the cloak looked elastic to me while the character walked. Claude replayed the walking formulas over one full stride and found that the forearm was stretching by 38% and the cloak by 20%. The next version had fixed lengths and a test to keep them fixed. After that I asked for more natural movement, and the cloak became a small cloth simulation that rests on the arms and legs.
+Both the wrist and the cloak looked elastic to me while the character walked. Claude replayed the walking formulas over one full stride and found that the forearm was stretching by 38% and the cloak by 20%. The next version had fixed lengths and a test to keep them fixed. After that I asked for more natural movement, and the cloak became a small cloth simulation that rests on the arms and legs.
 
 The boots took three tries. The first ones looked like horse hooves. Claude drew a new pair on a [test page](prototypes/boots-prototype.html), and I refused it because the character walked like a duck. We straightened the feet, then Codex built the final boots from that page.
 
