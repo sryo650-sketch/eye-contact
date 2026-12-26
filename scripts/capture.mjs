@@ -1,26 +1,32 @@
 // Depuis la racine : node scripts/capture.mjs [nom de séquence ...]
 // Playwright et FFmpeg sont des outils de tournage, externes au jeu de stand.
+// CAPTURE_OUTPUT choisit la destination des MP4. Avec CAPTURE_PROOFS, produire
+// aussi le manifeste vérifié par ffprobe et les deux médias du README.
 import { createRequire } from 'node:module'
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { once } from 'node:events'
-import { mkdir, mkdtemp, rm, rename, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const names = ['idle','solo','turn','feint','caught','hard','duel','board']
+const names = ['idle','solo','turn','feint','caught','hard','duel','board','long-stare']
 const selected = process.argv.length > 2 ? process.argv.slice(2) : names
 for (const name of selected) assert(names.includes(name), 'Séquence inconnue : '+name)
 const fps = 60, seconds = 15, rate = 48000
 const base = process.env.CAPTURE_BASE || '/'
-const output = 'docs/video-raw'
+const output = process.env.CAPTURE_OUTPUT || 'docs/video-raw'
+const proofs = process.env.CAPTURE_PROOFS
 await mkdir(output,{recursive:true})
+if(proofs)await mkdir(proofs,{recursive:true})
 
 // Le temps du jeu et celui du graphe Web Audio avancent ensemble, même si
 // l’encodage d’une image prend plus de 16 ms. Aucun micro ni son système.
-function installClock({ name, rate }) {
-  let time=0, queue=[], held=new Set(), seed=1643
+function installClock({ name, rate, seed }) {
+  let time=0, queue=[], held=new Set()
+  const animations=new WeakMap()
   Object.defineProperty(performance,'now',{value:()=>time})
   window.requestAnimationFrame=callback=>queue.push(callback)
   Math.random=()=>{
@@ -72,7 +78,7 @@ function installClock({ name, rate }) {
       else await offline.resume()
       await pause
       const lid=by('signal').dataset.lid
-      const safe=lid!=='open'
+      const safe=lid!=='open' && !(name==='long-stare' && lid==='opening')
       let keys=[]
       if(name!=='idle' && !by('results').hidden) {
         if(name==='board' && !by('tag-form').hidden && frame>=520){
@@ -94,9 +100,30 @@ function installClock({ name, rate }) {
       input(keys)
       time+=1000/60
       const pending=queue;queue=[];for(const cb of pending)cb(time)
+      // Garder le texte de la peur et le mouvement CSS de l’œil à l’heure de la prise.
+      for(const animation of document.getAnimations()){
+        if(!animations.has(animation)){
+          animations.set(animation,time)
+          animation.pause()
+        }
+        animation.currentTime=time-animations.get(animation)
+      }
       const phase=by('signal').dataset.lid, level=by('level').textContent
-      const distance=Number(document.querySelector('#field .walker')?.dataset.distance || 0)
+      const player=document.querySelector('#field .walker')
+      const distance=Number(player?.dataset.distance || 0)
+      let yaw
       if(!preroll){
+        if(player && player.dataset.cloth!=='webgl')throw Error('Shader du personnage absent')
+        if(name==='solo' && frame<300){
+          const scene=by('scene').getBoundingClientRect()
+          if(!player || scene.x!==0 || scene.y!==0 || scene.width!==innerWidth || scene.height!==innerHeight)
+            throw Error('Cadrage du GIF incomplet')
+        }
+        if(name==='long-stare' && phase==='open'){
+          const gl=document.querySelector('#game-eye canvas').getContext('webgl')
+          const program=gl.getParameter(gl.CURRENT_PROGRAM)
+          yaw=gl.getUniform(program,gl.getUniformLocation(program,'rotation'))[0]
+        }
         if(phase)events.add(phase)
         if(by('signal').textContent.includes('cleared') || by('signal').textContent.includes('wins round'))cleared=true
         if(Number(by('scene').style.getPropertyValue('--wound'))>.7)events.add('wound')
@@ -105,7 +132,7 @@ function installClock({ name, rate }) {
         if(!by('results').hidden)events.add('result')
         if(by('cover-eye').dataset.gesture)gestures.add(by('cover-eye').dataset.gesture)
       }
-      return {phase,level,distance}
+      return {phase,level,distance,pose:player?.dataset.pose,yaw}
     },
     async finish(start){
       await offline.resume()
@@ -135,6 +162,66 @@ function ffmpeg(args){
   return {child,done}
 }
 
+// Horodatages relatifs à la première image du MP4, fin du regard exclue.
+function checkStare(frames,seed){
+  const opening=frames.findIndex(s=>s.phase==='opening')
+  const open=frames.findIndex(s=>s.phase==='open')
+  const closing=frames.findIndex(s=>s.phase==='closing')
+  const closed=frames.findIndex((s,i)=>i>closing && s.phase==='closed')
+  assert(0<=opening && opening<open && open<closing && closing<closed,'Retournement incomplet')
+  const gaze=frames.slice(open,closing), levelDistanceM=gaze[0].distance
+  assert(gaze.length>=4*fps && gaze.length<=5*fps,'Durée du long regard')
+  assert(gaze.every(s=>s.level==='Level 4' && s.phase==='open' && s.pose==='still' && s.distance===levelDistanceM),
+    'Le personnage doit rester figé pendant tout le long regard')
+  const yaw=gaze.map(s=>s.yaw)
+  assert(Math.min(...yaw)<-.1 && Math.max(...yaw)>.1,'Balayage absent')
+  const ms=i=>Math.round(i*1000/fps)
+  return {seed,level:4,openingMs:ms(opening),startMs:ms(open),endMs:ms(closing),closedMs:ms(closed),
+    durationMs:ms(gaze.length),stillFrames:gaze.length,levelDistanceM,minYaw:Math.min(...yaw),maxYaw:Math.max(...yaw)}
+}
+
+function probe(file){
+  const data=execFileSync('ffprobe',['-v','error','-count_frames','-show_streams','-of','json',file],
+    {encoding:'utf8',windowsHide:true})
+  return JSON.parse(data).streams
+}
+
+async function checkClip(file,name){
+  const streams=probe(file)
+  const video=streams.find(s=>s.codec_type==='video'), audio=streams.find(s=>s.codec_type==='audio')
+  assert(video && audio && streams.length===2,'Pistes du MP4')
+  assert.deepEqual([video.codec_name,video.width,video.height,video.avg_frame_rate,+video.nb_read_frames,+video.duration],
+    ['h264',1920,1080,fps+'/1',fps*seconds,seconds])
+  assert.deepEqual([audio.codec_name,+audio.sample_rate,audio.channels,+audio.duration],['aac',rate,2,seconds])
+  const pcm=execFileSync('ffmpeg',['-v','error','-i',file,'-map','0:a:0','-f','f32le','pipe:1'],
+    {windowsHide:true,maxBuffer:8*1024*1024})
+  assert(pcm.length>=seconds*rate*8,'Piste audio tronquée')
+  let decodedPeak=0,decodedMaxLeftRightDifference=0
+  for(let i=0;i<pcm.length;i+=8){
+    const l=pcm.readFloatLE(i),r=pcm.readFloatLE(i+4)
+    decodedPeak=Math.max(decodedPeak,Math.abs(l),Math.abs(r))
+    decodedMaxLeftRightDifference=Math.max(decodedMaxLeftRightDifference,Math.abs(l-r))
+  }
+  assert(name==='idle'?decodedPeak===0:decodedPeak>.001,'Niveau audio inattendu : '+name)
+  if(name==='duel')assert(decodedMaxLeftRightDifference>.001,'Canaux identiques en duel')
+  const bytes=await readFile(file)
+  return {file:name+'.mp4',bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),
+    frames:+video.nb_read_frames,seconds:+video.duration,fps,width:video.width,height:video.height,
+    video:video.codec_name,audio:audio.codec_name,hz:+audio.sample_rate,channels:audio.channels,
+    decodedPeak,decodedMaxLeftRightDifference}
+}
+
+function makeGif(file,target,frames){
+  const first=frames.slice(0,5*fps)
+  assert(first.every(s=>s.pose==='walking'||s.pose==='still') &&
+    ['opening','open','closing'].every(phase=>first.some(s=>s.phase===phase)),'Cycle de jeu incomplet dans le GIF')
+  execFileSync('ffmpeg',['-v','error','-y','-t','5','-i',file,'-filter_complex',
+    'fps=10,scale=640:360:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer:bayer_scale=3',
+    '-loop','0',target],{windowsHide:true})
+  const [gif]=probe(target)
+  assert.deepEqual([gif.width,gif.height,+gif.duration,+gif.nb_read_frames],[640,360,5,50])
+}
+
 async function shoot(browser,url,name){
   const context=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1})
   const temp=await mkdtemp(join(output,'.take-'))
@@ -153,23 +240,35 @@ async function shoot(browser,url,name){
     }
     const game=await context.newPage()
     game.on('pageerror',e=>errors.push(String(e)))
-    await game.addInitScript(installClock,{name,rate})
+    // Ce parcours aboutit naturellement à un long regard au niveau 4.
+    const seed=name==='long-stare'?1677:1643
+    await game.addInitScript(installClock,{name,rate,seed})
     await game.goto(url)
+    await game.evaluate(()=>document.fonts.ready)
     assert(await game.locator('#cover-eye canvas').count(),'WebGL requis pour le tournage')
     const cdp=await context.newCDPSession(board||game)
-    if(name==='turn'||name==='feint'){
+    if(name==='turn'||name==='feint'||name==='long-stare'){
       let ready=false
-      for(let i=0;i<3000&&!ready;i++){
+      const level=name==='feint'?'Level 3':'Level 4'
+      for(let i=0;i<3600&&!ready;i++){
         const s=await game.evaluate(i=>window.film.frame(i,true),i)
-        ready=name==='turn'?s.distance>=60:s.level==='Level 3'&&s.phase==='closed'
+        ready=name==='turn'?s.distance>=60:s.level===level&&s.phase==='closed'
       }
       assert(ready,'Prélude non atteint : '+name)
     }
     const start=Math.round(await game.evaluate(()=>window.film.time)*rate/1000)
     video=ffmpeg(['-f','image2pipe','-c:v','mjpeg','-framerate',String(fps),'-i','pipe:0',
       '-an','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p',join(temp,'image.mp4')])
+    const frames=[]
+    let screenshot
     for(let i=0;i<fps*seconds;i++){
-      await game.evaluate(i=>window.film.frame(i),i)
+      const state=await game.evaluate(i=>window.film.frame(i),i)
+      frames.push(state)
+      if(proofs && name==='turn' && !screenshot && state.phase==='open' && state.pose==='still'){
+        const png=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false})
+        screenshot=Buffer.from(png.data,'base64')
+        assert.deepEqual([screenshot.readUInt32BE(16),screenshot.readUInt32BE(20)],[1920,1080])
+      }
       const shot=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:94,fromSurface:true,captureBeyondViewport:false,optimizeForSpeed:true})
       if(!video.child.stdin.write(Buffer.from(shot.data,'base64')))await once(video.child.stdin,'drain')
     }
@@ -183,14 +282,26 @@ async function shoot(browser,url,name){
     if(name==='feint')assert(events.includes('fake'))
     if(name==='caught')assert(events.includes('stone')&&events.includes('scare'))
     if(name==='board')assert((await board.locator('#ranking').innerText()).includes('EYE'))
+    const longStare=name==='long-stare'?checkStare(frames,seed):undefined
     const audio=join(temp,'audio.pcm')
     await writeFile(audio,Buffer.from(pcm,'base64'))
     const target=join(output,name+'.mp4')
     const mux=ffmpeg(['-i',join(temp,'image.mp4'),'-f','s16le','-ar',String(rate),'-ac','2','-i',audio,
       '-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',join(temp,'clip.mp4')])
     mux.child.stdin.end();await mux.done
-    await rename(join(temp,'clip.mp4'),target)
-    console.log(JSON.stringify({name,peak,events,gestures,cleared,peakCue}))
+    const clip=join(temp,'clip.mp4')
+    let report
+    if(proofs){
+      report={...await checkClip(clip,name),longStare}
+      if(name==='turn'){
+        assert(screenshot,'Capture du README absente')
+        await writeFile(join(proofs,'gameplay.png'),screenshot)
+      }
+      if(name==='solo')makeGif(clip,join(proofs,'gameplay.gif'),frames)
+    }
+    await rename(clip,target)
+    console.log(JSON.stringify({name,peak,events,gestures,cleared,peakCue,longStare}))
+    return report
   }finally{
     if(video?.child.exitCode===null)video.child.kill()
     await context.close()
@@ -203,5 +314,20 @@ let browser
 try{
   browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-gpu','--disable-background-timer-throttling']})
   const url='http://127.0.0.1:'+server.httpServer.address().port+base
-  for(const name of selected)await shoot(browser,url,name)
+  const clips=new Map()
+  const manifest=proofs && join(proofs,'video.json')
+  if(manifest && selected.length<names.length){
+    try {
+      for(const clip of JSON.parse(await readFile(manifest,'utf8')).clips)clips.set(clip.file,clip)
+    }catch(error){if(error.code!=='ENOENT')throw error}
+  }
+  for(const name of selected){
+    const report=await shoot(browser,url,name)
+    if(manifest){
+      clips.set(report.file,report)
+      const list=[...clips.values()]
+      const totalBytes=list.reduce((sum,c)=>sum+c.bytes,0)
+      await writeFile(manifest,JSON.stringify({totalBytes,clips:list},null,2)+'\n')
+    }
+  }
 }finally{await browser?.close();await server.close()}

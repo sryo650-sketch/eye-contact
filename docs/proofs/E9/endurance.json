@@ -1,0 +1,61 @@
+{
+  "cycles": 16,
+  "solo": 16,
+  "hard": 16,
+  "duel": 16,
+  "idle": 16,
+  "samples": [
+    {
+      "elapsed": 402,
+      "cycles": 5,
+      "heapBytes": 3429076,
+      "backingStorageBytes": 3924303,
+      "documents": 1,
+      "nodes": 408,
+      "jsEventListeners": 52,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 143.99,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 143.95,
+        "canvasWidth": 621
+      }
+    },
+    {
+      "elapsed": 960,
+      "cycles": 12,
+      "heapBytes": 3471712,
+      "backingStorageBytes": 3924303,
+      "documents": 1,
+      "nodes": 417,
+      "jsEventListeners": 52,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 144.01,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 144.02,
+        "canvasWidth": 621
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "contextLosses": [],
+  "browser": "159.0.8154.59",
+  "entry": "./assets/index-U_pCgF5s.js",
+  "stylesheet": "./assets/ranking-BOZDR0SH.css",
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "startUTC": "2026-12-26T09:39:06.248Z",
+  "status": "interrupted",
+  "lastCheckpointUTC": "2026-12-26T10:00:19.169Z",
+  "interruptedUTC": "2026-12-26T10:01:16.959Z",
+  "secondsToLastCheckpoint": 1272.921,
+  "secondsToInterruption": 1330.711,
+  "reason": "Arrêt demandé par Laïd avant modification du personnage. Compteurs du dernier cycle complet sauvegardé. Test de deux heures incomplet."
+}

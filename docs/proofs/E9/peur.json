@@ -1,0 +1,121 @@
+[
+  {
+    "name": "solo",
+    "elapsed": 666.6666666666606,
+    "players": [
+      1
+    ],
+    "hits": [
+      true,
+      true
+    ],
+    "control": [
+      true,
+      false
+    ],
+    "color": "rgb(255, 65, 90)",
+    "rect": [
+      289,
+      847,
+      1151,
+      1007
+    ],
+    "contrast": {
+      "min": 5.087802431610572,
+      "x": 94,
+      "y": 59,
+      "width": 862,
+      "height": 160
+    }
+  },
+  {
+    "name": "duel-p1",
+    "elapsed": 666.6666666666606,
+    "players": [
+      1
+    ],
+    "hits": [
+      true,
+      true
+    ],
+    "control": [
+      true,
+      false
+    ],
+    "color": "rgb(255, 65, 90)",
+    "rect": [
+      289,
+      847,
+      1151,
+      1007
+    ],
+    "contrast": {
+      "min": 5.087802431610572,
+      "x": 94,
+      "y": 59,
+      "width": 862,
+      "height": 160
+    }
+  },
+  {
+    "name": "duel-p2",
+    "elapsed": 666.6666666666606,
+    "players": [
+      2
+    ],
+    "hits": [
+      true,
+      true
+    ],
+    "control": [
+      true,
+      false
+    ],
+    "color": "rgb(255, 65, 90)",
+    "rect": [
+      289,
+      847,
+      1151,
+      1007
+    ],
+    "contrast": {
+      "min": 5.087802431610572,
+      "x": 94,
+      "y": 59,
+      "width": 862,
+      "height": 160
+    }
+  },
+  {
+    "name": "duel-deux",
+    "elapsed": 666.6666666666606,
+    "players": [
+      1,
+      2
+    ],
+    "hits": [
+      true,
+      true,
+      true
+    ],
+    "control": [
+      true,
+      false,
+      false
+    ],
+    "color": "rgb(255, 65, 90)",
+    "rect": [
+      289,
+      847,
+      1151,
+      1007
+    ],
+    "contrast": {
+      "min": 5.087802431610572,
+      "x": 94,
+      "y": 59,
+      "width": 862,
+      "height": 160
+    }
+  }
+]

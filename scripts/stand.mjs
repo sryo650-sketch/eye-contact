@@ -9,14 +9,15 @@ try { await stat(index) } catch {
   console.error('Missing build. Run npm run build first.')
   process.exit(1)
 }
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.ttf': 'font/ttf' }
 const server = createServer(async (req, res) => {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
     const file = path === '/' ? index : resolve(root, '.' + path)
     if (!file.startsWith(dirname(index) + sep) || !mime[extname(file)]) throw new Error()
     const content = await readFile(file)
-    res.writeHead(200, { 'Content-Type': mime[extname(file)] + '; charset=utf-8' })
+    const type = mime[extname(file)]
+    res.writeHead(200, { 'Content-Type': type.startsWith('text/') ? type + '; charset=utf-8' : type })
     res.end(content)
   } catch { res.writeHead(404); res.end() }
 })

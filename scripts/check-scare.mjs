@@ -3,7 +3,7 @@ import {createRequire} from 'node:module'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {preview} from 'vite'
 
-const output='docs/proofs/E7.5'
+const output=process.env.SCARE_PROOFS || 'docs/proofs/E7.5'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
 let browser

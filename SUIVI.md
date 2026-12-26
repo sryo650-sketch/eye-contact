@@ -2,6 +2,71 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9 — voile, prises et endurance interrompue — 26 décembre 2026
+
+### Vérifié
+
+Le voile sombre se dissipe autour de « IT SAW YOU ». Seul le fond du texte a changé dans le rendu. Le texte reste devant le globe et chaque personnage pétrifié. Le gel graphique d’E9 s’applique à cette version et aux neuf prises. La durée, les animations, les sons et les règles sont inchangés.
+
+**Peur.** Même protocole qu’en E7.5, à 666,7 ms en 1 440 × 1 080. Le minimum est mesuré sur tous les pixels du fond sous la zone du texte, glyphes rendus transparents. Le contrôle sans priorité d’affichage reproduit le recouvrement par la pierre. [Mesures et ordre d’affichage](docs/proofs/E9/peur.json).
+
+| Capture | Contraste minimal |
+| --- | ---: |
+| [Solo](docs/proofs/E9/peur-solo.png) | 5,09:1 |
+| [Duel, P1](docs/proofs/E9/peur-duel-p1.png) | 5,09:1 |
+| [Duel, P2](docs/proofs/E9/peur-duel-p2.png) | 5,09:1 |
+| [Duel, les deux](docs/proofs/E9/peur-duel-deux.png) | 5,09:1 |
+
+**Stand et endurance partielle.** Le serveur de stand renvoyait une erreur 404 pour la police embarquée. Après prise en charge de `.ttf`, il répond 200 en `font/ttf` et Chrome charge Archivo Black. Compilation TypeScript et Vite réussie. [Rapport interrompu](docs/proofs/E9/endurance.json) et [mémoire des processus](docs/proofs/E9/memoire-processus.json).
+
+- Chrome 159, Radeon intégrée, 1 920 × 1 080. Début à 10 h 39 min 06 s, arrêt demandé par Laïd à 11 h 01 min 17 s, heure de Paris, après **22 min 11 s**. Le dernier enregistrement complet à 21 min 13 s couvre **16 cycles** au clavier, chacun avec solo, HARD, duel et retour automatique. Aucun appel externe, aucune erreur ni perte de contexte WebGL consignés sur ces cycles.
+- À 6 min 42 s puis 16 min, 6 contextes WebGL, 1 document et 52 écouteurs. Après collecte, le tas JavaScript passe de 3 429 076 à 3 471 712 octets. Les 24 mesures de mémoire privée de l’arbre Chrome vont de 615,45 à 855,71 Mio, avec 784,60 Mio au premier relevé et 835,23 Mio au dernier.
+
+**Prises et README.** Les huit prises ont été remplacées dans `docs/video-raw/` et la neuvième ajoutée. Le [manifeste](docs/proofs/E9/video.json) donne les tailles, les empreintes SHA-256 vérifiées après copie et les mesures audio. Les 73 815 355 octets de MP4 restent locaux selon le réglage Git du projet. Chaque prise contient 900 images H.264 en 1 920 × 1 080 à 60 images/s sur 15 s, avec une piste AAC stéréo à 48 kHz. Contrôles par ffprobe, décodage audio et inspection d’images de chaque séquence.
+
+| Séquences | Contenu contrôlé |
+| --- | --- |
+| `idle.mp4`, `board.mp4` | Accueil animé silencieux, puis classement dans la fenêtre dédiée avec le score et les initiales EYE. |
+| `solo.mp4`, `hard.mp4`, `duel.mp4` | Course, arrivée, absence de consignes en HARD, canaux distincts en duel. |
+| `turn.mp4`, `feint.mp4`, `caught.mp4` | Indice et retournement, feinte, pétrification et voile. |
+| `long-stare.mp4` | Niveau 4, début du retournement à 2,917 s, regard de 3,417 à 7,483 s, œil de dos à 7,733 s. Balayage dans les deux sens et joueur figé à 46,93 m sur 244 images, soit 4,067 s. |
+
+Le [README](README.md) décrit le jeu actuel et le long regard. Les sections JetBrains tools et AI-assisted workflow sont vides. Nouvelle [capture à 60 m](docs/proofs/E9/gameplay.png) et [boucle de cinq secondes](docs/proofs/E9/gameplay.gif) de 50 images en 640 × 360. Liens locaux contrôlés.
+
+### Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  13 passed (13)
+      Tests  75 passed (75)
+   Start at  11:01:26
+   Duration  410ms (tests 44%, import 29%, transform 15%, worker 12%)
+```
+
+### Non vérifié
+
+Les deux heures d’endurance restent à valider. Le cycle interrompu est exclu des compteurs. Aucune conclusion sur la stabilité à deux heures, la mémoire vidéo dédiée ou le matériel physique du stand.
+
+## Audit E8.3 — ouverture d'E9 : gel graphique et prises finales — 26 décembre 2026
+
+**E8.3 est accepté.** La cape anthracite se détache par la lumière, la pierre claire tranche nettement avec le tissu, la lanterne et le gant appartiennent au même rendu que l'habit. 75 tests, 126 images/s au plus lent en duel.
+
+### E9 — à livrer, et rien d'autre
+
+1. **Dernière retouche graphique : le fond de « IT SAW YOU ».** Le rectangle sombre (`#scare strong::before`) fait encadré d'interface. Le remplacer par un voile sombre aux bords évanouis, sans forme rectangulaire perceptible. Texte toujours au premier plan, contraste d'au moins 4,5:1 dans les quatre cas d'E7.5. Durée, animation et son inchangés.
+2. **Gel graphique.** Après ce point, plus aucun changement visuel sans décision écrite de Laïd. Seuls les défauts bloquants se corrigent.
+3. **Endurance** : relancer le test de deux heures sur la version gelée. Le dernier date d'E7, avant la brume en bancs et le shader du personnage. Relever les erreurs, la mémoire et les pertes de contexte WebGL.
+4. **Réenregistrer les huit séquences** de `docs/video-raw/` sur la version gelée, même format qu'E6.1, et **ajouter `long-stare.mp4`** : un long regard complet, au niveau 4 ou au-delà, joueur figé.
+5. **README** : refaire la capture et le GIF, qui montrent encore l'ancien décor. Vérifier que le texte décrit bien le jeu actuel, dont le long regard. Laisser vides les sections « JetBrains tools » et « AI-assisted workflow ».
+
+Preuves : les quatre captures de la peur avec leur contraste, le rapport d'endurance, le manifeste des neuf séquences, `npm test`. Commit, puis arrêt.
+
 ## Livraison E8.3 — finitions du personnage — 26 décembre 2026
 
 ### Vérifié — rendu en jeu

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const server = spawn(process.execPath, ['scripts/stand.mjs'], { windowsHide: true, stdio: ['ignore', 'pipe', 'inherit'] })
-const report = { cycles: 0, solo: 0, hard: 0, duel: 0, idle: 0, samples: [], errors: [], external: [] }
+const report = { cycles: 0, solo: 0, hard: 0, duel: 0, idle: 0, samples: [], errors: [], external: [], contextLosses: [] }
 const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E4/endurance.json', JSON.stringify(report, null, 2) + '\n')
 let browser
 try {
@@ -20,12 +20,34 @@ try {
   const cdp = await page.context().newCDPSession(page)
   page.on('pageerror', e => report.errors.push(String(e)))
   page.on('crash', () => report.errors.push('Page interrompue'))
+  page.on('console', message => {
+    if (message.type() === 'error') report.errors.push(message.text())
+  })
+  page.on('response', response => {
+    if (response.status() >= 400) report.errors.push(response.status() + ' ' + response.url())
+  })
   await page.route('**/*', route => {
     if (new URL(route.request().url()).hostname === '127.0.0.1') return route.continue()
     report.external.push(route.request().url())
     return route.abort()
   })
+  await page.exposeFunction('recordContextLoss', info => report.contextLosses.push(info))
   await page.addInitScript(() => {
+    // Les surfaces hors écran (dont l’habit) ne propagent pas leurs événements au document.
+    const tracked = new WeakSet()
+    const getContext = HTMLCanvasElement.prototype.getContext
+    window.contextCount = 0
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+      const ctx = getContext.call(this, kind, ...args)
+      if (ctx && (kind === 'webgl' || kind === 'webgl2') && !tracked.has(ctx)) {
+        tracked.add(ctx)
+        const id = ++window.contextCount
+        this.addEventListener('webglcontextlost', event => {
+          window.recordContextLoss({ id, utc: new Date().toISOString(), canvas: this.className, message: event.statusMessage })
+        })
+      }
+      return ctx
+    }
     window.draws = 0
     const draw = WebGLRenderingContext.prototype.drawArrays
     WebGLRenderingContext.prototype.drawArrays = function (...args) {
@@ -36,6 +58,7 @@ try {
   await page.goto('http://127.0.0.1:4173/')
   await page.locator('#cover-eye canvas').waitFor()
   report.entry = await page.locator('script[type=module]').getAttribute('src')
+  report.stylesheet = await page.locator('link[rel=stylesheet]').first().getAttribute('href')
   report.gpu = await page.locator('#cover-eye canvas').evaluate(canvas => {
     const gl = canvas.getContext('webgl')
     const ext = gl.getExtension('WEBGL_debug_renderer_info')
@@ -86,6 +109,7 @@ try {
   }
   const start = performance.now()
   report.startUTC = new Date().toISOString()
+  await save()
   async function sample() {
     await page.locator('#title').waitFor()
     await cdp.send('HeapProfiler.collectGarbage')
@@ -104,7 +128,9 @@ try {
     const play = await cadence()
     await key.press('Escape')
     const elapsed = Math.round((performance.now() - start) / 1000)
-    report.samples.push({ elapsed, cycles: report.cycles, heapBytes: heap.usedSize, ...dom, attract, play })
+    const contexts = await page.evaluate(() => window.contextCount)
+    report.samples.push({ elapsed, cycles: report.cycles, heapBytes: heap.usedSize,
+      backingStorageBytes: heap.backingStorageSize, ...dom, contexts, losses: report.contextLosses.length, attract, play })
     await save()
     console.log(JSON.stringify(report.samples.at(-1)))
   }
@@ -127,7 +153,7 @@ try {
   if (report.samples.at(-1).cycles !== report.cycles) await sample()
   report.elapsedSeconds = +((performance.now() - start) / 1000).toFixed(2)
   report.endUTC = new Date().toISOString()
-  assert.equal(report.errors.length + report.external.length, 0)
+  assert.equal(report.errors.length + report.external.length + report.contextLosses.length, 0)
 } catch (error) {
   report.failure = String(error)
   process.exitCode = 1
