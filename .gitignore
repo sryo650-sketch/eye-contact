@@ -1,6 +1,11 @@
 node_modules/
 dist/
-.idea/
+# Ne partager que la structure du projet et le choix du système de versions.
+.idea/*
+!.idea/.gitignore
+!.idea/Cloud9.iml
+!.idea/modules.xml
+!.idea/vcs.xml
 *.local
 .env
 .env.*
@@ -12,3 +17,6 @@ dist/
 Thumbs.db
 docs/video-raw/
 docs/style-ref/
+# Les captures d'origine incluent le chemin local du projet.
+docs/jetbrains/webstorm-tests.png
+docs/jetbrains/webstorm-codex-session.png

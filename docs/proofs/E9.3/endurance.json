@@ -1,0 +1,403 @@
+{
+  "cycles": 91,
+  "solo": 91,
+  "hard": 91,
+  "duel": 91,
+  "idle": 91,
+  "samples": [
+    {
+      "elapsed": 405,
+      "cycles": 5,
+      "heapBytes": 3791196,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 423,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 144.02,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 144,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 397.312,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 402.3306666666667,
+          "peak": 0.09706012159585953
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 404.152,
+          "peak": 0.018881553784012794
+        }
+      }
+    },
+    {
+      "elapsed": 966,
+      "cycles": 12,
+      "heapBytes": 3832928,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 433,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 143.97,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 144.08,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 958.9413333333333,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 963.96,
+          "peak": 0.13999991118907928
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 965.7813333333334,
+          "peak": 0.04907878488302231
+        }
+      }
+    },
+    {
+      "elapsed": 1844,
+      "cycles": 23,
+      "heapBytes": 3867572,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 442,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 131.4,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 131.46,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1836.8906666666667,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1841.912,
+          "peak": 0.12277191877365112
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1843.72,
+          "peak": 0.07024835050106049
+        }
+      }
+    },
+    {
+      "elapsed": 2720,
+      "cycles": 34,
+      "heapBytes": 3882404,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 442,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 143.83,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 144.16,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 2712.592,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 2717.6106666666665,
+          "peak": 0.14860495924949646
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 2719.432,
+          "peak": 0.060771554708480835
+        }
+      }
+    },
+    {
+      "elapsed": 3677,
+      "cycles": 46,
+      "heapBytes": 3909900,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 442,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 131.8,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 131.07,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 3669.76,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 3674.770666666667,
+          "peak": 0.08072832226753235
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 3676.5813333333335,
+          "peak": 0.01805850863456726
+        }
+      }
+    },
+    {
+      "elapsed": 4553,
+      "cycles": 57,
+      "heapBytes": 3923100,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 442,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 131.16,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 131.19,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 4545.312,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 4550.32,
+          "peak": 0.1231541559100151
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 4552.130666666667,
+          "peak": 0.01812952756881714
+        }
+      }
+    },
+    {
+      "elapsed": 5428,
+      "cycles": 68,
+      "heapBytes": 3935044,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 442,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 131.47,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 131.51,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 5420.32,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 5425.330666666667,
+          "peak": 0.08825565129518509
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 5427.152,
+          "peak": 0.06982118636369705
+        }
+      }
+    },
+    {
+      "elapsed": 6382,
+      "cycles": 80,
+      "heapBytes": 3940392,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 442,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 132.13,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 130.51,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 6374.64,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 6379.650666666666,
+          "peak": 0.10483795404434204
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 6381.48,
+          "peak": 0.01891862228512764
+        }
+      }
+    },
+    {
+      "elapsed": 7259,
+      "cycles": 91,
+      "heapBytes": 3946792,
+      "backingStorageBytes": 4607032,
+      "documents": 1,
+      "nodes": 442,
+      "jsEventListeners": 62,
+      "contexts": 6,
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 143.98,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 143.95,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 7251.890666666666,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 7256.912,
+          "peak": 0.11618690192699432
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 7258.730666666666,
+          "peak": 0.018716497346758842
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "contextLosses": [],
+  "browser": "159.0.8154.59",
+  "entry": "./assets/index-DZe5ubX7.js",
+  "stylesheet": "./assets/ranking-C3tUiIKY.css",
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "cries": {
+    "solo": 91,
+    "hard": 91,
+    "minPeak": 0.6465299725532532,
+    "maxPeak": 0.6813156604766846
+  },
+  "startUTC": "2026-12-26T16:20:11.018Z",
+  "elapsedSeconds": 7259.28,
+  "endUTC": "2026-12-26T18:21:08.412Z"
+}

@@ -6,13 +6,13 @@ import { createRequire } from 'node:module'
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { once } from 'node:events'
-import { mkdir, mkdtemp, readFile, rm, rename, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { mkdir, mkdtemp, readFile, readdir, rm, rename, writeFile } from 'node:fs/promises'
+import { join, relative } from 'node:path'
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const names = ['idle','solo','turn','feint','caught','hard','duel','board','long-stare']
+const names = ['idle','solo','turn','feint','caught','hard','duel','board','long-stare','score']
 const selected = process.argv.length > 2 ? process.argv.slice(2) : names
 for (const name of selected) assert(names.includes(name), 'Séquence inconnue : '+name)
 const fps = 60, seconds = 15, rate = 48000
@@ -21,6 +21,17 @@ const output = process.env.CAPTURE_OUTPUT || 'docs/video-raw'
 const proofs = process.env.CAPTURE_PROOFS
 await mkdir(output,{recursive:true})
 if(proofs)await mkdir(proofs,{recursive:true})
+
+const sha256=bytes=>createHash('sha256').update(bytes).digest('hex')
+async function buildFiles(){
+  const files={}
+  for(const entry of await readdir('dist',{recursive:true,withFileTypes:true})){
+    if(!entry.isFile())continue
+    const file=relative('.',join(entry.parentPath,entry.name)).replaceAll('\\','/')
+    files[file]=sha256(await readFile(file))
+  }
+  return files
+}
 
 // Le temps du jeu et celui du graphe Web Audio avancent ensemble, même si
 // l’encodage d’une image prend plus de 16 ms. Aucun micro ni son système.
@@ -37,6 +48,14 @@ function installClock({ name, rate, seed }) {
     return seed/2**32
   }
   const offline=new OfflineAudioContext(2,rate*80,rate)
+  // Le vent du jeu lance en boucle une enveloppe et deux lectures du souffle.
+  const windLoops=[]
+  const startSource=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(...args){
+    const result=startSource.apply(this,args)
+    if(this.loop && this.context===offline)windLoops.push(this.buffer.length)
+    return result
+  }
   const audio=new Proxy(offline,{get(target,key){
     if(key==='resume')return async()=>{}
     const value=Reflect.get(target,key,target)
@@ -55,24 +74,31 @@ function installClock({ name, rate, seed }) {
   }
   const by=id=>document.getElementById(id)
   const events=new Set(), gestures=new Set()
-  let started=false, cleared=false, peakCue=0, recording=false
-  if(name==='turn'){
-    const gl=WebGLRenderingContext.prototype, get=gl.getUniformLocation, send=gl.uniform1f
-    const cues=new WeakSet()
-    gl.getUniformLocation=function(program,key){
-      const location=get.call(this,program,key)
-      if(key==='cue' && location)cues.add(location)
-      return location
-    }
-    gl.uniform1f=function(location,value){
-      if(recording && cues.has(location))peakCue=Math.max(peakCue,value)
-      return send.call(this,location,value)
+  let started=false, cleared=false, peakCue=0, closedFrames=0, maxShiverRad=0
+  function uniform(surface,key){
+    const gl=surface.getContext('webgl'), program=gl.getParameter(gl.CURRENT_PROGRAM)
+    const location=gl.getUniformLocation(program,key)
+    if(!location)throw Error('Uniforme absent : '+key)
+    return gl.getUniform(program,location)
+  }
+  let lamp,sampleLamp=false
+  if(name==='hard'){
+    // Localiser la vitre sur le MP4 par la transformation utilisée à la composition.
+    const draw=CanvasRenderingContext2D.prototype.drawImage
+    CanvasRenderingContext2D.prototype.drawImage=function(surface,...args){
+      if(sampleLamp && this.canvas.className==='walker' && surface.className==='cloth-surface'){
+        const [x,y]=uniform(surface,'lamp')
+        const p=this.getTransform().transformPoint({x,y}), r=this.canvas.getBoundingClientRect()
+        lamp={frame:180,tint:Array.from(uniform(surface,'flameTint'),v=>+v.toFixed(5)),
+          x:Math.round(r.left+p.x*r.width/this.canvas.width),y:Math.round(r.top+p.y*r.height/this.canvas.height)}
+      }
+      return draw.call(this,surface,...args)
     }
   }
   window.film={
     get time(){return time},
     async frame(frame,preroll=false){
-      recording=!preroll
+      sampleLamp=frame===180
       const pause=offline.suspend((time+1000/60)/1000)
       if(!rendered)rendered=offline.startRendering()
       else await offline.resume()
@@ -80,15 +106,11 @@ function installClock({ name, rate, seed }) {
       const lid=by('signal').dataset.lid
       const safe=lid!=='open' && !(name==='long-stare' && lid==='opening')
       let keys=[]
-      if(name!=='idle' && !by('results').hidden) {
-        if(name==='board' && !by('tag-form').hidden && frame>=520){
-          by('tag').value='EYE'; by('tag-form').requestSubmit()
-        }
-      } else if(name!=='idle') {
+      if(name!=='idle' && by('results').hidden) {
         const mode=name==='duel'?['a','l']:[name==='hard'?'h':' ']
         if(!started){
           if(name!=='board'||frame>=150){keys=mode;started=true}
-        }else if(name==='board'||(name==='caught' && frame>=370)){
+        }else if(name==='board'||(name==='score' && !preroll)||(name==='caught' && frame>=370)){
           keys=mode
         }else if(name==='turn'||name==='feint'){
           if(preroll && safe)keys=mode
@@ -119,10 +141,16 @@ function installClock({ name, rate, seed }) {
           if(!player || scene.x!==0 || scene.y!==0 || scene.width!==innerWidth || scene.height!==innerHeight)
             throw Error('Cadrage du GIF incomplet')
         }
-        if(name==='long-stare' && phase==='open'){
-          const gl=document.querySelector('#game-eye canvas').getContext('webgl')
-          const program=gl.getParameter(gl.CURRENT_PROGRAM)
-          yaw=gl.getUniform(program,gl.getUniformLocation(program,'rotation'))[0]
+        const globe=document.querySelector('#game-eye canvas')
+        if(name==='long-stare' && phase==='open')yaw=uniform(globe,'rotation')[0]
+        if(name==='turn'||name==='hard')peakCue=Math.max(peakCue,Math.abs(uniform(globe,'cue')))
+        if(name==='hard'){
+          if(!by('signal').hidden||!by('message').hidden)throw Error('Aide visible en HARD')
+          if(phase==='closed'){
+            closedFrames++
+            const pitch=uniform(globe,'rotation')[1]
+            maxShiverRad=Math.max(maxShiverRad,Math.abs(pitch-.09*Math.sin(time/1800)))
+          }
         }
         if(phase)events.add(phase)
         if(by('signal').textContent.includes('cleared') || by('signal').textContent.includes('wins round'))cleared=true
@@ -132,7 +160,7 @@ function installClock({ name, rate, seed }) {
         if(!by('results').hidden)events.add('result')
         if(by('cover-eye').dataset.gesture)gestures.add(by('cover-eye').dataset.gesture)
       }
-      return {phase,level,distance,pose:player?.dataset.pose,yaw}
+      return {phase,level,distance,pose:player?.dataset.pose,yaw,tag:!by('results').hidden && !by('tag-form').hidden}
     },
     async finish(start){
       await offline.resume()
@@ -150,7 +178,8 @@ function installClock({ name, rate, seed }) {
       }
       if(name==='duel' && stereoDifference<.001)throw Error('Pas du duel absents du champ stéréo')
       let raw='';for(let i=0;i<bytes.length;i+=16000)raw+=String.fromCharCode(...bytes.subarray(i,i+16000))
-      return {pcm:btoa(raw),peak,events:[...events],gestures:[...gestures],cleared,peakCue}
+      return {pcm:btoa(raw),peak,events:[...events],gestures:[...gestures],cleared,peakCue,windLoops,
+        hard:name==='hard'?{closedFrames,maxShiverRad,lamp}:undefined}
     }
   }
 }
@@ -203,12 +232,23 @@ async function checkClip(file,name){
     decodedMaxLeftRightDifference=Math.max(decodedMaxLeftRightDifference,Math.abs(l-r))
   }
   assert(name==='idle'?decodedPeak===0:decodedPeak>.001,'Niveau audio inattendu : '+name)
-  if(name==='duel')assert(decodedMaxLeftRightDifference>.001,'Canaux identiques en duel')
+  if(name!=='idle')assert(decodedMaxLeftRightDifference>.001,'Canaux identiques : '+name)
   const bytes=await readFile(file)
-  return {file:name+'.mp4',bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),
+  return {file:name+'.mp4',bytes:bytes.length,sha256:sha256(bytes),
     frames:+video.nb_read_frames,seconds:+video.duration,fps,width:video.width,height:video.height,
     video:video.codec_name,audio:audio.codec_name,hz:+audio.sample_rate,channels:audio.channels,
     decodedPeak,decodedMaxLeftRightDifference}
+}
+
+function checkGreen(file,{x,y,frame,tint}){
+  assert.deepEqual(tint,[.30,.88,.42])
+  const rgb=execFileSync('ffmpeg',['-v','error','-ss',String(frame/fps),'-i',file,'-frames:v','1',
+    '-vf',`format=rgb24,crop=11:17:${x-5}:${y-8}`,'-f','rawvideo','pipe:1'],{windowsHide:true})
+  assert.equal(rgb.length,11*17*3)
+  const mean=[0,0,0]
+  rgb.forEach((v,i)=>mean[i%3]+=v/(11*17))
+  assert(mean[1]>Math.max(mean[0],mean[2])+15,'Lanterne verte absente sur le MP4')
+  return mean.map(v=>+v.toFixed(2))
 }
 
 function makeGif(file,target,frames){
@@ -223,6 +263,8 @@ function makeGif(file,target,frames){
 }
 
 async function shoot(browser,url,name){
+  const startedAt=new Date().toISOString()
+  console.log(startedAt,name)
   const context=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1})
   const temp=await mkdtemp(join(output,'.take-'))
   let video
@@ -235,6 +277,7 @@ async function shoot(browser,url,name){
     let board
     if(name==='board'){
       board=await context.newPage()
+      board.on('pageerror',e=>errors.push(String(e)))
       await board.goto(new URL('board.html',url).href)
       await board.getByText('Waiting for a game').waitFor()
     }
@@ -247,9 +290,9 @@ async function shoot(browser,url,name){
     await game.evaluate(()=>document.fonts.ready)
     assert(await game.locator('#cover-eye canvas').count(),'WebGL requis pour le tournage')
     const cdp=await context.newCDPSession(board||game)
-    if(name==='turn'||name==='feint'||name==='long-stare'){
+    if(['turn','feint','long-stare','score'].includes(name)){
       let ready=false
-      const level=name==='feint'?'Level 3':'Level 4'
+      const level=name==='feint'?'Level 3':name==='score'?'Level 2':'Level 4'
       for(let i=0;i<3600&&!ready;i++){
         const s=await game.evaluate(i=>window.film.frame(i,true),i)
         ready=name==='turn'?s.distance>=60:s.level===level&&s.phase==='closed'
@@ -260,10 +303,22 @@ async function shoot(browser,url,name){
     video=ffmpeg(['-f','image2pipe','-c:v','mjpeg','-framerate',String(fps),'-i','pipe:0',
       '-an','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p',join(temp,'image.mp4')])
     const frames=[]
-    let screenshot
+    let screenshot,tagEntry
     for(let i=0;i<fps*seconds;i++){
       const state=await game.evaluate(i=>window.film.frame(i),i)
       frames.push(state)
+      if((name==='score'||name==='board') && state.tag){
+        tagEntry??={resultFrame:i,score:await game.locator('#result-title').textContent(),input:[]}
+        const keyIndex=[90,135,180,255].indexOf(i-tagEntry.resultFrame)
+        if(keyIndex>=0){
+          const key=['e','y','e','Enter'][keyIndex]
+          assert(await game.locator('#tag').evaluate(el=>el===document.activeElement))
+          await game.keyboard.press(key)
+          const value=await game.locator('#tag').inputValue()
+          assert.equal(value,'EYE'.slice(0,keyIndex+1))
+          tagEntry.input.push({frame:i,key,value})
+        }
+      }
       if(proofs && name==='turn' && !screenshot && state.phase==='open' && state.pose==='still'){
         const png=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false})
         screenshot=Buffer.from(png.data,'base64')
@@ -273,15 +328,28 @@ async function shoot(browser,url,name){
       if(!video.child.stdin.write(Buffer.from(shot.data,'base64')))await once(video.child.stdin,'drain')
     }
     video.child.stdin.end();await video.done
-    const {pcm,peak,events,gestures,cleared,peakCue}=await game.evaluate(start=>window.film.finish(start),start)
+    const {pcm,peak,events,gestures,cleared,peakCue,hard,windLoops}=await game.evaluate(start=>window.film.finish(start),start)
     assert.deepEqual(errors,[])
+    assert.deepEqual(windLoops,name==='idle'?[]:[8192,65536,65536],'Enveloppe et deux boucles du vent')
     if(name==='idle')assert(gestures.length>1)
     else assert(peak>.001,'Piste audio vide : '+name)
     if(name==='solo'||name==='duel')assert(cleared && events.includes('wound'),'Arrivée manquante')
     if(name==='turn')assert(events.includes('opening')&&events.includes('open')&&peakCue>.01)
+    if(name==='hard'){
+      assert(events.includes('opening') && events.includes('open') && hard.closedFrames>0)
+      assert.equal(peakCue,0)
+      assert(hard.maxShiverRad<1e-7 && hard.lamp,'Frisson en HARD ou lanterne absente')
+    }
     if(name==='feint')assert(events.includes('fake'))
     if(name==='caught')assert(events.includes('stone')&&events.includes('scare'))
-    if(name==='board')assert((await board.locator('#ranking').innerText()).includes('EYE'))
+    if(name==='board'||name==='score'){
+      assert.equal(tagEntry?.input.length,4)
+      assert(await game.locator('#tag-form').isHidden())
+      tagEntry.row=await game.locator('#result-board .current td').allTextContents()
+      assert.equal(tagEntry.row[1],'EYE')
+      assert.equal(tagEntry.row[4],tagEntry.score)
+      if(board)assert((await board.locator('#ranking').innerText()).includes('EYE'))
+    }
     const longStare=name==='long-stare'?checkStare(frames,seed):undefined
     const audio=join(temp,'audio.pcm')
     await writeFile(audio,Buffer.from(pcm,'base64'))
@@ -292,7 +360,10 @@ async function shoot(browser,url,name){
     const clip=join(temp,'clip.mp4')
     let report
     if(proofs){
-      report={...await checkClip(clip,name),longStare}
+      if(hard)hard.lamp.decodedMeanRGB11x17=checkGreen(clip,hard.lamp)
+      report={...await checkClip(clip,name),startedAt,seed,events,windLoopSamples:windLoops,
+        peakCue:name==='turn'||name==='hard'?peakCue:undefined,gestures:name==='idle'?gestures:undefined,
+        longStare,hard,tagEntry}
       if(name==='turn'){
         assert(screenshot,'Capture du README absente')
         await writeFile(join(proofs,'gameplay.png'),screenshot)
@@ -300,6 +371,7 @@ async function shoot(browser,url,name){
       if(name==='solo')makeGif(clip,join(proofs,'gameplay.gif'),frames)
     }
     await rename(clip,target)
+    if(report)report.finishedAt=new Date().toISOString()
     console.log(JSON.stringify({name,peak,events,gestures,cleared,peakCue,longStare}))
     return report
   }finally{
@@ -312,22 +384,28 @@ async function shoot(browser,url,name){
 const server=await preview({base,preview:{host:'127.0.0.1',port:0}})
 let browser
 try{
-  browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-gpu','--disable-background-timer-throttling']})
+  browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-gpu','--force_low_power_gpu','--disable-background-timer-throttling']})
   const url='http://127.0.0.1:'+server.httpServer.address().port+base
   const clips=new Map()
   const manifest=proofs && join(proofs,'video.json')
+  const dist=manifest && await buildFiles()
+  const commit=manifest && execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim()
   if(manifest && selected.length<names.length){
     try {
-      for(const clip of JSON.parse(await readFile(manifest,'utf8')).clips)clips.set(clip.file,clip)
+      const prior=JSON.parse(await readFile(manifest,'utf8'))
+      assert.deepEqual(prior.dist,dist,'Le build a changé entre deux prises')
+      for(const clip of prior.clips)clips.set(clip.file,clip)
     }catch(error){if(error.code!=='ENOENT')throw error}
   }
   for(const name of selected){
     const report=await shoot(browser,url,name)
     if(manifest){
+      assert.deepEqual(await buildFiles(),dist,'Le build a changé pendant le tournage')
       clips.set(report.file,report)
       const list=[...clips.values()]
       const totalBytes=list.reduce((sum,c)=>sum+c.bytes,0)
-      await writeFile(manifest,JSON.stringify({totalBytes,clips:list},null,2)+'\n')
+      const startedAt=list.map(c=>c.startedAt).sort()[0], finishedAt=list.map(c=>c.finishedAt).sort().at(-1)
+      await writeFile(manifest,JSON.stringify({commit,dist,chrome:browser.version(),startedAt,finishedAt,totalBytes,clips:list},null,2)+'\n')
     }
   }
 }finally{await browser?.close();await server.close()}

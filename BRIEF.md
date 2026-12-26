@@ -22,6 +22,8 @@ Sources : https://cloud9.devpost.com/, /rules et /details/submission-specifics, 
 - Note de méthode et description des outils JetBrains. Tout en anglais.
 - Riot : noms, visuels, assets et présentation 100 % originaux.
 
+**Relu le 26 décembre 2026, point sous-estimé jusqu'ici.** Le premier des cinq critères, *Technological Implementation*, note la qualité et la profondeur de l'**usage des outils JetBrains**, pas seulement la technique du jeu. Conséquence : à partir d'E9.3, Codex travaille si possible **depuis WebStorm** (session d'agent, connexion par le compte ChatGPT), pour de vrai, et on garde des captures. Le règlement encourage aussi à versionner `.idea`. Le prix « Best AI-Powered Workflow Story » accepte un fichier du dépôt, par exemple `AI_SHOWCASE.md`. N'écrire que ce qui a eu lieu.
+
 ## 2. Cahier des charges de la catégorie
 
 - Jeu de stand joué pendant la file d'attente ; partie de moins de 3 minutes, très rejouable.

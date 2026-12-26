@@ -2,6 +2,97 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.3 — HARD sans avertissement et clôture — 26 décembre 2026
+
+### Vérifié
+
+**HARD, commit séparé `a7c100f`.** Le rendu envoie zéro à l’animation des vaisseaux et au frisson. Le dessin des veines et la respiration du globe subsistent. Aucun changement dans le moteur, le son, les durées, les tirages, la tolérance ou le multiplicateur ×1,5. Les [tests](tests/hard.test.ts) couvrent les vrais et faux indices aux niveaux 1 à 10 et 100, ainsi que l’indice qui commence pendant le retour d’une feinte.
+
+Dans Chrome, à temps égal avant deux pivots déclenchés à 1 200 et 1 800 ms, les [59 comparaisons espacées de 20 ms](docs/proofs/E9.3/hard.json) donnent les mêmes paramètres de rotation, de pupille et d’aspect du globe. Aucun éclairage lié au pivot dans le shader. Indice nul et aucun oscillateur d’avertissement en HARD. En solo normal et en duel, le pic vaut 0,976 et les trois fréquences mesurées sont 76, 46 et 104 Hz. Sur les 513 images de dos de la prise HARD, l’écart maximal entre l’inclinaison et la respiration seule vaut 3,72 × 10⁻⁹ rad.
+
+**[Simulation](docs/proofs/E9.3/simulation.json).** Avec `node scripts/simulation.mjs`, 1 000 parties par profil et par mode, tirages appariés, pas de 25 ms. Durées médianes en secondes.
+
+| Réaction | Prudent solo | Prudent HARD | Audacieux solo et HARD |
+| --- | ---: | ---: | ---: |
+| 180 ms | 119,40 | 90,95 | 58,29 |
+| 250 ms | 98,33 | 73,92 | 47,19 |
+| 350 ms | 90,51 | 58,51 | 26,40 |
+
+Les trois seuils historiques du solo normal sont respectés. À 250 ms, les deux styles réunis donnent 67,40 s en solo et **51,16 s en HARD**, sous le repère de 60 s du solo normal. Au-delà de 180 s, on compte 2 parties sur 6 000 en solo et 0 sur 6 000 en HARD. Aucun rééquilibrage.
+
+**[Dix prises sur la version finale](docs/proofs/E9.3/video.json).** `idle.mp4`, `solo.mp4`, `turn.mp4`, `feint.mp4`, `caught.mp4`, `hard.mp4`, `duel.mp4`, `long-stare.mp4`, `board.mp4` et `score.mp4` sont dans `docs/video-raw/`, hors Git. Total de 80 050 389 octets. Vérification des empreintes SHA-256 des dix MP4 et des huit fichiers du build. Chaque prise a 900 images H.264 en 1 920 × 1 080 à 60 images/s, soit 15 s, avec une piste AAC stéréo à 48 kHz. L’accueil est silencieux. Les neuf autres prises utilisent le son du jeu avec le vent. Les trois WAV d’E9.2 bis sont inchangés.
+
+Contrôle sur images décodées et événements du jeu. À 3 s, la lanterne HARD est verte (RVB moyen 141, 223, 150). Le long regard dure 4,07 s au niveau 4. Dans `score`, le résultat apparaît à 4 s, suivi des lettres E, Y, E puis d’Entrée à 8,25 s. Le classement affiche EYE en tête avec 1 537 points, niveau 2, Nerve 100 %. Dans `board`, le dernier résultat puis le tag apparaissent dans la seconde fenêtre.
+
+**[README](README.md).** Nouvelle [capture à 60 m](docs/proofs/E9.3/gameplay.png) et nouveau [GIF de cinq secondes](docs/proofs/E9.3/gameplay.gif). Texte anglais et liens vers le jeu et le classement à jour. « JetBrains tools » et « AI-assisted workflow » restent vides.
+
+### Endurance de deux heures
+
+Le [rapport final](docs/proofs/E9.3/endurance.json) couvre **7 259,28 s sur le chronomètre du test**, du 26 décembre à 16 h 20 min 11 s à 18 h 21 min 08 s UTC. Chrome 159, AMD Radeon Graphics, D3D11, 1 920 × 1 080, serveur de stand local, accès extérieurs bloqués. Même module `index-DZe5ubX7.js` que pour les vidéos. Le tournage a continué pendant les quinze premières minutes. Les deux scripts de mesure se sont terminés avec le code 0.
+
+- **91 cycles complets**, chacun avec un solo, un HARD, un duel et un retour automatique par inactivité. Zéro erreur, zéro requête extérieure, six contextes WebGL créés, aucune perte.
+- **Cadence.** Neuf relevés de cinq secondes par situation, après cinq cycles puis environ tous les quarts d’heure. Le nombre de dessins du globe par seconde va de 131,16 à 144,02 à l’accueil et de 130,51 à 144,16 en solo immobile. Dernier relevé à 143,98 et 143,95 respectivement.
+- **Son.** À chaque relevé, une seule sortie active à 48 kHz, silence à l’accueil, signal en solo et vent seul en HARD immobile (crêtes de 0,018 à 0,070). Les 91 cris solo et les 91 cris HARD sont détectés, avec des crêtes de 0,647 à 0,681. Un essai préalable par prélèvement unique avait manqué un cri sur quatre, sans cause établie. Le test complet a repris de zéro sur le même build avec une mesure toutes les 20 ms pendant toute la peur.
+- **Mémoire JavaScript.** Après collecte, le tas passe de 3,616 à 3,764 Mio. Les buffers restent à 4,394 Mio. Un document, 62 écouteurs, 423 puis 442 nœuds, ce dernier nombre stable depuis le troisième relevé.
+- **[Mémoire des processus](docs/proofs/E9.3/memoire-processus.json).** 124 relevés espacés d’environ 55 s, de 16 h 27 min 19 s à 18 h 20 min 20 s UTC. La mémoire privée de l’arbre Chrome passe de 748,07 à 686,41 Mio, avec un maximum de 944,77 Mio. Celle des processus de rendu passe de 138,30 à 156,40 Mio, avec un maximum de 170,32 Mio. Par groupes successifs de 31 mesures, ses médianes sont 142,30, 154,89, 143,43 et 154,43 Mio. Le suivi des processus commence 7 min 08 s après le lancement. Ces mesures ne suffisent pas à exclure une fuite lente.
+
+### Vérifications avant le gel
+
+**[Relecture du dépôt](docs/proofs/E9.3/public-audit.json).** Sur les 475 fichiers de la livraison, aucun secret, chemin de poste, nom de famille personnel ou renseignement sur un enfant repéré après nettoyage du journal. Recherche par motifs, relecture des textes et métadonnées, reconnaissance de texte et contrôle d’images extraites des animations. Licence MIT du code et SIL OFL 1.1 d’Archivo Black présentes. Toutes les cibles Markdown locales existent. Les sept liens HTTP distincts ont répondu 200. Un ancien lien bloqué par une vérification humaine a été retiré du journal. `docs/style-ref/`, `docs/video-raw/` et les réglages personnels restent exclus.
+
+Le build de stand et le build sous `/eye-contact/` ont été essayés dans Chrome, avec les requêtes extérieures bloquées. Dans les deux cas, partie HARD au clavier, enregistrement de CHK, lecture dans la seconde fenêtre puis effacement confirmé. Le site en ligne répond avec une version antérieure. Aucun envoi sur GitHub.
+
+**WebStorm.** Les quatre fichiers partagés sous `.idea/` ne contiennent que des réglages de projet et des chemins relatifs aux variables de l’IDE. La [nouvelle exécution dans WebStorm](docs/jetbrains/webstorm-e93.jpg) donne 109 tests réussis, code 0. La session de travail E9.3 s’est déroulée dans Codex Desktop. Les deux captures fournies montrent [une exécution antérieure de 75 tests](docs/jetbrains/webstorm-tests-public.png) et [une session Codex dans WebStorm](docs/jetbrains/webstorm-codex-session-public.png). Sur leurs copies, trois rectangles noirs opaques masquent les chemins. La comparaison pixel par pixel confirme zéro modification à l’extérieur. Les originaux restent intacts et hors Git.
+
+**Tests.** `npm run build` et `npm test` terminés avec le code 0. Sortie de la dernière exécution, chemin du poste remplacé par `.`.
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  19 passed (19)
+      Tests  109 passed (109)
+   Start at  19:15:31
+   Duration  4.82s (tests 83%, import 8%, transform 6%, worker 4%)
+```
+
+### Non vérifié
+
+Pas de validation sur le matériel du stand, un téléphone physique ou les haut-parleurs de Laïd. Les dix vidéos ont été contrôlées sur des images clés et par mesure numérique, sans visionnage intégral en temps réel. Aucun nouvel essai avec des joueurs. Le contrôle de confidentialité porte sur les fichiers de cette livraison. L’historique Git n’a pas été réécrit et peut encore contenir d’anciennes mentions.
+
+### Gel graphique et sonore
+
+Image et son figés sur la version de jeu `a7c100f`. Seuls un défaut bloquant ou des essais avec des joueurs justifiant de revoir la séquence de peur pourront rouvrir ce périmètre.
+
+## Audit E9.2 bis — E9.3, clôture, à lancer seulement avec l'accord de Laïd — 26 décembre 2026
+
+**E9.2 bis (`9b2838a`) est accepté.** Vent à −37 dBFS avec de vraies rafales, un tiers de son énergie dans le médium, une seule ligne de retour, et une panne audio ne fige plus le jeu. 107 tests. Le superviseur a mesuré les extraits ; l'écoute revient à Laïd.
+
+### En tête d'E9.3, commit séparé — HARD sans indice des vaisseaux
+
+Proposition de Laïd, arbitrée favorablement par le superviseur. En HARD, l'œil ne prévient plus : **ni battement des vaisseaux, ni frisson**, vrais ou faux. Le joueur ne se fie plus qu'au retournement lui-même.
+
+- Changement de **rendu seulement** : l'indice transmis à l'affichage vaut zéro en HARD. Aucun changement dans `src/engine/`, les durées, la tolérance, les tirages ou le ×1,5. Les vaisseaux restent dessinés, immobiles. Solo et duel inchangés.
+- Vérifier qu'aucun autre signe n'annonce le retournement en HARD : mouvement du globe, pupille, lumière, son.
+- Mesure du superviseur avec les robots de `simulation.mjs`, 1 000 parties par profil : la médiane des joueurs prudents passe de 119 à 91 s (180 ms), de 98 à 74 s (250 ms) et de 91 à 59 s (350 ms). Les audacieux, qui ignoraient déjà l'indice, ne changent pas. Aucune partie au-delà de 180 s. Le jeu reste loyal : au niveau 1, il reste 1 065 ms entre le début du retournement et la prise, 540 ms au niveau 6.
+- Ajouter ce profil HARD à la simulation, versionner son relevé, et tester que l'indice est nul en HARD à tout niveau et présent en solo.
+- README : « HARD » ne doit plus dire de guetter les vaisseaux.
+
+### E9.3 — à livrer, et rien d'autre
+
+1. **Neuf séquences vidéo** réenregistrées sur la version finale, dans `docs/video-raw/`, même format qu'en E9 : `idle`, `solo`, `turn`, `feint`, `caught`, `hard`, `duel`, `long-stare`, `board`. Son du jeu, vent compris. Ajouter `score.mp4` : écran de résultat, saisie du tag, classement. HARD montre la lanterne verte.
+2. **README** : capture, GIF et texte à jour (nom, crypte, long regard, lanterne verte de HARD, solo au doigt, vent). Ajouter le lien du jeu en ligne. Laisser vides « JetBrains tools » et « AI-assisted workflow ».
+3. **Endurance de deux heures** sur la version finale : erreurs, mémoire, contextes WebGL, cadence, son.
+4. **Relecture du dépôt public** : ni secret, ni chemin de poste, ni nom de famille ou information sur un enfant dans les fichiers suivis ; licences des polices présentes ; liens valides ; `docs/style-ref/` et `docs/video-raw/` exclus.
+5. **`.idea`** : le règlement encourage à le versionner. Le retirer de `.gitignore`, sauf `workspace.xml`, les réglages personnels et tout chemin de poste ou identifiant. Ajouter `docs/jetbrains/`.
+6. **Gel graphique et sonore.** Seules exceptions ensuite : défaut bloquant, ou séquence de peur si les essais avec des joueurs l'exigent.
+
+Preuves : manifeste des dix séquences, rapport d'endurance, relevé de la relecture, `npm test`. Commit, puis arrêt.
+
 ## Livraison E9.2 bis — vent, retour au titre et isolation audio — 26 décembre 2026
 
 ### Vérifié
@@ -47,7 +138,7 @@ Avec le même bruit et des ouvertures différentes, les échantillons de vent so
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  19 passed (19)
@@ -136,7 +227,7 @@ Les parties et les saisies utilisent des profils temporaires. Sur les formats ta
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  18 passed (18)
@@ -172,7 +263,7 @@ Le buste compense le déplacement du bassin avec les coefficients proposés. J�
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  17 passed (17)
@@ -223,6 +314,8 @@ Remarque de Laïd : en marchant, les épaules se déplacent de gauche à droite.
 
 **Commit et arrêt ici.** Laïd essaie au clavier et sur son téléphone avant la suite.
 
+*E9.3 (clôture) est décrit en haut du fichier, dans l'audit d'E9.2 bis.*
+
 ## Livraison E9.1 quinquies — flamme, bottes et lanterne verte en HARD — 26 décembre 2026
 
 ### Vérifié
@@ -267,7 +360,7 @@ Sur 60 s simulées à 60 images/s, les deux lampes ont des variations indépenda
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  16 passed (16)
@@ -357,7 +450,7 @@ La compilation TypeScript et Vite réussit. Les empreintes des fichiers produits
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  16 passed (16)
@@ -372,7 +465,7 @@ Les essais portent sur Chrome local. La lisibilité sur un autre écran de stand
 
 ## Ouverture d'E9.1 quater, avant E9.2 — carrure à gauche, bottes brunes et flamme vivante — 26 décembre 2026
 
-Remarques de Laïd et d'une jeune joueuse. Le bras gauche n'a pas à être visible, mais il doit prendre de la place sous la cape : aujourd'hui, le côté gauche tombe à plat depuis l'épaule, comme si le bras manquait. Et le personnage mérite de vraies bottes, brunes et un peu plus détaillées.
+Remarques sur la silhouette. Le bras gauche n'a pas à être visible, mais il doit prendre de la place sous la cape : aujourd'hui, le côté gauche tombe à plat depuis l'épaule, comme si le bras manquait. Et le personnage mérite de vraies bottes, brunes et un peu plus détaillées.
 
 ### E9.1 quater — à livrer, et rien d'autre
 
@@ -385,7 +478,7 @@ Remarques de Laïd et d'une jeune joueuse. Le bras gauche n'a pas à être visib
    - Rester sobre : on n'en voit qu'un petit morceau sous la cape. Les détails doivent se lire à la taille du jeu en 1080p, sans fourmiller en marchant.
    - Ne pas raccourcir la cape pour les montrer. Position, taille au sol, ombres et contacts sonores inchangés.
 3. **Pétrification** : bottes en pierre comme aujourd'hui, avec leur nouveau relief et sans couleur. Même silhouette dans le repli Canvas. Avec `simulateCape` à `false`, la carrure peut rester celle d'E9.1.
-4. **Flamme vivante** (remarque d'une jeune joueuse : la flamme ne bouge pas). Dans `cloak.frag`, sa forme est fixe : seule son intensité varie un peu.
+4. **Flamme vivante**. Dans `cloak.frag`, sa forme est fixe : seule son intensité varie un peu.
    - La forme ondule en continu : pointe qui monte, descend et se penche, base stable sur la mèche. Mouvement irrégulier, sans boucle visible.
    - Elle réagit à la marche : elle se couche légèrement à l'opposé du déplacement de la lanterne, avec un petit retard, puis se redresse à l'arrêt.
    - Elle reste dans la vitre et continue de vivre quand le joueur est immobile. Les deux flammes d'un duel ne bougent pas ensemble.
@@ -438,7 +531,7 @@ La compilation TypeScript et Vite réussit. Les empreintes des fichiers produits
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  15 passed (15)
@@ -515,7 +608,7 @@ La compilation TypeScript et Vite réussit. Les empreintes des fichiers produits
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  15 passed (15)
@@ -568,7 +661,7 @@ Compilation TypeScript et construction Vite réussies avec `npm run build`.
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  14 passed (14)
@@ -597,7 +690,7 @@ Demande de Laïd : une cape au mouvement plus naturel. E9.1 lui donne une longue
 6. **Rendu** : volumes et plis du shader calculés à partir de la grille. Le grain reste accroché au tissu. Le repli Canvas dessine la même silhouette.
 7. **Stabilité** : pas de temps fixe, indépendant de la cadence d'affichage. Remise à zéro propre à chaque départ, retour au départ en duel et changement de niveau. Après une image tardive ou un onglet masqué, aucun sursaut. Mêmes entrées, même résultat. Aucun effet sur le moteur, les pas ou les scores.
 
-8. **Couleur du vivant** (choix de Laïd, après la remarque d'une jeune joueuse : le gris donne l'impression que le personnage est déjà pétrifié). Référence locale, en lecture seule : `docs/style-ref/couleurs-cape.png`, **colonne A**.
+8. **Couleur du vivant** (choix de Laïd, car le gris donne l'impression que le personnage est déjà pétrifié). Référence locale, en lecture seule : `docs/style-ref/couleurs-cape.png`, **colonne A**.
    - P1, solo et HARD : **bleu pétrole**. P2 : **rouille**. Capuche, pèlerine, cape et manche ; gant et lanterne inchangés.
    - Teintes un peu plus sourdes que sur la planche : laine teinte et usée, plus sombre vers l'ourlet. Le contre-jour et la lanterne modèlent toujours le tissu.
    - La cape doit rester franchement colorée au départ, à mi-parcours et loin de la lanterne, jamais grise.
@@ -670,7 +763,7 @@ Le [README](README.md) décrit le jeu actuel et le long regard. Les sections Jet
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  13 passed (13)
@@ -741,7 +834,7 @@ Sortie de `npm test`
 > vitest run
 
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
 
  Test Files  13 passed (13)
@@ -824,7 +917,7 @@ Sortie de `npm test`
 > eye-contact@0.1.0 test
 > vitest run
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
  Test Files  13 passed (13)
       Tests  75 passed (75)
@@ -921,7 +1014,7 @@ Quatre passes de dix secondes après échauffement, en 1 920 × 1 080, avec Chro
 > eye-contact@0.1.0 test
 > vitest run
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
  Test Files  12 passed (12)
       Tests  74 passed (74)
@@ -986,7 +1079,7 @@ Les trois cibles sont atteintes. Le joueur audacieux à 350 ms tient **26,40 s**
 > eye-contact@0.1.0 test
 > vitest run
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
  Test Files  12 passed (12)
       Tests  74 passed (74)
@@ -1018,16 +1111,9 @@ Décision de Laïd (arbitrage du superviseur, donc réglage autorisé). Aujourd'
 
 Preuves : simulation avant/après, une courte séquence d'un long regard (balayage et pupille), `npm test`. Pas de réenregistrement vidéo. Commit, puis arrêt.
 
-## Premier test réel — 9 décembre 2026
+## Décision après essai — 9 décembre 2026
 
-Une jeune enfant qui découvrait le jeu, sans aucune explication, sur la version d'E7.5 :
-- elle a compris le principe du premier coup ;
-- elle a repéré seule les vaisseaux qui annoncent le retournement ;
-- elle a voulu rejouer d'elle-même ;
-- elle a atteint le niveau 10 ;
-- **elle n'a pas eu peur** de la séquence « IT SAW YOU », son allumé.
-
-Lecture du superviseur : la boucle de jeu et la lisibilité tiennent. La peur, voulue par Laïd comme signature du jeu, ne fonctionne pas encore. C'est un seul témoignage, et celui d'une enfant : le stand accueille aussi des familles, donc la peur ne doit pas être réglée sur sa réaction. **Décision : on ne touche pas à la séquence de peur avant d'avoir l'avis d'adolescents et d'adultes.** Qu'une enfant comprenne seule, atteigne le niveau 10 et veuille rejouer valide en revanche l'accessibilité du jeu.
+Le superviseur conserve la boucle de jeu et les indices visuels d’E7.5. La séquence de peur reste inchangée en attendant d’autres essais.
 
 ## Audit E7.5 — 9 décembre 2026
 
@@ -1074,7 +1160,7 @@ Le contrôle à 1 280 × 720 lit la hauteur des semelles au moment où elles son
 > eye-contact@0.1.0 test
 > vitest run
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
  Test Files  11 passed (11)
       Tests  67 passed (67)
@@ -1152,7 +1238,7 @@ Quatre passes de dix secondes après échauffement, en 1 920 × 1 080 sur le GPU
 > eye-contact@0.1.0 test
 > vitest run
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
  Test Files  11 passed (11)
       Tests  66 passed (66)
@@ -1210,7 +1296,7 @@ Build de production, Chrome 159, GPU AMD Radeon intégré. Chaque passe dure dix
 > eye-contact@0.1.0 test
 > vitest run
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
  Test Files  11 passed (11)
       Tests  66 passed (66)
@@ -1278,7 +1364,7 @@ Chrome 159, GPU AMD Radeon intégré, fenêtre de 1 920 × 1 080. Après échauf
 > eye-contact@0.1.0 test
 > vitest run
 
- RUN  v5.1.2 C:/GIT/Cloud9
+ RUN  v5.1.2 .
 
  Test Files  10 passed (10)
       Tests  64 passed (64)
@@ -2230,7 +2316,7 @@ L’endurance engagée avant l’arbitrage a exercé le build `index-R8q8g4T6.js
 
 ## Propositions — Slow Roads et le couloir E5 — 8 décembre 2026
 
-**Vérifié avec REA.** Le [parcours partagé](https://slowroads.io/#A2-5c67e1ab@0) s’est arrêté à la vérification humaine de Cloudflare (preuve REA `ev_8fd7620c39412fad6a5ed6d19954d45c8b3fe0dff5a3f11df1833d0d1bbce46b`). Deux images publiées par l’auteur ont pu être examinées. Sur la première, les herbes et les marquages proches se détachent devant des collines peu détaillées. Sur la seconde, le phare éclaire une petite zone de chaussée tandis que les collines se superposent dans la brume. [Galerie officielle](https://topographinteractive.itch.io/slow-roads) · [Explications de l’auteur sur le sol et la brume](https://www.reddit.com/r/threejs/comments/1iekc71/slow_roads_20_endless_procedurallygenerated/)
+**Vérifié avec REA.** Le parcours partagé de Slow Roads s’est arrêté à la vérification humaine de Cloudflare. Deux images publiées par l’auteur ont pu être examinées. Sur la première, les herbes et les marquages proches se détachent devant des collines peu détaillées. Sur la seconde, le phare éclaire une petite zone de chaussée tandis que les collines se superposent dans la brume. [Galerie officielle](https://topographinteractive.itch.io/slow-roads) · [Explications de l’auteur sur le sol et la brume](https://www.reddit.com/r/threejs/comments/1iekc71/slow_roads_20_endless_procedurallygenerated/)
 
 **Pistes pour arbitrage E5.** La maquette possède déjà les dalles, la brume et le halo des lanternes. Trois essais de rendu pourraient en améliorer la lecture au stand.
 
@@ -2238,7 +2324,7 @@ L’endurance engagée avant l’arbitrage a exercé le build `index-R8q8g4T6.js
 2. **Effacer les détails vers le fond.** Garder quelques joints nets au premier plan, puis fondre progressivement leur contraste et celui des murs. Réserver les contours nets du fond à l’œil et à la ligne d’arrivée. En HARD, garder la brume de teinte constante pendant le retournement pour préserver la lecture des vaisseaux.
 3. **Donner une échelle commune au duel.** Faire traverser les deux voies par quelques joints de dalle reconnaissables, par exemple une dalle fendue à mi-parcours. Depuis la file, on pourrait comparer les deux lanternes à ce même repère, même quand les silhouettes se rapprochent à l’écran.
 
-**Complément vérifié sur le jeu en mouvement.** La fenêtre Chrome installée affichait le monde HILLS, la route NORMAL et le code `A2-5c67e1ab`. Les captures Windows montrent le passage de 1,5 à 2,1 km. À 2,1 km, sur deux vues successives à 86,6 puis 87,9 km/h, l’arrière de la voiture reste près du centre. Le marquage blanc glisse à sa droite tandis que la crête lointaine se décale peu. REA a comparé deux zones fixes de ces vues (180 × 75 px, ramenées à 72 × 30). L’écart absolu moyen par canal sur 255 atteint 13,34 dans la zone de route proche et 6,25 sur les collines lointaines. Ces valeurs décrivent la variation de couleur sur cet intervalle. Preuves REA : `ev_5f3840282962fb18699b99f2f3ebe5f6a88e21239c155d5d43243806fbb64d2f` (route) et `ev_604475e9c59f9f94baa0bf4938145ce4c82aba7105ce77caed21b2e63deb89a0` (collines).
+**Complément vérifié sur le jeu en mouvement.** La fenêtre Chrome installée affichait le monde HILLS, la route NORMAL et le code `A2-5c67e1ab`. Les captures Windows montrent le passage de 1,5 à 2,1 km. À 2,1 km, sur deux vues successives à 86,6 puis 87,9 km/h, l’arrière de la voiture reste près du centre. Le marquage blanc glisse à sa droite tandis que la crête lointaine se décale peu. REA a comparé deux zones fixes de ces vues (180 × 75 px, ramenées à 72 × 30). L’écart absolu moyen par canal sur 255 atteint 13,34 dans la zone de route proche et 6,25 sur les collines lointaines. Ces valeurs décrivent la variation de couleur sur cet intervalle.
 
 **Essai proposé pour E5.** Garder la caméra du duel fixe et faire passer les deux lanternes sur les mêmes joints transversaux. Un joueur qui relâche reste sur son joint pendant que l’autre franchit le suivant. L’observation en conduite suggère qu’un repère proche suffit à rendre ce déplacement lisible tout en laissant l’œil visible au fond.
 

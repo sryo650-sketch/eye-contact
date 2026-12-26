@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const server = spawn(process.execPath, ['scripts/stand.mjs'], { windowsHide: true, stdio: ['ignore', 'pipe', 'inherit'] })
 const report = { cycles: 0, solo: 0, hard: 0, duel: 0, idle: 0, samples: [], errors: [], external: [], contextLosses: [] }
-const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E4/endurance.json', JSON.stringify(report, null, 2) + '\n')
+const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E9.3/endurance.json', JSON.stringify(report, null, 2) + '\n')
 let browser
 try {
   await Promise.race([once(server.stdout, 'data'), once(server, 'exit').then(() => { throw Error('Serveur arrêté') })])
@@ -33,6 +33,32 @@ try {
   })
   await page.exposeFunction('recordContextLoss', info => report.contextLosses.push(info))
   await page.addInitScript(() => {
+    // Observer en parallèle la sortie du jeu, sans modifier le mix ni le volume.
+    const connect = AudioNode.prototype.connect
+    let contexts = 0, ctx, meter, pcm
+    AudioNode.prototype.connect = function (target, ...args) {
+      if (target === this.context.destination) {
+        contexts++
+        ctx = this.context
+        meter = ctx.createAnalyser()
+        pcm = new Float32Array(meter.fftSize)
+        connect.call(this, meter)
+      }
+      return connect.call(this, target, ...args)
+    }
+    window.measureAudio = () => {
+      if (!meter) return { contexts, state: 'absent', peak: 0 }
+      meter.getFloatTimeDomainData(pcm)
+      let peak = 0
+      for (const x of pcm) peak = Math.max(peak, Math.abs(x))
+      return { contexts, state: ctx.state, rate: ctx.sampleRate, seconds: ctx.currentTime, peak }
+    }
+    // Un prélèvement unique après waitFor peut tomber dans la queue silencieuse
+    // du cri. Couvrir toute la séquence, depuis l'affichage du globe.
+    setInterval(() => {
+      if (document.getElementById('scare')?.hidden === false)
+        window.cryPeak = Math.max(window.cryPeak, window.measureAudio().peak)
+    }, 20)
     // Les surfaces hors écran (dont l’habit) ne propagent pas leurs événements au document.
     const tracked = new WeakSet()
     const getContext = HTMLCanvasElement.prototype.getContext
@@ -65,10 +91,18 @@ try {
     return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)
   })
   const key = page.keyboard
+  report.cries = { solo: 0, hard: 0, minPeak: 1, maxPeak: 0 }
   async function solo(hard) {
     const move = hard ? 'h' : 'Space'
+    await page.evaluate(() => { window.cryPeak = 0 })
     await key.down(move)
     await page.locator('#results').waitFor({ timeout: 15000 })
+    const peak = await page.evaluate(() => window.cryPeak)
+    report.cries.minPeak = Math.min(report.cries.minPeak, peak)
+    report.cries.maxPeak = Math.max(report.cries.maxPeak, peak)
+    const mode = hard ? 'hard' : 'solo'
+    if (peak > .1) report.cries[mode]++
+    else report.errors.push('Cri absent en ' + mode + ' au cycle ' + (report.cycles + 1))
     await key.up(move)
     if (await page.locator('#tag').isVisible()) {
       await page.locator('#tag').fill(hard ? 'HRD' : 'SOL')
@@ -123,14 +157,25 @@ try {
       return { drawsPerSecond: +fps.toFixed(2), canvasWidth: final[2] }
     }
     const attract = await cadence()
+    const title = await page.evaluate(() => window.measureAudio())
     await key.press('Space')
     await page.locator('#game-eye canvas').waitFor()
     const play = await cadence()
+    const solo = await page.evaluate(() => window.measureAudio())
     await key.press('Escape')
+    await key.press('h')
+    await page.locator('#game-eye canvas').waitFor()
+    // À l'arrêt en HARD, une fois le fondu terminé, on n'entend que le vent.
+    await sleep(1800)
+    const wind = await page.evaluate(() => window.measureAudio())
+    await key.press('Escape')
+    if (title.peak !== 0 || !solo.peak || !wind.peak || wind.contexts !== 1 || wind.state !== 'running')
+      report.errors.push('Sortie audio inattendue après ' + report.cycles + ' cycles')
     const elapsed = Math.round((performance.now() - start) / 1000)
     const contexts = await page.evaluate(() => window.contextCount)
     report.samples.push({ elapsed, cycles: report.cycles, heapBytes: heap.usedSize,
-      backingStorageBytes: heap.backingStorageSize, ...dom, contexts, losses: report.contextLosses.length, attract, play })
+      backingStorageBytes: heap.backingStorageSize, ...dom, contexts, losses: report.contextLosses.length, attract, play,
+      audio: { title, solo, wind } })
     await save()
     console.log(JSON.stringify(report.samples.at(-1)))
   }
@@ -140,6 +185,7 @@ try {
     await duel()
     await idle()
     report.cycles++
+    await save()
   }
   // Stabiliser le cache, le graphe audio et les deux pistes avant la première comparaison.
   for (let i = 0; i < 5; i++) await cycle()
@@ -148,7 +194,6 @@ try {
   while (performance.now() - start < 7200000) {
     await cycle()
     if (performance.now() - start >= target) { await sample(); target += 900000 }
-    await save()
   }
   if (report.samples.at(-1).cycles !== report.cycles) await sample()
   report.elapsedSeconds = +((performance.now() - start) / 1000).toFixed(2)

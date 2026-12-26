@@ -1,37 +1,39 @@
 # EYE CONTACT
 
-**Move while it sleeps.**
+**Move while it sleeps. Freeze when it turns.**
 
-EYE CONTACT is a one-button stealth race for one or two people sharing a keyboard. Hold your key to cross the misty crypt while the eye looks away, then release it to freeze when the eye turns toward you. Chase the daily high score in solo or race a friend to two round wins in a duel.
+[Play EYE CONTACT](https://sryo650-sketch.github.io/eye-contact/) · [Open the daily board](https://sryo650-sketch.github.io/eye-contact/board.html)
 
-![A runner holding still beneath the open eye, 60 metres into the crypt](docs/proofs/E9/gameplay.png)
+Cross a misty crypt under a giant eye. Hold one key or one finger down to move while the eye looks away. Release as it turns toward you. A few extra steps can win you the race or turn you to stone.
 
-![Five seconds of play showing the eye turning and the runner stopping](docs/proofs/E9/gameplay.gif)
+Play solo on a touchscreen or keyboard, or share a keyboard for a two-player duel. The daily board updates live in a second window of the same browser profile. Scores stay on that device.
 
-## Play online
-
-The judges’ play link will be added after the public GitHub Pages deployment. The second-screen board will be at `board.html` beside the game.
-
-## Run locally
-
-Use Node.js 22.12.0 or later in the 22.x line, or Node.js 24 LTS, with its bundled npm. From the project directory, run:
-
-```sh
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite. Run `npm test` for the deterministic rules and daily leaderboard tests.
+![A runner holding still beneath the open eye, 60 metres into the crypt](docs/proofs/E9.3/gameplay.png)
 
 ## How to play
 
-- **Solo** — Hold **Space** to start and move. Each 100-metre crossing clears a level. The eye turns faster as you advance and can feint from level 3. Getting caught ends your run. For a top-ten score, type three letters and press **Enter**.
-- **HARD solo** — Hold **H** to start and move. Watch the eye itself and release as it turns. There are no pulsing veins, shivers, movement prompts or warning sounds. You can still see the level and distance and hear the wind, footsteps and scare.
-- **Duel** — Either player can start. By default, P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). The race pauses during the scare. A caught runner goes back to the start and must release their key before moving again. Win two rounds to take the match.
-- **Sound** — Press **M** or use the sound button. While entering initials, M types a letter.
-- **Return** — **Esc** returns to the title. On the results screen, save your tag if prompted, then press **Space** to return. After a duel, press both players’ keys together for a rematch.
+- **Solo** — Hold **Space** to start and move. Each 100-metre crossing clears a level. The veins pulse and the eye shivers before it turns. From level 3 it can feint. Getting caught ends your run.
+- **HARD solo** — Hold **H**. Your lantern burns green. Watch the turn itself. There are no pulsing veins, shivers, movement prompts or warning sounds. You can still hear the wind, your footsteps and the scare.
+- **Touch** — Tap **Solo** or **HARD solo**, then press and hold the screen to move. Lift your finger to stop. The tap that starts the game leaves you standing still.
+- **Duel** — Either player can start. P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). The race pauses during the scare. A caught runner goes back to the start and must release their key before moving again. Win two rounds to take the match.
+- **Results** — For a top-ten solo score, enter three letters and press **Enter** or tap **Save tag**. Use **Back to title**, **Space** or **Esc** to return. After a duel, press both players’ keys together for a rematch.
 
-**Long stare.** From level 4 in either solo mode, or from the third full stare of a duel round, the eye can watch you for four to five seconds. Its gaze sweeps sideways and its pupil narrows. Keep your key released until the whole eye starts to turn away.
+**Long stare.** From level 4 in either solo mode, or from the third full stare of a duel round, the eye can watch you for four to five seconds. Its gaze sweeps sideways and its pupil narrows. Stay still until the whole eye starts to turn away.
+
+**Sound.** The wind rises and falls independently of the eye. It cuts out when you get caught, just before the full-screen scare. Use **M** or the sound button to mute the game.
+
+![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.3/gameplay.gif)
+
+## Run locally
+
+Use Node.js 22.12.0 or later in the 22.x line, or Node.js 24 LTS, with its bundled npm. Run these commands from the project directory.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Run `npm test` for the Vitest suite.
 
 ## Solo score and Nerve
 
@@ -50,11 +52,11 @@ The booth needs a keyboard, a desktop browser with local storage and fullscreen 
 ## Booth controls
 
 - **F** toggles browser fullscreen in the focused game or board window. At the tag prompt, F types a letter.
-- **M** toggles game audio. **Esc** returns to the title in the game. After 45 seconds of inactivity during play, 40 seconds at the tag prompt or 20 seconds on the results screen, the game returns to the title. A five-second countdown appears first. Press any key to dismiss it and continue. The title screen can remain idle indefinitely.
+- **M** toggles game audio. At the tag prompt, M types a letter. **Esc** returns to the title. After 45 seconds of inactivity during play, 40 seconds at the tag prompt or 20 seconds on the results screen, the game returns to the title. A five-second countdown appears first. Press a key or tap the screen to continue. The title screen can remain idle indefinitely.
 - **Ctrl + Shift + X** in the game opens the reset confirmation with **Cancel** selected. Confirm **Clear board** to erase today’s ranking and last game.
 - **Ctrl + C** in the server terminal stops the local server.
 
-Losing focus or reloading during a race returns the game to the title. The previous completed result and saved tags stay on the board.
+Losing focus during keyboard play returns the game to the title. In touch solo, it releases the movement input. Reloading returns to the title. The previous completed result and saved tags stay on the board.
 
 At the title, **Ctrl + Shift + K** switches both duel keys between **A + L** and **D + Right Arrow**. The title shows the selected pair. The browser remembers it for the next launch when local storage is available.
 
@@ -64,9 +66,13 @@ The idle title shows both modes and today’s top three together. The second win
 
 ## How it was built
 
-TypeScript and Vite produce two static HTML entry points. Hand-written WebGL shaders render the eye and its branching vessels, the stone vaults and the banks of mist. Canvas 2D animates each runner’s silhouette, and a shared shader lights the folds of the cloak, leather glove and lantern. When the eye catches a runner, the same shader turns those materials to cracked stone. Web Audio oscillators synthesize the footsteps, warning and scare. All runtime assets ship with the build.
+TypeScript and Vite produce two static HTML entry points. WebGL shaders render the eye and its branching vessels, the stone vaults and the banks of mist. Each runner’s cloak hangs from the shoulders on a simulated 3D mesh that moves around the arms and legs. A shared shader lights the cloth, glove and lantern and turns the runner to cracked stone when caught.
 
-The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The Vitest suite includes 75 tests covering gameplay, scoring, eye movement, character poses, footstep timing, leaderboard storage and booth timeouts. In a simulation across six player profiles, 2 of 6,000 games lasted more than three minutes. The latest booth test stopped early after 16 complete cycles of solo, HARD, duels and automatic returns to the title. No errors or WebGL context losses were recorded in those cycles. The two-hour check remains incomplete. [Difficulty simulation](docs/proofs/E8/simulation-apres.json) · [Partial endurance report](docs/proofs/E9/endurance.json)
+Web Audio synthesizes the wind from filtered stereo noise. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
+
+The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 109 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard and booth timeouts. Across six simulated player profiles, 2 of 6,000 solo runs and 0 of 6,000 HARD runs lasted more than three minutes. [Difficulty simulation](docs/proofs/E9.3/simulation.json) · [HARD rendering check](docs/proofs/E9.3/hard.json)
+
+In a [two-hour offline test](docs/proofs/E9.3/endurance.json) at 1920 × 1080, Chrome completed 91 cycles of solo play, HARD, a duel and the automatic return to the title. The test recorded no errors, external requests or lost WebGL contexts. It detected all 182 solo and HARD scares in the audio output. [Browser memory samples](docs/proofs/E9.3/memoire-processus.json)
 
 ### GitHub Pages
 
@@ -92,9 +98,9 @@ npx playwright install chromium
 node scripts/capture.mjs
 ```
 
-The script serves the local build and writes nine 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. Pass clip names to repeat individual takes (for example `node scripts/capture.mjs solo long-stare`). It records the game's stereo Web Audio output. In a duel, each runner's boot strikes are panned toward their side. The idle title is silent.
+The script serves the local build and writes ten 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. It records stereo game audio at 48 kHz. The idle title is silent. The takes are `idle`, `solo`, `turn`, `feint`, `caught`, `hard`, `duel`, `long-stare`, `score` and `board`. To repeat a selection, run a command such as `node scripts/capture.mjs score board`.
 
-Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manifest](docs/proofs/E9/video.json) and README media, put `ffprobe` on the system path and set `CAPTURE_PROOFS` to an output directory. The `turn` take supplies the still image and `solo` supplies the five-second GIF. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
+Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manifest](docs/proofs/E9.3/video.json) and README media from a Git checkout, put `ffprobe` on the system path and set `CAPTURE_PROOFS` to an output directory. The `turn` take supplies the still image and `solo` supplies the five-second GIF. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
 
 ## JetBrains tools
 

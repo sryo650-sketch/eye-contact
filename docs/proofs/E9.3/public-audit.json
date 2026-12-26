@@ -1,0 +1,210 @@
+{
+  "scope": "Current public tree including this report. Commit history and ignored files are outside this review.",
+  "files": 475,
+  "types": {
+    ".yml": 1,
+    "other": 3,
+    ".iml": 1,
+    ".xml": 2,
+    ".md": 4,
+    ".html": 9,
+    ".png": 153,
+    ".jpg": 77,
+    ".json": 112,
+    ".webm": 3,
+    ".gif": 14,
+    ".txt": 2,
+    ".svg": 3,
+    ".ttf": 1,
+    ".mjs": 30,
+    ".ps1": 1,
+    ".ts": 53,
+    ".frag": 4,
+    ".vert": 1,
+    ".css": 1
+  },
+  "checks": [
+    "windowsDrive",
+    "home",
+    "account",
+    "token",
+    "privateKey",
+    "assignedSecret",
+    "urlCredentials",
+    "personalEmail",
+    "oldObservation"
+  ],
+  "matches": [],
+  "sensitiveFiles": [],
+  "binaryReview": {
+    "shortEmailLikeFragments": 14,
+    "finding": "Short byte sequences in compressed picture data, no corresponding text in visual or metadata review."
+  },
+  "sharedWebStorm": [
+    ".idea/.gitignore",
+    ".idea/Cloud9.iml",
+    ".idea/modules.xml",
+    ".idea/vcs.xml",
+    "docs/jetbrains/webstorm-codex-session-public.png",
+    "docs/jetbrains/webstorm-e93.jpg",
+    "docs/jetbrains/webstorm-tests-public.png"
+  ],
+  "webStormMasks": [
+    {
+      "file": "docs/jetbrains/webstorm-tests-public.png",
+      "sha256": "4315c147da046b8c9ccc0eda37ad58323b40b0876872d0dda272964ce575d195",
+      "width": 1551,
+      "height": 997,
+      "opaqueBlackBoxesXYXYExclusive": [
+        [
+          144,
+          101,
+          237,
+          121
+        ],
+        [
+          149,
+          477,
+          259,
+          497
+        ]
+      ],
+      "maskedPixels": 4060,
+      "changedPixelsOutside": 0,
+      "originalUnchanged": true
+    },
+    {
+      "file": "docs/jetbrains/webstorm-codex-session-public.png",
+      "sha256": "9f4c725e0a7b9241efc62efcb799464eac5ba4fc7f975839da5ea5478b4285d9",
+      "width": 1544,
+      "height": 702,
+      "opaqueBlackBoxesXYXYExclusive": [
+        [
+          141,
+          90,
+          235,
+          110
+        ]
+      ],
+      "maskedPixels": 1880,
+      "changedPixelsOutside": 0,
+      "originalUnchanged": true
+    }
+  ],
+  "ignoreRulesChecked": [
+    ".idea/workspace.xml",
+    ".idea/dataSources.local.xml",
+    ".idea/httpRequests/x.http",
+    ".env",
+    ".env.local",
+    "local.pem",
+    "file.key",
+    "docs/jetbrains/webstorm-tests.png",
+    "docs/jetbrains/webstorm-codex-session.png",
+    "docs/style-ref/",
+    "docs/video-raw/"
+  ],
+  "manualReview": "Personal references removed from the project notes. Names, licenses, metadata and visible text reviewed. OCR and sampled frames cannot guarantee detection of every item.",
+  "licenses": {
+    "game": "LICENSE (MIT)",
+    "font": [
+      "public/fonts/ArchivoBlack-Regular.ttf"
+    ],
+    "terms": "public/fonts/OFL.txt (SIL OFL 1.1)"
+  },
+  "links": {
+    "markdownByFile": {
+      "AGENTS.md": 0,
+      "BRIEF.md": 0,
+      "README.md": 15,
+      "SUIVI.md": 463
+    },
+    "total": 478,
+    "local": 471,
+    "missing": [],
+    "checkedOn": "2026-12-26",
+    "http": [
+      {
+        "url": "https://sryo650-sketch.github.io/eye-contact/",
+        "status": 200,
+        "title": "EYE CONTACT",
+        "module": "/eye-contact/assets/index-c67FUE5i.js"
+      },
+      {
+        "url": "https://sryo650-sketch.github.io/eye-contact/board.html",
+        "status": 200,
+        "title": "EYE CONTACT · Daily board",
+        "module": "/eye-contact/assets/board-B4GibXbk.js"
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "status": 200,
+        "title": "EYE CONTACT",
+        "module": "./assets/index-DZe5ubX7.js"
+      },
+      {
+        "url": "http://127.0.0.1:4173/board.html",
+        "status": 200,
+        "title": "EYE CONTACT · Daily board",
+        "module": "./assets/board-BBgjJ1zC.js"
+      },
+      {
+        "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages",
+        "status": 200,
+        "title": "Using custom workflows with GitHub Pages - GitHub Docs",
+        "module": ""
+      },
+      {
+        "url": "https://topographinteractive.itch.io/slow-roads",
+        "status": 200,
+        "title": "Slow Roads: Web Edition by Anslo",
+        "module": ""
+      },
+      {
+        "url": "https://www.reddit.com/r/threejs/comments/1iekc71/slow_roads_20_endless_procedurallygenerated/",
+        "status": 200,
+        "title": "Reddit",
+        "module": ""
+      }
+    ],
+    "checkouts": [
+      {
+        "base": "/",
+        "requests": [
+          "",
+          "assets/board-BBgjJ1zC.js",
+          "assets/index-DZe5ubX7.js",
+          "assets/ranking-BJVU4_f7.js",
+          "assets/ranking-C3tUiIKY.css",
+          "board.html",
+          "fonts/ArchivoBlack-Regular.ttf"
+        ],
+        "points": "43 pts",
+        "tag": "CHK / LEVEL 1 HARD",
+        "reset": true,
+        "errors": []
+      },
+      {
+        "base": "/eye-contact/",
+        "requests": [
+          "",
+          "assets/board-KlR11wwH.js",
+          "assets/index-BgN7hn8t.js",
+          "assets/ranking-COPFHXPt.css",
+          "assets/ranking-CguFP6pc.js",
+          "board.html",
+          "fonts/ArchivoBlack-Regular.ttf"
+        ],
+        "points": "39 pts",
+        "tag": "CHK / LEVEL 1 HARD",
+        "reset": true,
+        "errors": []
+      }
+    ]
+  },
+  "media": {
+    "verifiedClipHashes": 10,
+    "verifiedBuildHashes": 8,
+    "source": "a7c100f829d1b0d9258327b01d6a011b83955ac6"
+  }
+}

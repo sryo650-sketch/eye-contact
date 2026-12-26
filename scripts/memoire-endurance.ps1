@@ -4,7 +4,7 @@ $runner = @(Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Obje
 if ($runner.Count -ne 1) { throw 'Une seule recette doit être active.' }
 $chrome = Get-CimInstance Win32_Process -Filter "Name='chrome.exe' AND ParentProcessId=$($runner[0].ProcessId)"
 if (-not $chrome) { throw 'Chrome de recette introuvable.' }
-$path = Join-Path $PWD $(if ($env:ENDURANCE_MEMORY) { $env:ENDURANCE_MEMORY } else { 'docs/proofs/E4/memoire-processus.json' })
+$path = Join-Path $PWD $(if ($env:ENDURANCE_MEMORY) { $env:ENDURANCE_MEMORY } else { 'docs/proofs/E9.3/memoire-processus.json' })
 $samples = [Collections.Generic.List[object]]::new()
 while (Get-Process -Id $chrome.ProcessId -ErrorAction SilentlyContinue) {
     $children = @(Get-CimInstance Win32_Process -Filter "Name='chrome.exe'")
