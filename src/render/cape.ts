@@ -243,13 +243,15 @@ export class Cape {
     const seconds=this.tick*stepMs/1000
     const air=moving ? 87+14*Math.sin(seconds*4.3) : 0
     const drift=moving ? 17*Math.sin(seconds*3.1)+8*Math.sin(seconds*5.7) : 0
+    // L’air déplacé par les jambes pousse alternativement le pan libre.
+    const wake=moving ? -135*this.pose.step : 0
     const damping=moving ? .952 : .925-.38*Math.min(age/490,1)**4
     for(let i=stride;i<size;i+=3){
       const x=p[i],y=p[i+1],z=p[i+2]
       // Verlet amorti. La traînée, plus forte au bas du manteau, est
       // dirigée vers la caméra et cesse dès le relâchement.
       const exposure=.28+.72*Math.floor(i/stride)/(rows-1)
-      p[i]+=damping*(x-old[i])+dt2*drift*exposure
+      p[i]+=damping*(x-old[i])+dt2*exposure*(drift+wake*exposure)
       p[i+1]+=damping*(y-old[i+1])+dt2*720
       p[i+2]+=damping*(z-old[i+2])+dt2*air*exposure
       old[i]=x;old[i+1]=y;old[i+2]=z

@@ -2,6 +2,42 @@
 
 Entrées les plus récentes en haut.
 
+## Correction en tête d’E9.2 — équilibre du marcheur — 26 décembre 2026
+
+### Vérifié
+
+[GIF avant/après](docs/proofs/E9.2-equilibre/marche.gif) · [Trajectoires](docs/proofs/E9.2-equilibre/trajectoires.svg) · [Mesures avant](docs/proofs/E9.2-equilibre/avant.json) et [après](docs/proofs/E9.2-equilibre/apres.json). Le [comparatif](scripts/check-balance.mjs) suit deux foulées de 960 ms en 1080p, au même instant et à la même distance sur les deux versions. Les tirets repèrent l’axe fixe du couloir. Le [test automatique](tests/balance.test.ts) vérifie quatre foulées après la première, à 120 Hz, en tenant compte des rotations locales de la capuche et du décalage de la pèlerine.
+
+| Écart maximal à l’axe de repos, en unités de dessin | Avant `13bea49` | Après | Limite |
+| --- | ---: | ---: | ---: |
+| Bassin | 2,600 | 0,800 | 1 |
+| Épaules | 3,832 | 0,272 | 0,6 |
+| Bords de la pèlerine, maximum des deux côtés | 3,580 | 0,273 | 0,6 |
+| Centre de la capuche | 4,737 | 0,377 | 0,6 |
+| Pointe | 5,240 | 0,412 | 0,6 |
+
+Le buste compense le déplacement du bassin avec les coefficients proposés. J’ai réduit le décalage de la pèlerine pour que son bord suive les épaules. Sans compensation, l’ourlet ne parcourait plus que 1,39 à 2,33 unités latéralement par foulée. L’air déplacé par les jambes pousse désormais le pan libre. En moyenne sur les onze fils et les quatre foulées, la course latérale passe de 7,14 à 6,87 unités, la verticale de 2,46 à 2,11 et la profondeur de 2,08 à 1,90. Le test vérifie les deux tiers de l’amplitude initiale sur chaque axe et chaque foulée. Rebond vertical, articulations des bras, pendule, appuis et sons inchangés.
+
+[Physique de la cape](docs/proofs/E9.2-equilibre/physique.json). Sur 72 001 poses simulées, la variation maximale des longueurs est de 0,654 % en colonne et de 0,529 % en rangée, sous les 3 %. Les huit arrêts se stabilisent en 550 ms. Les tests de collision, d’attaches et de pétrification passent. Compilation réussie.
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  17 passed (17)
+      Tests  95 passed (95)
+   Start at  15:28:04
+   Duration  5.08s (tests 85%, import 7%, transform 5%, worker 3%)
+```
+
+### Non vérifié
+
+La comparaison a été faite dans Chrome local. L’appréciation de la marche sur l’écran du stand reste à Laïd.
+
 ## Livraison E9.1 quinquies — flamme, bottes et lanterne verte en HARD — 26 décembre 2026
 
 ### Vérifié

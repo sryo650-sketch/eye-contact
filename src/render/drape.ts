@@ -24,12 +24,13 @@ export function drape(distance:number, moving:boolean, age:number, startWeight:n
   const phase=2*Math.PI*phaseAt(distance)
   const step=weight*Math.sin(phase)
   const impact=Math.cos(2*phase)
-  const lean=-.028*step, shift=-2.6*step
+  // Le buste compense le transfert de poids du bassin vers le pied d’appui.
+  const lean=.012*step, shift=-.8*step
   const bodyY=3.1+weight*(.75*impact-.36)
   // La pèlerine et le bas de la cape suivent les épaules avec un léger retard.
   const shear=3.9*clothWeight*Math.sin(phase-.65)/(hem-shoulder.y)
   const cape=[1,0,shear,1,-shoulder.y*shear,0] as const
-  const trailing=1.45*clothWeight*Math.sin(phase-1.10)
+  const trailing=.38*clothWeight*Math.sin(phase-1.10)
 
   const upper=-.044*step
   const forearm=-.05*weight*Math.sin(phase-.22)
