@@ -1,0 +1,100 @@
+{
+  "commit": "844ff7bb20a2aafefa5af3386d6e6e3cb6fcc96c",
+  "dist": {
+    "dist/board.html": "1e6c95a61d7852cb6dbd8b5d7da4b631b11a473d2b012e263083c19a26638b34",
+    "dist/index.html": "8b3aa6d46336b330cd9f6676d8a7988e18b09117ec8da3ab8590a3b2de7e02a8",
+    "dist/fonts/ArchivoBlack-Regular.ttf": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180",
+    "dist/fonts/OFL.txt": "3785c7e1c353739554d20e5e18cacd68b64ee452fbbac1e68ac881616d3ca860",
+    "dist/assets/board-BxIiQ2ge.css": "381bff2c39c157b98fd0e48aeb0fcff702a99b794885e39e9ec970fcffb2417b",
+    "dist/assets/board-CJy1oH3e.js": "a142f64bf0d1e2382259ac86e064211c38fc9401554cab857fc4a7dfa77876ca",
+    "dist/assets/index-GQYIS4vb.js": "ac310ea620a662aed691c73d3b7f8a9bd67db1bd2fa2b65ffd70d8fc02f93f3f",
+    "dist/assets/ranking-BylR2O2J.css": "e7bdaf1ec686bebf411f5cabde64c7f1e589d774d7673fb324597babe955d927",
+    "dist/assets/ranking-Dr91iiii.js": "c68e5c2b53f098a62608f08ae64ddb2b527c784e787cdcc74f2a43604bc5cca9"
+  },
+  "chrome": "159.0.8154.59",
+  "startedAt": "2026-12-26T18:57:21.613Z",
+  "finishedAt": "2026-12-26T19:08:27.954Z",
+  "totalBytes": 773758,
+  "clips": [
+    {
+      "file": "board.mp4",
+      "bytes": 773758,
+      "sha256": "e20e11cfd3f463046d45eba35f3efece409f0f2a6a339b12e1833afcb7f4fef3",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.6800404787063599,
+      "decodedMaxLeftRightDifference": 0.012594647705554962,
+      "startedAt": "2026-12-26T18:57:21.613Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "opening",
+        "open",
+        "stone",
+        "scare",
+        "result"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "tagEntry": {
+        "resultFrame": 397,
+        "score": "38 pts",
+        "input": [
+          {
+            "frame": 487,
+            "key": "e",
+            "value": "E"
+          },
+          {
+            "frame": 532,
+            "key": "y",
+            "value": "EY"
+          },
+          {
+            "frame": 577,
+            "key": "e",
+            "value": "EYE"
+          },
+          {
+            "frame": 652,
+            "key": "Enter",
+            "value": "EYE"
+          }
+        ],
+        "row": [
+          "01",
+          "EYE",
+          "1",
+          "100%",
+          "38 pts"
+        ]
+      },
+      "finishedAt": "2026-12-26T19:08:27.954Z"
+    }
+  ],
+  "autresMediasInchanges": {
+    "long-stare.mp4": "3fd81aa8e6bbe6c01e0791a82a759ad1dee2fb2bb58308a2badbbeb8eb683842",
+    "score.mp4": "1a1ac94f3bf55ec8be349598a4b777e37a7dc2ce37a91ba5b0ba06025ccc3721",
+    "hard.mp4": "623fa5fa7583539dcbc1afebbcf307559b7f2a6c9d4188c413e98244d868ffd1",
+    "E9.2-bis-hard.wav": "f5c1f3ce0ac06ac93e9b8acefec51cad02a1a36d9b46458cff6ff78e703e8248",
+    "idle.mp4": "3b69b83af2ffe4e26fb60654606ffff8dfdb20e4fcafa60a919fb7a521b91830",
+    "feint.mp4": "44aaba26058e8fe4548ba93700acc33132ad100c40dd0d358ce9acd09daec959",
+    "duel.mp4": "d05de8344c8897fa0f196cdf3a08741f33a29a2ac2c3d9b7883c68fd360e34cc",
+    "caught.mp4": "111d74ed9eda974206ffe6900844010a03cac51d3b145ac464ee05a0c0a4b4dd",
+    "E9.2-bis-duel.wav": "370b601c5c49f2ca127a51d4915c59aa3aeaca7fbc057b1567b24b565f2a866c",
+    "solo.mp4": "ebbc9db58419fd16bf4503d2a9b524dcd0e6e60263ee74b9911e41e0419f078b",
+    "turn.mp4": "b0ec7e95c9360d47d522ac4c615212ed5bec6db36e2443cc16a4ee3a939d4429",
+    "E9.2-bis-solo.wav": "0e24126fc9cbdee1b177b75d4246a0d3e727f0b8a4edcab7d128be4e0f92b6ef"
+  },
+  "source": "Le champ commit indique HEAD avant le commit du classement. La prise utilise les changements locaux E9.4. Les empreintes dist identifient le build filmé et testé."
+}

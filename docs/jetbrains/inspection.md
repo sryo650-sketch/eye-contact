@@ -119,8 +119,17 @@ Les numéros de ligne se rapportent à `fedc383`. Une ligne répétée correspon
 | UnnecessaryLocalVariableJS | `tests/long-stare.test.ts` | 31 |
 
 </details>
+
 ### Comparaison du jeu
 
 Les dix [captures avant](../proofs/E9.4/avant/) et [après](../proofs/E9.4/apres/) sont identiques octet pour octet dans Chrome 159 sur GeForce RTX 5070 Ti, avec WebGL sous D3D11 et Canvas 2D logiciel. Le [relevé](../proofs/E9.4/captures.json) donne les empreintes, les instants et les options du navigateur. Les deux builds utilisent la même horloge de tournage de `fedc383`, la graine 1643 et des pas de 1/60 s. Une partie solo avec la touche maintenue dès le départ produit la peur et le score.
 
 Sur les quatre autres essais de dix paires, 7 à 19 pixels au total différaient d’une unité sur 255 selon la configuration. Les comparaisons portent sur les captures brutes, sans masque ni seuil de tolérance. L’identité binaire n’est établie que sur la configuration indiquée ci-dessus.
+
+### Contrôle après intégration du classement
+
+WebStorm a réanalysé les 90 fichiers, dont la nouvelle feuille `src/booth/board.css`. Les huit signalements corrigés ont disparu. Le second export contient 348 entrées, dont 20 répétitions à type, fichier, ligne, décalage, élément et description identiques dans `check-audio-errors.mjs`, `check-balance.mjs` et `cloak.ts`. Sur les 328 distinctes, 320 étaient déjà classées ci-dessus.
+
+Les huit nouvelles alertes `CssUnusedSymbol` sont des faux positifs. Dans `board.css`, `.empty` (lignes 38 et 57) et `.hard-badge` (47) apparaissent selon les résultats. Dans `style.css`, les cinq références à `.board-page` (155 à 158 et 218) ciblent le conteneur principal de `board.html`. Les captures [à vide](../proofs/E9.4/board-vide.png) et [avec dix résultats](../proofs/E9.4/board-top10.png) montrent ces deux états.
+
+Sur le build final, les dix captures du jeu refaites sur la même GeForce sont encore identiques aux originaux de `fedc383`.

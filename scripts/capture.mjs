@@ -278,7 +278,7 @@ async function shoot(browser,url,name){
       board=await context.newPage()
       board.on('pageerror',e=>errors.push(String(e)))
       await board.goto(new URL('board.html',url).href)
-      await board.getByText('Waiting for a game').waitFor()
+      await board.getByText('Be the first to play').waitFor()
     }
     const game=await context.newPage()
     game.on('pageerror',e=>errors.push(String(e)))

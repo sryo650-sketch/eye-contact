@@ -27,7 +27,7 @@ try {
   await page.goto(origin+base+'board.html')
   assert.equal(await page.title(),'EYE CONTACT · Daily board')
   assert.equal((await page.locator('.brand').innerText()).trim(),'EYE CONTACT')
-  await page.getByText('Waiting for a game').waitFor()
+  await page.getByText('Be the first to play').waitFor()
   assert.deepEqual(failures,[])
   console.log(base,base+'board.html','OK')
 } finally {await browser?.close();await server.close()}

@@ -1,0 +1,699 @@
+{
+  "chrome": "159.0.8154.59",
+  "states": [
+    {
+      "name": "vide",
+      "width": 1920,
+      "height": 1080,
+      "totalWidth": 1920,
+      "totalHeight": 1080,
+      "minimum": 6.06,
+      "count": 0,
+      "measurements": {
+        "brand rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 17.47,
+          "fontPx": 25.92,
+          "example": "EYE CONTACT",
+          "rectangleXYWH": [
+            122.40625,
+            26.25,
+            219.5,
+            31
+          ]
+        },
+        "TIME rgb(195, 208, 219)": {
+          "n": 1,
+          "minimum": 12.62,
+          "fontPx": 25.92,
+          "example": "2026-12-26",
+          "rectangleXYWH": [
+            1662.5625,
+            26.25,
+            171.03125,
+            31
+          ]
+        },
+        "H1 rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 16.11,
+          "fontPx": 162,
+          "example": "Daily",
+          "rectangleXYWH": [
+            86.40625,
+            285.640625,
+            477.09375,
+            219
+          ]
+        },
+        "EM rgb(255, 101, 114)": {
+          "n": 1,
+          "minimum": 6.06,
+          "fontPx": 162,
+          "example": "board",
+          "rectangleXYWH": [
+            86.40625,
+            431.4375,
+            580.9375,
+            219
+          ]
+        },
+        "last rgb(242, 241, 239)": {
+          "n": 2,
+          "minimum": 15.88,
+          "fontPx": 62.4,
+          "example": "Be the first to play",
+          "rectangleXYWH": [
+            86.40625,
+            702.421875,
+            440.609375,
+            84
+          ]
+        },
+        "H2 rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 12.37,
+          "fontPx": 33.6,
+          "example": "TodayÃ¢â‚¬â„¢s top 10",
+          "rectangleXYWH": [
+            802.765625,
+            129.578125,
+            324.421875,
+            39
+          ]
+        },
+        "quiet empty rgb(195, 208, 219)": {
+          "n": 1,
+          "minimum": 7.21,
+          "fontPx": 38.4,
+          "example": "No scores yet today.",
+          "rectangleXYWH": [
+            802.765625,
+            220.671875,
+            345.28125,
+            51
+          ]
+        }
+      }
+    },
+    {
+      "name": "premier",
+      "width": 1920,
+      "height": 1080,
+      "totalWidth": 1920,
+      "totalHeight": 1080,
+      "minimum": 6.0,
+      "count": 1,
+      "firstRow": [
+        251.875,
+        330.703125
+      ],
+      "lastRow": [
+        251.875,
+        330.703125
+      ],
+      "measurements": {
+        "brand rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 17.47,
+          "fontPx": 25.92,
+          "example": "EYE CONTACT",
+          "rectangleXYWH": [
+            122.40625,
+            26.25,
+            219.5,
+            31
+          ]
+        },
+        "TIME rgb(195, 208, 219)": {
+          "n": 1,
+          "minimum": 12.62,
+          "fontPx": 25.92,
+          "example": "2026-12-26",
+          "rectangleXYWH": [
+            1662.5625,
+            26.25,
+            171.03125,
+            31
+          ]
+        },
+        "H1 rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 16.11,
+          "fontPx": 162,
+          "example": "Daily",
+          "rectangleXYWH": [
+            86.40625,
+            253.453125,
+            477.09375,
+            219
+          ]
+        },
+        "EM rgb(255, 101, 114)": {
+          "n": 1,
+          "minimum": 6.0,
+          "fontPx": 162,
+          "example": "board",
+          "rectangleXYWH": [
+            86.40625,
+            399.25,
+            580.9375,
+            219
+          ]
+        },
+        "H2 rgb(255, 135, 144)": {
+          "n": 1,
+          "minimum": 8.41,
+          "fontPx": 33.6,
+          "example": "Last game",
+          "rectangleXYWH": [
+            86.40625,
+            679.234375,
+            208.5625,
+            39
+          ]
+        },
+        "last rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 16.25,
+          "fontPx": 72,
+          "example": "12,850 pts",
+          "rectangleXYWH": [
+            86.40625,
+            725.8125,
+            404.4375,
+            97
+          ]
+        },
+        "detail rgb(225, 230, 232)": {
+          "n": 1,
+          "minimum": 15.49,
+          "fontPx": 34.56,
+          "example": "EYE  /  LEVEL 10",
+          "rectangleXYWH": [
+            86.40625,
+            828.921875,
+            285.375,
+            41
+          ]
+        },
+        "hard-badge rgb(77, 224, 107)": {
+          "n": 2,
+          "minimum": 7.1,
+          "fontPx": 25.92,
+          "example": "HARD",
+          "rectangleXYWH": [
+            1007.40625,
+            276.765625,
+            63.546875,
+            31
+          ]
+        },
+        "H2 rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 12.37,
+          "fontPx": 33.6,
+          "example": "TodayÃ¢â‚¬â„¢s top 10",
+          "rectangleXYWH": [
+            802.765625,
+            129.578125,
+            324.421875,
+            39
+          ]
+        },
+        "TH rgb(195, 208, 219)": {
+          "n": 5,
+          "minimum": 7.48,
+          "fontPx": 25.92,
+          "example": "Tag",
+          "rectangleXYWH": [
+            891.6875,
+            203.71875,
+            48.984375,
+            31
+          ]
+        },
+        "TD rgb(255, 218, 146)": {
+          "n": 5,
+          "minimum": 6.57,
+          "fontPx": 40.704,
+          "example": "EYE",
+          "rectangleXYWH": [
+            895.390625,
+            266.890625,
+            74.46875,
+            47
+          ]
+        }
+      }
+    },
+    {
+      "name": "top10",
+      "width": 1920,
+      "height": 1080,
+      "totalWidth": 1920,
+      "totalHeight": 1080,
+      "minimum": 6.0,
+      "count": 10,
+      "firstRow": [
+        251.875,
+        330.703125
+      ],
+      "lastRow": [
+        961.328125,
+        1040.15625
+      ],
+      "measurements": {
+        "brand rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 17.47,
+          "fontPx": 25.92,
+          "example": "EYE CONTACT",
+          "rectangleXYWH": [
+            122.40625,
+            26.25,
+            219.5,
+            31
+          ]
+        },
+        "TIME rgb(195, 208, 219)": {
+          "n": 1,
+          "minimum": 12.62,
+          "fontPx": 25.92,
+          "example": "2026-12-26",
+          "rectangleXYWH": [
+            1662.5625,
+            26.25,
+            171.03125,
+            31
+          ]
+        },
+        "H1 rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 16.11,
+          "fontPx": 162,
+          "example": "Daily",
+          "rectangleXYWH": [
+            86.40625,
+            255.390625,
+            477.09375,
+            219
+          ]
+        },
+        "EM rgb(255, 101, 114)": {
+          "n": 1,
+          "minimum": 6.0,
+          "fontPx": 162,
+          "example": "board",
+          "rectangleXYWH": [
+            86.40625,
+            401.1875,
+            580.9375,
+            219
+          ]
+        },
+        "H2 rgb(255, 135, 144)": {
+          "n": 1,
+          "minimum": 8.41,
+          "fontPx": 33.6,
+          "example": "Last game",
+          "rectangleXYWH": [
+            86.40625,
+            681.171875,
+            208.5625,
+            39
+          ]
+        },
+        "last rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 16.68,
+          "fontPx": 72,
+          "example": "7,280 pts",
+          "rectangleXYWH": [
+            86.40625,
+            727.75,
+            360.375,
+            97
+          ]
+        },
+        "detail rgb(225, 230, 232)": {
+          "n": 1,
+          "minimum": 15.49,
+          "fontPx": 34.56,
+          "example": "ZEN  /  LEVEL 6",
+          "rectangleXYWH": [
+            86.40625,
+            830.859375,
+            265,
+            41
+          ]
+        },
+        "hard-badge rgb(77, 224, 107)": {
+          "n": 5,
+          "minimum": 7.1,
+          "fontPx": 25.92,
+          "example": "HARD",
+          "rectangleXYWH": [
+            1007.40625,
+            276.765625,
+            63.546875,
+            31
+          ]
+        },
+        "H2 rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 12.37,
+          "fontPx": 33.6,
+          "example": "TodayÃ¢â‚¬â„¢s top 10",
+          "rectangleXYWH": [
+            802.765625,
+            129.578125,
+            324.421875,
+            39
+          ]
+        },
+        "TH rgb(195, 208, 219)": {
+          "n": 5,
+          "minimum": 7.48,
+          "fontPx": 25.92,
+          "example": "Tag",
+          "rectangleXYWH": [
+            891.6875,
+            203.71875,
+            48.984375,
+            31
+          ]
+        },
+        "TD rgb(255, 218, 146)": {
+          "n": 5,
+          "minimum": 6.57,
+          "fontPx": 40.704,
+          "example": "EYE",
+          "rectangleXYWH": [
+            895.390625,
+            266.890625,
+            74.46875,
+            47
+          ]
+        },
+        "TD rgb(195, 208, 219)": {
+          "n": 18,
+          "minimum": 6.58,
+          "fontPx": 40.704,
+          "example": "02",
+          "rectangleXYWH": [
+            802.765625,
+            345.71875,
+            44.765625,
+            47
+          ]
+        },
+        "TD rgb(242, 241, 239)": {
+          "n": 27,
+          "minimum": 6.18,
+          "fontPx": 40.704,
+          "example": "ASH",
+          "rectangleXYWH": [
+            895.390625,
+            345.71875,
+            74.46875,
+            47
+          ]
+        }
+      }
+    },
+    {
+      "name": "duel",
+      "width": 1920,
+      "height": 1080,
+      "totalWidth": 1920,
+      "totalHeight": 1080,
+      "minimum": 6.0,
+      "count": 10,
+      "firstRow": [
+        251.875,
+        330.703125
+      ],
+      "lastRow": [
+        961.328125,
+        1040.15625
+      ],
+      "measurements": {
+        "brand rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 17.47,
+          "fontPx": 25.92,
+          "example": "EYE CONTACT",
+          "rectangleXYWH": [
+            122.40625,
+            26.25,
+            219.5,
+            31
+          ]
+        },
+        "TIME rgb(195, 208, 219)": {
+          "n": 1,
+          "minimum": 12.62,
+          "fontPx": 25.92,
+          "example": "2026-12-26",
+          "rectangleXYWH": [
+            1662.5625,
+            26.25,
+            171.03125,
+            31
+          ]
+        },
+        "H1 rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 16.11,
+          "fontPx": 162,
+          "example": "Daily",
+          "rectangleXYWH": [
+            86.40625,
+            255.453125,
+            477.09375,
+            219
+          ]
+        },
+        "EM rgb(255, 101, 114)": {
+          "n": 1,
+          "minimum": 6.0,
+          "fontPx": 162,
+          "example": "board",
+          "rectangleXYWH": [
+            86.40625,
+            401.25,
+            580.9375,
+            219
+          ]
+        },
+        "H2 rgb(255, 135, 144)": {
+          "n": 1,
+          "minimum": 8.41,
+          "fontPx": 33.6,
+          "example": "Last game",
+          "rectangleXYWH": [
+            86.40625,
+            681.234375,
+            208.5625,
+            39
+          ]
+        },
+        "last rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 16.89,
+          "fontPx": 72,
+          "example": "P2 wins",
+          "rectangleXYWH": [
+            86.40625,
+            727.8125,
+            308.234375,
+            97
+          ]
+        },
+        "detail rgb(225, 230, 232)": {
+          "n": 1,
+          "minimum": 15.49,
+          "fontPx": 34.56,
+          "example": "DUEL  /  1 Ã¢â‚¬â€œ 2",
+          "rectangleXYWH": [
+            86.40625,
+            830.921875,
+            244.609375,
+            41
+          ]
+        },
+        "H2 rgb(242, 241, 239)": {
+          "n": 1,
+          "minimum": 12.37,
+          "fontPx": 33.6,
+          "example": "TodayÃ¢â‚¬â„¢s top 10",
+          "rectangleXYWH": [
+            802.765625,
+            129.578125,
+            324.421875,
+            39
+          ]
+        },
+        "TH rgb(195, 208, 219)": {
+          "n": 5,
+          "minimum": 7.48,
+          "fontPx": 25.92,
+          "example": "Tag",
+          "rectangleXYWH": [
+            891.6875,
+            203.71875,
+            48.984375,
+            31
+          ]
+        },
+        "TD rgb(255, 218, 146)": {
+          "n": 5,
+          "minimum": 6.57,
+          "fontPx": 40.704,
+          "example": "EYE",
+          "rectangleXYWH": [
+            895.390625,
+            266.890625,
+            74.46875,
+            47
+          ]
+        },
+        "hard-badge rgb(77, 224, 107)": {
+          "n": 4,
+          "minimum": 7.1,
+          "fontPx": 26.0506,
+          "example": "HARD",
+          "rectangleXYWH": [
+            1007.40625,
+            276.765625,
+            63.546875,
+            31
+          ]
+        },
+        "TD rgb(195, 208, 219)": {
+          "n": 18,
+          "minimum": 6.58,
+          "fontPx": 40.704,
+          "example": "02",
+          "rectangleXYWH": [
+            802.765625,
+            345.71875,
+            44.765625,
+            47
+          ]
+        },
+        "TD rgb(242, 241, 239)": {
+          "n": 27,
+          "minimum": 6.18,
+          "fontPx": 40.704,
+          "example": "ASH",
+          "rectangleXYWH": [
+            895.390625,
+            345.71875,
+            74.46875,
+            47
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-1280",
+      "width": 1280,
+      "height": 720,
+      "totalWidth": 1280,
+      "totalHeight": 720,
+      "count": 10,
+      "firstRow": [
+        168.25,
+        220.796875
+      ],
+      "lastRow": [
+        641.171875,
+        693.71875
+      ]
+    },
+    {
+      "name": "board-1366",
+      "width": 1366,
+      "height": 768,
+      "totalWidth": 1366,
+      "totalHeight": 768,
+      "count": 10,
+      "firstRow": [
+        179.4375,
+        235.5
+      ],
+      "lastRow": [
+        684,
+        740.0625
+      ]
+    },
+    {
+      "name": "board-1024",
+      "width": 1024,
+      "height": 768,
+      "totalWidth": 1024,
+      "totalHeight": 768,
+      "count": 10,
+      "firstRow": [
+        172.25,
+        228.3125
+      ],
+      "lastRow": [
+        676.8125,
+        732.875
+      ]
+    },
+    {
+      "name": "board-768",
+      "width": 768,
+      "height": 1024,
+      "totalWidth": 768,
+      "totalHeight": 1024,
+      "count": 10,
+      "firstRow": [
+        386.484375,
+        445.875
+      ],
+      "lastRow": [
+        921,
+        980.390625
+      ]
+    },
+    {
+      "name": "board-390",
+      "width": 390,
+      "height": 844,
+      "totalWidth": 390,
+      "totalHeight": 844,
+      "count": 10,
+      "firstRow": [
+        266.390625,
+        315.328125
+      ],
+      "lastRow": [
+        706.828125,
+        755.765625
+      ]
+    },
+    {
+      "name": "board-320",
+      "width": 320,
+      "height": 568,
+      "totalWidth": 320,
+      "totalHeight": 568,
+      "count": 10,
+      "firstRow": [
+        204.40625,
+        237.34375
+      ],
+      "lastRow": [
+        500.84375,
+        533.78125
+      ]
+    }
+  ],
+  "errors": [],
+  "method": "Luminance sRVB du texte CSS contre le pixel le plus clair sous chaque rectangle de texte, capture du fond seul. Rapport arrondi vers le bas au centiÃ¨me."
+}

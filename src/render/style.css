@@ -26,7 +26,6 @@ svg{width:100%;display:block}
 @keyframes breathe{50%{transform:translateY(-3px) scale(1.015,1.055)}}
 th{text-align:left;font:700 .75rem Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line)}
 th:last-child{text-align:right}
-.board-page td{padding-block:4px}
 @media(prefers-reduced-motion:reduce){#cover-eye svg{animation:none}}
 .action kbd{background:#ebe9e4;color:#171920;box-shadow:0 2px 0 #88909c;border:0;font-size:.95rem;min-width:28px;text-align:center;padding:5px 9px}
 h2{font-size:.88rem;margin:0;letter-spacing:.14em}
@@ -60,9 +59,8 @@ td{padding:7px 12px;border-bottom:1px solid #222831}td:first-child{width:8%;colo
 #message{margin:4px 0;color:#d4d7da}
 #game:not([hidden])~footer{right:3vw;bottom:2vh}
 footer{margin-top:26px;text-transform:none;letter-spacing:.04em}
-.board-page>h1{margin-top:clamp(32px,8vh,95px);font-size:clamp(50px,7vw,110px)}
 .eyebrow{color:var(--red);margin-bottom:14px}
-#tag-form,.last-card{margin-top:24px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:20px 24px}
+#tag-form{margin-top:24px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:20px 24px}
 #tag-form label{display:block;color:var(--muted);margin-bottom:10px}
 .tag-row,.dialog-actions{display:flex;gap:14px;align-items:center}
 #tag{width:5.5em;font:800 24px Consolas,monospace;letter-spacing:.16em;color:var(--gold);background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:4px;text-transform:uppercase}
@@ -81,9 +79,7 @@ footer{margin-top:26px;text-transform:none;letter-spacing:.04em}
 @keyframes appear{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:scale(1)}}
 dialog{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:28px;max-width:90vw}
 dialog::backdrop{background:#07080dd9}.dialog-actions{justify-content:flex-end}.dialog-actions .danger{background:#762536}
-.board-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:30px;align-items:start}
-.board-page td{font-size:clamp(15px,1.6vw,24px)}.last-card{border-top:3px solid var(--red)}#last{display:block;font-size:clamp(24px,3.8vw,55px);margin-top:24px}.last-card p{color:var(--muted);margin-bottom:0}
-@media(max-width:680px){.board-grid{grid-template-columns:1fr;gap:12px}.bar{height:58px}.board-grid .last-card{margin-top:8px}}
+@media(max-width:680px){.bar{height:58px}}
 @media(prefers-reduced-motion:reduce){#scare-eye,#scare strong{animation:none}}
 
 #idle-warning {
@@ -156,10 +152,10 @@ body:has(#title:not([hidden])) {
    restent immobiles pour que la lecture du tableau ne dépende pas du temps. */
 #backdrop {position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .shell:has(#results:not([hidden])) {width:min(1440px,90vw);isolation:isolate}
-#results #backdrop {position:fixed;z-index:-1;background:#0a1018}
-#results #backdrop .crypt-dust {animation:none}
-#results #backdrop .ground-mist {opacity:.85}
-#results #backdrop::after {content:"";position:absolute;inset:0;
+:is(#results,.board-page) #backdrop {position:fixed;z-index:-1;background:#0a1018}
+:is(#results,.board-page) #backdrop .crypt-dust {animation:none}
+:is(#results,.board-page) #backdrop .ground-mist {opacity:.85}
+:is(#results,.board-page) #backdrop::after {content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,#05090ede 0%,#060b1166 47%,#060b11ad 59%,#05090ebd 76%),
     linear-gradient(#060b1052,transparent 35%,#060a10a6)}
 #results {display:grid;grid-template-columns:45% 45%;justify-content:space-between;
@@ -219,7 +215,7 @@ html:has(#game:not([hidden])),body:has(#game:not([hidden])) {
   #tag-form {padding:12px}
   #tag-form label {margin-bottom:6px}
   #tag-form button {flex:1}
-  #results #backdrop::after {background:linear-gradient(120deg,#05090ecf,#070e1570 60%,#070d14ae)}
+  :is(#results,.board-page) #backdrop::after {background:linear-gradient(120deg,#05090ecf,#070e1570 60%,#070d14ae)}
 }
 @media(max-width:680px) {
   .shell:has(#title:not([hidden])) .bar {height:48px}

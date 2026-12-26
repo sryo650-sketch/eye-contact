@@ -2,6 +2,70 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.4 — Inspection WebStorm et classement dans la crypte — 26 décembre 2026
+
+### Vérifié
+
+**1. Relecture dans WebStorm, commit `844ff7b`.** Cette session Codex a été ouverte depuis WebStorm. Le dossier d’export annoncé était absent. J’ai donc lancé l’inspection en ligne de commande avec WebStorm 2026.3.2, profil Project Default, sur une copie isolée de `fedc383`. Les 89 fichiers de `src`, `tests` et `scripts` figurent dans le journal d’analyse. L’export brut reste dans `docs/style-ref/inspection/webstorm-cli/`, hors Git.
+
+Le [tri par type et par ligne](docs/jetbrains/inspection.md) couvre les 328 signalements, dont 8 corrigés, 291 faux positifs et 29 sans intérêt pour ce jalon. Dans le jeu, seul le sélecteur inutilisé `.lane-tag` a été retiré à cette étape. Les autres corrections concernent la recette et les tests. La seconde inspection, après intégration du classement, confirme la disparition des huit signalements et relève huit nouveaux faux positifs CSS, détaillés dans le rapport. Aucun changement de règle, de réglage, de shader ou de son.
+
+**[Dix comparaisons à temps égal](docs/proofs/E9.4/captures.json).** Sur GeForce RTX 5070 Ti, Chrome 159 en 1 920 × 1 080, WebGL D3D11 et Canvas 2D logiciel, les PNG [avant](docs/proofs/E9.4/avant/) et [après](docs/proofs/E9.4/apres/) sont identiques octet pour octet. Même résultat sur le build final avec le nouveau classement. Accueil, solo, retournement, regard, duel, HARD, peur et résultat, graine 1643, horloge à 60 Hz. Sur quatre autres essais, de 7 à 19 pixels sur les dix paires différaient d’une unité sur 255. Les 27 contrôles d’inactivité et la comparaison de l’habit avec `check-outfit.mjs --e83` passent.
+
+**2. Classement de stand, commit séparé avec l’accord de Laïd.** Même crypte, même brume figée à l’instant zéro et même police Archivo Black qu’au résultat. Le décor est dessiné au chargement et au redimensionnement. Pas de boucle d’animation. « Be the first to play » accueille la file. Le format des données, les colonnes, l’ordre des scores, le dernier résultat et les mécanismes d’actualisation restent inchangés.
+
+[Invitation](docs/proofs/E9.4/board-vide.png) · [Premier score](docs/proofs/E9.4/board-premier.png) · [Top 10](docs/proofs/E9.4/board-top10.png) · [Dernier duel](docs/proofs/E9.4/board-duel.png). Ces captures utilisent des résultats de démonstration dans un profil isolé. En 1080p, dix lignes de 78,83 px, caractères de 40,7 px, dernière ligne terminée à 1 040 px. [Contraste minimal de 6,00 pour 1](docs/proofs/E9.4/contraste.json) sur les quatre écrans, par comparaison de la couleur du texte au pixel le plus clair sous chaque rectangle de texte. Aucun débordement de page dans les sept formats testés, de 320 × 568 à 1 920 × 1 080.
+
+**[Essai hors ligne à deux fenêtres](docs/proofs/E9.4/endurance.json).** Durée réelle de 1 239,21 s, de 18 h 57 min 11 s à 19 h 17 min 51 s UTC. Serveur local de stand, Chrome 159 sans interface graphique, deux fenêtres distinctes de 1 920 × 1 080 vérifiées par le protocole de Chrome, AMD Radeon D3D11. Les 28 cycles au clavier ont produit 28 solos, 28 HARD, 28 duels, 28 tags et 112 événements de stockage. Comparaison des lignes et du dernier résultat entre les deux fenêtres. Zéro erreur, zéro requête extérieure, aucune perte de contexte détectée. Le classement reste à deux appels de dessin WebGL au total pendant tout l’essai.
+
+Cadence médiane du globe, en dessins par seconde. Chaque mesure dure cinq secondes par situation.
+
+| Situation | Avant, jeu seul (3) | Deux fenêtres (28) | Après, jeu seul (3) |
+| --- | ---: | ---: | ---: |
+| Accueil | 143,91 | 144,01 | 143,89 |
+| Solo immobile | 143,98 | 144,00 | 143,94 |
+
+Aucune baisse de la médiane. Au quatrième cycle, un relevé solo descend à 115,43. Les 27 autres dépassent 143. Le tournage et d’autres contrôles ont eu lieu pendant une partie de l’essai. La cause de la baisse ponctuelle n’est pas établie.
+
+**[Commandes et stockage](docs/proofs/E9.4/stand.json).** En WebGL puis en forçant le repli 2D, entrée et sortie du plein écran par F, lecture d’un ancien score sans Nerve, effacement confirmé au clavier, passage simulé à minuit et conservation de la veille. Le contrôle des badges HARD passe, ainsi que l’essai du build sous `/eye-contact/`.
+
+**[Vidéo](docs/proofs/E9.4/video.json).** Seule `docs/video-raw/board.mp4` a été remplacée, hors Git. FFprobe confirme 900 images H.264 en 1 920 × 1 080 à 60 images/s, soit 15 s, AAC stéréo à 48 kHz. Images décodées contrôlées à 2, 8 et 13 s, avec successivement l’invitation, 38 points puis EYE en tête. Empreintes inchangées pour les neuf autres MP4 et les trois WAV. La reconstruction finale par `npm run build` retrouve les neuf fichiers du build filmé avec les mêmes empreintes.
+
+**Tests.** `npm test` réussit avant les corrections, après celles-ci et sur la livraison finale. Dernière sortie, chemin du poste remplacé par `.`.
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  19 passed (19)
+      Tests  109 passed (109)
+   Start at  20:18:36
+   Duration  5.06s (tests 91%, import 4%, transform 3%, worker 2%)
+```
+
+### Non vérifié
+
+La lisibilité à trois mètres sur les écrans physiques du stand reste à confirmer par Laïd. Les mesures de cadence portent sur les dessins du globe dans Chrome, sans mesure de la fréquence réellement affichée par les moniteurs.
+
+## Audit E9.3 — ouverture d'E9.4 : relecture du code dans WebStorm et classement de stand — 26 décembre 2026
+
+**E9.3 (`a7c100f`, `fedc383`) est accepté.** HARD sans aucun avertissement, dix prises conformes (contrôlées par le superviseur sur planches d'images), README à jour, deux heures et 91 cycles sans erreur. 109 tests.
+
+**E9.4 se réalise dans une session Codex ouverte depuis WebStorm**, et l'agent le note dans son compte rendu. L'usage des outils JetBrains est le premier critère de notation : ce qui est écrit doit avoir eu lieu.
+
+### E9.4 — à livrer, et rien d'autre
+
+1. **Relecture à partir de l'inspection de WebStorm.** Laïd lance *Inspect Code* sur `src`, `tests` et `scripts`, puis exporte le résultat dans `docs/style-ref/inspection/` (non versionné, il contient des chemins).
+   - Trier chaque signalement : corrigé, faux positif ou sans intérêt, avec une raison courte. Tableau de synthèse par type, sans chemin de poste, dans `docs/jetbrains/inspection.md`.
+   - Corriger les vrais défauts et le code mort. **Aucun changement de comportement, d'image, de son ou de réglage.** Le prouver : tests, et captures identiques avant et après aux mêmes instants.
+2. **`board.html`, commit séparé, sous réserve de l'accord de Laïd** car c'est une exception au gel. Le second écran, vu par toute la file, a gardé l'ancien fond noir uni, avec du vide sur la moitié basse. Reprendre la crypte sombre et brumeuse de l'écran de score, la même typographie, et un top 10 qui occupe la hauteur de l'écran, lisible à 3 m en 1080p. « Waiting for a game » devient une invitation à jouer. Contenu, mise à jour en direct et stockage inchangés. Contraste d'au moins 4,5:1, cadence du jeu inchangée avec les deux fenêtres ouvertes. Refaire `board.mp4` seulement.
+
+Preuves : `inspection.md`, captures, `npm test`, essai de 20 minutes avec les deux fenêtres. Commit, puis arrêt.
+
 ## Livraison E9.3 — HARD sans avertissement et clôture — 26 décembre 2026
 
 ### Vérifié

@@ -1,0 +1,285 @@
+{
+  "viewport": [
+    1920,
+    1080
+  ],
+  "cycles": 28,
+  "solo": 28,
+  "hard": 28,
+  "duel": 28,
+  "signatures": 28,
+  "errors": [],
+  "external": [],
+  "samples": [
+    {
+      "elapsed": 44.85,
+      "idle": 144.03,
+      "solo": 144.02,
+      "draws": 2,
+      "storageEvents": 5,
+      "rows": 2
+    },
+    {
+      "elapsed": 88.71,
+      "idle": 143.89,
+      "solo": 144.06,
+      "draws": 2,
+      "storageEvents": 10,
+      "rows": 4
+    },
+    {
+      "elapsed": 132.79,
+      "idle": 144.05,
+      "solo": 143.96,
+      "draws": 2,
+      "storageEvents": 15,
+      "rows": 6
+    },
+    {
+      "elapsed": 176.62,
+      "idle": 143.79,
+      "solo": 115.43,
+      "draws": 2,
+      "storageEvents": 20,
+      "rows": 8
+    },
+    {
+      "elapsed": 220.97,
+      "idle": 143.96,
+      "solo": 144.1,
+      "draws": 2,
+      "storageEvents": 25,
+      "rows": 10
+    },
+    {
+      "elapsed": 264.91,
+      "idle": 143.85,
+      "solo": 143.99,
+      "draws": 2,
+      "storageEvents": 30,
+      "rows": 10
+    },
+    {
+      "elapsed": 308.92,
+      "idle": 144.07,
+      "solo": 143.95,
+      "draws": 2,
+      "storageEvents": 35,
+      "rows": 10
+    },
+    {
+      "elapsed": 353.35,
+      "idle": 143.97,
+      "solo": 143.97,
+      "draws": 2,
+      "storageEvents": 39,
+      "rows": 10
+    },
+    {
+      "elapsed": 397.45,
+      "idle": 143.95,
+      "solo": 143.86,
+      "draws": 2,
+      "storageEvents": 43,
+      "rows": 10
+    },
+    {
+      "elapsed": 441.32,
+      "idle": 144.11,
+      "solo": 144.1,
+      "draws": 2,
+      "storageEvents": 47,
+      "rows": 10
+    },
+    {
+      "elapsed": 485.99,
+      "idle": 144.06,
+      "solo": 143.99,
+      "draws": 2,
+      "storageEvents": 52,
+      "rows": 10
+    },
+    {
+      "elapsed": 530.3,
+      "idle": 143.95,
+      "solo": 143.9,
+      "draws": 2,
+      "storageEvents": 57,
+      "rows": 10
+    },
+    {
+      "elapsed": 575.46,
+      "idle": 144.03,
+      "solo": 144.13,
+      "draws": 2,
+      "storageEvents": 62,
+      "rows": 10
+    },
+    {
+      "elapsed": 619.12,
+      "idle": 144.13,
+      "solo": 144.1,
+      "draws": 2,
+      "storageEvents": 65,
+      "rows": 10
+    },
+    {
+      "elapsed": 663.83,
+      "idle": 143.85,
+      "solo": 143.99,
+      "draws": 2,
+      "storageEvents": 70,
+      "rows": 10
+    },
+    {
+      "elapsed": 708.35,
+      "idle": 144.13,
+      "solo": 144.12,
+      "draws": 2,
+      "storageEvents": 73,
+      "rows": 10
+    },
+    {
+      "elapsed": 752.03,
+      "idle": 144.06,
+      "solo": 144.09,
+      "draws": 2,
+      "storageEvents": 76,
+      "rows": 10
+    },
+    {
+      "elapsed": 795.68,
+      "idle": 144.08,
+      "solo": 144.01,
+      "draws": 2,
+      "storageEvents": 79,
+      "rows": 10
+    },
+    {
+      "elapsed": 839.64,
+      "idle": 144.13,
+      "solo": 143.97,
+      "draws": 2,
+      "storageEvents": 82,
+      "rows": 10
+    },
+    {
+      "elapsed": 883.37,
+      "idle": 144.08,
+      "solo": 143.99,
+      "draws": 2,
+      "storageEvents": 85,
+      "rows": 10
+    },
+    {
+      "elapsed": 928.2,
+      "idle": 143.98,
+      "solo": 144.1,
+      "draws": 2,
+      "storageEvents": 89,
+      "rows": 10
+    },
+    {
+      "elapsed": 972.83,
+      "idle": 143.99,
+      "solo": 143.9,
+      "draws": 2,
+      "storageEvents": 93,
+      "rows": 10
+    },
+    {
+      "elapsed": 1017.2,
+      "idle": 143.97,
+      "solo": 144.11,
+      "draws": 2,
+      "storageEvents": 96,
+      "rows": 10
+    },
+    {
+      "elapsed": 1061.59,
+      "idle": 143.97,
+      "solo": 144.1,
+      "draws": 2,
+      "storageEvents": 100,
+      "rows": 10
+    },
+    {
+      "elapsed": 1106.23,
+      "idle": 144.04,
+      "solo": 144.14,
+      "draws": 2,
+      "storageEvents": 103,
+      "rows": 10
+    },
+    {
+      "elapsed": 1150.5,
+      "idle": 143.94,
+      "solo": 143.9,
+      "draws": 2,
+      "storageEvents": 106,
+      "rows": 10
+    },
+    {
+      "elapsed": 1195.4,
+      "idle": 144.08,
+      "solo": 144.05,
+      "draws": 2,
+      "storageEvents": 109,
+      "rows": 10
+    },
+    {
+      "elapsed": 1239.21,
+      "idle": 143.98,
+      "solo": 143.96,
+      "draws": 2,
+      "storageEvents": 112,
+      "rows": 10
+    }
+  ],
+  "chrome": "159.0.8154.59",
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "game": "./assets/index-GQYIS4vb.js",
+  "before": [
+    {
+      "idle": 142.34,
+      "solo": 143.89
+    },
+    {
+      "idle": 144.07,
+      "solo": 144.12
+    },
+    {
+      "idle": 143.91,
+      "solo": 143.98
+    }
+  ],
+  "distinctWindows": true,
+  "board": "./assets/board-CJy1oH3e.js",
+  "startUTC": "2026-12-26T18:57:11.803Z",
+  "initial": {
+    "draws": 2,
+    "storageEvents": 0,
+    "rows": 0
+  },
+  "endUTC": "2026-12-26T19:17:51.010Z",
+  "seconds": 1239.21,
+  "final": {
+    "draws": 2,
+    "storageEvents": 112,
+    "rows": 10
+  },
+  "after": [
+    {
+      "idle": 143.89,
+      "solo": 143.9
+    },
+    {
+      "idle": 143.87,
+      "solo": 143.94
+    },
+    {
+      "idle": 144.14,
+      "solo": 144.1
+    }
+  ]
+}

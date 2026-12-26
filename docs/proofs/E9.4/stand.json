@@ -1,0 +1,35 @@
+{
+  "chrome": "159.0.8154.59",
+  "errors": [],
+  "external": [],
+  "tests": [
+    {
+      "webgl": true,
+      "legacy": [
+        "01",
+        "JET",
+        "5",
+        "—",
+        "5,340 pts"
+      ],
+      "fullscreenEnteredAndExited": true,
+      "keyboardClear": true,
+      "midnightSimulated": true,
+      "previousDayRetained": true
+    },
+    {
+      "webgl": false,
+      "legacy": [
+        "01",
+        "JET",
+        "5",
+        "—",
+        "5,340 pts"
+      ],
+      "fullscreenEnteredAndExited": true,
+      "keyboardClear": true,
+      "midnightSimulated": true,
+      "previousDayRetained": true
+    }
+  ]
+}

@@ -182,7 +182,7 @@ try{
   context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)))
   const board=await context.newPage()
   await board.goto(url+'/board.html')
-  await board.getByText('Waiting for a game').waitFor()
+  await board.getByText('Be the first to play').waitFor()
   const page=await context.newPage()
   await page.addInitScript(instrument)
   await page.goto(url)

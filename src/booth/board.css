@@ -1,0 +1,60 @@
+.board-page {
+  isolation:isolate;
+  width:91vw;
+  padding:0 0 3vh;
+  --muted:#c3d0db;
+  --line:#879eae55;
+}
+.board-page .bar {height:max(54px,8vh)}
+.board-page #backdrop {filter:brightness(.84)}
+.board-page :is(.brand,time) {font-size:clamp(16px,1.35vw,3vh)}
+.board-grid {
+  display:grid;
+  grid-template-columns:37% 59%;
+  justify-content:space-between;
+  margin-top:4vh;
+  min-height:84vh;
+}
+.board-summary {align-self:center;min-width:0}
+.board-summary :is(h1,#last) {font-family:"Archivo Black","Arial Black",sans-serif}
+.board-summary h1 {font-size:min(8.7vw,15vh);line-height:.9;letter-spacing:-.065em}
+.board-summary em {display:block;color:#ff6572}
+.last-card {margin-top:9vh}
+.board-grid h2 {font-size:min(1.75vw,3.2vh);line-height:1.2}
+.last-card h2 {color:#ff8790}
+#last {
+  display:block;
+  margin-top:1.6vh;
+  font-size:min(3.75vw,7.2vh);
+  overflow-wrap:anywhere;
+  line-height:1.06;
+}
+#detail {margin:1vh 0 0;color:#e1e6e8;font-size:min(1.8vw,3.4vh);letter-spacing:.04em}
+.last-card:has(#detail:empty) h2, #detail:empty {display:none}
+.last-card:has(#detail:empty) #last {font-size:min(3.25vw,6vh);text-wrap:balance}
+
+.board-grid .rank-section {margin:0;min-width:0}
+.board-grid .rank-section h2 {padding-bottom:1.5vh}
+#ranking .empty {margin:2vh 0;font-size:min(2vw,4vh)}
+#ranking :is(td,th) {padding:0 .25em;border-color:var(--line);white-space:nowrap}
+#ranking :is(td,th):first-child {padding-left:0}
+#ranking :is(td,th):last-child {padding-right:0}
+#ranking th {height:6vh;font-size:min(1.35vw,2.5vh)}
+/* Une ligne garde la même hauteur du premier au dixième résultat. */
+#ranking td {height:7.3vh;font-size:min(2.12vw,4vh);line-height:1.15;font-weight:700}
+#ranking td:nth-child(2) {letter-spacing:.06em}
+#ranking tbody tr:first-child td {color:#ffda92}
+#ranking .hard-badge {font-size:.64em;vertical-align:.12em}
+
+@media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  .board-page {width:94vw}
+  .board-grid {display:block;margin-top:3vh;min-height:0}
+  .board-summary {display:flex;align-items:center;justify-content:space-between;margin-bottom:4vh}
+  .board-summary h1 {font-size:10vw}
+  .last-card {margin:0;width:51%;text-align:right}
+  .last-card #last,.last-card:has(#detail:empty) #last {font-size:5.2vw;margin-top:.5vh}
+  #detail {margin:0;font-size:2.8vw}
+  .board-grid h2,#ranking .empty {font-size:clamp(15px,3.5vw,3vh)}
+  #ranking th {font-size:clamp(11px,2.45vw,2.5vh);height:4.5vh;letter-spacing:0}
+  #ranking td {font-size:min(3.7vw,3.4vh);height:5.8vh}
+}
