@@ -52,9 +52,8 @@ function installClock({ name, rate, seed }) {
   const windLoops=[]
   const startSource=AudioBufferSourceNode.prototype.start
   AudioBufferSourceNode.prototype.start=function(...args){
-    const result=startSource.apply(this,args)
+    startSource.apply(this,args)
     if(this.loop && this.context===offline)windLoops.push(this.buffer.length)
-    return result
   }
   const audio=new Proxy(offline,{get(target,key){
     if(key==='resume')return async()=>{}

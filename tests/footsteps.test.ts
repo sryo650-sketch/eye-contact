@@ -25,7 +25,7 @@ function fixture() {
     createRadialGradient: () => ({ addColorStop: noop }),
   }, { get: (target, key) => Reflect.get(target,key) ?? noop })
   vi.stubGlobal('document', { createElement: () => ({style:{}, dataset:{}, getContext: () => ctx}) })
-  vi.stubGlobal('Path2D', class { moveTo() {} quadraticCurveTo() {} })
+  vi.stubGlobal('Path2D', class {})
   const walker = createWalker(0, () => strikes.push(time))
   function draw(t: number, distance: number, walking = true) {
     time = t

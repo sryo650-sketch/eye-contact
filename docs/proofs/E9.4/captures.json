@@ -1,0 +1,328 @@
+{
+  "chrome": "159.0.8154.59",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "seed": 1643,
+  "images": [
+    {
+      "id": "idle-1000",
+      "level": "",
+      "distance": 0,
+      "tag": false,
+      "scare": false,
+      "ms": 1000,
+      "sha256": "4011aaa0476690ba0ea86a53940cb22d09fc17c9f92dd93b7c86410a9ae12135",
+      "pixelsDifferents": 0,
+      "frame": 60
+    },
+    {
+      "id": "solo-1000",
+      "phase": "closed",
+      "level": "Level 1",
+      "distance": 16,
+      "pose": "walking",
+      "tag": false,
+      "scare": false,
+      "ms": 1000,
+      "sha256": "43863c47896674e32619fd04235b90bdd638246261857b805fd3bd789bc44ba4",
+      "pixelsDifferents": 0,
+      "frame": 60
+    },
+    {
+      "id": "solo-1750",
+      "phase": "opening",
+      "level": "Level 1",
+      "distance": 28,
+      "pose": "walking",
+      "tag": false,
+      "scare": false,
+      "ms": 1750,
+      "sha256": "28f7c80d7b5bb58bd646b68d98cedb30471235a7589e3d9000a99bbd9fd9c09a",
+      "pixelsDifferents": 0,
+      "frame": 105
+    },
+    {
+      "id": "solo-2650",
+      "phase": "open",
+      "level": "Level 1",
+      "distance": 33.07,
+      "pose": "still",
+      "tag": false,
+      "scare": false,
+      "ms": 2650,
+      "sha256": "17846decf4acbe381c2ada23ee9a2fe7f0f7489fde98372be72997a640b36560",
+      "pixelsDifferents": 0,
+      "frame": 159
+    },
+    {
+      "id": "duel-1000",
+      "phase": "closed",
+      "level": "Round 1",
+      "distance": 16,
+      "pose": "walking",
+      "tag": false,
+      "scare": false,
+      "ms": 1000,
+      "sha256": "cf25c6d4433b08fd8b104936d1b40cd52adf56b00d419d9aa7dbc100435f7a5d",
+      "pixelsDifferents": 0,
+      "frame": 60
+    },
+    {
+      "id": "duel-2417",
+      "phase": "open",
+      "level": "Round 1",
+      "distance": 33.07,
+      "pose": "still",
+      "tag": false,
+      "scare": false,
+      "ms": 2417,
+      "sha256": "838a85df47c6ae2fb36c39d4c78a08c7cad60aac5c2fdb35ddd7f29d50450b2c",
+      "pixelsDifferents": 0,
+      "frame": 145
+    },
+    {
+      "id": "hard-1000",
+      "phase": "closed",
+      "level": "Level 1",
+      "distance": 16,
+      "pose": "walking",
+      "tag": false,
+      "scare": false,
+      "ms": 1000,
+      "sha256": "682979e9a7ff455ad0b58092bcbee1430196798d5bc338a719bdd27dcd3a8ae1",
+      "pixelsDifferents": 0,
+      "frame": 60
+    },
+    {
+      "id": "hard-2650",
+      "phase": "open",
+      "level": "Level 1",
+      "distance": 33.07,
+      "pose": "still",
+      "tag": false,
+      "scare": false,
+      "ms": 2650,
+      "sha256": "907f7f3ea9f9aae3f9c94d85f6c937177c4d6b6f6cb7ded1154bcb1b44583106",
+      "pixelsDifferents": 0,
+      "frame": 159
+    },
+    {
+      "id": "score-3250",
+      "phase": "open",
+      "level": "Level 1",
+      "distance": 0,
+      "tag": false,
+      "scare": true,
+      "ms": 3250,
+      "sha256": "61642cb1934a55a8d3e0ff26258e389b3e45526dd05bd96db45f38c00fc69803",
+      "pixelsDifferents": 0,
+      "frame": 195
+    },
+    {
+      "id": "score-5000",
+      "phase": "open",
+      "level": "Level 1",
+      "distance": 0,
+      "tag": true,
+      "scare": false,
+      "ms": 5000,
+      "sha256": "d3624af25a0300c293560960384bbf83fc0ec8820d76ca8d2b35676366484490",
+      "pixelsDifferents": 0,
+      "frame": 300
+    }
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "base": "fedc383",
+  "fps": 60,
+  "flags": [
+    "--disable-accelerated-2d-canvas",
+    "--enable-gpu",
+    "--use-gl=angle",
+    "--use-angle=d3d11",
+    "--force_high_performance_gpu"
+  ],
+  "autresEssais": [
+    {
+      "configuration": "GPU basse consommation",
+      "pixelsDifferentsEtEcartMaxSur255": {
+        "duel-1000": [
+          8,
+          1
+        ],
+        "duel-2417": [
+          1,
+          1
+        ],
+        "hard-1000": [
+          1,
+          1
+        ],
+        "hard-2650": [
+          0,
+          0
+        ],
+        "idle-1000": [
+          4,
+          1
+        ],
+        "score-3250": [
+          0,
+          0
+        ],
+        "score-5000": [
+          0,
+          0
+        ],
+        "solo-1000": [
+          0,
+          0
+        ],
+        "solo-1750": [
+          0,
+          0
+        ],
+        "solo-2650": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "configuration": "Idem, Canvas 2D logiciel",
+      "pixelsDifferentsEtEcartMaxSur255": {
+        "duel-1000": [
+          4,
+          1
+        ],
+        "duel-2417": [
+          2,
+          1
+        ],
+        "hard-1000": [
+          2,
+          1
+        ],
+        "hard-2650": [
+          3,
+          1
+        ],
+        "idle-1000": [
+          2,
+          1
+        ],
+        "score-3250": [
+          0,
+          0
+        ],
+        "score-5000": [
+          0,
+          0
+        ],
+        "solo-1000": [
+          4,
+          1
+        ],
+        "solo-1750": [
+          1,
+          1
+        ],
+        "solo-2650": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "configuration": "SwiftShader et Canvas 2D logiciel",
+      "pixelsDifferentsEtEcartMaxSur255": {
+        "duel-1000": [
+          0,
+          0
+        ],
+        "duel-2417": [
+          4,
+          1
+        ],
+        "hard-1000": [
+          0,
+          0
+        ],
+        "hard-2650": [
+          0,
+          0
+        ],
+        "idle-1000": [
+          0,
+          0
+        ],
+        "score-3250": [
+          0,
+          0
+        ],
+        "score-5000": [
+          0,
+          0
+        ],
+        "solo-1000": [
+          0,
+          0
+        ],
+        "solo-1750": [
+          0,
+          0
+        ],
+        "solo-2650": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "configuration": "GPU basse consommation, Canvas 2D logiciel et JS sans JIT",
+      "pixelsDifferentsEtEcartMaxSur255": {
+        "duel-1000": [
+          9,
+          1
+        ],
+        "duel-2417": [
+          1,
+          1
+        ],
+        "hard-1000": [
+          2,
+          1
+        ],
+        "hard-2650": [
+          2,
+          1
+        ],
+        "idle-1000": [
+          1,
+          1
+        ],
+        "score-3250": [
+          0,
+          0
+        ],
+        "score-5000": [
+          0,
+          0
+        ],
+        "solo-1000": [
+          3,
+          1
+        ],
+        "solo-1750": [
+          1,
+          1
+        ],
+        "solo-2650": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -13,13 +13,21 @@ try {
   const page=await browser.newPage({viewport:{width:1280,height:720}})
   const errors=[],external=[],log=[]
   const origin='http://127.0.0.1:'+server.httpServer.address().port
-  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():(external.push(r.request().url()),r.abort()))
+  await page.route('**/*',r=>{
+    if(new URL(r.request().url()).origin===origin)return r.continue()
+    external.push(r.request().url())
+    return r.abort()
+  })
   page.on('pageerror',e=>errors.push(String(e)))
   await page.addInitScript(()=>{
     let t=0, queue=[], idle
     Object.defineProperty(performance,'now',{value:()=>t})
     const interval=window.setInterval.bind(window)
-    window.setInterval=(cb,ms,...args)=>ms===250?(idle=cb,0):interval(cb,ms,...args)
+    window.setInterval=(cb,ms,...args)=>{
+      if(ms!==250)return interval(cb,ms,...args)
+      idle=cb
+      return 0
+    }
     window.requestAnimationFrame=cb=>queue.push(cb)
     window.jump=ms=>{t+=ms;let pending=queue;queue=[];for(const cb of pending)cb(t);idle()}
   })

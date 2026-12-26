@@ -9,7 +9,7 @@ button{color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .shell{width:min(1112px,90vw);margin:0 auto;padding-bottom:32px}
 .bar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.brand,.eyebrow,h2,time,footer,.lane-tag,.utility,.keys,.hud strong,.last-card p{font:700 .77rem/1.5 Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.11em}
+.brand,.eyebrow,h2,time,footer,.utility,.keys,.hud strong,.last-card p{font:700 .77rem/1.5 Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.11em}
 .brand{display:inline-flex;align-items:center;gap:12px;letter-spacing:.22em}
 .brand i{width:24px;height:15px;border:2px solid var(--red);border-radius:80% 10%;transform:rotate(32deg);display:grid;place-items:center}
 .brand i:after{content:"";width:7px;height:7px;background:var(--red);border-radius:50%}

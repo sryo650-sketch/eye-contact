@@ -170,7 +170,7 @@ try{
   for(const name of ['depart','milieu','duel','pierre','duel-depart','duel-milieu','duel-pierre']){
     const page=await browser.newPage({viewport:{width:1920,height:1080}})
     await page.addInitScript(clock);await page.goto(url)
-    const state=await page.evaluate(name=>{
+    states[name]=await page.evaluate(name=>{
       const two=name.startsWith('duel'), key=two?'a':' '
       window.key(key,true);if(two)window.key('l',true)
       let held=true,second=two
@@ -190,7 +190,6 @@ try{
       }
       throw Error(name)
     },name)
-    states[name]=state
     if(e83 || (e82 && !before)){
       const modes=await page.locator('#field .walker').evaluateAll(players=>players.map(p=>p.dataset.cloth))
       assert(modes.every(mode=>mode==='webgl'),'Le shader doit fonctionner dans chaque scène')

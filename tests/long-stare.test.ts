@@ -28,8 +28,7 @@ describe('long regard', () => {
 
   it('compte trois ouvertures normales même à cheval sur deux niveaux', () => {
     const first=open({...start('solo',()=>0),level:4})
-    const nextLevel=advance({...first,stage:'between',pause:1},1,still,()=>.9).game
-    let game=nextLevel
+    let game=advance({...first,stage:'between',pause:1},1,still,()=>.9).game
     for(let cycle=0;cycle<2;cycle++){
       for(let i=0;i<3;i++){
         game=open(game)
