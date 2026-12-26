@@ -30,4 +30,4 @@ On December 26 I connected Codex to the agent chat in WebStorm, using my ChatGPT
 
 We took ten screenshots before and after to make sure the game had not changed. They match pixel for pixel. The [inspection report](docs/jetbrains/inspection.md) has the full list, with the reason for each decision.
 
-The daily board for the second screen was also finished in that session.
+The daily board for the second screen was also finished in that session. Codex made the last fix from WebStorm too: in HARD, Space now moves the runner as well as H.
