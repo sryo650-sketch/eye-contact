@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Essai de flamme</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0d12;color:#d9dee2;font:16px/1.45 system-ui,"Segoe UI",sans-serif;padding:16px}
+main{max-width:900px;margin:auto}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;color:inherit;background:#18202a;border:1px solid #37434f;border-radius:6px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#d9dee2;color:#0a0d12;border-color:#d9dee2}button:focus-visible{outline:2px solid #6fd8f2;outline-offset:2px}
+.gap{width:12px}.heads{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-weight:600;margin-bottom:6px}
+canvas{display:block;width:100%;aspect-ratio:900/560;border-radius:8px}p{color:#a5afb8;margin:10px 0 0}
+</style></head><body><main>
+<div class="bar" id="move"><button data-v="1">Marche</button><button data-v="0">Arrêt</button><button data-v="2">Marche puis arrêt</button></div>
+<div class="bar" id="hue"><button data-v="0">Bleu · solo</button><button data-v="1">Orange · joueur 2</button><button data-v="2">Vert · HARD</button></div>
+<div class="heads"><span>Aujourd’hui</span><span>Proposée</span></div>
+<canvas id="c" width="1800" height="1120" aria-label="Deux lanternes animées côte à côte"></canvas>
+<p>En bas de chaque côté, la lanterne à sa taille réelle dans le jeu.</p>
+</main>
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec4 view;      // origine du panneau et échelle (px par unité)
+uniform vec2 pivot;     // position de la main, en unités
+uniform float swing,mode,power;
+uniform vec3 tint,old;  // old : pointe, hauteur, courbure de la version actuelle
+uniform vec4 fresh;     // inclinaison, hauteur, temps, agitation
+float hash(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float bell(float x){return exp(-x*x);}
+float wave(float t,float lane){return 2.*noise(vec2(t,lane))-1.;}
+// La flamme vit dans un repère vertical : la chaleur monte, quelle que soit
+// l’inclinaison de la cage. Une ondulation naît près de la mèche et remonte.
+vec4 living(vec2 q){
+  float c=cos(swing),s=sin(swing);
+  vec2 w=vec2(q.x,q.y+1.5);
+  w=vec2(c*w.x-s*w.y,s*w.x+c*w.y);
+  float up=-w.y, H=fresh.y, v=up/H, k=clamp(v,0.,1.15), t=fresh.z;
+  float travel=wave(t*1.55-k*1.25,3.7)*.95+wave(t*3.4-k*2.3,8.1)*.38;
+  float axis=fresh.x*k*k+fresh.w*1.18*pow(k,1.7)*travel;
+  float swell=1.+.13*wave(t*2.5-k*2.2,15.3);
+  float body=2.05*swell*pow(clamp(k+.05,0.,1.),.52)*pow(clamp(1.-k,0.,1.),.80)*1.55;
+  float d=abs(w.x-axis);
+  float soft=.34+.62*k;
+  float inside=1.-smoothstep(body-soft,body+soft*.55,d);
+  inside*=smoothstep(-.05,.10,v)*(1.-smoothstep(.80,1.06,v));
+  float heart=(1.-smoothstep(0.,max(body,.05),d))*smoothstep(.07,.30,v)*(1.-smoothstep(.52,.98,v));
+  float glow=exp(-pow((w.x-axis)/3.1,2.)-pow((v-.45)/.62,2.));
+  float root=bell((w.x)/.95)*bell((v-.07)/.10);
+  return vec4(inside,heart,glow,root);
+}
+void main(){
+  vec2 px=(gl_FragCoord.xy-view.xy)/view.z; px.y=-px.y;
+  vec2 d=px-pivot; float c=cos(swing),s=sin(swing);
+  vec2 q=vec2(c*d.x+s*d.y,-s*d.x+c*d.y)-vec2(0.,23.);
+  vec3 bg=vec3(.052,.066,.082)*(.8+.35*noise(px*.35));
+  vec2 lampAt=pivot+vec2(-16.5*s,16.5*c);
+  float r2=dot(px-lampAt,px-lampAt);
+  bg+=tint*power*(.40*exp(-r2/95.)+.10*exp(-r2/520.));
+  vec3 col=bg;
+  float ring=abs(length(vec2(q.x/4.,(q.y+15.)/7.6))-1.)*4.;
+  float aa=.8/view.z;
+  if(q.y<-14.5){float h=1.-smoothstep(.55-aa,.55+aa,ring);col=mix(col,vec3(.24,.28,.31)+.25*bell((q.x+3.4)/1.2),h);}
+  float x=abs(q.x);
+  float edge=max(max((x-(6.-(q.y+14.)*2./15.)),(-18.+x*.6667-q.y)*.83),(q.y-3.+.5*x)*.89);
+  float solid=1.-smoothstep(-aa,aa,edge);
+  float rail=x-(4.-q.y/13.),roof=q.y+18.-x*.6667,foot=q.y-3.+.5*x;
+  float paneEdge=min(min(q.y+13.,-q.y),-.97*(rail+1.)),glass=smoothstep(-.24,.24,paneEdge);
+  float bevel=bell((rail-.47)/.35)+bell((roof-.62)/.46)+bell((foot+.63)/.45),grain=noise(2.4*q);
+  float facing=1.-smoothstep(-1.6,.6,q.x);
+  vec3 iron=vec3(.086,.109,.123)*(.73+.34*grain)*(.73+.95*facing);
+  float lip=bell((q.y+13.8)/.33)+bell((q.y-.65)/.3);
+  iron+=vec3(.30,.34,.36)*(.52+.48*facing)*(bevel+.85*lip);
+  iron+=tint*power*(.36*bell((paneEdge+.31)/.36));
+  float height=q.y+6.5,rim=bell((q.x+2.55+.05*height)/.29)*bell(height/5.);
+  float wick=bell(q.x/.33)*smoothstep(-1.9,-1.4,q.y);
+  vec3 light;
+  if(mode<.5){
+    float h=(-q.y-1.46)/old.y,v=clamp(h,0.,1.),axis=old.x*v*v+old.z*4.*v*(1.-v);
+    float radius=1.62*(1.-.94*pow(v,1.5))*smoothstep(-.04,.21,h);
+    float ends=smoothstep(-.025,.04,h)*(1.-smoothstep(.95,1.025,h));
+    float core=ends*(1.-smoothstep(radius-.27,radius+.27,abs(q.x-axis)));
+    light=tint*power*(.64+.5*bell(height/6.7)+.09*grain);light*=1.-.68*wick;
+    light+=tint*power*.32*bell((q.x-axis)/2.1)*bell((h-.52)/.51);
+    light=mix(light,vec3(1.,.96,.79)*(.8+.33*power),core);
+  }else{
+    vec4 f=living(q);
+    light=tint*power*(.34+.26*bell(height/7.)+.07*grain);
+    light+=tint*power*.62*f.z;
+    light*=1.-.80*wick*(1.-f.x*.5);
+    vec3 outer=mix(tint,vec3(1.),.38)*1.08;
+    light=mix(light,outer,.86*f.x);
+    light=mix(light,vec3(1.,.975,.86)*1.04,clamp(f.y*1.55,0.,1.));
+    light=mix(light,tint*.62,.55*f.w);
+  }
+  light+=vec3(.23,.25,.27)*rim;light*=.66+.34*smoothstep(0.,.84,paneEdge);
+  col=mix(col,mix(iron,light,glass),solid);
+  gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(.94)),1.);
+}
+</script>
+<script>
+const canvas=document.getElementById('c'),gl=canvas.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});
+function shader(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o}
+const pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,document.getElementById('fs').textContent));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),u=Object.fromEntries(['view','pivot','swing','mode','power','tint','old','fresh'].map(n=>[n,U(n)]));
+const hues=[[.25,.79,.90],[1,.55,.24],[.30,.88,.42]];let move=1,hue=0;
+for(const id of ['move','hue'])for(const b of document.querySelectorAll('#'+id+' button')){
+  const sync=()=>document.querySelectorAll('#'+id+' button').forEach(o=>o.setAttribute('aria-pressed',String(+o.dataset.v===(id==='move'?move:hue))));
+  b.onclick=()=>{if(id==='move')move=+b.dataset.v;else hue=+b.dataset.v;sync()};sync()}
+// --- Version actuelle, reprise de src/render/flame.ts
+const was={t:NaN,x:0,lean:0};
+function before(time,x,moving){const dt=time-was.t;if(dt>0&&dt<200){const sp=moving?1000*(x-was.x)/dt:0,ta=-1.42*Math.tanh(sp/27);was.lean+=(ta-was.lean)*(1-Math.exp(-dt/82))}
+  was.t=time;was.x=x;const t=time*.001,b=Math.sin(6.71*t+.86*Math.sin(2.07*t)),r=Math.sin(13.37*t+.72*Math.sin(4.29*t+1.1)),rise=.6*b+.4*r,
+  drift=1.18*Math.sin(8.43*t+1.14*b)+.57*Math.sin(17.23*t+.6);
+  return{tip:2.4*Math.tanh((drift+was.lean)/2.4),curl:.44*Math.sin(11.57*t+.7*r)+.23*Math.sin(19.73*t),height:8.68+1.76*rise,power:.9+.058*rise}}
+// --- Version proposée : ressort amorti, agitation qui monte vite et retombe lentement
+const fract=x=>x-Math.floor(x),h1=n=>fract(Math.sin(n*127.1+311.7)*43758.5453);
+const n1=x=>{const i=Math.floor(x),f=x-i,s=f*f*(3-2*f);return 2*(h1(i)*(1-s)+h1(i+1)*s)-1};
+const now={x:0,vx:0,lean:0,vl:0,stir:0,squash:0};
+function after(dtms,time,x,moving){let n=Math.max(1,Math.round(dtms/4)),dt=dtms/1000/n;const v=dtms?(x-now.x)/(dtms/1000):0,a=dtms?(v-now.vx)/(dtms/1000):0;now.x=x;now.vx=v;
+  // Dans une cage vitrée, l’air chaud est poussé vers l’intérieur du virage :
+  // la flamme penche vers l’accélération, très peu, et avec du retard.
+  const target=Math.max(-1.3,Math.min(1.3,a*.0034));
+  for(let i=0;i<n;i++){now.vl+=((target-now.lean)*150-now.vl*17)*dt;now.lean+=now.vl*dt}
+  now.stir+=((moving?1:0)-now.stir)*(1-Math.exp(-dtms/(moving?170:620)));
+  const t=time*.001,gust=Math.max(0,n1(t*.55+40)-.25)*.9;
+  return{lean:now.lean,stir:.60+.42*now.stir+.55*gust,height:9.5*(1+.055*n1(t*1.7)+.035*n1(t*4.3+9)-.07*now.stir-.10*gust),power:.905+.035*n1(t*1.7)+.018*n1(t*4.3+9)}}
+let clock=0,last,amount=0,ph=0;
+function frame(dt){clock+=dt;const walking=move===1||(move===2&&clock%5200<3000);
+  amount+=((walking?1:0)-amount)*(1-Math.exp(-dt/(walking?90:150)));if(walking)ph+=dt/960*2*Math.PI;
+  const step=amount*Math.sin(ph),swing=.15*amount*Math.sin(ph-.65),px=-.6*step*2,py=-12+.5*amount*Math.cos(2*ph),cage=px-22*Math.sin(swing);
+  const o=before(clock,cage,walking),f=after(dt,clock,cage,walking),W=canvas.width,H=canvas.height;
+  gl.enable(gl.SCISSOR_TEST);
+  for(let side=0;side<2;side++)for(let small=0;small<2;small++){const w=W/2-6,x0=side*(W/2+6),sm=small===1,vw=sm?300:w,vh=sm?250:H,vx=sm?x0+w-300:x0;
+    gl.viewport(vx,0,vw,vh);gl.scissor(vx,0,vw,vh);const sc=sm?2.75*2:28;
+    gl.uniform4f(u.view,vx+(sm?vw/2:w*.40),sm?vh/2:H*.52,sc,0);gl.uniform2f(u.pivot,px,py);gl.uniform1f(u.swing,swing);gl.uniform1f(u.mode,side);
+    gl.uniform3fv(u.tint,hues[hue]);gl.uniform1f(u.power,side?f.power:o.power);gl.uniform3f(u.old,o.tip,o.height,o.curl);gl.uniform4f(u.fresh,f.lean,f.height,clock*.001,f.stir);
+    gl.drawArrays(gl.TRIANGLES,0,3)}}
+window.film=n=>{for(let i=0;i<n;i++)frame(1000/60)};
+if(!location.hash.includes('film')){(function loop(t){frame(last===undefined?0:Math.min(50,t-last));last=t;requestAnimationFrame(loop)})(performance.now())}
+</script></body></html>

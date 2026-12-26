@@ -5,7 +5,8 @@ varying vec4 woolNormal;
 uniform float pass;
 uniform sampler2D mask;
 uniform vec4 bounds, lamp, arm, pattern;
-uniform vec3 hand, gait, flameShape;
+uniform vec3 gait, flameTint;
+uniform vec4 hand, flameShape;
 uniform vec2 seams;
 uniform float stone, trailing;
 
@@ -131,6 +132,36 @@ vec3 glove(vec2 q,vec3 flame){
   return hide+reflection+flame*lamp.w*.36*max(n.y,0.)*smoothstep(-2.,2.8,q.y);
 }
 
+// Une même perturbation passe d’abord au pied de la flamme, puis au
+// sommet. Sa contribution grandit à mesure qu’elle quitte la mèche.
+float plume(float t,float lane){
+  return 2.*noise(vec2(t,lane))-1.;
+}
+
+vec3 litGlass(vec2 q,vec3 tint,float grain){
+  // q est solidaire de la cage. Revenir à la verticale de l’écran
+  // autour de la mèche en compensant la cage ET le roulis du buste.
+  vec2 w=unrotate(q+vec2(0.,1.5),-hand.w);
+  float h=-w.y/flameShape.y;
+  float u=clamp(h,0.,1.15), t=flameShape.z;
+  float wave=.95*plume(1.55*t-1.25*u,3.7)+.38*plume(3.4*t-2.3*u,8.1);
+  float axis=flameShape.x*u*u+1.18*flameShape.w*pow(u,1.7)*wave;
+  float swell=1.+.13*plume(2.5*t-2.2*u,15.3);
+  float radius=3.18*swell*pow(u+.05,.52)*pow(max(0.,1.-u),.80);
+  float d=abs(w.x-axis), blur=.34+.62*u;
+  float skin=1.-smoothstep(radius-blur,radius+.55*blur,d);
+  skin*=smoothstep(-.05,.10,h)*(1.-smoothstep(.80,1.06,h));
+  float core=(1.-smoothstep(0.,max(.05,radius),d))*smoothstep(.07,.30,h)*(1.-smoothstep(.52,.98,h));
+  float glow=bell(d/3.1)*bell((h-.45)/.62);
+  float root=bell(w.x/.95)*bell((h-.07)/.10);
+  float wick=bell(q.x/.33)*smoothstep(-1.9,-1.4,q.y);
+  vec3 light=tint*lamp.w*(.34+.26*bell((q.y+6.5)/7.)+.07*grain+.62*glow);
+  light*=1.-.8*wick*(1.-.5*skin);
+  light=mix(light,1.08*mix(tint,vec3(1.),.38),.86*skin);
+  light=mix(light,vec3(1.,.975,.86)*1.04,min(1.,1.55*core));
+  return mix(light,.62*tint,.55*root);
+}
+
 // Coordonnées de la cage avant sa rotation autour de l’anse.
 vec3 lantern(vec2 q,vec3 flame){
   float x=abs(q.x);
@@ -160,21 +191,10 @@ vec3 lantern(vec2 q,vec3 flame){
   iron+=vec3(.30,.34,.36)*(.52+.48*facing)*(bevel+.85*lip);
   iron+=vec3(.19,.21,.23)*bell((q.x+1.6)/1.35)*bell((q.y+15.)/1.94);
   iron+=flame*lamp.w*(.36*bell((paneEdge+.31)/.36)+.12*bell((rail-.15)/.52));
-  // La base reste sur la mèche. La courbure se propage dans le ventre
-  // de la flamme. La pointe s’incline à l’opposé du mouvement de la cage.
+  if(glass==0.)return iron;
   float height=q.y+6.5;
-  float h=(-q.y-1.46)/flameShape.y;
-  float v=clamp(h,0.,1.);
-  float axis=flameShape.x*v*v+flameShape.z*4.*v*(1.-v);
-  float radius=1.62*(1.-.94*pow(v,1.5))*smoothstep(-.04,.21,h);
-  float ends=smoothstep(-.025,.04,h)*(1.-smoothstep(.95,1.025,h));
-  float core=ends*(1.-smoothstep(radius-.27,radius+.27,abs(q.x-axis)));
-  float wick=bell(q.x/.33)*smoothstep(-1.9,-1.4,q.y);
   float rim=bell((q.x+2.55+.05*height)/.29)*bell(height/5.);
-  vec3 light=flame*lamp.w*(.64+.5*bell(height/6.7)+.09*grain);
-  light*=1.-.68*wick;
-  light+=flame*lamp.w*.32*bell((q.x-axis)/2.1)*bell((h-.52)/.51);
-  light=mix(light,vec3(1.,.96,.79)*(.8+.33*lamp.w),core);
+  vec3 light=litGlass(q,flame,grain);
   light+=vec3(.23,.25,.27)*rim;
   light*=.66+.34*smoothstep(0.,.84,paneEdge);
   return mix(iron,light,glass);
@@ -188,7 +208,7 @@ void main(){
   if(pass>1.5 && !wool)discard;
   if(pass==1. && wool){gl_FragColor=vec4(0.);return;}
   vec2 p=bounds.xy+uv*bounds.zw;
-  vec3 flame=mix(vec3(.25,.79,.90),vec3(1.,.55,.24),lamp.z);
+  vec3 flame=flameTint;
   vec2 delta=p-lamp.xy;
   float halo=0.;
   if(stone<.5)halo=.44*lamp.w*exp(-dot(delta,delta)/85.);

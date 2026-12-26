@@ -4,7 +4,7 @@ import { clothAfterStop, phaseAt } from './gait'
 export const shoulder = { x: 11.9, y: -77 }
 export const restElbow = { x: 17.5, y: -61 }
 export const restWrist = { x: 25, y: -46 }
-export const hem = -5.6
+export const hem = -7.6
 export const fringe = [
   [-25,-1.8],[-23.8,0],[-21,.6],[-20,.1],[-17,.95],[-14,.4],[-12,-2.5],
   [-10,.6],[-8,.2],[-5,.85],[-2,0],[1,.65],[4,.1],[8,.9],[10,.3],

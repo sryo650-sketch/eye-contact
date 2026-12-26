@@ -26,7 +26,7 @@ export class PlayView {
   setup(g: Game) {
     byId('scare').querySelectorAll('.walker').forEach(canvas => canvas.remove())
     const solo = g.mode === 'solo'
-    this.walkers = g.players.map((_, i) => createWalker(i, () => this.step(solo ? 0 : i === 0 ? -.35 : .35)))
+    this.walkers = g.players.map((_, i) => createWalker(i, () => this.step(solo ? 0 : i === 0 ? -.35 : .35), g.hard))
     byId('field').replaceChildren(...this.walkers.map(w => w.canvas))
     this.positions = g.players.map(p => p.distance)
     this.lastLevel = g.level
@@ -78,7 +78,7 @@ export class PlayView {
     const depths = this.positions.map((z,i) => dark[i] ? -1 : z)
     if (!this.floor || depths.some((z,i) => z !== this.lampDepths[i]) || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight
       || this.camera?.follow !== camera.follow || this.camera.back !== camera.back) {
-      this.floor = drawCrypt(canvas,!solo,camera,this.positions,dark)
+      this.floor = drawCrypt(canvas,!solo,camera,this.positions,dark,g.hard)
       this.lampDepths = depths
       this.camera = camera
     }

@@ -2,6 +2,87 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.1 quinquies — flamme, bottes et lanterne verte en HARD — 26 décembre 2026
+
+### Vérifié
+
+**Flamme.** Le [GIF en gros plan](docs/proofs/E9.1-quinquies/flamme.gif) suit la vitre sans corriger son angle. Il montre 800 ms au repos, 1 440 ms de marche, puis 1 360 ms à l’arrêt. Le [script de capture](scripts/check-lantern.mjs) a enregistré 180 images du jeu à 50 images/s. La cage bascule autour du gant. La flamme reste dressée sur la mèche, avec un léger retard lors des changements de direction.
+
+Comme dans la version « Proposée » du [prototype](prototypes/flame-prototype.html), la perturbation monte de la mèche vers la pointe. Un ressort amortit l’inclinaison due à l’accélération de la cage. Le [shader](src/render/cloak.frag) fond la pointe et les bords autour du cœur clair et assombrit la base. Le [repli Canvas](src/render/flame.ts) compense lui aussi la rotation de la cage et du buste. Pour obtenir un retour au calme en 600 ms, j’ai retenu une constante de décroissance de 200 ms. Les [tests](tests/flame.test.ts) vérifient que 95 % du surcroît d’agitation se dissipe dans ce délai à 30, 60 et 144 images/s.
+
+Sur 60 s simulées à 60 images/s, les deux lampes ont des variations indépendantes. Le coefficient lumineux va de 0,85734 à 0,95376, soit une amplitude de **11,25 %** par rapport au minimum, sous la limite de 15 %. Le saut relatif maximal entre deux images atteint 0,552 %.
+
+**Bottes.** La [planche de douze poses](docs/proofs/E9.1-quinquies/bottes.png) montre chaque pas agrandi et à sa taille en 1080p. À 240 et 720 ms, la pointe reste au sol tandis que le talon se soulève et découvre la voûte de la semelle. Les deux pieds suivent l’axe de marche, avec 0° d’ouverture. Le déroulé suit directement `heel` de `gait.ts`. J’ai remonté l’ourlet de 2 unités. La démarche, les règles, les réglages de difficulté et les sons sont inchangés. La [vue avant superposition du tissu](docs/proofs/E9.1-quinquies/bottes-diagnostic.png) montre aussi les deux plis de cheville et la couture qui s’arrête au renfort arrondi. Le [cuir brun mat](src/render/boots.ts) reprend la construction du [prototype](prototypes/boots-prototype.html), sans boucle ni sangle.
+
+**Lanterne HARD.** Les captures [HARD](docs/proofs/E9.1-quinquies/hard-jeu.png) et [solo](docs/proofs/E9.1-quinquies/solo-jeu.png) ont été prises au même instant, à 6 800 ms et 63,36 m. Le [contrôle au clavier](scripts/check-hard-lamp.mjs) relève la base RVB `(0.30, 0.88, 0.42)` de la flamme, du reflet sur les dalles et de la brume éclairée. Les [mesures de pixels](docs/proofs/E9.1-quinquies/hard.json) confirment le vert sur la vitre, le halo, le tissu éclairé et le sol. Le dos reste bleu pétrole. Les scores SOL et HEX ont été obtenus dans un profil temporaire.
+
+| Texte vert `#4de06b` | Contraste minimal sur les fonds mesurés, seuil 4,5:1 |
+| --- | ---: |
+| [Accueil](docs/proofs/E9.1-quinquies/hard-accueil.png), touche H et badge du classement | 8,45:1 et 11,16:1 |
+| [Résultat et classement du jour](docs/proofs/E9.1-quinquies/hard-classement.png) | 11,43:1 pour les deux badges |
+| [Écran externe](docs/proofs/E9.1-quinquies/hard-board.png), classement et dernière partie | 11,43:1 et 10,22:1 |
+
+**[Duel](docs/proofs/E9.1-quinquies/duel.jpg) et [pétrification](docs/proofs/E9.1-quinquies/pierre.png).** Les lanternes restent cyan et orange. À 2 480 ms, les deux joueurs sont pris à 39,36 m en WebGL et en repli Canvas. Les flammes et les halos s’éteignent. Les bottes passent en gris.
+
+| Contrôles précédents | Résultat |
+| --- | --- |
+| [Appuis et sons](docs/proofs/E9.1-quinquies/contacts.json) | Les 34 contacts et déclenchements ont les mêmes horodatages qu’en E9.1 quater, dont 10 en solo, 10 en HARD et 14 en duel. Écart maximal de 2,042 ms entre contact et son mesuré sur le signal audio. Ombres et ancrages inchangés. |
+| [Cape après remontée de l’ourlet](docs/proofs/E9.1-quinquies/physique.json) | Sur 72 001 poses en 10 min simulées, la variation maximale des fils atteint 0,634 % en colonne et 0,662 % en rangée, sous les 3 %. Aucune pénétration au-delà de 10⁻⁸ unité. Stabilisation à 550 ms sur huit arrêts, forme figée à la prise et positions identiques aux instants communs à 30, 60 et 144 images/s. |
+| [Manche droite](docs/proofs/E9.1-quinquies/masques.json) | 122 masques, aucun débordement au-dessus du coude, 51,61 % de l’avant-bras visible en moyenne. Gant et lanterne intacts. Replis Canvas et `simulateCape=false` exécutés. |
+
+**[Cadence](docs/proofs/E9.1-quinquies/cadence.json).** Chrome 159 sur Radeon intégrée en 1 920 × 1 080. Le [script](scripts/crypt-fps.mjs) mesure dix secondes par essai après échauffement. Toutes les valeurs sont en images/s.
+
+| Mode | CPU dans Chrome | Moyenne | En déplacement | Seconde la plus lente | Seuil |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Solo | Normal | 140,40 | 140,15 | 136,97 | 60 |
+| Duel | Normal | 137,39 | 134,87 | 124,99 | 60 |
+| Solo | Ralenti 4× | 141,60 | 139,97 | 133,06 | 50 |
+| Duel | Ralenti 4× | 137,90 | 134,44 | 132,00 | 50 |
+
+`npm run build` et `npm test` réussis. Sortie de `npm test` sur la version livrée
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  16 passed (16)
+      Tests  94 passed (94)
+   Start at  15:01:08
+   Duration  4.97s (tests 88%, import 6%, transform 4%, worker 2%)
+```
+
+### Non vérifié
+
+Les essais ont été exécutés au clavier dans Chrome local sur le build de production. La lisibilité sur l’écran physique du stand et l’appréciation du rendu des bottes et de la flamme par Laïd restent à vérifier. Aucune vidéo ni endurance lancée pour ce jalon.
+
+## Audit E9.1 quater — ouverture d'E9.1 quinquies : flamme, bottes et lanterne verte — 26 décembre 2026
+
+**E9.1 quater (`0fa0008`) : la carrure est acceptée. La flamme et les bottes sont à reprendre.** Deux prototypes du superviseur, écrits pour ce projet et réutilisables, font référence : `prototypes/flame-prototype.html` (à regarder en mouvement) et `prototypes/boots-prototype.html`.
+
+### E9.1 quinquies — à livrer, et rien d'autre
+
+1. **Flamme crédible** (remarque de Laïd : elle bouge, mais on n'y croit pas). Aujourd'hui, la pointe oscille de gauche à droite comme un métronome, et la flamme penche avec la cage. Reprendre le comportement de la version « Proposée » :
+   - **elle reste verticale quand la cage bascule**, car l'air chaud monte ; elle s'incline à peine, avec retard, et revient par un ressort amorti ;
+   - l'ondulation **naît près de la mèche et remonte** vers la pointe, au lieu d'incliner toute la forme d'un bloc ;
+   - calme à l'arrêt, plus agitée en marche, avec de rares bouffées irrégulières ; l'agitation retombe en 600 ms environ ;
+   - cœur clair, enveloppe teintée, base sombre près de la mèche, bords et pointe fondus.
+   - Restent valables : 15 % de variation lumineuse au plus, flammes indépendantes en duel, extinction à la pétrification, repli Canvas.
+2. **Bottes humaines** (remarque de Laïd : elles ressemblent à des sabots de cheval). Cause : un cylindre large sur une base sombre de même largeur, sans avant-pied. Reprendre la construction du prototype :
+   - **pieds parallèles à la marche, 5° d'ouverture au plus** : Laïd a refusé un premier essai où il marchait « en canard » ;
+   - contrefort du talon clair et arrondi, cheville **resserrée** au-dessus, talon bas de la même largeur ; l'avant-pied dépasse à peine de chaque côté, plus loin et dans l'ombre ;
+   - couture arrière arrêtée au renfort arrondi du talon, deux plis à la cheville ;
+   - **à la poussée, le talon se lève et la pointe reste au sol** : on voit la semelle, plus étroite au milieu. Transition continue avec la valeur `heel` de `gait.ts` ;
+   - brun foncé et mat, proche du gant. **Ni sangle ni boucle** ;
+   - l'ourlet peut remonter de **2 unités au plus** pour laisser lire la forme. Contacts, sons, ombres et ancrage au sol inchangés. En pierre, même forme sans couleur.
+3. **Lanterne verte en HARD** (décision de Laïd). Flamme, vitre, halo et lumière sur l'habit et les dalles : vert feu follet, base `(0.30, 0.88, 0.42)`. La cape reste bleu pétrole. Badge HARD des classements et touche H de l'accueil dans le même vert, à 4,5:1 au moins. Solo et duel inchangés.
+4. Seuils et tests précédents toujours valables, images/s comprises.
+
+**Preuves** : GIF de la flamme en gros plan, à l'arrêt puis en marche puis à l'arrêt ; planche des bottes sur une foulée, en gros plan et à taille réelle ; HARD en jeu, accueil et classement ; duel ; pétrification ; `npm test`. Ni vidéo ni endurance. Commit, puis arrêt.
+
 ## Livraison E9.1 quater — carrure, bottes brunes et flamme vivante — 26 décembre 2026
 
 ### Vérifié

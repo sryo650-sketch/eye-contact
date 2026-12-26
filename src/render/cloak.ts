@@ -7,7 +7,7 @@ import fragment from './cloak.frag?raw'
 // À droite, réserver la place du halo jusqu'au bout du balancement.
 export const clothBounds={x:-32,y:-112,width:84,height:136,scale:2.5}
 type Light = ReturnType<Flame['update']> & {
-  lampX:number; lampY:number; player:number; stone:boolean
+  lampX:number; lampY:number; player:number; stone:boolean; tint:[number,number,number]
 }
 
 function setup() {
@@ -60,7 +60,7 @@ function setup() {
   const gait=uniform('gait'),lamp=uniform('lamp'),hand=uniform('hand')
   gl.uniform4f(uniform('pattern'),restElbow.x,restElbow.y,restWrist.x,restWrist.y)
   gl.uniform2f(uniform('seams'),shoulder.y,hem)
-  const arm=uniform('arm'),flameShape=uniform('flameShape')
+  const arm=uniform('arm'),flameShape=uniform('flameShape'),flameTint=uniform('flameTint')
   const stone=uniform('stone'),trailing=uniform('trailing')
   return {
     available:()=>!gl.isContextLost(),
@@ -68,8 +68,9 @@ function setup() {
       gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,mask)
       gl.uniform3f(gait,pose.phase,pose.clothWeight,pose.cape[2])
       gl.uniform4f(lamp,light.lampX,light.lampY,light.player,light.intensity)
-      gl.uniform3f(flameShape,light.tip,light.height,light.curl)
-      gl.uniform3f(hand,pose.wrist.x,pose.wrist.y,pose.pendulum)
+      gl.uniform4f(flameShape,light.tip,light.height,light.seconds,light.agitation)
+      gl.uniform3fv(flameTint,light.tint)
+      gl.uniform4f(hand,pose.wrist.x,pose.wrist.y,pose.pendulum,pose.pendulum+pose.lean)
       gl.uniform4f(arm,pose.elbow.x,pose.elbow.y,pose.upper,pose.forearm)
       gl.uniform1f(stone,Number(light.stone));gl.uniform1f(trailing,pose.trailing)
       // Habiller le masque commun, puis interpoler les fibres et les normales

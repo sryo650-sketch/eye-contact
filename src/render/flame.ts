@@ -1,35 +1,79 @@
-// Une instance par lanterne. La mèche est fixe dans la vitre, seule la
-// partie haute réagit au courant d’air et à la vitesse latérale de la cage.
+export const hardLight:[number,number,number]=[.30,.88,.42]
+
+// Bruit continu propre à la lampe. Aucune consommation du hasard du jeu.
+function noise(t:number) {
+  const sample=(i:number)=>{
+    const x=Math.sin(127.1*i+311.7)*43758.5453
+    return 2*(x-Math.floor(x))-1
+  }
+  const i=Math.floor(t), f=t-i, k=f*f*(3-2*f)
+  return (1-k)*sample(i)+k*sample(i+1)
+}
+
 export class Flame {
   private lastTime=NaN
   private lastX=0
-  private lean=0
+  private speed=0
+  private tilt=0
+  private rate=0
+  private motion=0
 
   constructor(private readonly player:number) {}
 
   update(time:number,x:number,moving:boolean,stone:boolean) {
-    const dt=time-this.lastTime
-    if(stone || !(dt>=0) || dt>200)this.lean=0
-    else if(dt>0){
-      const speed=moving ? 1000*(x-this.lastX)/dt : 0
-      const target=-1.42*Math.tanh(speed/27)
-      this.lean+=(target-this.lean)*(1-Math.exp(-dt/82))
+    const ms=time-this.lastTime
+    if(stone || !(ms>=0) || ms>200){
+      this.speed=this.tilt=this.rate=this.motion=0
+    }else if(ms>0){
+      // La cage vitrée entraîne l’air dans le virage. Filtrer la vitesse
+      // pour ne pas amplifier les pas de simulation de la cape à 120 Hz.
+      const speed=moving ? 1000*(x-this.lastX)/ms : 0
+      const dv=(speed-this.speed)*(1-Math.exp(-ms/28))
+      this.speed+=dv
+      const target=Math.max(-1.3,Math.min(1.3,3.4*dv/ms))
+      const steps=Math.ceil(ms/4), dt=.001*ms/steps
+      for(let i=0;i<steps;i++){
+        this.rate+=dt*(150*(target-this.tilt)-17*this.rate)
+        this.tilt+=dt*this.rate
+      }
+      // Au relâchement, 95 % du surcroît d’agitation se dissipe en 600 ms.
+      this.motion+=(Number(moving)-this.motion)*(1-Math.exp(-ms/(moving ? 170 : 200)))
     }
-    this.lastTime=time
     this.lastX=x
-    if(stone)return {tip:0,height:0,curl:0,intensity:0}
+    this.lastTime=time
+    if(stone)return {tip:0,height:0,seconds:0,agitation:0,intensity:0}
 
-    // Oscillations déphasées et modulées, sans tirage dans le moteur du jeu.
-    // Le même flux éclaire le verre, le personnage et les dalles.
-    const t=time*.001*(1+.061*this.player)+2.61*this.player
-    const breath=Math.sin(6.71*t+.86*Math.sin(2.07*t))
-    const ripple=Math.sin(13.37*t+.72*Math.sin(4.29*t+1.1))
-    const rise=.6*breath+.4*ripple
-    const drift=1.18*Math.sin(8.43*t+1.14*breath)+.57*Math.sin(17.23*t+.6)
-    const tip=2.4*Math.tanh((drift+this.lean)/2.4)
-    const curl=.44*Math.sin(11.57*t+.7*ripple)+.23*Math.sin(19.73*t)
-    const height=8.68+1.76*rise
-    const intensity=.9+.058*rise
-    return {tip,height,curl,intensity}
+    const seconds=time*.001+37.39*this.player
+    const slow=noise(1.7*seconds), quick=noise(4.3*seconds+9)
+    const gust=.9*Math.max(0,noise(.55*seconds+40)-.25)
+    return {
+      tip:this.tilt, seconds,
+      agitation:.60+.42*this.motion+.55*gust,
+      height:9.5*(1+.055*slow+.035*quick-.07*this.motion-.10*gust),
+      intensity:.905+.035*slow+.018*quick,
+    }
   }
+}
+
+// Repli 2D : dessiner du bas vers le haut, avec un retard croissant sur
+// chaque tranche. Le repère est vertical et son origine est la mèche.
+export function paintFlame(g:CanvasRenderingContext2D,fire:ReturnType<Flame['update']>,tint:string) {
+  const {height,tip,seconds,agitation}=fire
+  g.beginPath()
+  g.moveTo(0,0)
+  for(const side of [-1,1])for(let i=0;i<=16;i++){
+    const u=side<0 ? i/16 : 1-i/16
+    const wave=noise(1.55*seconds-1.25*u)+.38*noise(3.4*seconds-2.3*u+11)
+    const axis=tip*u*u+agitation*1.18*u**1.7*wave
+    const radius=3.18*(u+.05)**.52*(1-u)**.8
+    g.lineTo(axis+side*radius,-height*u)
+  }
+  g.closePath()
+  const light=g.createLinearGradient(0,0,0,-height)
+  light.addColorStop(0,tint)
+  light.addColorStop(.3,'#fff9de')
+  light.addColorStop(.54,'#fff9de')
+  light.addColorStop(1,'rgba(255,255,255,0)')
+  g.fillStyle=light
+  g.fill()
 }

@@ -11,6 +11,7 @@ uniform vec2 frontFeet;
 uniform sampler2D grain;
 uniform sampler2D wake;
 uniform vec4 lamps;
+uniform vec3 glowTint;
 uniform vec2 lanes;
 uniform vec2 lit;
 // Bords projetés de l’arrivée et hauteur d’un pixel du tampon dans la vue.
@@ -50,7 +51,7 @@ void main() {
   vec2 d1=(ground-lamps.xy)*vec2(1.,3.8),d2=(ground-lamps.zw)*vec2(1.,3.8);
   vec3 tint=mix(vec3(.22,.28,.32),vec3(.46,.56,.63),smoothstep(.10,.90,uv.y+.19*(billow-.5)));
   tint=mix(tint,vec3(.90,.59,.35),.76*exp(-abs(ground.y-1.)*16.));
-  tint=mix(tint,vec3(.29,.80,.89),lit.x*.91*exp(-dot(d1,d1)*17.));
+  tint=mix(tint,glowTint,lit.x*.91*exp(-dot(d1,d1)*17.));
   tint=mix(tint,vec3(.98,.65,.37),lit.y*.91*exp(-dot(d2,d2)*17.));
   gl_FragColor=vec4(tint*alpha,alpha);
 }

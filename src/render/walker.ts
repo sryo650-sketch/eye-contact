@@ -4,18 +4,19 @@ import { CapeMesh } from './cape-mesh'
 import { cloakShader, clothBounds } from './cloak'
 import type { Floor } from './corridor'
 import { projectWorld, type ChaseCamera } from './chase'
-import { Flame } from './flame'
+import { Flame, hardLight, paintFlame } from './flame'
 import { bootPlacement, phaseAt } from './gait'
 import { drape, fringe, hem, shoulder, sleevePoint } from './drape'
 
 export type Stance = 'walking' | 'still' | 'stone'
-export function createWalker(index: number, onContact: () => void) {
+export function createWalker(index: number, onContact: () => void, hard=false) {
   const canvas=document.createElement('canvas')
   canvas.className='walker'
   canvas.width=480
   canvas.height=360
   const g=canvas.getContext('2d')!
-  const tint=index===0 ? '68,213,242' : '255,160,79'
+  const lampTint:[number,number,number]=hard ? hardLight : index===0 ? [.25,.79,.90] : [1,.55,.24]
+  const tint=hard ? hardLight.map(c=>Math.round(c*255)).join(',') : index===0 ? '68,213,242' : '255,160,79'
   const wool=index===0
     ? {top:'#32596b',bottom:'#162b35',sleeve:'#203e4b',mantle:'#49798d',hood:'#53849a',tip:'#365e72'}
     : {top:'#7d4932',bottom:'#38221b',sleeve:'#573427',mantle:'#a56644',hood:'#b8754e',tip:'#865038'}
@@ -114,9 +115,9 @@ export function createWalker(index: number, onContact: () => void) {
       g.restore()
     }
     for (const foot of feet) {
-      g.save(); g.translate(foot.x,foot.y); g.scale(foot.size,foot.size*(1+.12*foot.heel))
+      g.save(); g.translate(foot.x,foot.y); g.scale(foot.size,foot.size)
       const intensity=.8*flicker/(1+((lamp-foot.x)/25)**2)
-      paintBoot(stone,foot.x<0,color(intensity))
+      paintBoot(stone,foot.heel,color(intensity))
       g.restore()
     }
     g.save(); g.translate(shift,bodyY-33); g.rotate(lean); g.translate(0,33)
@@ -205,18 +206,15 @@ export function createWalker(index: number, onContact: () => void) {
     cloth.fillStyle=shader?'#ffff00':stone?'#666d6e':'#18232c'
     cloth.fill(frame)
     if(!shader){
-      cloth.fillStyle=stone?'#939996':color(flicker)
+      cloth.fillStyle=stone?'#939996':color(.75*flicker)
       cloth.fill(pane)
       if(!stone){
         cloth.clip(pane)
-        const {height,tip,curl}=fire
-        cloth.translate(0,-1.46)
-        cloth.fillStyle='#604328'
+        cloth.translate(0,-1.5)
+        cloth.fillStyle='#332923'
         cloth.fillRect(-.25,-.2,.5,1.66)
-        cloth.beginPath(); cloth.moveTo(0,0)
-        cloth.bezierCurveTo(-2.2,-1,curl-1,-height*.55,tip,-height)
-        cloth.bezierCurveTo(curl+1,-height*.52,2.2,-1,0,0)
-        cloth.fillStyle='#fff5cd'; cloth.fill()
+        cloth.rotate(-pendulum-lean)
+        paintFlame(cloth,fire,color(.58))
       }
     }
     cloth.restore()
@@ -230,7 +228,7 @@ export function createWalker(index: number, onContact: () => void) {
       cloth.fillStyle=reflection; cloth.fillRect(-6,0,11,4)
     }
     cloth.restore()
-    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,stone,...fire},mesh) ?? mask
+    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,tint:lampTint,stone,...fire},mesh) ?? mask
     g.drawImage(surface,bounds.x,bounds.y,bounds.width,bounds.height)
     g.restore()
     return (y+unit*Math.min(feet[0].y,feet[1].y))/floor.h

@@ -3,6 +3,7 @@ import { project } from './corridor'
 import { stoneMaterial } from './crypt-material'
 import { mistBanks } from './mist-banks'
 import { wakeCells } from './mist-wake'
+import { hardLight } from './flame'
 import vertex from './ground-mist.vert?raw'
 import fragment from './ground-mist.frag?raw'
 
@@ -38,6 +39,7 @@ export function groundMist(host: HTMLCanvasElement) {
   const loc=(name:string)=>gl.getUniformLocation(program,name)
   const camera=loc('camera'),horizon=loc('horizon'),lamps=loc('lamps'),lit=loc('lit'),time=loc('time')
   const lanes=loc('lanes'),finishBand=loc('finishBand'),front=loc('frontFeet')
+  const glow=loc('glowTint')
   gl.activeTexture(gl.TEXTURE1)
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,wakeCells,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
@@ -48,7 +50,7 @@ export function groundMist(host: HTMLCanvasElement) {
   layer.setAttribute('aria-hidden','true')
   host.after(layer)
   return {
-    place(w:number,h:number,cam:ChaseCamera|undefined,x1:number,z1:number,x2:number,z2:number,dark:readonly boolean[],duel:boolean) {
+    place(w:number,h:number,cam:ChaseCamera|undefined,x1:number,z1:number,x2:number,z2:number,dark:readonly boolean[],duel:boolean,hard:boolean) {
       // La nappe ne contient que des formes diffuses. Garder la pierre en pleine résolution.
       const W=Math.min(640,w),H=Math.max(1,Math.round(h*.58*W/w))
       if(layer.width!==W || layer.height!==H){layer.width=W;layer.height=H}
@@ -60,6 +62,7 @@ export function groundMist(host: HTMLCanvasElement) {
       gl.uniform3f(finishBand,floorY(1.04),floorY(.96),.58/H)
       gl.uniform2f(lanes,duel ? -.48 : 0,.48)
       gl.uniform4f(lamps,x1,z1,x2,z2)
+      gl.uniform3fv(glow,hard ? hardLight : [.29,.80,.89])
       gl.uniform2f(lit,Number(!dark[0]),Number(!dark[1]))
     },
     draw(now:number,wake?:Uint8Array<ArrayBuffer>,frontFeet?:readonly number[]) {

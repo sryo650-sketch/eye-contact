@@ -7,6 +7,7 @@ uniform sampler2D stone;
 uniform vec2 size;
 uniform vec3 camera;
 uniform vec4 lamps;
+uniform vec3 reflectionTint;
 uniform float duel;
 
 vec3 poolLight(vec2 pos, vec3 tint, float wet, float ripple) {
@@ -59,7 +60,7 @@ void main() {
     col+=vec3(.95,.48,.19)*(exp(-line*35.)*.12+wet*exp(-line*8.)*(.16+.58*smoothstep(.37,.68,ripples)));
     col=mix(col,vec3(.98,.70,.40),1.-smoothstep(.006,.014,line));
     if(duel>.5)col+=vec3(.10,.12,.13)*(1.-smoothstep(.001,.004,abs(abs(world.x)-.012)));
-    if(lamps.y>-2.)col+=poolLight(lamps.xy,vec3(.14,.79,1.),wet,fine.r);
+    if(lamps.y>-2.)col+=poolLight(lamps.xy,reflectionTint,wet,fine.r);
     if(lamps.w>-2.)col+=poolLight(lamps.zw,vec3(1.,.51,.19),wet,fine.r);
   }
   vec2 screen=gl_FragCoord.xy/size;
