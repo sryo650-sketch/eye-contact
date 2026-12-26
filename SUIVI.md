@@ -2,6 +2,75 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.2 — solo au doigt, score dans la crypte et vent — 26 décembre 2026
+
+### Vérifié
+
+La correction de marche a son propre commit `d6376b1`. Le [GIF comparatif](docs/proofs/E9.2-equilibre/marche.gif) et les [trajectoires](docs/proofs/E9.2-equilibre/trajectoires.svg) accompagnent le relevé détaillé juste en dessous. Aucun changement dans `src/engine/` ni dans les réglages.
+
+**Solo tactile.** Le [contact](src/booth/contact.ts) agit sur la commande du joueur, Espace en solo ou H en HARD. Le moteur avance jusqu’à l’instant de chaque changement d’appui, comme au clavier. Le lancement par le bouton laisse le joueur immobile. Il faut poser le doigt à nouveau pour avancer. Seul le premier contact commande la marche. Le relâchement, l’annulation, la perte de capture et la sortie de la page arrêtent le joueur, sauf si la touche physique reste enfoncée. Un retour dans la page sans nouvel appui ne relance pas la marche.
+
+Les [tests unitaires](tests/contact.test.ts) vérifient notamment qu’un appui de 7 ms produit exactement 7 ms de marche. Le [script de contrôle](scripts/check-touch.mjs) a réalisé 38 contrôles de déplacement par format en **émulation tactile Chrome** et 6 au clavier en 1080p. Le [relevé](docs/proofs/E9.2/tactile.json) couvre les deux ordres de relâchement des doigts, un déplacement jusqu’à x = −20 px, la perte explicite de capture, les alternances doigt/clavier, le son et les retours à l’accueil. Un toucher sur DUEL affiche « Duel needs a keyboard. » puis Espace lance bien un seul joueur. Les captures n’indiquent aucun défilement, changement de zoom ou texte sélectionné. L’appui long de 650 ms n’a pas ouvert de menu.
+
+| Format | Accueil | Solo | HARD | Contrôle supplémentaire |
+| --- | --- | --- | --- | --- |
+| 360 × 640 | [Titre](docs/proofs/E9.2/tactile-360x640-accueil.png) · [Duel touché](docs/proofs/E9.2/tactile-360x640-duel.png) | [Move](docs/proofs/E9.2/tactile-360x640-solo-ferme.png) · [Freeze](docs/proofs/E9.2/tactile-360x640-solo-ouvert.png) | [Jeu](docs/proofs/E9.2/tactile-360x640-hard.png) | [Arrivée à 100 m](docs/proofs/E9.2/tactile-360x640-arrivee.png) |
+| 844 × 390 | [Titre](docs/proofs/E9.2/tactile-844x390-accueil.png) · [Duel touché](docs/proofs/E9.2/tactile-844x390-duel.png) | [Move](docs/proofs/E9.2/tactile-844x390-solo-ferme.png) · [Freeze](docs/proofs/E9.2/tactile-844x390-solo-ouvert.png) | [Jeu](docs/proofs/E9.2/tactile-844x390-hard.png) | [Arrivée à 100 m](docs/proofs/E9.2/tactile-844x390-arrivee.png) |
+| 1 920 × 1 080 | [Titre](docs/proofs/E9.2/tactile-1920x1080-accueil.png) | [Move](docs/proofs/E9.2/tactile-1920x1080-solo-ferme.png) · [Freeze](docs/proofs/E9.2/tactile-1920x1080-solo-ouvert.png) | [Jeu](docs/proofs/E9.2/tactile-1920x1080-hard.png) | Clavier, textes du stand conservés |
+
+**Score.** Les résultats réutilisent la crypte de l’accueil, assombrie, avec brume fixe, sans œil ni personnage. Le [contrôle dans Chrome](scripts/check-results.mjs) confirme qu’Archivo Black est bien la police utilisée pour chaque titre. Les [171 relevés](docs/proofs/E9.2/score-contrastes.json) comparent la couleur des textes au fond sous les glyphes, obtenu en masquant le texte. Ils incluent le champ vide, le tag saisi, les badges, la ligne surlignée, le son et le retour. Le minimum est de **6,21:1** pour un seuil de 4,5:1.
+
+| Format | Saisie puis validation | Autres résultats | Contraste minimal |
+| --- | --- | --- | ---: |
+| 360 × 640 | [Saisie](docs/proofs/E9.2/score-solo-360x640-tag.png) · [Classement](docs/proofs/E9.2/score-solo-360x640.png) | Retour au toucher | 8,16:1 |
+| 844 × 390 | [Saisie](docs/proofs/E9.2/score-solo-844x390-tag.png) · [Classement](docs/proofs/E9.2/score-solo-844x390.png) | Retour au toucher | 7,50:1 |
+| 1 920 × 1 080 | [Solo](docs/proofs/E9.2/score-solo-1920x1080-tag.png) · [Classement](docs/proofs/E9.2/score-solo-1920x1080.png) | [Saisie HARD](docs/proofs/E9.2/score-hard-1920x1080-tag.png) · [HARD](docs/proofs/E9.2/score-hard-1920x1080.png) · [Duel 2–0](docs/proofs/E9.2/score-duel-1920x1080.png) | 6,21:1 |
+
+Les parties et les saisies utilisent des profils temporaires. Sur les formats tactiles, Chrome a reçu les touchers sur le champ, la validation et le retour. Le texte a été inséré avec `Input.insertText`. Sur un classement de test rempli, le retour reste accessible avant les dernières lignes et le minimum de contraste sur les dix lignes en 1080p reste à 6,21:1.
+
+**Vent.** Le [souffle stéréo](src/audio/sound.ts) est synthétisé par Web Audio. Un bruit filtré commun aux deux oreilles reçoit une composante latérale plus faible. Le gain et la vitesse varient lentement sur une horloge audio indépendante. Aucun fichier son ajouté. Le [banc de mesure](scripts/check-wind.mjs) utilise la sortie numérique du graphe dans Chrome 159 à 48 kHz. [Niveaux et essais](docs/proofs/E9.2/vent.json) · [Spectre et évolution sur 60 s](docs/proofs/E9.2/vent.svg).
+
+| Son isolé | Niveau RMS en dBFS |
+| --- | ---: |
+| Vent sur une minute, puis seconde la plus forte | −48,77 et −45,37 |
+| Ronronnement | −24,88 |
+| Montée du retournement | −23,59 |
+| Pulsation des vaisseaux | −20,81 |
+| Pas solo et duel, fenêtre de 85 ms | −32,88 et −35,88 |
+
+- Sur 703 fenêtres de 8 192 échantillons, 90,89 % de l’énergie se situe entre 60 et 300 Hz. Le maximum est à 128,91 Hz et la corrélation gauche/droite à 0,89.
+- Avec le même bruit de départ et les autres sons isolés sur leur bus, les échantillons du vent sont identiques pendant 16 s en solo, HARD et duel malgré trois suites d’ouvertures différentes. Le vent n’a consommé aucun tirage de `Math.random`.
+- Fondu d’entrée de 1,2 s et de sortie de 350 ms. Signal nul à l’accueil, en sourdine et au résultat. À la prise en duel, le souffle est nul dès le premier échantillon et reste coupé jusqu’à la reprise. En solo, l’écart maximal entre le cri et le témoin sans vent est de 1,79 × 10⁻⁷.
+
+**Stand et cadence.** Les 27 contrôles d’inactivité au clavier ont réussi sans requête externe. Les 34 contacts et déclenchements de pas ont les mêmes horodatages que sur `13bea49`. Le [relevé de cadence](docs/proofs/E9.2/cadence.json) porte sur dix secondes après échauffement par essai, dans Chrome 159, Radeon intégrée, en 1 920 × 1 080.
+
+| Mode | CPU dans Chrome | Moyenne en images/s | En déplacement | Seconde la plus lente | Seuil |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Solo | Normal | 140,49 | 140,23 | 137,00 | 60 |
+| Duel | Normal | 137,29 | 134,82 | 127,00 | 60 |
+| Solo | Ralenti 4× | 141,49 | 139,92 | 128,00 | 50 |
+| Duel | Ralenti 4× | 137,60 | 133,50 | 134,00 | 50 |
+
+`npm run build` et `npm test` réussis. Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  18 passed (18)
+      Tests  104 passed (104)
+   Start at  15:43:53
+   Duration  5.38s (tests 84%, import 7%, transform 5%, worker 3%)
+```
+
+### Non vérifié
+
+Les essais tactiles sont émulés. Le clavier virtuel, le confort sur un vrai téléphone et l’écoute du vent sur les haut-parleurs du stand restent à vérifier par Laïd. E9.3 n’a pas commencé.
+
 ## Correction en tête d’E9.2 — équilibre du marcheur — 26 décembre 2026
 
 ### Vérifié
@@ -37,6 +106,44 @@ Le buste compense le déplacement du bassin avec les coefficients proposés. J�
 ### Non vérifié
 
 La comparaison a été faite dans Chrome local. L’appréciation de la marche sur l’écran du stand reste à Laïd.
+
+## Audit E9.1 quinquies — ouverture d'E9.2 : jeu au doigt, écran de score et vent — 26 décembre 2026
+
+**E9.1 quinquies (`13bea49`) est accepté.** Flamme conforme au prototype validé par Laïd, bottes lisibles et pieds parallèles, lanterne verte en HARD. 94 tests, 137 images/s en duel. **Le personnage est terminé** : plus aucun changement sans décision de Laïd.
+
+**Validé par Laïd.** Le jeu est en ligne : https://sryo650-sketch.github.io/eye-contact/. Le superviseur y a joué un solo jusqu'à l'écran de score, sans erreur. Deux manques relevés. **À traiter seulement une fois E9.1 et E9.1 bis commités et vus par Laïd.**
+
+### En tête d'E9.2, commit séparé — les épaules ne se balancent plus
+
+Remarque de Laïd : en marchant, les épaules se déplacent de gauche à droite. Dans `drape.ts`, `shift` (±2,6 unités) et `lean` (±0,028 rad) agissent **dans le même sens** : les épaules parcourent ±3,8 unités et la capuche ±4,7, soit environ 21 et 26 px de bord à bord en 1080p. C'est un dandinement.
+
+- Chez un marcheur, le bassin passe d'un appui à l'autre et le buste compense : la tête et les épaules restent presque sur leur ligne. Inverser le signe de `lean` et réduire les deux. Départ proposé : `shift=-0.8*step`, `lean=+0.012*step`.
+- **Seuil : déplacement latéral des épaules et de la capuche de ±0,6 unité au plus** sur une foulée, le bassin de ±1 au plus. Test automatique.
+- Garder le rebond vertical actuel, la foulée, les contacts et les sons. Bras gauche, bras droit et lanterne conservent leur balancement.
+- **La cape doit rester vivante** : son mouvement vient des jambes, de l'air et des plis, plus des épaules. Comparer l'amplitude de l'ourlet avant et après. Si elle baisse de plus d'un tiers, compenser par l'air ou la poussée des genoux, sans remettre de balancement au buste.
+- Preuves : trajectoires avant/après, GIF de marche en gros plan côte à côte, longueurs et arrêt de la cape toujours dans les seuils, `npm test`.
+
+### E9.2 — à livrer, et rien d'autre
+
+1. **Solo au doigt.** Aujourd'hui, toucher SOLO lance la partie, mais rien ne permet d'avancer.
+   - Doigt posé n'importe où sur la scène : le personnage avance. Doigt levé, annulé ou sorti de la page : il se fige. Même chemin que la touche Espace dans le moteur, sans délai ajouté. Un second doigt ne change rien.
+   - Le doigt qui a touché SOLO ne fait pas avancer : il faut le relever d'abord.
+   - HARD accessible au doigt par la ligne « HARD solo ». Retour à l'accueil, son, saisie du tag et sortie de l'écran de score utilisables sans clavier.
+   - Textes adaptés après un contact tactile : « Hold the screen to move. » Les textes au clavier ne changent pas.
+   - DUEL touché au doigt : ne lance rien, affiche « Duel needs a keyboard. »
+   - Pas de défilement, de zoom, de sélection ni de menu contextuel pendant la partie.
+   - Lisible en portrait et en paysage dès 360 px de large : œil, personnage, signal et ligne d'arrivée visibles ensemble.
+   - La détection porte sur le contact tactile lui-même, pas sur le type d'appareil : un PC tactile garde son clavier. **Rien ne change au stand.**
+2. **Écran de score.** Remplacer le fond uni par la crypte, sombre et brumeuse, sans l'œil ni les personnages. Rendu fixe ou très lent, plus discret que l'accueil. Titre dans la même police que l'accueil. Tous les textes à au moins 4,5:1. Même traitement pour le résultat du duel. Contenu et fonctionnement inchangés.
+3. **Aucun changement** dans `src/engine/` ni dans les réglages.
+4. **Vent dans la crypte** (demande de Laïd). Dans `src/audio/sound.ts`, un souffle grave et lointain, synthétisé (bruit filtré, aucun fichier audio) : il monte et retombe lentement, sans boucle audible, avec une légère largeur stéréo.
+   - Actif pendant la partie, en solo, HARD et duel. Pas sur l'accueil : le stand doit rester silencieux entre deux joueurs. Fondu à l'entrée et à la sortie, coupé par M.
+   - **Aucun lien avec l'œil** : ses variations sont indépendantes de l'état de l'œil et de la partie, pour ne donner ni indice ni faux signal. C'est ce qui le rend acceptable en HARD, qui n'a aucun indice sonore.
+   - Toujours en retrait : le ronronnement, la montée du retournement, le battement des vaisseaux et les pas restent clairement audibles. Relever les niveaux.
+   - **À la prise, il se coupe net** et ne revient qu'à la partie suivante, ou à la reprise en duel. Le reste de la séquence de peur ne change pas.
+   - Preuve : niveaux mesurés, spectre d'une minute, test d'indépendance avec l'œil, test de coupure.
+
+**Commit et arrêt ici.** Laïd essaie au clavier et sur son téléphone avant la suite.
 
 ## Livraison E9.1 quinquies — flamme, bottes et lanterne verte en HARD — 26 décembre 2026
 

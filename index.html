@@ -7,14 +7,14 @@
   <div class="hero">
     <div class="hero-copy"><h1>EYE <em>CONTACT</em></h1>
       <p class="lead">Move while it sleeps.<br><strong>Freeze when it turns.</strong></p></div>
-    <div class="cover-scene" aria-hidden="true"><canvas id="cover-floor"></canvas><div id="cover-eye"></div></div>
+    <div class="cover-scene" aria-hidden="true"><div id="backdrop" aria-hidden="true"><canvas id="cover-floor"></canvas></div><div id="cover-eye"></div></div>
   </div>
   <div class="modes">
     <button id="solo" class="mode"><span class="mode-name">Solo</span><span class="keys"><kbd>SPACE</kbd></span><span class="mode-copy">Clear as many levels as you can.</span></button>
-    <button id="duel" class="mode"><span class="mode-name">Duel</span><span class="keys"><kbd data-duel="0">A</kbd> + <kbd data-duel="1">L</kbd></span><span class="mode-copy">First to two rounds wins.</span></button>
+    <button id="duel" class="mode"><span class="mode-name">Duel</span><span class="keys"><kbd data-duel="0">A</kbd> + <kbd data-duel="1">L</kbd></span><span class="mode-copy" role="status">First to two rounds wins.</span></button>
   </div>
   <div class="home-ranking"><h2>Today’s top 3</h2><div id="home-board"></div></div>
-  <p class="hard-hint">Hold <kbd>H</kbd> for HARD solo <span>·</span> ×1.5 points</p>
+  <button type="button" class="hard-hint" id="hard"><span class="hard-key">Hold <kbd>H</kbd> for </span>HARD solo <span>·</span> ×1.5 points</button>
 </section>
 <section id="game" hidden>
   <div class="hud"><h2 id="level"></h2><strong id="points"></strong></div>
@@ -23,11 +23,11 @@
 </section>
 <section id="results" hidden>
   <div class="result-head"><div class="eyebrow" id="result-mode"></div><h1 id="result-title"></h1><p id="result-detail" class="lead"></p></div>
-  <form id="tag-form" hidden><label for="tag">Enter your 3-letter tag</label><div class="tag-row"><input id="tag" maxlength="3" pattern="[A-Za-z]{3}" required autocomplete="off" spellcheck="false" placeholder="___"><button class="action">Save tag <kbd>ENTER</kbd></button></div></form>
+  <form id="tag-form" hidden><label for="tag">Enter your 3-letter tag</label><div class="tag-row"><input id="tag" maxlength="3" pattern="[A-Za-z]{3}" required autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="done" spellcheck="false" placeholder="___"><button class="action">Save tag <kbd>ENTER</kbd></button></div></form>
   <div class="rank-section"><h2>Today’s top 10</h2><div id="result-board"></div></div>
   <p id="result-keys" class="quiet"></p>
 </section>
-<footer id="foot" hidden><kbd>ESC</kbd> Back to title</footer>
+<footer id="foot" hidden><button type="button"><kbd>ESC</kbd> Back to title</button></footer>
 </main>
 <div id="scare" hidden><div id="scare-eye"></div><strong>IT SAW YOU</strong></div>
 <div id="idle-warning" role="status" hidden></div>

@@ -1,0 +1,1276 @@
+{
+  "browser": "159.0.8154.59",
+  "input": "Chrome CDP Input.dispatchTouchEvent",
+  "runs": [
+    {
+      "format": "1920x1080",
+      "touch": false,
+      "hint": "Hold SPACE to move.",
+      "checks": {
+        "soundCycles": 0,
+        "returns": 2,
+        "trusted": true
+      },
+      "counts": {},
+      "menus": [
+        true
+      ],
+      "captures": [
+        {
+          "file": "tactile-1920x1080-accueil.png",
+          "boxes": {
+            "#solo": [
+              184,
+              510,
+              764,
+              135
+            ],
+            "#duel": [
+              972,
+              510,
+              764,
+              135
+            ],
+            "#hard": [
+              184,
+              794,
+              441,
+              42
+            ],
+            "#sound": [
+              1588,
+              10,
+              148,
+              51
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-1920x1080-solo-ferme.png",
+          "boxes": {
+            "#sound": [
+              1766,
+              13,
+              96,
+              38
+            ],
+            "#game-eye": [
+              783,
+              225,
+              354,
+              354
+            ],
+            "#level": [
+              58,
+              86,
+              81,
+              25
+            ],
+            "#points": [
+              1829,
+              86,
+              33,
+              25
+            ],
+            "#signal": [
+              58,
+              946,
+              1805,
+              49
+            ],
+            "#message": [
+              58,
+              999,
+              1805,
+              23
+            ],
+            "#foot button": [
+              1730,
+              1038,
+              132,
+              20
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-1920x1080-solo-ouvert.png",
+          "boxes": {
+            "#sound": [
+              1766,
+              13,
+              96,
+              38
+            ],
+            "#game-eye": [
+              783,
+              225,
+              354,
+              354
+            ],
+            "#level": [
+              58,
+              86,
+              81,
+              25
+            ],
+            "#points": [
+              1829,
+              86,
+              33,
+              25
+            ],
+            "#signal": [
+              58,
+              946,
+              1805,
+              49
+            ],
+            "#message": [
+              58,
+              999,
+              1805,
+              23
+            ],
+            "#foot button": [
+              1730,
+              1038,
+              132,
+              20
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-1920x1080-hard.png",
+          "boxes": {
+            "#game-eye": [
+              781,
+              223,
+              357,
+              357
+            ],
+            "#level": [
+              58,
+              86,
+              81,
+              25
+            ],
+            "#points": [
+              1818,
+              86,
+              44,
+              25
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        }
+      ],
+      "steps": [
+        {
+          "name": "première image de marche",
+          "ms": 20,
+          "distance": 0.32,
+          "pose": "walking"
+        },
+        {
+          "name": "marche continue",
+          "ms": 580,
+          "distance": 9.6,
+          "pose": "walking"
+        },
+        {
+          "name": "arrêt",
+          "ms": 20,
+          "distance": 9.6,
+          "pose": "still"
+        },
+        {
+          "name": "œil ouvert",
+          "ms": 160,
+          "distance": 9.6,
+          "pose": "still"
+        },
+        {
+          "name": "HARD",
+          "ms": 720,
+          "distance": 11.52,
+          "pose": "walking"
+        },
+        {
+          "name": "HARD · arrêt",
+          "ms": 20,
+          "distance": 11.52,
+          "pose": "still"
+        }
+      ]
+    },
+    {
+      "format": "360x640",
+      "touch": true,
+      "hint": "Hold the screen to move.",
+      "checks": {
+        "soundCycles": 3,
+        "returns": 3,
+        "duel": "Duel needs a keyboard.",
+        "trusted": true,
+        "secondary": 2,
+        "minX": -20
+      },
+      "counts": {
+        "pointerdown": 29,
+        "pointerup": 28,
+        "lostpointercapture": 29,
+        "pointermove": 7,
+        "pointercancel": 1
+      },
+      "menus": [],
+      "captures": [
+        {
+          "file": "tactile-360x640-accueil.png",
+          "boxes": {
+            "#solo": [
+              18,
+              209,
+              324,
+              73
+            ],
+            "#duel": [
+              18,
+              290,
+              324,
+              77
+            ],
+            "#hard": [
+              18,
+              462,
+              255,
+              44
+            ],
+            "#sound": [
+              246,
+              2,
+              96,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-360x640-duel.png",
+          "boxes": {
+            "#solo": [
+              18,
+              209,
+              324,
+              73
+            ],
+            "#duel": [
+              18,
+              290,
+              324,
+              77
+            ],
+            "#hard": [
+              18,
+              462,
+              255,
+              44
+            ],
+            "#sound": [
+              246,
+              2,
+              96,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-360x640-solo-ferme.png",
+          "boxes": {
+            "#sound": [
+              251,
+              0,
+              99,
+              44
+            ],
+            "#game-eye": [
+              97,
+              149,
+              167,
+              167
+            ],
+            "#level": [
+              11,
+              54,
+              68,
+              21
+            ],
+            "#points": [
+              321,
+              54,
+              28,
+              21
+            ],
+            "#signal": [
+              11,
+              579,
+              198,
+              23
+            ],
+            "#message": [
+              11,
+              606,
+              194,
+              18
+            ],
+            "#foot button": [
+              230,
+              582,
+              119,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-360x640-solo-ouvert.png",
+          "boxes": {
+            "#sound": [
+              251,
+              0,
+              99,
+              44
+            ],
+            "#game-eye": [
+              95,
+              149,
+              170,
+              170
+            ],
+            "#level": [
+              11,
+              54,
+              68,
+              21
+            ],
+            "#points": [
+              312,
+              54,
+              37,
+              21
+            ],
+            "#signal": [
+              11,
+              579,
+              198,
+              23
+            ],
+            "#message": [
+              11,
+              606,
+              194,
+              18
+            ],
+            "#foot button": [
+              230,
+              582,
+              119,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-360x640-hard.png",
+          "boxes": {
+            "#sound": [
+              251,
+              0,
+              99,
+              44
+            ],
+            "#game-eye": [
+              96,
+              149,
+              168,
+              168
+            ],
+            "#level": [
+              11,
+              54,
+              68,
+              21
+            ],
+            "#points": [
+              312,
+              54,
+              37,
+              21
+            ],
+            "#foot button": [
+              230,
+              582,
+              119,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-360x640-arrivee.png",
+          "boxes": {
+            "#sound": [
+              251,
+              0,
+              99,
+              44
+            ],
+            "#game-eye": [
+              46,
+              62,
+              268,
+              268
+            ],
+            "#level": [
+              11,
+              54,
+              68,
+              21
+            ],
+            "#points": [
+              303,
+              54,
+              46,
+              21
+            ],
+            "#signal": [
+              11,
+              556,
+              198,
+              47
+            ],
+            "#message": [
+              11,
+              606,
+              194,
+              18
+            ],
+            "#foot button": [
+              230,
+              582,
+              119,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        }
+      ],
+      "steps": [
+        {
+          "name": "#solo · doigt de lancement relevé",
+          "ms": 80,
+          "distance": 0,
+          "pose": "still"
+        },
+        {
+          "name": "première image de marche",
+          "ms": 20,
+          "distance": 0.32,
+          "pose": "walking"
+        },
+        {
+          "name": "marche continue",
+          "ms": 580,
+          "distance": 9.6,
+          "pose": "walking"
+        },
+        {
+          "name": "doigt levé",
+          "ms": 20,
+          "distance": 9.6,
+          "pose": "still"
+        },
+        {
+          "name": "son pendant la partie",
+          "ms": 20,
+          "distance": 9.6,
+          "pose": "still"
+        },
+        {
+          "name": "second doigt posé",
+          "ms": 20,
+          "distance": 9.92,
+          "pose": "walking"
+        },
+        {
+          "name": "écartement des doigts",
+          "ms": 20,
+          "distance": 10.24,
+          "pose": "walking"
+        },
+        {
+          "name": "second doigt seul relevé",
+          "ms": 20,
+          "distance": 10.56,
+          "pose": "walking"
+        },
+        {
+          "name": "premier doigt relevé, second maintenu",
+          "ms": 20,
+          "distance": 10.56,
+          "pose": "still"
+        },
+        {
+          "name": "second doigt déplacé seul",
+          "ms": 20,
+          "distance": 10.56,
+          "pose": "still"
+        },
+        {
+          "name": "reprise",
+          "ms": 20,
+          "distance": 10.88,
+          "pose": "walking"
+        },
+        {
+          "name": "annulation",
+          "ms": 20,
+          "distance": 10.88,
+          "pose": "still"
+        },
+        {
+          "name": "avant sortie",
+          "ms": 20,
+          "distance": 11.2,
+          "pose": "walking"
+        },
+        {
+          "name": "hors écran",
+          "ms": 20,
+          "distance": 11.2,
+          "pose": "still"
+        },
+        {
+          "name": "retour sans lever",
+          "ms": 20,
+          "distance": 11.2,
+          "pose": "still"
+        },
+        {
+          "name": "avant perte de capture",
+          "ms": 20,
+          "distance": 11.52,
+          "pose": "walking"
+        },
+        {
+          "name": "perte de capture",
+          "ms": 20,
+          "distance": 11.52,
+          "pose": "still"
+        },
+        {
+          "name": "Space seul",
+          "ms": 20,
+          "distance": 11.84,
+          "pose": "walking"
+        },
+        {
+          "name": "Space puis doigt",
+          "ms": 20,
+          "distance": 12.16,
+          "pose": "walking"
+        },
+        {
+          "name": "touche relevée, doigt maintenu",
+          "ms": 20,
+          "distance": 12.48,
+          "pose": "walking"
+        },
+        {
+          "name": "doigt relevé, touche maintenue",
+          "ms": 20,
+          "distance": 12.8,
+          "pose": "walking"
+        },
+        {
+          "name": "deux commandes relâchées",
+          "ms": 20,
+          "distance": 12.8,
+          "pose": "still"
+        },
+        {
+          "name": "retour au doigt",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "walking"
+        },
+        {
+          "name": "relâchement après le clavier",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "arrêt",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "œil ouvert",
+          "ms": 160,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "#hard · doigt de lancement relevé",
+          "ms": 80,
+          "distance": 0,
+          "pose": "still"
+        },
+        {
+          "name": "HARD",
+          "ms": 720,
+          "distance": 11.52,
+          "pose": "walking"
+        },
+        {
+          "name": "HARD · levé",
+          "ms": 20,
+          "distance": 11.52,
+          "pose": "still"
+        },
+        {
+          "name": "h seul",
+          "ms": 20,
+          "distance": 11.84,
+          "pose": "walking"
+        },
+        {
+          "name": "h puis doigt",
+          "ms": 20,
+          "distance": 12.16,
+          "pose": "walking"
+        },
+        {
+          "name": "touche relevée, doigt maintenu",
+          "ms": 20,
+          "distance": 12.48,
+          "pose": "walking"
+        },
+        {
+          "name": "doigt relevé, touche maintenue",
+          "ms": 20,
+          "distance": 12.8,
+          "pose": "walking"
+        },
+        {
+          "name": "deux commandes relâchées",
+          "ms": 20,
+          "distance": 12.8,
+          "pose": "still"
+        },
+        {
+          "name": "retour au doigt",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "walking"
+        },
+        {
+          "name": "relâchement après le clavier",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "HARD · arrêt",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "Espace après toucher DUEL",
+          "ms": 20,
+          "distance": 0.32,
+          "pose": "walking"
+        }
+      ]
+    },
+    {
+      "format": "844x390",
+      "touch": true,
+      "hint": "Hold the screen to move.",
+      "checks": {
+        "soundCycles": 3,
+        "returns": 3,
+        "duel": "Duel needs a keyboard.",
+        "trusted": true,
+        "secondary": 2,
+        "minX": -20
+      },
+      "counts": {
+        "pointerdown": 29,
+        "pointerup": 28,
+        "lostpointercapture": 29,
+        "pointermove": 7,
+        "pointercancel": 1
+      },
+      "menus": [],
+      "captures": [
+        {
+          "file": "tactile-844x390-accueil.png",
+          "boxes": {
+            "#solo": [
+              42,
+              171,
+              375,
+              71
+            ],
+            "#duel": [
+              427,
+              171,
+              375,
+              71
+            ],
+            "#hard": [
+              564,
+              242,
+              238,
+              44
+            ],
+            "#sound": [
+              706,
+              -1,
+              96,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-844x390-duel.png",
+          "boxes": {
+            "#solo": [
+              42,
+              171,
+              375,
+              71
+            ],
+            "#duel": [
+              427,
+              171,
+              375,
+              71
+            ],
+            "#hard": [
+              564,
+              242,
+              238,
+              44
+            ],
+            "#sound": [
+              706,
+              -1,
+              96,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-844x390-solo-ferme.png",
+          "boxes": {
+            "#sound": [
+              720,
+              0,
+              99,
+              44
+            ],
+            "#game-eye": [
+              358,
+              80,
+              128,
+              128
+            ],
+            "#level": [
+              25,
+              48,
+              68,
+              21
+            ],
+            "#points": [
+              791,
+              48,
+              28,
+              21
+            ],
+            "#signal": [
+              25,
+              327,
+              793,
+              24
+            ],
+            "#message": [
+              25,
+              354,
+              793,
+              20
+            ],
+            "#foot button": [
+              686,
+              338,
+              132,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-844x390-solo-ouvert.png",
+          "boxes": {
+            "#sound": [
+              720,
+              0,
+              99,
+              44
+            ],
+            "#game-eye": [
+              357,
+              81,
+              130,
+              130
+            ],
+            "#level": [
+              25,
+              48,
+              68,
+              21
+            ],
+            "#points": [
+              782,
+              48,
+              37,
+              21
+            ],
+            "#signal": [
+              25,
+              327,
+              793,
+              24
+            ],
+            "#message": [
+              25,
+              354,
+              793,
+              20
+            ],
+            "#foot button": [
+              686,
+              338,
+              132,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-844x390-hard.png",
+          "boxes": {
+            "#sound": [
+              720,
+              0,
+              99,
+              44
+            ],
+            "#game-eye": [
+              357,
+              81,
+              129,
+              129
+            ],
+            "#level": [
+              25,
+              48,
+              68,
+              21
+            ],
+            "#points": [
+              782,
+              48,
+              37,
+              21
+            ],
+            "#foot button": [
+              686,
+              338,
+              132,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        },
+        {
+          "file": "tactile-844x390-arrivee.png",
+          "boxes": {
+            "#sound": [
+              720,
+              0,
+              99,
+              44
+            ],
+            "#game-eye": [
+              319,
+              14,
+              206,
+              206
+            ],
+            "#level": [
+              25,
+              48,
+              68,
+              21
+            ],
+            "#points": [
+              773,
+              48,
+              46,
+              21
+            ],
+            "#signal": [
+              25,
+              327,
+              793,
+              24
+            ],
+            "#message": [
+              25,
+              354,
+              793,
+              20
+            ],
+            "#foot button": [
+              686,
+              338,
+              132,
+              44
+            ]
+          },
+          "scale": 1,
+          "scroll": [
+            0,
+            0
+          ],
+          "selection": ""
+        }
+      ],
+      "steps": [
+        {
+          "name": "#solo · doigt de lancement relevé",
+          "ms": 80,
+          "distance": 0,
+          "pose": "still"
+        },
+        {
+          "name": "première image de marche",
+          "ms": 20,
+          "distance": 0.32,
+          "pose": "walking"
+        },
+        {
+          "name": "marche continue",
+          "ms": 580,
+          "distance": 9.6,
+          "pose": "walking"
+        },
+        {
+          "name": "doigt levé",
+          "ms": 20,
+          "distance": 9.6,
+          "pose": "still"
+        },
+        {
+          "name": "son pendant la partie",
+          "ms": 20,
+          "distance": 9.6,
+          "pose": "still"
+        },
+        {
+          "name": "second doigt posé",
+          "ms": 20,
+          "distance": 9.92,
+          "pose": "walking"
+        },
+        {
+          "name": "écartement des doigts",
+          "ms": 20,
+          "distance": 10.24,
+          "pose": "walking"
+        },
+        {
+          "name": "second doigt seul relevé",
+          "ms": 20,
+          "distance": 10.56,
+          "pose": "walking"
+        },
+        {
+          "name": "premier doigt relevé, second maintenu",
+          "ms": 20,
+          "distance": 10.56,
+          "pose": "still"
+        },
+        {
+          "name": "second doigt déplacé seul",
+          "ms": 20,
+          "distance": 10.56,
+          "pose": "still"
+        },
+        {
+          "name": "reprise",
+          "ms": 20,
+          "distance": 10.88,
+          "pose": "walking"
+        },
+        {
+          "name": "annulation",
+          "ms": 20,
+          "distance": 10.88,
+          "pose": "still"
+        },
+        {
+          "name": "avant sortie",
+          "ms": 20,
+          "distance": 11.2,
+          "pose": "walking"
+        },
+        {
+          "name": "hors écran",
+          "ms": 20,
+          "distance": 11.2,
+          "pose": "still"
+        },
+        {
+          "name": "retour sans lever",
+          "ms": 20,
+          "distance": 11.2,
+          "pose": "still"
+        },
+        {
+          "name": "avant perte de capture",
+          "ms": 20,
+          "distance": 11.52,
+          "pose": "walking"
+        },
+        {
+          "name": "perte de capture",
+          "ms": 20,
+          "distance": 11.52,
+          "pose": "still"
+        },
+        {
+          "name": "Space seul",
+          "ms": 20,
+          "distance": 11.84,
+          "pose": "walking"
+        },
+        {
+          "name": "Space puis doigt",
+          "ms": 20,
+          "distance": 12.16,
+          "pose": "walking"
+        },
+        {
+          "name": "touche relevée, doigt maintenu",
+          "ms": 20,
+          "distance": 12.48,
+          "pose": "walking"
+        },
+        {
+          "name": "doigt relevé, touche maintenue",
+          "ms": 20,
+          "distance": 12.8,
+          "pose": "walking"
+        },
+        {
+          "name": "deux commandes relâchées",
+          "ms": 20,
+          "distance": 12.8,
+          "pose": "still"
+        },
+        {
+          "name": "retour au doigt",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "walking"
+        },
+        {
+          "name": "relâchement après le clavier",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "arrêt",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "œil ouvert",
+          "ms": 160,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "#hard · doigt de lancement relevé",
+          "ms": 80,
+          "distance": 0,
+          "pose": "still"
+        },
+        {
+          "name": "HARD",
+          "ms": 720,
+          "distance": 11.52,
+          "pose": "walking"
+        },
+        {
+          "name": "HARD · levé",
+          "ms": 20,
+          "distance": 11.52,
+          "pose": "still"
+        },
+        {
+          "name": "h seul",
+          "ms": 20,
+          "distance": 11.84,
+          "pose": "walking"
+        },
+        {
+          "name": "h puis doigt",
+          "ms": 20,
+          "distance": 12.16,
+          "pose": "walking"
+        },
+        {
+          "name": "touche relevée, doigt maintenu",
+          "ms": 20,
+          "distance": 12.48,
+          "pose": "walking"
+        },
+        {
+          "name": "doigt relevé, touche maintenue",
+          "ms": 20,
+          "distance": 12.8,
+          "pose": "walking"
+        },
+        {
+          "name": "deux commandes relâchées",
+          "ms": 20,
+          "distance": 12.8,
+          "pose": "still"
+        },
+        {
+          "name": "retour au doigt",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "walking"
+        },
+        {
+          "name": "relâchement après le clavier",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "HARD · arrêt",
+          "ms": 20,
+          "distance": 13.12,
+          "pose": "still"
+        },
+        {
+          "name": "Espace après toucher DUEL",
+          "ms": 20,
+          "distance": 0.32,
+          "pose": "walking"
+        }
+      ]
+    }
+  ]
+}

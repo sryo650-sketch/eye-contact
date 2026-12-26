@@ -1,0 +1,1681 @@
+{
+  "browser": "159.0.8154.59",
+  "mobile": "Émulation tactile Chrome",
+  "minimum": 6.211579488609234,
+  "screens": [
+    {
+      "file": "score-solo-1920x1080-tag.png",
+      "mobile": false,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 6
+        }
+      ],
+      "minimum": 6.69702140329894,
+      "readings": [
+        {
+          "name": "#tag::placeholder",
+          "text": "___",
+          "ink": "#b4c1cd",
+          "alpha": 1,
+          "background": "#090b10",
+          "pixels": 132,
+          "minimum": 10.731548554218604
+        },
+        {
+          "name": "#tag",
+          "text": "SOL",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#090b10",
+          "pixels": 363,
+          "minimum": 13.08689848475195
+        },
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0a0d11",
+          "pixels": 360,
+          "minimum": 17.24873857567954
+        },
+        {
+          "name": "#sound kbd",
+          "text": "M",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 38,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#080c10",
+          "pixels": 327,
+          "minimum": 12.486658722606979
+        },
+        {
+          "name": "#result-mode",
+          "text": "solo result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0f1417",
+          "pixels": 939,
+          "minimum": 8.05150480344398
+        },
+        {
+          "name": "#result-title",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#14181c",
+          "pixels": 11954,
+          "minimum": 15.804028180411798
+        },
+        {
+          "name": "#result-detail",
+          "text": "Level 1 · Nerve 100% · #1 today",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#13171b",
+          "pixels": 2115,
+          "minimum": 14.309101704271665
+        },
+        {
+          "name": "#tag-form label",
+          "text": "Enter your 3-letter tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0f1a23",
+          "pixels": 757,
+          "minimum": 11.209616026426252
+        },
+        {
+          "name": "#tag-form div button",
+          "text": "Save tag",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#2c3440",
+          "pixels": 309,
+          "minimum": 11.124617247087457
+        },
+        {
+          "name": "#tag-form div button kbd",
+          "text": "ENTER",
+          "ink": "#171920",
+          "alpha": 1,
+          "background": "#ebe9e4",
+          "pixels": 162,
+          "minimum": 14.467687731289667
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#293137",
+          "pixels": 1100,
+          "minimum": 11.709625469586143
+        },
+        {
+          "name": "#result-board p",
+          "text": "No scores yet today.",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#33414a",
+          "pixels": 717,
+          "minimum": 6.69702140329894
+        },
+        {
+          "name": "#foot button kbd",
+          "text": "ESC",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 99,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0c1014",
+          "pixels": 367,
+          "minimum": 12.152258501369362
+        }
+      ]
+    },
+    {
+      "file": "score-solo-1920x1080.png",
+      "mobile": false,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 6
+        }
+      ],
+      "minimum": 6.695764170277555,
+      "readings": [
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0a0d11",
+          "pixels": 360,
+          "minimum": 17.24873857567954
+        },
+        {
+          "name": "#sound kbd",
+          "text": "M",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 38,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#080c10",
+          "pixels": 327,
+          "minimum": 12.486658722606979
+        },
+        {
+          "name": "#result-mode",
+          "text": "solo result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0f1417",
+          "pixels": 939,
+          "minimum": 8.05150480344398
+        },
+        {
+          "name": "#result-title",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#14181c",
+          "pixels": 11954,
+          "minimum": 15.804028180411798
+        },
+        {
+          "name": "#result-detail",
+          "text": "Level 1 · Nerve 100% · #1 today",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#13171b",
+          "pixels": 2115,
+          "minimum": 14.309101704271665
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#293137",
+          "pixels": 1100,
+          "minimum": 11.709625469586143
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(1)",
+          "text": "Rank",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#2b373f",
+          "pixels": 302,
+          "minimum": 7.766356273975162
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(2)",
+          "text": "Tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#1d242b",
+          "pixels": 187,
+          "minimum": 9.978276768619331
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(3)",
+          "text": "Level",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#11161b",
+          "pixels": 271,
+          "minimum": 11.57777573964252
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(4)",
+          "text": "Nerve",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0e1217",
+          "pixels": 349,
+          "minimum": 11.959606552524976
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(5)",
+          "text": "Score",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0e1216",
+          "pixels": 339,
+          "minimum": 11.968033283215195
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(1)",
+          "text": "01",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#35444d",
+          "pixels": 185,
+          "minimum": 6.695764170277555
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(2)",
+          "text": "SOL",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#242f36",
+          "pixels": 282,
+          "minimum": 9.097262985351863
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(3)",
+          "text": "1",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#13181e",
+          "pixels": 67,
+          "minimum": 11.86253751067806
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(4)",
+          "text": "100%",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0d1114",
+          "pixels": 425,
+          "minimum": 12.609134725467873
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(5)",
+          "text": "39 pts",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0d1116",
+          "pixels": 410,
+          "minimum": 12.592258706182983
+        },
+        {
+          "name": "#result-keys",
+          "text": "SPACE  Back to title",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d1115",
+          "pixels": 574,
+          "minimum": 12.061555056446048
+        },
+        {
+          "name": "#foot button kbd",
+          "text": "ESC",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 99,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0a0f13",
+          "pixels": 367,
+          "minimum": 12.254894143437111
+        }
+      ]
+    },
+    {
+      "file": "score-hard-1920x1080-tag.png",
+      "mobile": false,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 9
+        }
+      ],
+      "minimum": 6.409191925063549,
+      "readings": [
+        {
+          "name": "#tag::placeholder",
+          "text": "___",
+          "ink": "#b4c1cd",
+          "alpha": 1,
+          "background": "#090b10",
+          "pixels": 132,
+          "minimum": 10.731548554218604
+        },
+        {
+          "name": "#tag",
+          "text": "HEX",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#090b10",
+          "pixels": 424,
+          "minimum": 13.08689848475195
+        },
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0a0d11",
+          "pixels": 360,
+          "minimum": 17.24873857567954
+        },
+        {
+          "name": "#sound kbd",
+          "text": "M",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 38,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#080c10",
+          "pixels": 327,
+          "minimum": 12.486658722606979
+        },
+        {
+          "name": "#result-mode",
+          "text": "solo result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0f1417",
+          "pixels": 939,
+          "minimum": 8.05150480344398
+        },
+        {
+          "name": "#result-mode .hard-badge",
+          "text": "HARD",
+          "ink": "#4de06b",
+          "alpha": 1,
+          "background": "#12171b",
+          "pixels": 295,
+          "minimum": 10.471676263646312
+        },
+        {
+          "name": "#result-title",
+          "text": "2,338 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#1c2126",
+          "pixels": 17011,
+          "minimum": 14.367040603126718
+        },
+        {
+          "name": "#result-detail",
+          "text": "Level 2 · Nerve 100% · #1 today",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#13171b",
+          "pixels": 2138,
+          "minimum": 14.309101704271665
+        },
+        {
+          "name": "#tag-form label",
+          "text": "Enter your 3-letter tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0f1a23",
+          "pixels": 757,
+          "minimum": 11.209616026426252
+        },
+        {
+          "name": "#tag-form div button",
+          "text": "Save tag",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#2c3440",
+          "pixels": 309,
+          "minimum": 11.124617247087457
+        },
+        {
+          "name": "#tag-form div button kbd",
+          "text": "ENTER",
+          "ink": "#171920",
+          "alpha": 1,
+          "background": "#ebe9e4",
+          "pixels": 162,
+          "minimum": 14.467687731289667
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#293137",
+          "pixels": 1100,
+          "minimum": 11.709625469586143
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(1)",
+          "text": "Rank",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#2b373f",
+          "pixels": 302,
+          "minimum": 7.766356273975162
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(2)",
+          "text": "Tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#1d242b",
+          "pixels": 187,
+          "minimum": 9.978276768619331
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(3)",
+          "text": "Level",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#11161b",
+          "pixels": 271,
+          "minimum": 11.57777573964252
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(4)",
+          "text": "Nerve",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0e1217",
+          "pixels": 349,
+          "minimum": 11.959606552524976
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(5)",
+          "text": "Score",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0e1216",
+          "pixels": 339,
+          "minimum": 11.968033283215195
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(1)",
+          "text": "01",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#35444d",
+          "pixels": 185,
+          "minimum": 6.409191925063549
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(2)",
+          "text": "SOL",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242f36",
+          "pixels": 282,
+          "minimum": 12.120732303721054
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(3)",
+          "text": "1",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#13181e",
+          "pixels": 67,
+          "minimum": 11.354832352324273
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(4)",
+          "text": "100%",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0d1114",
+          "pixels": 425,
+          "minimum": 16.79977228700926
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(5)",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0d1116",
+          "pixels": 410,
+          "minimum": 16.777287533910012
+        },
+        {
+          "name": "#foot button kbd",
+          "text": "ESC",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 99,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0c1014",
+          "pixels": 367,
+          "minimum": 12.152258501369362
+        }
+      ]
+    },
+    {
+      "file": "score-hard-1920x1080.png",
+      "mobile": false,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 9
+        }
+      ],
+      "minimum": 6.211579488609234,
+      "readings": [
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0a0d11",
+          "pixels": 360,
+          "minimum": 17.24873857567954
+        },
+        {
+          "name": "#sound kbd",
+          "text": "M",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 38,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#080c10",
+          "pixels": 327,
+          "minimum": 12.486658722606979
+        },
+        {
+          "name": "#result-mode",
+          "text": "solo result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0f1417",
+          "pixels": 939,
+          "minimum": 8.05150480344398
+        },
+        {
+          "name": "#result-mode .hard-badge",
+          "text": "HARD",
+          "ink": "#4de06b",
+          "alpha": 1,
+          "background": "#12171b",
+          "pixels": 295,
+          "minimum": 10.471676263646312
+        },
+        {
+          "name": "#result-title",
+          "text": "2,338 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#1c2126",
+          "pixels": 17011,
+          "minimum": 14.367040603126718
+        },
+        {
+          "name": "#result-detail",
+          "text": "Level 2 · Nerve 100% · #1 today",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#13171b",
+          "pixels": 2138,
+          "minimum": 14.309101704271665
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#293137",
+          "pixels": 1100,
+          "minimum": 11.709625469586143
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(1)",
+          "text": "Rank",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#2b373f",
+          "pixels": 302,
+          "minimum": 7.766356273975162
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(2)",
+          "text": "Tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#1d242b",
+          "pixels": 187,
+          "minimum": 9.978276768619331
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(3)",
+          "text": "Level",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d1115",
+          "pixels": 282,
+          "minimum": 12.061555056446048
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(4)",
+          "text": "Nerve",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0e1217",
+          "pixels": 349,
+          "minimum": 11.959606552524976
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(5)",
+          "text": "Score",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0e1216",
+          "pixels": 339,
+          "minimum": 11.968033283215195
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(1)",
+          "text": "01",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#35444d",
+          "pixels": 185,
+          "minimum": 6.695764170277555
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(2)",
+          "text": "HEX",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#242f36",
+          "pixels": 313,
+          "minimum": 9.097262985351863
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(2) .hard-badge",
+          "text": "HARD",
+          "ink": "#4de06b",
+          "alpha": 1,
+          "background": "#181f25",
+          "pixels": 304,
+          "minimum": 9.662839309155066
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(3)",
+          "text": "2",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#11151a",
+          "pixels": 79,
+          "minimum": 12.18418712911228
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(4)",
+          "text": "100%",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0f1316",
+          "pixels": 435,
+          "minimum": 12.411296501887247
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(5)",
+          "text": "2,338 pts",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0e1115",
+          "pixels": 616,
+          "minimum": 12.583153057985403
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(1)",
+          "text": "02",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#364651",
+          "pixels": 199,
+          "minimum": 6.211579488609234
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(2)",
+          "text": "SOL",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#27333a",
+          "pixels": 282,
+          "minimum": 11.477587543116384
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(3)",
+          "text": "1",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d1216",
+          "pixels": 67,
+          "minimum": 11.98476712305637
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(4)",
+          "text": "100%",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0f1316",
+          "pixels": 435,
+          "minimum": 16.53618266106071
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(5)",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0e1115",
+          "pixels": 410,
+          "minimum": 16.765155629574338
+        },
+        {
+          "name": "#result-keys",
+          "text": "SPACE  Back to title",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d1115",
+          "pixels": 574,
+          "minimum": 12.061555056446048
+        },
+        {
+          "name": "#foot button kbd",
+          "text": "ESC",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 99,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0a0f13",
+          "pixels": 367,
+          "minimum": 12.254894143437111
+        }
+      ]
+    },
+    {
+      "file": "score-duel-1920x1080.png",
+      "mobile": false,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 7
+        }
+      ],
+      "minimum": 6.211579488609234,
+      "readings": [
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0a0d11",
+          "pixels": 360,
+          "minimum": 17.24873857567954
+        },
+        {
+          "name": "#sound kbd",
+          "text": "M",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 38,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#080c10",
+          "pixels": 327,
+          "minimum": 12.486658722606979
+        },
+        {
+          "name": "#result-mode",
+          "text": "duel result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0f1417",
+          "pixels": 909,
+          "minimum": 8.05150480344398
+        },
+        {
+          "name": "#result-title",
+          "text": "P1 wins",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#181c20",
+          "pixels": 15700,
+          "minimum": 15.177043774806574
+        },
+        {
+          "name": "#result-detail",
+          "text": "Rounds  2 – 0",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#0e1216",
+          "pixels": 848,
+          "minimum": 14.94069465967538
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#293137",
+          "pixels": 1100,
+          "minimum": 11.709625469586143
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(1)",
+          "text": "Rank",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#2b373f",
+          "pixels": 302,
+          "minimum": 7.766356273975162
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(2)",
+          "text": "Tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#1d242b",
+          "pixels": 187,
+          "minimum": 9.978276768619331
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(3)",
+          "text": "Level",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d1115",
+          "pixels": 282,
+          "minimum": 12.061555056446048
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(4)",
+          "text": "Nerve",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0e1217",
+          "pixels": 349,
+          "minimum": 11.959606552524976
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(5)",
+          "text": "Score",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0e1216",
+          "pixels": 339,
+          "minimum": 11.968033283215195
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(1)",
+          "text": "01",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#35444d",
+          "pixels": 185,
+          "minimum": 6.409191925063549
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(2)",
+          "text": "HEX",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242f36",
+          "pixels": 313,
+          "minimum": 12.120732303721054
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(2) .hard-badge",
+          "text": "HARD",
+          "ink": "#4de06b",
+          "alpha": 1,
+          "background": "#181f25",
+          "pixels": 304,
+          "minimum": 9.662839309155066
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(3)",
+          "text": "2",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#11151a",
+          "pixels": 79,
+          "minimum": 11.662715677474734
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(4)",
+          "text": "100%",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0f1316",
+          "pixels": 435,
+          "minimum": 16.53618266106071
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(5)",
+          "text": "2,338 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0e1115",
+          "pixels": 616,
+          "minimum": 16.765155629574338
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(1)",
+          "text": "02",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#364651",
+          "pixels": 199,
+          "minimum": 6.211579488609234
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(2)",
+          "text": "SOL",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#27333a",
+          "pixels": 282,
+          "minimum": 11.477587543116384
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(3)",
+          "text": "1",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d1216",
+          "pixels": 67,
+          "minimum": 11.98476712305637
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(4)",
+          "text": "100%",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0f1316",
+          "pixels": 435,
+          "minimum": 16.53618266106071
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(2) td:nth-child(5)",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0e1115",
+          "pixels": 410,
+          "minimum": 16.765155629574338
+        },
+        {
+          "name": "#result-keys",
+          "text": "SPACE  Back to title  /  A + L  Rematch",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#101518",
+          "pixels": 979,
+          "minimum": 11.698740334517288
+        },
+        {
+          "name": "#foot button kbd",
+          "text": "ESC",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#242934",
+          "pixels": 99,
+          "minimum": 12.903511417432316
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0a0f13",
+          "pixels": 367,
+          "minimum": 12.254894143437111
+        }
+      ]
+    },
+    {
+      "file": "score-solo-360x640-tag.png",
+      "mobile": true,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 6
+        }
+      ],
+      "minimum": 8.160862037981154,
+      "readings": [
+        {
+          "name": "#tag::placeholder",
+          "text": "___",
+          "ink": "#b4c1cd",
+          "alpha": 1,
+          "background": "#090b10",
+          "pixels": 126,
+          "minimum": 10.731548554218604
+        },
+        {
+          "name": "#tag",
+          "text": "SOL",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#090b10",
+          "pixels": 383,
+          "minimum": 13.08689848475195
+        },
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#13171c",
+          "pixels": 362,
+          "minimum": 15.941484522380854
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d1114",
+          "pixels": 331,
+          "minimum": 12.069475926771945
+        },
+        {
+          "name": "#result-mode",
+          "text": "solo result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0e1217",
+          "pixels": 624,
+          "minimum": 8.160862037981154
+        },
+        {
+          "name": "#result-title",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#1b2126",
+          "pixels": 2354,
+          "minimum": 14.397872597893036
+        },
+        {
+          "name": "#result-detail",
+          "text": "Level 1 · Nerve 100% · #1 today",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#334149",
+          "pixels": 1064,
+          "minimum": 8.371669968728876
+        },
+        {
+          "name": "#tag-form label",
+          "text": "Enter your 3-letter tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#15212b",
+          "pixels": 772,
+          "minimum": 10.406866958445974
+        },
+        {
+          "name": "#tag-form div button",
+          "text": "Save tag",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#2c3440",
+          "pixels": 320,
+          "minimum": 11.124617247087457
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#172027",
+          "pixels": 766,
+          "minimum": 14.621931133100581
+        },
+        {
+          "name": "#result-board p",
+          "text": "No scores yet today.",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#162026",
+          "pixels": 714,
+          "minimum": 10.534867395757638
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#e4eaed",
+          "alpha": 1,
+          "background": "#0d161e",
+          "pixels": 382,
+          "minimum": 15.027327103421392
+        }
+      ]
+    },
+    {
+      "file": "score-solo-360x640.png",
+      "mobile": true,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 6
+        }
+      ],
+      "minimum": 8.160862037981154,
+      "readings": [
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#13171c",
+          "pixels": 362,
+          "minimum": 15.941484522380854
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d1114",
+          "pixels": 331,
+          "minimum": 12.069475926771945
+        },
+        {
+          "name": "#result-mode",
+          "text": "solo result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0e1217",
+          "pixels": 624,
+          "minimum": 8.160862037981154
+        },
+        {
+          "name": "#result-title",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#1b2126",
+          "pixels": 2354,
+          "minimum": 14.397872597893036
+        },
+        {
+          "name": "#result-detail",
+          "text": "Level 1 · Nerve 100% · #1 today",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#334149",
+          "pixels": 1064,
+          "minimum": 8.371669968728876
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#202f39",
+          "pixels": 766,
+          "minimum": 12.18252395019001
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(1)",
+          "text": "Rank",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0b1218",
+          "pixels": 192,
+          "minimum": 11.998533507885204
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(2)",
+          "text": "Tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d141a",
+          "pixels": 112,
+          "minimum": 11.806168187105882
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(3)",
+          "text": "Level",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#162028",
+          "pixels": 164,
+          "minimum": 10.512891118604202
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(4)",
+          "text": "Nerve",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#1f2d36",
+          "pixels": 210,
+          "minimum": 8.98904323508543
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(5)",
+          "text": "Score",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0c131a",
+          "pixels": 190,
+          "minimum": 11.89435990909471
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(1)",
+          "text": "01",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0b1218",
+          "pixels": 91,
+          "minimum": 12.535020279826592
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(2)",
+          "text": "SOL",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0d141a",
+          "pixels": 128,
+          "minimum": 12.3340537870865
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(3)",
+          "text": "1",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#10171d",
+          "pixels": 35,
+          "minimum": 12.013160113352397
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(4)",
+          "text": "100%",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#1e2b34",
+          "pixels": 204,
+          "minimum": 9.62758209908569
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(5)",
+          "text": "39 pts",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0d151b",
+          "pixels": 190,
+          "minimum": 12.24628233375888
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#e4eaed",
+          "alpha": 1,
+          "background": "#0c151e",
+          "pixels": 382,
+          "minimum": 15.145505693548555
+        }
+      ]
+    },
+    {
+      "file": "score-solo-844x390-tag.png",
+      "mobile": true,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 6
+        }
+      ],
+      "minimum": 7.496264106093275,
+      "readings": [
+        {
+          "name": "#tag::placeholder",
+          "text": "___",
+          "ink": "#b4c1cd",
+          "alpha": 1,
+          "background": "#090b10",
+          "pixels": 126,
+          "minimum": 10.731548554218604
+        },
+        {
+          "name": "#tag",
+          "text": "SOL",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#090b10",
+          "pixels": 371,
+          "minimum": 13.08689848475195
+        },
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0a0d11",
+          "pixels": 360,
+          "minimum": 17.24873857567954
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#080b0f",
+          "pixels": 324,
+          "minimum": 12.548841657100773
+        },
+        {
+          "name": "#result-mode",
+          "text": "solo result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0d1115",
+          "pixels": 602,
+          "minimum": 8.230428513418659
+        },
+        {
+          "name": "#result-title",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#101317",
+          "pixels": 3071,
+          "minimum": 16.499414881905487
+        },
+        {
+          "name": "#result-detail",
+          "text": "Level 1 · Nerve 100% · #1 today",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#161a1f",
+          "pixels": 1076,
+          "minimum": 13.88537516099667
+        },
+        {
+          "name": "#tag-form label",
+          "text": "Enter your 3-letter tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0f1a23",
+          "pixels": 777,
+          "minimum": 11.209616026426252
+        },
+        {
+          "name": "#tag-form div button",
+          "text": "Save tag",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#2c3440",
+          "pixels": 309,
+          "minimum": 11.124617247087457
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#1e2930",
+          "pixels": 755,
+          "minimum": 13.147130004150059
+        },
+        {
+          "name": "#result-board p",
+          "text": "No scores yet today.",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#293a44",
+          "pixels": 716,
+          "minimum": 7.496264106093275
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#e4eaed",
+          "alpha": 1,
+          "background": "#0a131c",
+          "pixels": 457,
+          "minimum": 15.399407128173662
+        }
+      ]
+    },
+    {
+      "file": "score-solo-844x390.png",
+      "mobile": true,
+      "fonts": [
+        {
+          "familyName": "Archivo Black",
+          "postScriptName": "ArchivoBlack-Regular",
+          "isCustomFont": true,
+          "glyphCount": 6
+        }
+      ],
+      "minimum": 7.918203947552654,
+      "readings": [
+        {
+          "name": ".brand",
+          "text": "EYE CONTACT",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#0a0d11",
+          "pixels": 360,
+          "minimum": 17.24873857567954
+        },
+        {
+          "name": "#sound span",
+          "text": "Sound on",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#080b0f",
+          "pixels": 324,
+          "minimum": 12.548841657100773
+        },
+        {
+          "name": "#result-mode",
+          "text": "solo result",
+          "ink": "#ff8790",
+          "alpha": 1,
+          "background": "#0d1115",
+          "pixels": 602,
+          "minimum": 8.230428513418659
+        },
+        {
+          "name": "#result-title",
+          "text": "39 pts",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#101317",
+          "pixels": 3071,
+          "minimum": 16.499414881905487
+        },
+        {
+          "name": "#result-detail",
+          "text": "Level 1 · Nerve 100% · #1 today",
+          "ink": "#e1e6e8",
+          "alpha": 1,
+          "background": "#161a1f",
+          "pixels": 1076,
+          "minimum": 13.88537516099667
+        },
+        {
+          "name": "#results div h2",
+          "text": "Today’s top 10",
+          "ink": "#f2f1ef",
+          "alpha": 1,
+          "background": "#1e2930",
+          "pixels": 755,
+          "minimum": 13.147130004150059
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(1)",
+          "text": "Rank",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#273640",
+          "pixels": 185,
+          "minimum": 7.918203947552654
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(2)",
+          "text": "Tag",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#1d2b33",
+          "pixels": 113,
+          "minimum": 9.245780432357495
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(3)",
+          "text": "Level",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0d161c",
+          "pixels": 161,
+          "minimum": 11.636028463107104
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(4)",
+          "text": "Nerve",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#0a1117",
+          "pixels": 208,
+          "minimum": 12.090614728334417
+        },
+        {
+          "name": "#result-board table thead tr:nth-child(1) th:nth-child(5)",
+          "text": "Score",
+          "ink": "#c3d0db",
+          "alpha": 1,
+          "background": "#090f15",
+          "pixels": 188,
+          "minimum": 12.253382507651612
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(1)",
+          "text": "01",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#273842",
+          "pixels": 94,
+          "minimum": 8.068434598315221
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(2)",
+          "text": "SOL",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#1f2d36",
+          "pixels": 128,
+          "minimum": 9.39096758566238
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(3)",
+          "text": "1",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0f181f",
+          "pixels": 28,
+          "minimum": 11.926771915369068
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(4)",
+          "text": "100%",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#0b1117",
+          "pixels": 211,
+          "minimum": 12.616114133620531
+        },
+        {
+          "name": "#result-board table tbody tr:nth-child(1) td:nth-child(5)",
+          "text": "39 pts",
+          "ink": "#ffcb60",
+          "alpha": 1,
+          "background": "#091015",
+          "pixels": 190,
+          "minimum": 12.733708221192275
+        },
+        {
+          "name": "#foot button",
+          "text": "Back to title",
+          "ink": "#e4eaed",
+          "alpha": 1,
+          "background": "#0b131c",
+          "pixels": 457,
+          "minimum": 15.381276788970302
+        }
+      ]
+    }
+  ]
+}

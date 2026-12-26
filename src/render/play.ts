@@ -23,7 +23,7 @@ export class PlayView {
   private returnStart = -Infinity
   private fearShown = false
 
-  setup(g: Game) {
+  setup(g: Game, tactile = false) {
     byId('scare').querySelectorAll('.walker').forEach(canvas => canvas.remove())
     const solo = g.mode === 'solo'
     this.walkers = g.players.map((_, i) => createWalker(i, () => this.step(solo ? 0 : i === 0 ? -.35 : .35), g.hard))
@@ -34,10 +34,11 @@ export class PlayView {
     this.floor = undefined
     this.wake = new MistWake()
     this.fearShown = false
-    for (const id of ['signal','message','foot','sound']) byId(id).hidden = g.hard
+    byId('signal').hidden = byId('message').hidden = g.hard
+    byId('foot').hidden = byId('sound').hidden = g.hard && !tactile
   }
 
-  draw(g: Game, held: ReadonlySet<string>) {
+  draw(g: Game, held: ReadonlySet<string>, tactile = false) {
     const solo = g.mode === 'solo'
     const canvas = byId<HTMLCanvasElement>('floor')
     byId('level').textContent = (solo ? 'Level ' : 'Round ') + g.level
@@ -47,7 +48,8 @@ export class PlayView {
     const signal = byId('signal')
     signal.dataset.lid = g.eye.lid
     signal.textContent = g.eye.lid === 'open' ? 'Freeze' : g.eye.lid === 'opening' ? '…' : 'Move'
-    let hint = solo ? 'Hold SPACE to move.' : 'P1 · ' + g.players[0].key.toUpperCase() + '     /     P2 · ' + g.players[1].key.toUpperCase()
+    const soloHint = tactile ? 'Hold the screen to move.' : 'Hold SPACE to move.'
+    let hint = solo ? soloHint : 'P1 · ' + g.players[0].key.toUpperCase() + '     /     P2 · ' + g.players[1].key.toUpperCase()
     if (g.seen.length && !solo) hint = g.seen.map(i => 'P' + (i + 1)).join(' & ') + ' seen. Release your key to restart.'
     if (g.stage === 'between') {
       signal.textContent = solo ? 'Level cleared' : 'P' + (g.winner + 1) + ' wins round ' + g.level

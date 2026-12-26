@@ -3,6 +3,7 @@ import { IDLE } from '../engine/settings'
 type Screen = 'title' | 'play' | 'result' | 'tag'
 
 interface StandActions {
+  tactile?(): boolean
   holdingMove(): boolean
   home(): void
   clearBoard(): void
@@ -25,7 +26,8 @@ export function installStand(dialog: HTMLDialogElement, warning: HTMLElement, ac
     const remaining = limit - (performance.now() - lastAction)
     if (remaining <= 0) { actions.home(); return true }
     if (!dialog.open && remaining <= IDLE.warning) {
-      const message = 'Still there? Press any key · ' + Math.ceil(remaining / 1000) + '…'
+      const prompt = actions.tactile?.() ? 'Tap the screen' : 'Press any key'
+      const message = 'Still there? ' + prompt + ' · ' + Math.ceil(remaining / 1000) + '…'
       if (warning.textContent !== message) warning.textContent = message
       warning.hidden = false
     }

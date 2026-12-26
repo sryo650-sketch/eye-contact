@@ -45,12 +45,15 @@ export function attractView(host: HTMLElement, eye: EyeRenderer) {
     gesture = nextGesture(gesture.name)
     start = now
   }
-  function draw(now: number) {
+  function drawBackground(now: number) {
     if (!floor || floor.w !== canvas.clientWidth || floor.h !== canvas.clientHeight) floor = drawCrypt(canvas,false)
     floor.drawMist?.(now)
+  }
+  function draw(now: number) {
+    drawBackground(now)
     if (now-start >= gesture.duration) select(now)
     host.dataset.gesture = reduced.matches ? 'rest' : gesture.name
     eye.draw(host, reduced.matches ? eyePose(1,-.12,0,0) : idlePose(gesture,(now-start)/gesture.duration,now))
   }
-  return { draw, reset(now: number) { select(now); draw(now) } }
+  return { draw, drawBackground, reset(now: number) { select(now); draw(now) } }
 }

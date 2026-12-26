@@ -7,6 +7,7 @@ import { vascularCue } from './render/eye'
 import { Sound } from './audio/sound'
 import { liveBoard, rank, type Solo } from './booth/leaderboard'
 import { installStand } from './booth/stand'
+import { installContact, SoloContact } from './booth/contact'
 import { installFullscreen } from './booth/fullscreen'
 import { attractView } from './render/attract'
 import { createEyeRenderer } from './render/eye'
@@ -14,6 +15,9 @@ import { byId, PlayView } from './render/play'
 import { addHardBadge, nerveLabel, showRanks } from './render/ranking'
 
 const keyboard = new Keyboard()
+const contact = new SoloContact()
+const held = () => contact.held(keyboard.down)
+let tactile = false
 const sound = new Sound()
 const board = liveBoard()
 const eyeRenderer = createEyeRenderer()
@@ -40,15 +44,34 @@ let pending: Solo | undefined
 let gameDay = board.today()
 let lastFrame = now()
 let shownDay = gameDay
+const backdrop = byId('backdrop')
+const cover = backdrop.parentElement!
+const foot = byId('foot')
+const duelCopy = byId('duel').querySelector('.mode-copy')!
+const roundsHint = duelCopy.textContent
+
+function modality(touch: boolean) {
+  if (tactile === touch) return
+  tactile = touch
+  document.documentElement.classList.toggle('touch', touch)
+  if (!touch) duelCopy.textContent = roundsHint
+  if (game?.hard && game.stage !== 'result') {
+    byId('sound').hidden = foot.hidden = !touch
+  }
+}
 
 function screen(id: string) {
   for (const name of ['title', 'game', 'results']) byId(name).hidden = name !== id
   byId('sound').hidden = false
-  byId('foot').hidden = id === 'title'
+  // Le retour reste avec le score même si les dix lignes dépassent l’écran.
+  if (id === 'results') byId('results').append(foot)
+  else byId('results').after(foot)
+  foot.hidden = id === 'title'
   byId('scare').hidden = true
 }
 
 function clearKeys() {
+  contact.clear()
   keyboard.clear()
   if (game) game = release(game)
 }
@@ -63,6 +86,8 @@ function home() {
   tag.blur()
   enterStandScreen('title')
   screen('title')
+  cover.prepend(backdrop)
+  duelCopy.textContent = roundsHint
   attract.reset(now())
   refreshRanks()
 }
@@ -74,12 +99,16 @@ function begin(mode: Mode | 'hard') {
   lastFrame = now()
   enterStandScreen('play')
   screen('game')
-  play.setup(game)
-  play.draw(game, keyboard.down)
+  play.setup(game, tactile)
+  play.draw(game, held(), tactile)
 }
 
 function result(g: Game) {
+  contact.clear()
   screen('results')
+  // Réutiliser les surfaces de l’accueil, sans l’œil ni les personnages.
+  byId('results').prepend(backdrop)
+  attract.drawBackground(0)
   gameDay = board.today()
   const id = crypto.randomUUID()
   byId('result-mode').textContent = g.mode + ' result'
@@ -97,7 +126,7 @@ function result(g: Game) {
       pending = run
       form.hidden = false
       tag.value = ''
-      tag.focus()
+      if (!tactile) tag.focus()
       byId('result-keys').textContent = ''
     }
   } else {
@@ -116,11 +145,11 @@ function tick(t: number) {
   // Comme la maquette, une image tardive ne fait pas bondir les joueurs.
   const dt = Math.min(50, Math.max(0, t - lastFrame))
   lastFrame = t
-  const next = advance(game, dt, keyboard.down, Math.random)
+  const next = advance(game, dt, held(), Math.random)
   game = next.game
   sound.update(game, vascularCue(pupilCue(game.eye, game.level), game.level).pulse)
   if (game.stage === 'result') result(game)
-  else if (play.draw(game, keyboard.down)) sound.scare()
+  else if (play.draw(game, held(), tactile)) sound.scare()
 }
 function frame() {
   const t = now()
@@ -142,6 +171,7 @@ window.addEventListener('keydown', e => {
   const key = keyName(e)
   if (e.repeat) { e.preventDefault(); return }
   if (dialog.open) return
+  if (e.target !== tag) modality(false)
   tick(now())
   if (!game && e.ctrlKey && e.shiftKey && key === 'k') {
     e.preventDefault()
@@ -174,16 +204,33 @@ window.addEventListener('keyup', e => {
   if (game) game = release(game, keyName(e))
 })
 function leavePlay() {
-  if (game && game.stage !== 'result') home()
+  if (game && game.stage !== 'result' && !(tactile && game.mode === 'solo')) home()
   else clearKeys()
 }
+installContact(byId('game'), contact, {
+  modality,
+  movementKey: () => !dialog.open && game?.mode === 'solo' && (game.stage === 'play' || game.stage === 'between')
+    ? game.players[0].key : undefined,
+  tick: () => tick(now()),
+})
+window.addEventListener('resize', () => {
+  if (game?.stage === 'result') attract.drawBackground(0)
+})
 window.addEventListener('blur', leavePlay)
 document.addEventListener('visibilitychange', () => { if (document.hidden) leavePlay(); lastFrame = now(); checkDay() })
 byId('solo').onclick = () => begin('solo')
-byId('duel').onclick = () => begin('duel')
+byId('hard').onclick = () => begin('hard')
+byId('duel').onclick = () => {
+  if (tactile) {
+    duelCopy.textContent = 'Duel needs a keyboard.'
+    byId('duel').blur()
+  } else begin('duel')
+}
+foot.querySelector('button')!.onclick = home
 byId('sound').onclick = () => { toggleSound(); byId('sound').blur() }
 const enterStandScreen = installStand(dialog, byId('idle-warning'), {
-  holdingMove: () => game?.players.some(p => keyboard.down.has(p.key) && !p.blocked) ?? false,
+  tactile: () => tactile,
+  holdingMove: () => game?.players.some(p => held().has(p.key) && !p.blocked) ?? false,
   home, clearBoard: () => board.clear(),
   releaseKeys: () => { clearKeys(); lastFrame = now() },
 })
