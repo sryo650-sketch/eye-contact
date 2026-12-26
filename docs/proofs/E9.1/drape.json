@@ -1,0 +1,109 @@
+{
+  "browser": "159.0.8154.59",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "clip": {
+    "x": 820,
+    "y": 660,
+    "width": 300,
+    "height": 420
+  },
+  "walk": {
+    "frames": 120,
+    "stepMs": 20,
+    "releaseMs": 1600,
+    "durationMs": 2400,
+    "stoppedDistance": 25.6,
+    "strideMs": 960,
+    "poses": [
+      {
+        "ms": 240,
+        "offsetMs": 0,
+        "distance": 3.84
+      },
+      {
+        "ms": 360,
+        "offsetMs": 120,
+        "distance": 5.76
+      },
+      {
+        "ms": 480,
+        "offsetMs": 240,
+        "distance": 7.68
+      },
+      {
+        "ms": 600,
+        "offsetMs": 360,
+        "distance": 9.6
+      },
+      {
+        "ms": 720,
+        "offsetMs": 480,
+        "distance": 11.52
+      },
+      {
+        "ms": 840,
+        "offsetMs": 600,
+        "distance": 13.44
+      },
+      {
+        "ms": 960,
+        "offsetMs": 720,
+        "distance": 15.36
+      },
+      {
+        "ms": 1080,
+        "offsetMs": 840,
+        "distance": 17.28
+      }
+    ]
+  },
+  "duel": {
+    "webgl": {
+      "initial": [
+        "webgl",
+        "webgl"
+      ],
+      "walking": [
+        "webgl",
+        "webgl"
+      ],
+      "poses": [
+        "walking",
+        "walking"
+      ],
+      "stone": [
+        "webgl",
+        "webgl"
+      ],
+      "ms": 2480,
+      "pixels": 172800,
+      "opaquePixels": 19002,
+      "differentPixels": 0
+    },
+    "canvas": {
+      "initial": [
+        "webgl",
+        "webgl"
+      ],
+      "walking": [
+        "canvas",
+        "canvas"
+      ],
+      "poses": [
+        "walking",
+        "walking"
+      ],
+      "stone": [
+        "canvas",
+        "canvas"
+      ],
+      "ms": 2480,
+      "pixels": 172800,
+      "opaquePixels": 19002,
+      "differentPixels": 0
+    }
+  }
+}

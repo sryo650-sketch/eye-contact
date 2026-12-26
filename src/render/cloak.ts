@@ -1,11 +1,10 @@
+import { hem, restElbow, restWrist, shoulder, type drape } from './drape'
 import fragment from './cloak.frag?raw'
 
 // Repère du buste, en unités de dessin. Les deux joueurs utilisent la même surface GPU.
 // À droite, réserver la place du halo jusqu'au bout du balancement.
 export const clothBounds={x:-32,y:-112,width:84,height:136,scale:2.5}
-export interface ClothPose {
-  phase:number; weight:number; sway:number; hem:number; trailing:number
-  handX:number; handY:number; pendulum:number
+interface Light {
   lampX:number; lampY:number; player:number; intensity:number; stone:boolean
 }
 
@@ -39,15 +38,19 @@ function setup() {
   const uniform=(name:string)=>gl.getUniformLocation(program,name)
   gl.uniform4f(uniform('bounds'),x,y,width,height)
   const gait=uniform('gait'),lamp=uniform('lamp'),hand=uniform('hand')
+  gl.uniform4f(uniform('pattern'),restElbow.x,restElbow.y,restWrist.x,restWrist.y)
+  gl.uniform2f(uniform('seams'),shoulder.y,hem)
+  const arm=uniform('arm')
   const stone=uniform('stone'),trailing=uniform('trailing')
   return {
     available:()=>!gl.isContextLost(),
-    draw(mask:HTMLCanvasElement,pose:ClothPose){
+    draw(mask:HTMLCanvasElement,pose:ReturnType<typeof drape>,light:Light){
       gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,mask)
-      gl.uniform4f(gait,pose.phase,pose.weight,pose.sway,pose.hem)
-      gl.uniform4f(lamp,pose.lampX,pose.lampY,pose.player,pose.intensity)
-      gl.uniform3f(hand,pose.handX,pose.handY,pose.pendulum)
-      gl.uniform1f(stone,Number(pose.stone));gl.uniform1f(trailing,pose.trailing)
+      gl.uniform3f(gait,pose.phase,pose.clothWeight,pose.cape[2])
+      gl.uniform4f(lamp,light.lampX,light.lampY,light.player,light.intensity)
+      gl.uniform3f(hand,pose.wrist.x,pose.wrist.y,pose.pendulum)
+      gl.uniform4f(arm,pose.elbow.x,pose.elbow.y,pose.upper,pose.forearm)
+      gl.uniform1f(stone,Number(light.stone));gl.uniform1f(trailing,pose.trailing)
       gl.drawArrays(gl.TRIANGLES,0,3)
       return surface
     }

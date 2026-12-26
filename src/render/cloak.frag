@@ -1,8 +1,9 @@
 precision highp float;
 varying vec2 uv;
 uniform sampler2D mask;
-uniform vec4 bounds, gait, lamp;
-uniform vec3 hand;
+uniform vec4 bounds, lamp, arm, pattern;
+uniform vec3 hand, gait;
+uniform vec2 seams;
 uniform float stone, trailing;
 
 float hash(vec2 p){
@@ -18,10 +19,28 @@ float noise(vec2 p){
 float bell(float x){return exp(-x*x);}
 float dome(vec2 p){return sqrt(max(.012,1.-dot(p,p)));}
 
+vec2 unrotate(vec2 d,float angle){
+  float c=cos(angle),s=sin(angle);
+  return mat2(c,-s,s,c)*d;
+}
+
+// Revenir au patron pour y lire ensemble les fibres et le relief. Raccorder
+// les deux rotations de la manche dans la petite zone souple du coude.
+vec2 fabric(vec2 p,float part){
+  if(part>3.5)return p;
+  if(part>2.5)return p-vec2(trailing*(p.y+90.)/15.,0.);
+  if(part>1.5){
+    vec2 d=p-arm.xy;
+    vec2 a=unrotate(d,arm.z), b=unrotate(d,arm.w);
+    return pattern.xy+mix(a,b,smoothstep(-3.,3.,a.y));
+  }
+  return p-vec2(gait.z*(p.y-seams.x),0.);
+}
+
 // Le coude retient le tissu sur la face interne, puis la manche se tend vers le poignet.
 float sleeve(vec2 p){
-  float t=clamp((p.y+77.)/(hand.y+77.),0.,1.);
-  float axis=mix(11.9,hand.x-2.1,t)-1.9*sin(3.14159*t);
+  float t=clamp((p.y-seams.x)/(pattern.w-seams.x),0.,1.);
+  float axis=mix(11.9,pattern.z-2.1,t)-1.9*sin(3.14159*t);
   float x=p.x-axis;
   float radius=mix(6.6,3.8,t);
   float side=x/radius;
@@ -36,7 +55,8 @@ float sleeve(vec2 p){
 
 // Profondeur du tissu en unités du buste. Les dérivées donnent les normales
 // du volume et des plis dans le même repère que la source ponctuelle.
-float relief(vec2 p,float part){
+float relief(vec2 point,float part){
+  vec2 p=fabric(point,part);
   if(part>3.5){
     vec2 h=(p-vec2(-.2,-96.8))/vec2(9.4,11.8);
     float seam=p.x+.9+.16*(p.y+99.);
@@ -45,23 +65,21 @@ float relief(vec2 p,float part){
     return 8.*dome(h)+fold*bell((p.y+98.)/9.)+tip;
   }
   if(part>2.5){
-    p.x-=trailing*clamp((p.y+90.)/15.,0.,1.);
     float shoulder=3.1*dome(vec2(p.x/21.5,(p.y+80.)/9.6));
     float drape=1.2*cos(p.x*.62+.18*(p.y+80.))*smoothstep(-89.,-76.,p.y);
     return 4.6*dome(vec2(p.x/22.,(p.y+81.)/15.))+shoulder+.5*drape;
   }
   if(part>1.5)return sleeve(p);
-  float drop=clamp((p.y+84.)/(84.+gait.w),0.,1.);
+  float drop=clamp((p.y+84.)/(84.+seams.y),0.,1.);
   float width=mix(11.6,25.,drop);
-  float across=(p.x-gait.z*drop)/width;
-  float turn=gait.y*sin(gait.x-.65);
-  float wave=across*14.5+.85*sin(3.1*across+2.6*drop)+.6*turn*drop;
+  float across=p.x/width;
+  float wave=across*14.5+.85*sin(3.1*across+2.6*drop);
   float folds=(1.+2.2*drop)*(.76*cos(wave)+.24*cos(1.91*wave+.8));
   float knee=0.;
   for(int i=0;i<2;i++){
     float side=float(i)*2.-1.;
     float push=gait.y*(1.-side*cos(gait.x-.65))*.5;
-    vec2 local=p-vec2(side*(6.+2.2*push)+gait.z*.5,-29.-5.*push);
+    vec2 local=p-vec2(side*(6.+2.2*push),-29.-5.*push);
     knee+=push*3.1*bell((local.x+side*.20*local.y)/3.6)*bell(local.y/13.);
   }
   return width*.47*sqrt(max(.015,1.-across*across))+folds+knee;
@@ -162,10 +180,9 @@ void main(){
   if(m.g>.5 || m.b>.5){
     vec3 surface;
     if(m.b>.5){
-      surface=glove(p-hand.xy,flame);
+      surface=glove(unrotate(p-hand.xy,arm.w),flame);
     }else{
-      float c=cos(hand.z),s=sin(hand.z);
-      vec2 local=mat2(c,-s,s,c)*(p-hand.xy)-vec2(0.,23.);
+      vec2 local=unrotate(p-hand.xy,hand.z)-vec2(0.,23.);
       surface=lantern(local,flame);
     }
     float spill=halo*(1.-m.a);
@@ -182,8 +199,8 @@ void main(){
     vec3 roundHead=normalize(vec3(h,sqrt(max(.02,1.-dot(h,h)))));
     n=normalize(mix(n,roundHead,.42));
   }
-  float drop=clamp((p.y+81.)/(81.+gait.w),0.,1.);
-  vec2 fibre=p-vec2(gait.z*drop,0.);
+  vec2 fibre=fabric(p,part);
+  float drop=clamp((fibre.y+81.)/(81.+seams.y),0.,1.);
   float nap=noise(fibre*vec2(2.9,1.45));
   float patch=noise(fibre*.33)*.68+noise(fibre*.11)*.32;
   vec3 base=mix(vec3(.218,.222,.236),vec3(.131,.134,.15),drop);
@@ -205,7 +222,7 @@ void main(){
   if(part==3.)col*=1.-.29*bell(p.x/9.)*bell((p.y+85.8)/3.2);
   // Le bord libre relevé de la pèlerine reçoit la lumière du fond par endroits.
   if(part==3.){
-    float hem=-76.1-1.3*sin(p.x*.40)-.005*p.x*p.x;
+    float hem=-76.1-1.3*sin(fibre.x*.40)-.005*fibre.x*fibre.x;
     col+=vec3(.13,.16,.17)*bell((p.y-hem)/1.1)*smoothstep(.15,.95,abs(n.x));
   }
   vec3 ray=vec3(lamp.xy-p,13.-z);

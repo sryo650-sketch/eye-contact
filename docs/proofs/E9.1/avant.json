@@ -1,0 +1,242 @@
+{
+  "commit": "9c6d48b9001695cc8a3c3757c1790db3cab21343",
+  "sources": [
+    "src/engine/settings.ts",
+    "src/render/chase.ts",
+    "src/render/gait.ts",
+    "src/render/walker.ts",
+    "src/render/cloak.frag"
+  ],
+  "methode": {
+    "execution": "Rejeu en mémoire du calcul de draw() fourni par git show. Dessin Canvas et WebGL écarté, calcul des appuis, de la caméra solo et de la pose conservé.",
+    "unites": "Unités de dessin dans le repère du buste. Les longueurs et les écarts sont arrondis après calcul.",
+    "mode": "solo",
+    "ecranPx": [
+      1920,
+      1080
+    ],
+    "vitesseMParS": 16,
+    "fouléeM": 15.36,
+    "fouléeMs": 960,
+    "pasMs": 1,
+    "marcheEtablieMs": 200,
+    "variationPct": "100 × (maximum / minimum − 1)",
+    "reperes": {
+      "bras": "Distance épaule-coude. E9 ne définit pas de squelette. Repères reconstitués à partir de l’axe initial de la manche de cloak.frag et des bornes coude-poignet de l’audit.",
+      "epaule": [
+        11.9,
+        -77
+      ],
+      "coude": [
+        17.5,
+        -61
+      ],
+      "avantBras": "Distance du coude au point (handX, handY), centre de rotation de la lanterne.",
+      "amplitudeMain": "Plus grand écart euclidien entre deux positions de la main, crête à crête.",
+      "cape": "Hauteurs depuis y = −77 jusqu’à leftHem, middle et rightHem, avant effilochage."
+    }
+  },
+  "marche": {
+    "departsM": [
+      8,
+      32,
+      56,
+      80
+    ],
+    "echantillonsParDepart": 960,
+    "resultatsIdentiquesAuxQuatreDeparts": {
+      "bras": {
+        "min": 16.9517,
+        "max": 16.9517,
+        "ecart": 0,
+        "variationPct": 0
+      },
+      "avantBras": {
+        "min": 12.65741,
+        "max": 17.41867,
+        "ecart": 4.76126,
+        "variationPct": 37.61638
+      },
+      "gauche": {
+        "min": 70.67146,
+        "max": 89.82537,
+        "ecart": 19.1539,
+        "variationPct": 27.10274
+      },
+      "centre": {
+        "min": 72.50229,
+        "max": 87.32539,
+        "ecart": 14.8231,
+        "variationPct": 20.445
+      },
+      "droite": {
+        "min": 70.67146,
+        "max": 89.82537,
+        "ecart": 19.1539,
+        "variationPct": 27.10274
+      },
+      "mainX": {
+        "min": 23,
+        "max": 27,
+        "ecart": 4
+      },
+      "mainY": {
+        "min": -49.6,
+        "max": -46.4,
+        "ecart": 3.2
+      },
+      "amplitudeMain": 5.1225
+    }
+  },
+  "arrets": {
+    "protocole": "Chaque arrêt part de la marche établie, à distance fixe de 46,08 + 0,016 × phaseMs. Phase de distance entre 0 et 959 ms. phaseAt() ajoute un quart de tour. Relevés à partir du relâchement, de 0 à 260 ms inclus.",
+    "nombre": 960,
+    "echantillonsParArret": 261,
+    "distanceMinM": 46.08,
+    "distanceMaxM": 61.424,
+    "cumulTousArrets": {
+      "bras": {
+        "min": 16.9517,
+        "max": 16.9517,
+        "ecart": 0,
+        "variationPct": 0
+      },
+      "avantBras": {
+        "min": 12.65741,
+        "max": 17.41867,
+        "ecart": 4.76126,
+        "variationPct": 37.61638
+      },
+      "gauche": {
+        "min": 66.43347,
+        "max": 89.82537,
+        "ecart": 23.3919,
+        "variationPct": 35.21101
+      },
+      "centre": {
+        "min": 68.91638,
+        "max": 87.32539,
+        "ecart": 18.40902,
+        "variationPct": 26.71211
+      },
+      "droite": {
+        "min": 66.43275,
+        "max": 89.82537,
+        "ecart": 23.39262,
+        "variationPct": 35.21247
+      },
+      "mainX": {
+        "min": 23,
+        "max": 27,
+        "ecart": 4
+      },
+      "mainY": {
+        "min": -49.6,
+        "max": -46,
+        "ecart": 3.6
+      },
+      "amplitudeMain": 5.1225
+    },
+    "plusForteVariationSurUnSeulArret": {
+      "bras": {
+        "min": 16.9517,
+        "max": 16.9517,
+        "ecart": 0,
+        "variationPct": 0,
+        "instantMinMs": 0,
+        "instantMaxMs": 0,
+        "phaseMs": 0,
+        "distanceM": 46.08
+      },
+      "avantBras": {
+        "min": 12.65741,
+        "max": 16.77051,
+        "ecart": 4.1131,
+        "variationPct": 32.4956,
+        "instantMinMs": 0,
+        "instantMaxMs": 90,
+        "phaseMs": 480,
+        "distanceM": 53.76
+      },
+      "gauche": {
+        "min": 66.48612,
+        "max": 84.82379,
+        "ecart": 18.33767,
+        "variationPct": 27.5812,
+        "instantMinMs": 130,
+        "instantMaxMs": 0,
+        "phaseMs": 764,
+        "distanceM": 58.304
+      },
+      "centre": {
+        "min": 68.94403,
+        "max": 87.32539,
+        "ecart": 18.38136,
+        "variationPct": 26.66128,
+        "instantMinMs": 130,
+        "instantMaxMs": 0,
+        "phaseMs": 285,
+        "distanceM": 50.64
+      },
+      "droite": {
+        "min": 66.48612,
+        "max": 84.82379,
+        "ecart": 18.33767,
+        "variationPct": 27.5812,
+        "instantMinMs": 130,
+        "instantMaxMs": 0,
+        "phaseMs": 284,
+        "distanceM": 50.624
+      },
+      "amplitudeMain": {
+        "ecart": 4.11825,
+        "phaseMs": 480,
+        "distanceM": 53.76
+      }
+    },
+    "apres260Ms": {
+      "bras": {
+        "min": 16.9517,
+        "max": 16.9517,
+        "ecart": 0,
+        "variationPct": 0
+      },
+      "avantBras": {
+        "min": 16.77051,
+        "max": 16.77051,
+        "ecart": 0,
+        "variationPct": 0
+      },
+      "gauche": {
+        "min": 71.4,
+        "max": 71.4,
+        "ecart": 0,
+        "variationPct": 0
+      },
+      "centre": {
+        "min": 71.4,
+        "max": 71.4,
+        "ecart": 0,
+        "variationPct": 0
+      },
+      "droite": {
+        "min": 71.4,
+        "max": 71.4,
+        "ecart": 0,
+        "variationPct": 0
+      },
+      "mainX": {
+        "min": 25,
+        "max": 25,
+        "ecart": 0
+      },
+      "mainY": {
+        "min": -46,
+        "max": -46,
+        "ecart": 0
+      },
+      "amplitudeMain": 0
+    }
+  },
+  "grain": "Lecture du shader E9. La coordonnée fibre retranche gait.z × drop en x au point du buste. Son y reste fixe et la manche ne reçoit pas de repère local pour le grain."
+}

@@ -1,0 +1,169 @@
+{
+  "source": "src/render/drape.ts",
+  "test": "tests/drape.test.ts",
+  "methode": "Unités de dessin. Variation en % = 100 × (maximum / minimum − 1). Hauteurs dans le buste avant effilochage puis à l’écran avec inclinaison, avant mise à l’échelle. Diagonale = distance directe épaule-ourlet. Marge au sol mesurée sur toutes les pointes. Même protocole de marche et d’arrêt que dans avant.json.",
+  "marche": {
+    "departsM": [
+      8,
+      32,
+      56,
+      80
+    ],
+    "fouleeMs": 960,
+    "pasMs": 1,
+    "nombre": 3840,
+    "amplitudeMain": 3.14223,
+    "mesures": {
+      "bras": {
+        "min": 16.9517,
+        "max": 16.9517,
+        "variationPct": 0
+      },
+      "avantBras": {
+        "min": 16.77051,
+        "max": 16.77051,
+        "variationPct": 0
+      },
+      "mainX": {
+        "min": 23.5407,
+        "max": 26.43007
+      },
+      "mainY": {
+        "min": -46.65139,
+        "max": -45.41625
+      },
+      "decalageOurlet": {
+        "min": -3.89999,
+        "max": 3.89999
+      },
+      "gauche": {
+        "min": 71.4,
+        "max": 71.4,
+        "variationPct": 0
+      },
+      "gaucheEcran": {
+        "min": 70.9509,
+        "max": 71.6305,
+        "variationPct": 0.95785
+      },
+      "gaucheDiagonale": {
+        "min": 71.83572,
+        "max": 73.10574,
+        "variationPct": 1.76796
+      },
+      "centre": {
+        "min": 71.4,
+        "max": 71.4,
+        "variationPct": 0
+      },
+      "centreEcran": {
+        "min": 71.27627,
+        "max": 71.40882,
+        "variationPct": 0.18597
+      },
+      "centreDiagonale": {
+        "min": 71.4,
+        "max": 71.50643,
+        "variationPct": 0.14906
+      },
+      "droite": {
+        "min": 71.4,
+        "max": 71.4,
+        "variationPct": 0
+      },
+      "droiteEcran": {
+        "min": 70.9648,
+        "max": 71.61767,
+        "variationPct": 0.91999
+      },
+      "droiteDiagonale": {
+        "min": 71.78245,
+        "max": 73,
+        "variationPct": 1.69616
+      },
+      "margeSol": {
+        "min": 1.11408,
+        "max": 6.96751
+      }
+    }
+  },
+  "arrets": {
+    "nombre": 960,
+    "dureeMs": 260,
+    "pasMs": 1,
+    "echantillons": 250560,
+    "mesures": {
+      "bras": {
+        "min": 16.9517,
+        "max": 16.9517,
+        "variationPct": 0
+      },
+      "avantBras": {
+        "min": 16.77051,
+        "max": 16.77051,
+        "variationPct": 0
+      },
+      "mainX": {
+        "min": 23.5407,
+        "max": 26.43007
+      },
+      "mainY": {
+        "min": -46.65139,
+        "max": -45.41625
+      },
+      "decalageOurlet": {
+        "min": -3.89999,
+        "max": 3.89999
+      },
+      "gauche": {
+        "min": 71.4,
+        "max": 71.4,
+        "variationPct": 0
+      },
+      "gaucheEcran": {
+        "min": 70.9509,
+        "max": 71.63108,
+        "variationPct": 0.95867
+      },
+      "gaucheDiagonale": {
+        "min": 71.83572,
+        "max": 73.10574,
+        "variationPct": 1.76796
+      },
+      "centre": {
+        "min": 71.4,
+        "max": 71.4,
+        "variationPct": 0
+      },
+      "centreEcran": {
+        "min": 71.27627,
+        "max": 71.40882,
+        "variationPct": 0.18597
+      },
+      "centreDiagonale": {
+        "min": 71.4,
+        "max": 71.50643,
+        "variationPct": 0.14907
+      },
+      "droite": {
+        "min": 71.4,
+        "max": 71.4,
+        "variationPct": 0
+      },
+      "droiteEcran": {
+        "min": 70.9648,
+        "max": 71.61823,
+        "variationPct": 0.92078
+      },
+      "droiteDiagonale": {
+        "min": 71.78245,
+        "max": 73,
+        "variationPct": 1.69616
+      },
+      "margeSol": {
+        "min": 1.11408,
+        "max": 6.96751
+      }
+    }
+  }
+}

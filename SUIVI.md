@@ -2,6 +2,80 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.1 — bras articulé et cape suspendue aux épaules — 26 décembre 2026
+
+### Vérifié
+
+Le bras et l’avant-bras pivotent autour de l’épaule et du coude. Le gant prend l’angle de l’avant-bras. L’anse reste au poignet et la lanterne garde son retard. Dans le repère du buste, le déplacement maximal de la main passe de 5,12 à 3,14 unités, soit une baisse de 39 %.
+
+L’ourlet monte et descend avec les épaules. Son déplacement latéral atteint 3,90 unités de chaque côté et s’amortit en 260 ms après le relâchement. Le rebond vertical du buste passe de 2,90 à 1,50 unité crête à crête. Les deux genoux soulèvent les plis à tour de rôle. Le shader retrouve les coordonnées du tissu au repos pour calculer ensemble le grain et le relief de la cape, de la pèlerine et de la manche.
+
+**Longueurs.** Le [test automatique](tests/drape.test.ts) parcourt quatre foulées de 960 ms à partir de 8, 32, 56 et 80 m. Il déclenche ensuite 960 arrêts à des phases distinctes et suit chacun de 0 à 260 ms inclus. Pas de mesure de 1 ms, soit 3 840 poses de marche et 250 560 poses d’arrêt. Les seuils sont appliqués à la variation entre le minimum et le maximum, rapportée au minimum. [Mesures E9](docs/proofs/E9.1/avant.json) · [Mesures E9.1](docs/proofs/E9.1/apres.json).
+
+| Mesure dans le repère du buste | E9 en marche, min–max | E9.1 en marche et à l’arrêt | Variation en marche E9 → E9.1 | Pire variation sur un arrêt E9 → E9.1 | Seuil |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bras | 16,95–16,95 | 16,95 | 0 → 0 % | 0 → 0 % | 1 % |
+| Avant-bras | 12,66–17,42 | 16,77 | 37,62 → 0 % | 32,50 → 0 % | 1 % |
+| Cape à gauche | 70,67–89,83 | 71,40 | 27,10 → 0 % | 27,58 → 0 % | 3 % |
+| Cape au milieu | 72,50–87,33 | 71,40 | 20,45 → 0 % | 26,66 → 0 % | 3 % |
+| Cape à droite | 70,67–89,83 | 71,40 | 27,10 → 0 % | 27,58 → 0 % | 3 % |
+
+Les mesures sont en unités de dessin, avant les effilochures. E9 n’avait pas d’articulations explicites. Les repères de l’épaule et du coude ont été reconstitués sur le commit `9c6d48b`. Une fois le buste incliné, la hauteur projetée en E9.1 varie au maximum de 0,96 % à gauche, 0,19 % au milieu et 0,92 % à droite. La pointe la plus basse reste à 1,11 unité au-dessus du sol.
+
+**Marche et arrêt.** [Planche de huit poses espacées de 120 ms](docs/proofs/E9.1/foulee.png) · [GIF en gros plan](docs/proofs/E9.1/marche-arret.gif) · [Relevé de Chrome](docs/proofs/E9.1/drape.json). Le GIF montre 1,60 s de marche puis 0,80 s après le relâchement à 25,60 m. Décodage vérifié sur 120 images en 300 × 420. Dans les deux duels de contrôle, les deux statues sont identiques pixel par pixel au sein de chaque rendu, en WebGL puis en Canvas après perte volontaire du contexte de l’habit.
+
+La projection initiale éloignait la botte arrière jusqu’à 19,21 unités sous le bassin. Pour garder les chevilles couvertes, le dessin projette 14 % de l’écart de profondeur entre le pied et le bassin et applique la même projection à l’ombre. La position apparente des appuis sur les dalles change. La foulée, les instants de contact, le moteur, la vitesse et l’audio restent inchangés. Le [contrôle des semelles et du son](docs/proofs/E9.1/contacts.json) retrouve les 34 mêmes contacts et déclenchements qu’en E6.1, dont 10 en solo, 10 en HARD et 14 en duel. Écart maximal avec le premier échantillon sonore de 2,042 ms.
+
+**Cadence en duel.** Chrome 159, Radeon intégrée, 1 920 × 1 080, deux fenêtres de mesure de 10 s après échauffement. Le ralentissement 4× est celui de l’émulation CPU de Chrome. [Relevé complet](docs/proofs/E9.1/cadence.json).
+
+| Processeur | Moyenne | En déplacement | Seconde la plus lente |
+| --- | ---: | ---: | ---: |
+| Normal | 137,40 images/s | 134,75 images/s | 131,00 images/s |
+| Ralenti 4× | 138,09 images/s | 134,21 images/s | 135,08 images/s |
+
+Compilation TypeScript et construction Vite réussies avec `npm run build`.
+
+### Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  14 passed (14)
+      Tests  78 passed (78)
+   Start at  11:11:20
+   Duration  670ms (tests 61%, import 20%, transform 10%, worker 9%)
+```
+
+### Non vérifié et périmètre
+
+Le mouvement de la cape reste lié à la foulée. L’appréciation de son naturel revient à Laïd. Le matériel du stand n’a pas été essayé. Aucun réenregistrement des séquences, aucune modification du README ni nouvelle endurance pour E9.1. Les jalons suivants n’ont pas été commencés.
+
+## Ouverture d'E9.1 — la cape et le bras ne doivent plus s'étirer — 26 décembre 2026
+
+**Décision écrite de Laïd : le gel graphique d'E9 est levé pour ce seul point.** Sa remarque : le poignet et la cape semblent en élastique, ils s'étirent pendant la marche.
+
+**Mesures du superviseur**, en rejouant `gait.ts` et les formules de `walker.ts` sur une foulée complète, en solo, à quatre distances (résultat identique partout) :
+- **Avant-bras** : la main bouge, l'épaule et le coude sont fixes. La distance coude-poignet passe de 12,7 à 17,4 unités, soit **38 % d'allongement**. Le gant ne tourne pas avec l'avant-bras.
+- **Cape** : le haut suit le rebond du buste, l'ourlet suit les chevilles. La hauteur au milieu passe de 72,5 à 87,3 unités, soit **20 %**, et chaque côté varie de **27 %**.
+- **Grain du tissu**, à vérifier : dans `cloak.frag`, il est calculé en coordonnées du buste. Il ne suit donc ni la manche ni l'ourlet, et peut renforcer l'impression de glissement.
+
+### E9.1 — à livrer, et rien d'autre
+
+1. **Bras rigide en deux segments.** Longueurs bras et avant-bras constantes. L'épaule entraîne le balancement, le coude se déduit des deux longueurs, la main suit. Balancement plus faible qu'aujourd'hui : il porte une lanterne. Le gant s'oriente avec l'avant-bras. La lanterne reste suspendue à la main, avec son retard actuel.
+2. **Cape de longueur constante.** Elle pend des épaules : l'ourlet monte et descend avec le buste, et ne suit plus les chevilles. Le mouvement vient d'un balancement latéral en retard, plus ample en bas qu'en haut, et des plis poussés par le genou. Les bottes apparaissent et disparaissent sous l'ourlet. Les deux côtés ne montent plus indépendamment.
+3. **La matière suit le tissu.** Grain et plis accrochés à la cape et à la manche, sans glisser dessus.
+4. **Buste** : si le rebond paraît trop fort une fois la cape rigide, le réduire. Foulée de 960 ms, contacts au sol, pas sonores, règles et vitesse inchangés. Pas d'ourlet qui traverse le sol ni de jambes découvertes au-dessus de la cheville.
+5. Même géométrie dans le shader, le repli Canvas et la pierre. À l'arrêt, le tissu se pose sans changer de longueur.
+
+**Seuils, sur une foulée complète et pendant l'arrêt** : longueur du bras et de l'avant-bras constante à **1 %** près ; hauteur de la cape, au milieu et sur chaque côté, constante à **3 %** près. Un test automatique les vérifie.
+
+**Preuves** : tableau des longueurs avant/après, planche de huit images sur une foulée, GIF de marche puis d'arrêt en gros plan, `npm test`, cadence en duel. **Le réenregistrement vidéo, le README et l'endurance de deux heures passent à la fin d'E9.2** : ne pas les faire ici. Commit, puis arrêt.
+
 ## Livraison E9 — voile, prises et endurance interrompue — 26 décembre 2026
 
 ### Vérifié

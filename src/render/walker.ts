@@ -1,7 +1,8 @@
 import { cloakShader, clothBounds } from './cloak'
 import type { Floor } from './corridor'
 import { projectWorld, type ChaseCamera } from './chase'
-import { bootPlacement, clothAfterStop, phaseAt } from './gait'
+import { bootPlacement, phaseAt } from './gait'
+import { drape, fringe, hem, shoulder, sleevePoint } from './drape'
 
 export type Stance = 'walking' | 'still' | 'stone'
 export function createWalker(index: number, onContact: () => void) {
@@ -21,7 +22,7 @@ export function createWalker(index: number, onContact: () => void) {
   const glove=base('M -5 -4 Q -2 -5 0 -3 L 2 -3 Q 4 -2 3.6 0 L 3 2 Q 2 4 0 3 Q -2 4 -3 2 L -5 0 Q -6 -2 -5 -4 Z')
   const fissures=base('M -10 -98 l 7 11 -4 5 9 10 M -3 -87 l 8 -4 M -16 -57 l 12 9 -5 11 7 12 -5 11 M -4 -48 l 9 -5 7 4 M 17 -27 l -7 4 -2 6')
   const pane=base('M -4 -13 L 4 -13 3 0 -3 0 Z')
-  const boot=base('M -3.4 -.8 Q -3.6 -3 -2.6 -5 Q 0 -6.4 2.6 -5 Q 3.6 -3 3.4 -.8 Q 2 .3 0 .2 Q -2 .3 -3.4 -.8 Z')
+  const boot=base('M -3.4 -.8 Q -3.6 -3 -2.9 -8 Q 0 -9 2.9 -8 Q 3.6 -3 3.4 -.8 Q 2 .3 0 .2 Q -2 .3 -3.4 -.8 Z')
   const sole=base('M -3.4 -1.6 Q 0 -.5 3.4 -1.6 L 3.4 -.6 Q 0 .6 -3.4 -.6 Z')
   function fill(path: Path2D, paint: string | CanvasGradient) { g.fillStyle=paint; g.fill(path) }
   const mask=document.createElement('canvas'), bounds=clothBounds
@@ -54,21 +55,11 @@ export function createWalker(index: number, onContact: () => void) {
       supportingLeg=phaseAt(distance)%1<.5 ? 0 : 1
     }
     const age=time-changeTime
-    const blend=Math.min(1,age/(moving ? 100 : 90))
-    weight=stone ? 0 : startWeight+(Number(moving)-startWeight)*blend*blend*(3-2*blend)
-    clothWeight=moving ? startCloth+(1-startCloth)*blend : startCloth*clothAfterStop(age)
-    if (stone) clothWeight=0
-    const phase=2*Math.PI*phaseAt(distance)
-    const step=weight*Math.sin(phase)
-    const impact=Math.cos(2*phase)
-    const shift=-2.6*step, lean=-.028*step
-    const bodyY=3.1+weight*(1.45*impact-.75)
-    const clothSwing=clothWeight*Math.sin(phase-.65)
+    const pose=drape(distance,moving,age,stone ? 0 : startWeight,stone ? 0 : startCloth)
+    weight=pose.weight
+    clothWeight=pose.clothWeight
+    const {step,impact,shift,lean,bodyY,trailing,pendulum,wrist:{x:handX,y:handY}}=pose
     const flicker=.90+.08*Math.sin(time*.015+index)*Math.cos(time*.007)
-    const handX=25+2*step
-    const handY=-46-2*weight+1.6*step
-    // Pendule court : la cage suit la main avec un retard de phase, autour de l’anse.
-    const pendulum=.15*weight*Math.sin(phase-.65)
     const lamp=shift+handX-22*Math.sin(pendulum)-handY*Math.sin(lean)
     if(!stone){
       g.save(); g.translate(lamp,0); g.scale(1,.27)
@@ -84,17 +75,20 @@ export function createWalker(index: number, onContact: () => void) {
       g.restore()
     }
     const feet = [0,1].map(leg => {
-      const pose=bootPlacement(distance,leg,moving,age,startFeet[leg],supportingLeg===leg)
-      extension[leg]=stone ? 0 : pose.extension
-      const floorPoint=projectWorld(floor.w,floor.h,lane,0,stone ? distance/100 : pose.depth,camera)
+      const foot=bootPlacement(distance,leg,moving,age,startFeet[leg],supportingLeg===leg)
+      extension[leg]=stone ? 0 : foot.extension
+      // Le pas du jeu couvre 7,68 m. Ramener son écart apparent à l’échelle
+      // d’une botte sous la cape, avec le même point pour la semelle et son ombre.
+      const depth=distance/100
+      const floorPoint=projectWorld(floor.w,floor.h,lane,0,depth+(foot.depth-depth)*(stone ? 0 : .14),camera)
       const size=floorPoint.scale/scale
       const groundY=(floorPoint.y-y)/unit
       // Les semelles restent parallèles sous le bassin, même dans une voie latérale.
       const toeX=(leg===0 ? -1 : 1)*5.1*size
-      const lift=stone ? 0 : pose.lift
+      const lift=stone ? 0 : foot.lift
       if (moving && airborne[leg] && lift === 0) onContact()
       airborne[leg] = moving && lift > 0
-      return {x:toeX,groundY,size,lift,heel:stone ? 0 : pose.heel,y:groundY-1.6*size*lift}
+      return {x:toeX,groundY,size,lift,heel:stone ? 0 : foot.heel,y:groundY-1.6*size*lift}
     })
     for (const foot of feet) {
       // La pénombre s’élargit au passage ; le noyau sombre touche la semelle en appui.
@@ -128,43 +122,29 @@ export function createWalker(index: number, onContact: () => void) {
       grad.addColorStop(0,top);grad.addColorStop(1,bottom);return grad
     }
     const lampX=handX-16.5*Math.sin(pendulum),lampY=handY+16.5*Math.cos(pendulum)
-    // Les chevilles gouvernent le bas du vêtement ; les épaules, le haut.
-    // Revenir dans le repère du buste empêche son rebond de soulever l’ourlet.
-    const ankles=feet.map(foot => (foot.y-bodyY+33)*Math.cos(lean)
-      -(foot.x-shift)*Math.sin(lean)-33-foot.size*(2.5+.7*foot.lift))
-    // Vue de dos, le pan le plus proche recouvre la cheville éloignée.
-    // Un ourlet continu ne peut pas remonter jusqu’à chaque pied séparément.
-    const back=Math.max(...ankles)
-    const hem=ankles.map(ankle=>back-5*Math.tanh((back-ankle)/5))
-    const [leftHem,rightHem]=hem
-    const middle=(leftHem+rightHem)/2
-    const sway=2.2*clothSwing
-    const leftEdge=-25+sway, rightEdge=25+sway
-    const leftSide=leftHem*.7+middle*.3-1.8, rightSide=rightHem*.7+middle*.3-1.8
+    // Le patron pend des épaules. Le cisaillement déplace chaque fil en x,
+    // sans modifier sa hauteur ni décaler les deux côtés de l’ourlet.
+    cloth.save()
+    cloth.transform(...pose.cape)
     cloth.beginPath()
     cloth.moveTo(0,-90)
-    cloth.quadraticCurveTo(-10,-88,-12,-77)
-    cloth.bezierCurveTo(-13,-58,leftEdge+6,-21,leftEdge,leftSide)
-    // Les mèches effilochées suivent l’ourlet et la poussée existante du genou.
-    for (const [x,fray] of [[-18,0],[-16,2],[-15,.1],[-13,4.1],[-11,.4],[-9,-4.6],[-8,1.4],[-6,.2],[-4,2.4],[-2,0],[1,.9],[3,.1],[6,2.8],[8,.3],[10,-5.7],[10.8,1.5],[12,0],[14,2.1],[16,.3],[18,1]]) {
-      const y=x<0 ? leftHem+(middle-leftHem)*(x+18)/18 : middle+(rightHem-middle)*x/18
-      cloth.lineTo(x*1.32+sway*.5,y+fray)
-    }
-    cloth.lineTo(rightEdge,rightSide)
-    cloth.bezierCurveTo(rightEdge-6,-21,14,-58,12.5,-77)
+    cloth.quadraticCurveTo(-10,-88,-12,shoulder.y)
+    cloth.bezierCurveTo(-13,-58,-19,-21,-25,hem+fringe[0][1])
+    for(const [x,fray] of fringe)cloth.lineTo(x,hem+fray)
+    cloth.bezierCurveTo(19,-21,14,-58,12.5,shoulder.y)
     cloth.quadraticCurveTo(10,-88,0,-90); cloth.closePath()
     cloth.fillStyle=material(0,stone?'#a1a5a0':'#33373b',stone?'#676d6d':'#171a1f',-88,2)
     cloth.fill()
-    // La manche conserve les courbes du coude et l’attache du poing.
-    cloth.beginPath(); cloth.moveTo(5,-78)
-    cloth.bezierCurveTo(13,-81,17,-73,18,-65)
-    cloth.quadraticCurveTo(19,-58,handX-1,handY-5)
-    cloth.quadraticCurveTo(handX+1,handY-2,handX-4,handY+1)
-    cloth.quadraticCurveTo(15,-49,12,-56)
-    cloth.bezierCurveTo(8,-62,5,-69,5,-78)
+    cloth.restore()
+    const sleeve=(x:number,y:number)=>sleevePoint(pose,x,y)
+    cloth.beginPath(); cloth.moveTo(...sleeve(5,-78))
+    cloth.bezierCurveTo(...sleeve(13,-81),...sleeve(17,-73),...sleeve(18,-65))
+    cloth.quadraticCurveTo(...sleeve(19,-58),...sleeve(24,-51))
+    cloth.quadraticCurveTo(...sleeve(26,-48),...sleeve(21,-45))
+    cloth.quadraticCurveTo(...sleeve(15,-49),...sleeve(12,-56))
+    cloth.bezierCurveTo(...sleeve(8,-62),...sleeve(5,-69),...sleeve(5,-78))
     cloth.fillStyle=material(2,stone?'#969d96':'#33383d',stone?'#646b6b':'#24272b',-77,-44)
     cloth.fill()
-    const trailing=1.45*clothWeight*Math.sin(phase-1.10)
     cloth.save(); cloth.transform(1,0,trailing/15,1,90*trailing/15,0)
     cloth.fillStyle=material(3,stone?'#b4b8af':'#535c62',stone?'#686f6f':'#272a30',-90,-75)
     cloth.fill(mantle); cloth.restore()
@@ -196,11 +176,11 @@ export function createWalker(index: number, onContact: () => void) {
       if(!stone){cloth.fillStyle='#fff5cd'; cloth.fillRect(-1.6,-10,2.2,8)}
     }
     cloth.restore()
+    cloth.rotate(pose.forearm)
     cloth.fillStyle=shader?'#6600ff':stone?'#878d89':'#382e28'
     cloth.fill(glove)
     cloth.restore()
-    const surface=shader?.draw(mask,{phase,weight:clothWeight,sway,hem:middle,trailing,
-      handX,handY,pendulum,lampX,lampY,player:index,intensity:flicker,stone}) ?? mask
+    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,intensity:flicker,stone}) ?? mask
     g.drawImage(surface,bounds.x,bounds.y,bounds.width,bounds.height)
     g.restore()
     return (y+unit*Math.min(feet[0].y,feet[1].y))/floor.h
