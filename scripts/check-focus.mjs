@@ -10,7 +10,7 @@ import { setTimeout as wait } from 'node:timers/promises'
 import { preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const out = 'docs/proofs/E9.6'
+const out = process.env.FOCUS_PROOFS || 'docs/proofs/E9.7/focus'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = 'http://127.0.0.1:' + server.httpServer.address().port
 const errors = [], external = [], checks = []
@@ -39,7 +39,7 @@ function observe() {
     }
     return connect.call(this, target, ...args)
   }
-  // Les deux essais de 46 s utilisent les horloges natives.
+  // Les essais d’abandon utilisent les horloges natives.
   if (location.search === '?idle') return
   Math.random = () => .5
   let time = 0, queue = []
@@ -181,9 +181,15 @@ try {
     await keys.press('Escape')
   }
 
+  const lamp = () => page.evaluate(() => ({
+    seconds:document.querySelector('#fuel span').textContent,
+    bar:document.querySelector('#fuel b').style.transform,
+    shadow:document.getElementById('dusk').style.opacity,
+    blackout:document.getElementById('blackout').style.opacity,
+  }))
   async function hide(test, duration, muted = false) {
     await wait(140)
-    const before = await state(), playing = await audio()
+    const before = await state(), playing = await audio(), light = await lamp()
     assert.equal(playing.state, 'running')
     assert.equal(playing.peak === 0, muted)
     await activate(tab)
@@ -198,16 +204,18 @@ try {
     assert.equal(end.time, hidden.time)
     assert.equal(end.state, 'suspended')
     assert.deepEqual(await state(), before)
+    assert.deepEqual(await lamp(),light)
     await activate(page)
     const elapsed = Date.now() - start
     await advance(0)
     const after = await state()
+    assert.deepEqual(await lamp(),light)
     assert.deepEqual(after, {...before, pose:before.pose.map(p => p === 'walking' ? 'still' : p)})
     await wait(150)
     const resumed = await audio()
     assert.equal(resumed.state, 'running')
     assert.equal(resumed.peak === 0, muted)
-    await record(test, {elapsed, before, after, playing, hidden, end, resumed})
+    await record(test, {elapsed, before, after, light, playing, hidden, end, resumed})
   }
   for (const key of ['Space','h','a']) {
     await keys.down(key)
@@ -306,9 +314,51 @@ try {
   assert.deepEqual(await board(), saved)
   await record('Niveau 2 puis rechargement', {})
 
+  await keys.press('Space')
+  await advance(20000)
+  assert.equal((await lamp()).seconds,'5')
+  await hide('Cinq secondes avant extinction',1500)
+  await advance(4999)
+  assert.equal((await lamp()).seconds,'1')
+  await advance(1)
+  assert.equal((await lamp()).seconds,'0')
+  await advance(1949)
+  assert.equal((await state()).screen,'scare')
+  await advance(1)
+  assert.equal((await state()).screen,'results')
+  await keys.press('Escape')
+
+  await keys.down('Space')
+  let held = true
+  for(let i=0;i<900;i++) {
+    const current=await state()
+    if(current.level==='Level 3')break
+    const move=current.lid!=='open'
+    if(move!==held) { await keys[move?'down':'up']('Space'); held=move }
+    await advance(50)
+  }
+  await keys.up('Space')
+  assert.equal((await state()).level,'Level 3')
+  // Avec les tirages à 0,5 le noir débute à 4 475 ms et dure 550 ms.
+  const elapsed = await page.evaluate(() => Math.round(25000*(1-new DOMMatrix(
+    document.querySelector('#fuel b').style.transform).a)))
+  // Sonder au milieu de la milliseconde pour éviter l’arrondi de la distance à la ligne.
+  await advance(4475+180.5-elapsed)
+  assert.equal((await lamp()).blackout,'1')
+  await hide('En pleine coupure',1500)
+  await advance(369)
+  assert.equal((await state()).lid,'dark')
+  await advance(1)
+  assert.equal((await state()).lid,'open')
+  assert.equal((await lamp()).blackout,'0')
+  await keys.press('Escape')
+
+  const beforeIdle = await board()
   for (const target of [win, tab]) {
     await load('?idle')
-    await keys.down('Space')
+    // Fenêtre visible, le duel garde le délai de 45 s. En solo masqué la lampe est figée.
+    const key = target===win ? 'a' : 'Space'
+    await keys.down(key)
     await wait(300)
     await activate(target)
     const start = Date.now()
@@ -317,13 +367,28 @@ try {
     const during = await state()
     await activate(page)
     assert.equal((await state()).screen, 'title')
-    assert.deepEqual(await board(),saved)
+    assert.deepEqual(await board(),beforeIdle)
     await wait(500)
     assert.equal((await audio()).peak, 0)
-    await keys.up('Space')
+    await keys.up(key)
     await record('Inactivité réelle · ' + (target === win ? 'visible' : 'masquée'),
       {elapsed, during:during.screen, after:(await state()).screen, boardUnchanged:true})
   }
+  await load('?idle')
+  const start = Date.now()
+  await keys.press('Space')
+  await page.locator('#results').waitFor({timeout:38000})
+  const resultMs=Date.now()-start
+  const detail=await page.locator('#result-detail').innerText()
+  assert.match(detail,/^Your light went out · Level 1 · Nerve 0%/)
+  await shot('abandon')
+  const tagVisible=await page.locator('#tag').isVisible()
+  const resultBoard=await board()
+  await page.locator('#title').waitFor({timeout:45000})
+  const homeMs=Date.now()-start
+  assert(homeMs-resultMs >= (tagVisible?39500:19500))
+  assert.deepEqual(await board(),resultBoard)
+  await record('Solo immobile puis retour automatique',{resultMs,detail,tagVisible,homeMs})
   assert.deepEqual(errors, [])
   assert.deepEqual(external, [])
   await writeFile(out + '/chrome.json', JSON.stringify({

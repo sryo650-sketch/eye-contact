@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'
 import { preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const out = 'docs/proofs/E9.5'
+const out = process.env.KEYS_PROOFS || 'docs/proofs/E9.7/keys'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = 'http://127.0.0.1:' + server.httpServer.address().port
 let browser

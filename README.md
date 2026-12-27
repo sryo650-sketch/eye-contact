@@ -8,25 +8,29 @@ Cross a misty crypt under a giant eye. Hold one key or one finger down to move w
 
 Play solo on a touchscreen or keyboard, or share a keyboard for a two-player duel. The daily board updates live in a second window of the same browser profile. Scores stay on that device.
 
-![A runner holding still beneath the open eye, 60 metres into the crypt](docs/proofs/E9.3/gameplay.png)
+![A runner holding still beneath the open eye, with the lantern timer above](docs/proofs/E9.7/gameplay.png)
 
 ## How to play
 
 In solo, hold **Space** to start and move. Each 100-metre crossing clears a level, and getting caught ends your run. The veins pulse and the eye shivers before it turns. From level 3 it can also feint.
 
-For HARD solo, press **H** to start, then hold **H** or **Space** to move. Your lantern burns green. The veins and the shiver no longer warn you, and neither do the on-screen prompts or the warning sounds, so watch the turn itself. You can still hear the wind, your footsteps and the scare.
+For HARD solo, press **H** to start, then hold **H** or **Space** to move. Your lantern burns green. Watch the eye itself. There are no warning sounds, pulsing veins, shivers or movement prompts.
+
+In both solo modes, you have **25 seconds per level**. The lantern dims as you go. The timer turns red below eight seconds. If the light goes out, the eye catches you even if you stand still. Reach the line as time runs out and you still clear the level.
+
+The first blackout comes on level 3. **Let go when the crypt goes dark.** You are safe in the dark, but the eye often comes back much closer and already facing you. Wait for it to turn away. Every fifth level can have up to three blackouts. Other levels after level 3 have a 50% chance of one.
 
 On a touchscreen, tap **Solo** or **HARD solo**, then press and hold the screen to move and lift your finger to stop. The tap that starts the game leaves you standing still.
 
-In a duel, P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). Either player can start. If the eye catches a runner, the race pauses during the scare. That runner goes back to the start and must release their key before moving again. The first to win two rounds takes the match.
+In a duel, P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). Either player can start. There is no timer and the lights stay on. If the eye catches a runner, the race pauses during the scare. That runner goes back to the start and must release their key before moving again. The first to win two rounds takes the match.
 
 After a top-ten solo score, enter three letters and press **Enter** or tap **Save tag**. **Back to title**, **Space** or **Esc** takes you back. After a duel, press both players' keys together for a rematch.
 
 From level 4 in either solo mode, or from the third full stare of a duel round, the eye can watch you for four to five seconds. Its gaze sweeps sideways and its pupil narrows. Stay still until the whole eye starts to turn away.
 
-The wind rises and falls independently of the eye. It cuts out when you get caught, just before the full-screen scare. Use **M** or the sound button to mute the game.
+The wind stops when you get caught or the lights go out. In solo, you hear a stone slab fall in the distance. In HARD, the crypt goes silent. If the eye is looking at you when the light returns, you hear a sharp breath in both modes. Use **M** or the sound button to mute the game.
 
-![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.3/gameplay.gif)
+![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.7/gameplay.gif)
 
 ## Run locally
 
@@ -41,7 +45,7 @@ Open the local URL printed by Vite. Run `npm test` for the Vitest suite.
 
 ## Solo score and Nerve
 
-Nerve measures how much of the safe time you spent moving. Safe time includes the turned-away phase and the feint. Each cleared level earns 1,000 points plus 500 times that level's Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. In HARD, multiply the sum of all cleared levels and their Nerve bonuses by 1.5, then round once to the nearest point. Both solo modes share the daily ranking. HARD runs carry a badge. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
+Nerve measures how much of the safe time you spent moving. It counts the time the eye looks away or feints. Blackouts do not count. Each cleared level earns 1,000 points plus 500 times that level's Nerve fraction, rounded to the nearest point. For example, 75% earns 1,375 points. In HARD, multiply the sum of all cleared levels and their Nerve bonuses by 1.5, then round once to the nearest point. Both solo modes share the daily ranking. HARD runs carry a badge. Your final score adds the whole metres you covered in the level where you were caught. The result screen shows your Nerve across the whole run, weighted by safe time. Scores saved before Nerve was introduced show a dash in that column.
 
 ## Booth setup
 
@@ -56,7 +60,8 @@ The booth needs a keyboard, a desktop browser with local storage and fullscreen 
 ## Booth controls
 
 - **F** toggles browser fullscreen in the focused game or board window. At the tag prompt, F types a letter.
-- **M** toggles game audio. At the tag prompt, M types a letter. **Esc** returns to the title. After 45 seconds of inactivity during play, 40 seconds at the tag prompt or 20 seconds on the results screen, the game returns to the title. A five-second countdown appears first. Press a key or tap the screen to continue. The title screen can remain idle indefinitely.
+- **M** toggles game audio. At the tag prompt, M types a letter. **Esc** returns to the title.
+- If a player walks away in solo or HARD, the lantern runs out and the result appears. The game returns to the title after 40 seconds at the tag prompt or 20 seconds on the results screen. An idle duel returns to the title after 45 seconds. A five-second countdown appears before the return. Press a key or tap the screen to continue.
 - **Ctrl + Shift + X** in the game opens the reset confirmation with **Cancel** selected. Confirm **Clear board** to erase today's ranking and last game.
 - **Ctrl + C** in the server terminal stops the local server.
 
@@ -72,11 +77,17 @@ The idle title shows both modes and today's top three together. The second windo
 
 TypeScript and Vite produce two static HTML entry points. WebGL shaders render the eye and its branching vessels, the stone vaults and the banks of mist. Each runner's cloak hangs from the shoulders on a simulated 3D mesh that moves around the arms and legs. A shared shader lights the cloth, glove and lantern and turns the runner to cracked stone when caught.
 
-Web Audio synthesizes the wind from filtered stereo noise. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
+Web Audio synthesizes the wind from filtered stereo noise. Filtered noise, low tones and a short echo produce the falling slab and the breath. The game prepares the noise and echo before the first blackout. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
 
-The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 117 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard and booth timeouts. Across six simulated player profiles, 2 of 6,000 solo runs and 0 of 6,000 HARD runs lasted more than three minutes. [Difficulty simulation](docs/proofs/E9.3/simulation.json) · [HARD rendering check](docs/proofs/E9.3/hard.json)
+The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 132 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard and booth timeouts.
 
-In a [two-hour offline test](docs/proofs/E9.3/endurance.json) at 1920 × 1080, Chrome completed 91 cycles of solo play, HARD, a duel and the automatic return to the title. The test recorded no errors, external requests or lost WebGL contexts. It detected all 182 solo and HARD scares in the audio output. [Browser memory samples](docs/proofs/E9.3/memoire-processus.json)
+In the [difficulty simulation](docs/proofs/E9.7/simulation.json), six player profiles released the key when the lights went out. None of their 12,000 runs ended because the lantern ran out. The eye caught them on 273 of 19,573 blackouts in solo (1.39%) and 204 of 14,833 in HARD (1.38%). Twelve of 6,000 solo runs and two of 6,000 HARD runs lasted over three minutes.
+
+Players who waited for the eye to turn away before taking each short step lasted 26.95 seconds in all 20,000 runs. We repeated the tests with an extra step at the start of each level. Steps of up to 900 ms gave the same result. With 1,100 ms steps, 722 of 2,000 runs in each mode lasted over a minute. The 25-second limit applies to each level.
+
+With the lantern timer and blackouts in place, Chrome completed [14 cycles in 21 minutes](docs/proofs/E9.7/endurance.json) at 1920 × 1080. Each cycle covered solo, HARD, a duel and an unattended run that returned to the title. The test recorded no errors, external requests or lost WebGL contexts.
+
+An earlier [two-hour offline test](docs/proofs/E9.3/endurance.json) covered 91 cycles. [Browser memory samples](docs/proofs/E9.3/memoire-processus.json)
 
 ### GitHub Pages
 
@@ -102,9 +113,9 @@ npx playwright install chromium
 node scripts/capture.mjs
 ```
 
-The script serves the local build and writes ten 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. It records stereo game audio at 48 kHz. The idle title is silent. The takes are `idle`, `solo`, `turn`, `feint`, `caught`, `hard`, `duel`, `long-stare`, `score` and `board`. To repeat a selection, run a command such as `node scripts/capture.mjs score board`.
+The script serves the local build and writes twelve 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. It records stereo game audio at 48 kHz. The idle title is silent. The takes are `idle`, `solo`, `turn`, `feint`, `caught`, `hard`, `duel`, `long-stare`, `score`, `board`, `blackout` and `lantern`. To repeat a selection, run a command such as `node scripts/capture.mjs score board`.
 
-Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manifest](docs/proofs/E9.3/video.json) and README media from a Git checkout, put `ffprobe` on the system path and set `CAPTURE_PROOFS` to an output directory. The `turn` take supplies the still image and `solo` supplies the five-second GIF. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
+Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manifest](docs/proofs/E9.7/video.json) and README media from a Git checkout, put `ffprobe` on the system path and set `CAPTURE_PROOFS` to an output directory. The `turn` take supplies the still image and `solo` supplies the five-second GIF. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
 
 ## JetBrains tools
 

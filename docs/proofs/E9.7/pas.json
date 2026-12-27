@@ -1,0 +1,1295 @@
+{
+  "chrome": "159.0.8154.113",
+  "seed": 551813120,
+  "runs": [
+    {
+      "source": "build",
+      "initial": false,
+      "checkpoints": [
+        {
+          "ms": 0,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 25,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 1675,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 24,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 2350,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 23,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 3475,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 22,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 3725,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 22,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 6500,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 19,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 7200,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 18,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 8650,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 17,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 8900,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 17,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 11700,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 14,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 12400,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 13,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 13800,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 12,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 14050,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 11,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 16350,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 9,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 17050,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 8,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 18325,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 7,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 18575,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 7,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 21325,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 4,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 22025,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 3,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 23475,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 2,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 23725,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 2,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 25000,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 0,
+          "distance": 87.6,
+          "result": false
+        },
+        {
+          "ms": 25250,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 0,
+          "distance": 87.6,
+          "result": false
+        },
+        {
+          "ms": 26950,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 0,
+          "distance": 87.6,
+          "result": true
+        }
+      ]
+    },
+    {
+      "source": "build",
+      "initial": true,
+      "checkpoints": [
+        {
+          "ms": 0,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 25,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 1675,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 24,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 2350,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 23,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 3475,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 22,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 3725,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 22,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 6500,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 19,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 7200,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 18,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 8650,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 17,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 8900,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 17,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 11700,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 14,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 12400,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 13,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 13800,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 12,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 14050,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 11,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 16350,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 9,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 17050,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 8,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 18325,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 7,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 18575,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 7,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 21325,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 4,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 22025,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 3,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 23475,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 2,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 23725,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 2,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 24675,
+          "level": "Level 1",
+          "phase": "between",
+          "seconds": 25,
+          "distance": 100,
+          "result": false
+        },
+        {
+          "ms": 26175,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 25,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 27575,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 24,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 28200,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 23,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 29600,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 22,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 29850,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 22,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 32225,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 19,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 32850,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 19,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 34250,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 17,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 34500,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 17,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 37300,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 14,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 37925,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 14,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 39400,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 12,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 39650,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 12,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 42050,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 10,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 42675,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 9,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 43975,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 8,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 44225,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 7,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 46825,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 5,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 47450,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 4,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 48800,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 3,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 49050,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 3,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 50000,
+          "level": "Level 2",
+          "phase": "between",
+          "seconds": 25,
+          "distance": 100,
+          "result": false
+        },
+        {
+          "ms": 51500,
+          "level": "Level 3",
+          "phase": "closed",
+          "seconds": 25,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 52750,
+          "level": "Level 3",
+          "phase": "opening",
+          "seconds": 24,
+          "distance": 16.8,
+          "result": false
+        },
+        {
+          "ms": 53300,
+          "level": "Level 3",
+          "phase": "open",
+          "seconds": 24,
+          "distance": 16.8,
+          "result": false
+        },
+        {
+          "ms": 54850,
+          "level": "Level 3",
+          "phase": "closing",
+          "seconds": 22,
+          "distance": 16.8,
+          "result": false
+        },
+        {
+          "ms": 55100,
+          "level": "Level 3",
+          "phase": "closed",
+          "seconds": 22,
+          "distance": 16.8,
+          "result": false
+        },
+        {
+          "ms": 56050,
+          "level": "Level 3",
+          "phase": "dark",
+          "seconds": 21,
+          "distance": 28.8,
+          "result": false
+        },
+        {
+          "ms": 56650,
+          "level": "Level 3",
+          "phase": "open",
+          "seconds": 20,
+          "distance": 28.8,
+          "result": false
+        },
+        {
+          "ms": 57950,
+          "level": "Level 3",
+          "phase": "closing",
+          "seconds": 19,
+          "distance": 28.8,
+          "result": false
+        },
+        {
+          "ms": 58200,
+          "level": "Level 3",
+          "phase": "closed",
+          "seconds": 19,
+          "distance": 28.8,
+          "result": false
+        },
+        {
+          "ms": 60525,
+          "level": "Level 3",
+          "phase": "opening",
+          "seconds": 16,
+          "distance": 46.4,
+          "result": false
+        },
+        {
+          "ms": 61000,
+          "level": "Level 3",
+          "phase": "opening",
+          "seconds": 16,
+          "distance": 46.4,
+          "result": false
+        }
+      ]
+    },
+    {
+      "source": "prototype",
+      "initial": false,
+      "checkpoints": [
+        {
+          "ms": 0,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 25,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 1675,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 24,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 2350,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 23,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 3475,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 22,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 3725,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 22,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 6500,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 19,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 7200,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 18,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 8650,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 17,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 8900,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 17,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 11700,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 14,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 12400,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 13,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 13800,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 12,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 14050,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 11,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 16350,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 9,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 17050,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 8,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 18325,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 7,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 18575,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 7,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 21325,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 4,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 22025,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 3,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 23475,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 2,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 23725,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 2,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 25000,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 0,
+          "distance": 87.6,
+          "result": false
+        },
+        {
+          "ms": 25250,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 0,
+          "distance": 87.6,
+          "result": false
+        },
+        {
+          "ms": 26950,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 0,
+          "distance": 87.6,
+          "result": true
+        }
+      ]
+    },
+    {
+      "source": "prototype",
+      "initial": true,
+      "checkpoints": [
+        {
+          "ms": 0,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 25,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 1675,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 24,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 2350,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 23,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 3475,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 22,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 3725,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 22,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 6500,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 19,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 7200,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 18,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 8650,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 17,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 8900,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 17,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 11700,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 14,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 12400,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 13,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 13800,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 12,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 14050,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 11,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 16350,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 9,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 17050,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 8,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 18325,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 7,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 18575,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 7,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 21325,
+          "level": "Level 1",
+          "phase": "opening",
+          "seconds": 4,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 22025,
+          "level": "Level 1",
+          "phase": "open",
+          "seconds": 3,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 23475,
+          "level": "Level 1",
+          "phase": "closing",
+          "seconds": 2,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 23725,
+          "level": "Level 1",
+          "phase": "closed",
+          "seconds": 2,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 24675,
+          "level": "Level 1",
+          "phase": "between",
+          "seconds": 25,
+          "distance": 100,
+          "result": false
+        },
+        {
+          "ms": 26175,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 25,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 27575,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 24,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 28200,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 23,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 29600,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 22,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 29850,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 22,
+          "distance": 17.6,
+          "result": false
+        },
+        {
+          "ms": 32225,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 19,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 32850,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 19,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 34250,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 17,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 34500,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 17,
+          "distance": 35.2,
+          "result": false
+        },
+        {
+          "ms": 37300,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 14,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 37925,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 14,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 39400,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 12,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 39650,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 12,
+          "distance": 52.8,
+          "result": false
+        },
+        {
+          "ms": 42050,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 10,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 42675,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 9,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 43975,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 8,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 44225,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 7,
+          "distance": 70.4,
+          "result": false
+        },
+        {
+          "ms": 46825,
+          "level": "Level 2",
+          "phase": "opening",
+          "seconds": 5,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 47450,
+          "level": "Level 2",
+          "phase": "open",
+          "seconds": 4,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 48800,
+          "level": "Level 2",
+          "phase": "closing",
+          "seconds": 3,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 49050,
+          "level": "Level 2",
+          "phase": "closed",
+          "seconds": 3,
+          "distance": 88,
+          "result": false
+        },
+        {
+          "ms": 50000,
+          "level": "Level 2",
+          "phase": "between",
+          "seconds": 25,
+          "distance": 100,
+          "result": false
+        },
+        {
+          "ms": 51500,
+          "level": "Level 3",
+          "phase": "closed",
+          "seconds": 25,
+          "distance": 0,
+          "result": false
+        },
+        {
+          "ms": 52750,
+          "level": "Level 3",
+          "phase": "opening",
+          "seconds": 24,
+          "distance": 16.8,
+          "result": false
+        },
+        {
+          "ms": 53300,
+          "level": "Level 3",
+          "phase": "open",
+          "seconds": 24,
+          "distance": 16.8,
+          "result": false
+        },
+        {
+          "ms": 54850,
+          "level": "Level 3",
+          "phase": "closing",
+          "seconds": 22,
+          "distance": 16.8,
+          "result": false
+        },
+        {
+          "ms": 55100,
+          "level": "Level 3",
+          "phase": "closed",
+          "seconds": 22,
+          "distance": 16.8,
+          "result": false
+        },
+        {
+          "ms": 56050,
+          "level": "Level 3",
+          "phase": "dark",
+          "seconds": 21,
+          "distance": 28.8,
+          "result": false
+        },
+        {
+          "ms": 56650,
+          "level": "Level 3",
+          "phase": "open",
+          "seconds": 20,
+          "distance": 28.8,
+          "result": false
+        },
+        {
+          "ms": 57950,
+          "level": "Level 3",
+          "phase": "closing",
+          "seconds": 19,
+          "distance": 28.8,
+          "result": false
+        },
+        {
+          "ms": 58200,
+          "level": "Level 3",
+          "phase": "closed",
+          "seconds": 19,
+          "distance": 28.8,
+          "result": false
+        },
+        {
+          "ms": 60525,
+          "level": "Level 3",
+          "phase": "opening",
+          "seconds": 16,
+          "distance": 46.4,
+          "result": false
+        },
+        {
+          "ms": 61000,
+          "level": "Level 3",
+          "phase": "opening",
+          "seconds": 16,
+          "distance": 46.4,
+          "result": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,2013 @@
+{
+  "chrome": "159.0.8154.113",
+  "checks": [
+    {
+      "test": "solo · fenêtre, clic, répétitions et nouveaux appuis",
+      "start": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "stopped": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "opening",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "resumed": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "opening",
+        "distance": [
+          5.6
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "events": [
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "pointerdown",
+          "mouse",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          true,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "hard · fenêtre, clic, répétitions et nouveaux appuis",
+      "start": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "stopped": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "opening",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "resumed": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "opening",
+        "distance": [
+          7.2
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "events": [
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "pointerdown",
+          "mouse",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "KeyH",
+          true,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          true,
+          true
+        ],
+        [
+          "keyup",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "duel · fenêtre, clic, répétitions et nouveaux appuis",
+      "start": {
+        "screen": "duel",
+        "level": "Round 1",
+        "lid": "closed",
+        "distance": [
+          4,
+          4
+        ],
+        "pose": [
+          "walking",
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "stopped": {
+        "screen": "duel",
+        "level": "Round 1",
+        "lid": "opening",
+        "distance": [
+          4,
+          4
+        ],
+        "pose": [
+          "still",
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "resumed": {
+        "screen": "duel",
+        "level": "Round 1",
+        "lid": "opening",
+        "distance": [
+          5.6,
+          5.6
+        ],
+        "pose": [
+          "still",
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "events": [
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyL",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "pointerdown",
+          "mouse",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "keydown",
+          "KeyL",
+          true,
+          true
+        ],
+        [
+          "keyup",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyL",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyL",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyL",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "solo · relâchement hors du jeu",
+      "start": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "stopped": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "resumed": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          8
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "events": [
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "hard · relâchement hors du jeu",
+      "start": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "stopped": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "resumed": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          8
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "events": [
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "duel · relâchement hors du jeu",
+      "start": {
+        "screen": "duel",
+        "level": "Round 1",
+        "lid": "closed",
+        "distance": [
+          4,
+          4
+        ],
+        "pose": [
+          "walking",
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "stopped": {
+        "screen": "duel",
+        "level": "Round 1",
+        "lid": "closed",
+        "distance": [
+          4,
+          4
+        ],
+        "pose": [
+          "still",
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "resumed": {
+        "screen": "duel",
+        "level": "Round 1",
+        "lid": "closed",
+        "distance": [
+          8,
+          8
+        ],
+        "pose": [
+          "still",
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "events": [
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyL",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyL",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyL",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "solo · onglet masqué pendant le pivot",
+      "elapsed": 10185,
+      "before": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "opening",
+        "distance": [
+          29.6
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "after": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "opening",
+        "distance": [
+          29.6
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "24",
+        "bar": "scaleX(0.926)",
+        "shadow": "0.0552255",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 2.512,
+        "gain": 1,
+        "peak": 0.08220125734806061
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 2.512,
+        "gain": 0,
+        "peak": 0.08220125734806061
+      },
+      "end": {
+        "state": "suspended",
+        "time": 2.512,
+        "gain": 0,
+        "peak": 0.08220125734806061
+      },
+      "resumed": {
+        "state": "running",
+        "time": 2.6506666666666665,
+        "gain": 1,
+        "peak": 0.08214594423770905
+      },
+      "events": [
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "hard · onglet masqué pendant le pivot",
+      "elapsed": 10178,
+      "before": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "opening",
+        "distance": [
+          29.6
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "after": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "opening",
+        "distance": [
+          29.6
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "24",
+        "bar": "scaleX(0.926)",
+        "shadow": "0.0552255",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 3.192,
+        "gain": 1,
+        "peak": 0.0157985370606184
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 3.192,
+        "gain": 0,
+        "peak": 0.0157985370606184
+      },
+      "end": {
+        "state": "suspended",
+        "time": 3.192,
+        "gain": 0,
+        "peak": 0.0157985370606184
+      },
+      "resumed": {
+        "state": "running",
+        "time": 3.32,
+        "gain": 1,
+        "peak": 0.017053673043847084
+      },
+      "events": [
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "duel · onglet masqué pendant le pivot",
+      "elapsed": 10178,
+      "before": {
+        "screen": "duel",
+        "level": "Round 1",
+        "lid": "opening",
+        "distance": [
+          29.6,
+          29.6
+        ],
+        "pose": [
+          "walking",
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "after": {
+        "screen": "duel",
+        "level": "Round 1",
+        "lid": "opening",
+        "distance": [
+          29.6,
+          29.6
+        ],
+        "pose": [
+          "still",
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "23",
+        "bar": "scaleX(0.9124)",
+        "shadow": "0",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 3.56,
+        "gain": 1,
+        "peak": 0.09362323582172394
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 3.56,
+        "gain": 0,
+        "peak": 0.09362323582172394
+      },
+      "end": {
+        "state": "suspended",
+        "time": 3.56,
+        "gain": 0,
+        "peak": 0.09362323582172394
+      },
+      "resumed": {
+        "state": "running",
+        "time": 3.7013333333333334,
+        "gain": 1,
+        "peak": 0.08484317362308502
+      },
+      "events": [
+        [
+          "keyup",
+          "KeyH",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyL",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "solo · doigt maintenu",
+      "elapsed": 10180,
+      "before": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": true,
+        "tag": ""
+      },
+      "after": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": true,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "25",
+        "bar": "scaleX(0.99)",
+        "shadow": "0.00742609",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 3.9306666666666668,
+        "gain": 1,
+        "peak": 0.10605981945991516
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 3.941333333333333,
+        "gain": 0,
+        "peak": 0.10605981945991516
+      },
+      "end": {
+        "state": "suspended",
+        "time": 3.941333333333333,
+        "gain": 0,
+        "peak": 0.10605981945991516
+      },
+      "resumed": {
+        "state": "running",
+        "time": 4.0906666666666665,
+        "gain": 1,
+        "peak": 0.1111484169960022
+      },
+      "events": [
+        [
+          "keyup",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyL",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "hard · doigt maintenu",
+      "elapsed": 581,
+      "before": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": true,
+        "tag": ""
+      },
+      "after": {
+        "screen": "hard",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": true,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "25",
+        "bar": "scaleX(0.99)",
+        "shadow": "0.00742609",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 4.32,
+        "gain": 1,
+        "peak": 0.027899235486984253
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 4.330666666666667,
+        "gain": 0,
+        "peak": 0.029597871005535126
+      },
+      "end": {
+        "state": "suspended",
+        "time": 4.330666666666667,
+        "gain": 0,
+        "peak": 0.029597871005535126
+      },
+      "resumed": {
+        "state": "running",
+        "time": 4.48,
+        "gain": 1,
+        "peak": 0.038849201053380966
+      },
+      "events": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Sourdine conservée",
+      "elapsed": 577,
+      "before": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "walking"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "after": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          4
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "25",
+        "bar": "scaleX(0.99)",
+        "shadow": "0.00742609",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 4.701333333333333,
+        "gain": 0,
+        "peak": 0
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 4.712,
+        "gain": 0,
+        "peak": 0
+      },
+      "end": {
+        "state": "suspended",
+        "time": 4.712,
+        "gain": 0,
+        "peak": 0
+      },
+      "resumed": {
+        "state": "running",
+        "time": 4.872,
+        "gain": 0,
+        "peak": 0
+      },
+      "events": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyM",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyM",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Sursaut",
+      "elapsed": 1984,
+      "before": {
+        "screen": "scare",
+        "level": "Level 1",
+        "lid": "open",
+        "distance": [
+          41.04
+        ],
+        "pose": [
+          "stone"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "after": {
+        "screen": "scare",
+        "level": "Level 1",
+        "lid": "open",
+        "distance": [
+          41.04
+        ],
+        "pose": [
+          "stone"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "23",
+        "bar": "scaleX(0.8974)",
+        "shadow": "0",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 5.101333333333334,
+        "gain": 1,
+        "peak": 0.5127809047698975
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 5.112,
+        "gain": 0,
+        "peak": 0.4558030366897583
+      },
+      "end": {
+        "state": "suspended",
+        "time": 5.112,
+        "gain": 0,
+        "peak": 0.4558030366897583
+      },
+      "resumed": {
+        "state": "running",
+        "time": 5.272,
+        "gain": 1,
+        "peak": 0.1245337426662445
+      },
+      "events": [
+        [
+          "keydown",
+          "KeyM",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyM",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Saisie reprise et validée une seule fois",
+      "screen": "results",
+      "events": [
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyE",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyE",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "KeyY",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyY",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "KeyE",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "KeyE",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Enter",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Enter",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Entre deux niveaux",
+      "elapsed": 2175,
+      "before": {
+        "screen": "between",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          100
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": "EYE"
+      },
+      "after": {
+        "screen": "between",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          100
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": "EYE"
+      },
+      "light": {
+        "seconds": "25",
+        "bar": "scaleX(1)",
+        "shadow": "0",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 6.021333333333334,
+        "gain": 1,
+        "peak": 0.01850714720785618
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 6.021333333333334,
+        "gain": 0,
+        "peak": 0.01850714720785618
+      },
+      "end": {
+        "state": "suspended",
+        "time": 6.021333333333334,
+        "gain": 0,
+        "peak": 0.01850714720785618
+      },
+      "resumed": {
+        "state": "running",
+        "time": 6.1706666666666665,
+        "gain": 1,
+        "peak": 0.023555813357234
+      },
+      "events": [
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Niveau 2 puis rechargement",
+      "events": [
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Cinq secondes avant extinction",
+      "elapsed": 1680,
+      "before": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          0
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "after": {
+        "screen": "solo",
+        "level": "Level 1",
+        "lid": "closed",
+        "distance": [
+          0
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "5",
+        "bar": "scaleX(0.2)",
+        "shadow": "0.650725",
+        "blackout": "0"
+      },
+      "playing": {
+        "state": "running",
+        "time": 0.472,
+        "gain": 1,
+        "peak": 0.10432572662830353
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 0.48,
+        "gain": 0,
+        "peak": 0.10517215728759766
+      },
+      "end": {
+        "state": "suspended",
+        "time": 0.48,
+        "gain": 0,
+        "peak": 0.10517215728759766
+      },
+      "resumed": {
+        "state": "running",
+        "time": 0.6506666666666666,
+        "gain": 1,
+        "peak": 0.1072373241186142
+      },
+      "events": [
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "En pleine coupure",
+      "elapsed": 1684,
+      "before": {
+        "screen": "solo",
+        "level": "Level 3",
+        "lid": "dark",
+        "distance": [
+          0.8
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "after": {
+        "screen": "solo",
+        "level": "Level 3",
+        "lid": "dark",
+        "distance": [
+          0.8
+        ],
+        "pose": [
+          "still"
+        ],
+        "touch": false,
+        "tag": ""
+      },
+      "light": {
+        "seconds": "21",
+        "bar": "scaleX(0.81378)",
+        "shadow": "0.140268",
+        "blackout": "1"
+      },
+      "playing": {
+        "state": "running",
+        "time": 1.7706666666666666,
+        "gain": 1,
+        "peak": 0.2566474974155426
+      },
+      "hidden": {
+        "state": "suspended",
+        "time": 1.7706666666666666,
+        "gain": 0,
+        "peak": 0.2566474974155426
+      },
+      "end": {
+        "state": "suspended",
+        "time": 1.7706666666666666,
+        "gain": 0,
+        "peak": 0.2566474974155426
+      },
+      "resumed": {
+        "state": "running",
+        "time": 1.92,
+        "gain": 1,
+        "peak": 0.14028462767601013
+      },
+      "events": [
+        [
+          "keyup",
+          "Escape",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Inactivité réelle · visible",
+      "elapsed": 46013,
+      "during": "title",
+      "after": "title",
+      "boardUnchanged": true,
+      "events": [
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keyup",
+          "KeyA",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Inactivité réelle · masquée",
+      "elapsed": 46014,
+      "during": "title",
+      "after": "title",
+      "boardUnchanged": true,
+      "events": [
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "blur",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "hidden",
+          null,
+          true
+        ],
+        [
+          "visibilitychange",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "test": "Solo immobile puis retour automatique",
+      "resultMs": 27067,
+      "detail": "Your light went out · Level 1 · Nerve 0% · #2 today",
+      "tagVisible": true,
+      "homeMs": 67459,
+      "events": [
+        [
+          "focus",
+          "visible",
+          null,
+          true
+        ],
+        [
+          "keydown",
+          "Space",
+          false,
+          true
+        ],
+        [
+          "keyup",
+          "Space",
+          false,
+          true
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "external": []
+}

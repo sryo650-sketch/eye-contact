@@ -8,8 +8,10 @@ import assert from 'node:assert/strict'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const server = spawn(process.execPath, ['scripts/stand.mjs'], { windowsHide: true, stdio: ['ignore', 'pipe', 'inherit'] })
+const duration = Number(process.env.ENDURANCE_MINUTES ?? 120) * 60_000
+assert(duration >= 1_200_000)
 const report = { cycles: 0, solo: 0, hard: 0, duel: 0, idle: 0, samples: [], errors: [], external: [], contextLosses: [] }
-const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E9.3/endurance.json', JSON.stringify(report, null, 2) + '\n')
+const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E9.7/endurance.json', JSON.stringify(report, null, 2) + '\n')
 let browser
 try {
   await Promise.race([once(server.stdout, 'data'), once(server, 'exit').then(() => { throw Error('Serveur arrêté') })])
@@ -138,7 +140,9 @@ try {
     await key.press('Space')
     // Le contenu en position fixe laisse la section de jeu sans hauteur propre.
     await page.locator('#game-eye canvas').waitFor()
-    await page.locator('#title').waitFor({ timeout: 52000 })
+    await page.locator('#results').waitFor({ timeout: 40000 })
+    assert.match(await page.locator('#result-detail').innerText(), /^Your light went out · /)
+    await page.locator('#title').waitFor({ timeout: 45000 })
     report.idle++
   }
   const start = performance.now()
@@ -188,12 +192,13 @@ try {
     await save()
   }
   // Stabiliser le cache, le graphe audio et les deux pistes avant la première comparaison.
-  for (let i = 0; i < 5; i++) await cycle()
+  for (let i = 0; i < (duration < 7200000 ? 1 : 5); i++) await cycle()
   await sample()
-  let target = 900000
-  while (performance.now() - start < 7200000) {
+  const interval = Math.min(900000, duration/4)
+  let target = interval
+  while (performance.now() - start < duration) {
     await cycle()
-    if (performance.now() - start >= target) { await sample(); target += 900000 }
+    if (performance.now() - start >= target) { await sample(); target += interval }
   }
   if (report.samples.at(-1).cycles !== report.cycles) await sample()
   report.elapsedSeconds = +((performance.now() - start) / 1000).toFixed(2)

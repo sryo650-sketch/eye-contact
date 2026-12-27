@@ -1,0 +1,41 @@
+{
+  "browser": "159.0.8154.113",
+  "runs": [
+    {
+      "mode": "solo",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "entry": "index-Djrm6R6c.js",
+      "still": {
+        "frames": 1225,
+        "fps": 143.06,
+        "p95ms": 7.1
+      },
+      "moving": {
+        "frames": 781,
+        "fps": 143.63,
+        "p95ms": 7.1
+      },
+      "staticDraws": 0,
+      "distance": 87.85
+    },
+    {
+      "mode": "hard",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "entry": "index-Djrm6R6c.js",
+      "still": {
+        "frames": 1132,
+        "fps": 142.86,
+        "p95ms": 7.1
+      },
+      "moving": {
+        "frames": 875,
+        "fps": 143.99,
+        "p95ms": 7.1
+      },
+      "staticDraws": 0,
+      "distance": 97.72
+    }
+  ]
+}

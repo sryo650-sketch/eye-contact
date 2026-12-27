@@ -12,7 +12,7 @@ import assert from 'node:assert/strict'
 import { preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const names = ['idle','solo','turn','feint','caught','hard','duel','board','long-stare','score']
+const names = ['idle','solo','turn','feint','caught','hard','duel','board','long-stare','score','blackout','lantern']
 const selected = process.argv.length > 2 ? process.argv.slice(2) : names
 for (const name of selected) assert(names.includes(name), 'Séquence inconnue : '+name)
 const fps = 60, seconds = 15, rate = 48000
@@ -45,6 +45,14 @@ function installClock({ name, rate, seed }) {
     // Tirage reproductible de la première feinte éligible au troisième niveau.
     if(name==='feint' && document.getElementById('level')?.textContent==='Level 2'
       && document.getElementById('signal')?.textContent==='Level cleared')return .04
+    // Choisir le tirage du regard dans la prise consacrée à chaque événement.
+    const signal=document.getElementById('signal')
+    if(name==='blackout' && signal?.dataset.lid==='dark')return .5
+    if(name==='long-stare'){
+      const level=document.getElementById('level')?.textContent
+      if(level==='Level 3' && signal?.textContent==='Level cleared')return .6
+      if(level==='Level 4' && signal?.dataset.lid==='opening')return .08
+    }
     return seed/2**32
   }
   const offline=new OfflineAudioContext(2,rate*80,rate)
@@ -109,11 +117,13 @@ function installClock({ name, rate, seed }) {
         const mode=name==='duel'?['a','l']:[name==='hard'?'h':' ']
         if(!started){
           if(name!=='board'||frame>=150){keys=mode;started=true}
+        }else if(name==='lantern'){
+          if(preroll && frame<90)keys=mode
         }else if(name==='board'||(name==='score' && !preroll)||(name==='caught' && frame>=370)){
           keys=mode
         }else if(name==='turn'||name==='feint'){
           if(preroll && safe)keys=mode
-        }else if(!cleared && safe){
+        }else if(!cleared && safe && !(name==='blackout' && lid==='dark')){
           keys=mode
           if(name==='duel' && frame>55 && frame<195) keys=['a']
         }
@@ -159,7 +169,10 @@ function installClock({ name, rate, seed }) {
         if(!by('results').hidden)events.add('result')
         if(by('cover-eye').dataset.gesture)gestures.add(by('cover-eye').dataset.gesture)
       }
-      return {phase,level,distance,pose:player?.dataset.pose,yaw,tag:!by('results').hidden && !by('tag-form').hidden}
+      return {phase,level,distance,pose:player?.dataset.pose,yaw,
+        seconds:Number(by('fuel').textContent),dark:+by('blackout').style.opacity,
+        out:!by('results').hidden && by('result-detail').textContent.startsWith('Your light went out · '),
+        tag:!by('results').hidden && !by('tag-form').hidden}
     },
     async finish(start){
       await offline.resume()
@@ -282,19 +295,19 @@ async function shoot(browser,url,name){
     }
     const game=await context.newPage()
     game.on('pageerror',e=>errors.push(String(e)))
-    // Ce parcours aboutit naturellement à un long regard au niveau 4.
+    // Garder le même parcours entre deux tournages.
     const seed=name==='long-stare'?1677:1643
     await game.addInitScript(installClock,{name,rate,seed})
     await game.goto(url)
     await game.evaluate(()=>document.fonts.ready)
     assert(await game.locator('#cover-eye canvas').count(),'WebGL requis pour le tournage')
     const cdp=await context.newCDPSession(board||game)
-    if(['turn','feint','long-stare','score'].includes(name)){
+    if(['turn','feint','long-stare','score','blackout','lantern'].includes(name)){
       let ready=false
-      const level=name==='feint'?'Level 3':name==='score'?'Level 2':'Level 4'
+      const level=['feint','blackout'].includes(name)?'Level 3':name==='score'?'Level 2':'Level 4'
       for(let i=0;i<3600&&!ready;i++){
         const s=await game.evaluate(i=>window.film.frame(i,true),i)
-        ready=name==='turn'?s.distance>=60:s.level===level&&s.phase==='closed'
+        ready=name==='turn'?s.distance>=60:name==='lantern'?s.seconds===11:s.level===level&&s.phase==='closed'
       }
       assert(ready,'Prélude non atteint : '+name)
     }
@@ -340,6 +353,19 @@ async function shoot(browser,url,name){
       assert(hard.maxShiverRad<1e-7 && hard.lamp,'Frisson en HARD ou lanterne absente')
     }
     if(name==='feint')assert(events.includes('fake'))
+    let blackout,lantern
+    if(name==='blackout'){
+      const first=frames.findIndex(f=>f.phase==='dark')
+      const end=frames.findIndex((f,i)=>i>first && f.phase!=='dark')
+      assert(first>0 && frames[first].level==='Level 3' && frames[end]?.phase==='open')
+      assert(frames.slice(first,end).some(f=>f.dark===1))
+      assert.equal(frames.filter(f=>f.phase==='dark').length,end-first)
+      blackout={first,returnFrame:end,durationMs:Math.round((end-first)*1000/fps)}
+    }
+    if(name==='lantern'){
+      lantern={zero:frames.findIndex(f=>f.seconds===0),result:frames.findIndex(f=>f.out)}
+      assert(lantern.zero>0 && lantern.result>lantern.zero && events.includes('scare'))
+    }
     if(name==='caught')assert(events.includes('stone')&&events.includes('scare'))
     if(name==='board'||name==='score'){
       assert.equal(tagEntry?.input.length,4)
@@ -362,7 +388,7 @@ async function shoot(browser,url,name){
       if(hard)hard.lamp.decodedMeanRGB11x17=checkGreen(clip,hard.lamp)
       report={...await checkClip(clip,name),startedAt,seed,events,windLoopSamples:windLoops,
         peakCue:name==='turn'||name==='hard'?peakCue:undefined,gestures:name==='idle'?gestures:undefined,
-        longStare,hard,tagEntry}
+        longStare,hard,tagEntry,blackout,lantern}
       if(name==='turn'){
         assert(screenshot,'Capture du README absente')
         await writeFile(join(proofs,'gameplay.png'),screenshot)

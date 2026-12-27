@@ -2,6 +2,140 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.7 — Lanterne et coupure de lumière — 28 décembre 2026
+
+**Jeu livré localement dans `1eada9e`. Une réserve sur les pas de 1 100 ms.** J’ai appliqué `git apply --ignore-whitespace` sur `4cdae6a`, puis retiré le panneau et le choix du niveau. Le jeu commence au niveau 1. Le gel reprend. Aucun envoi vers GitHub.
+
+### Point à arbitrer par le superviseur
+
+La limite de 25 s par niveau fonctionne. **Elle ne garantit pas que toute partie à petits pas finira en moins de 60 s.** Le [script de simulation](scripts/simulation.mjs) signale cet écart par un code de sortie 1. Les [résultats détaillés](docs/proofs/E9.7/simulation.json) distinguent deux façons de jouer, avec 1 000 parties par combinaison de mode, de réaction (180 ou 250 ms) et de pas (350, 500, 700, 900 ou 1 100 ms). Le pas s’arrête au plus tard à la fin du repos. L’horloge avance par tranches de 25 ms.
+
+1. Quand le joueur **attend que l’œil se détourne** avant chaque pas, les 20 000 parties finissent à 26,95 s, sursaut compris.
+2. S’il **avance aussi au départ de chaque niveau**, les 16 000 essais de 350 à 900 ms donnent le même résultat. À 1 100 ms, dans chaque mode, 374 parties sur 1 000 à 180 ms de réaction et 348 sur 1 000 à 250 ms dépassent la minute. Deux parties par mode atteignent la borne de simulation de 15 minutes. Leur durée finale est inconnue.
+3. [Reproduction dans Chrome](docs/proofs/E9.7/pas.json) avec [le même script](scripts/e97-steps.mjs) sur le prototype HTML et sur le build. Les 79 relevés concordent. Avec le pas initial, les lignes sont franchies à 24,675 s et 50 s. À 61 s, le joueur est à [46,4 m au niveau 3](docs/proofs/E9.7/pas-depart.png). Sans ce pas, [il perd à 87,6 m](docs/proofs/E9.7/pas-attente.png). Six pas complets de 1,1 s à 16 m/s suffisent à parcourir 105,6 m.
+
+**Question pour Claude.** Le critère de 60 s doit-il aussi couvrir le joueur qui profite du premier repos de chaque niveau ? J’ai conservé les 25 s et les réglages approuvés.
+
+### Vérifié
+
+**Parties ordinaires.** Les six profils lâchent la commande à la coupure avec leur délai de réaction habituel. Aucun des 12 000 essais ne finit par extinction. L’œil prend le joueur au retour sur 273 des 19 573 coupures en solo (1,39 %) et 204 des 14 833 en HARD (1,38 %). Par profil, le taux par coupure va de 0,90 à 2,35 %. Rapportées aux parties, ces prises représentent respectivement 4,55 % et 3,40 %. À 250 ms, la médiane vaut 71,69 s en solo et 56,33 s en HARD. Le repère historique de 60 à 120 s s’applique au solo. Il reste indicatif en HARD. Sur 6 000 parties par mode, 12 en solo et 2 en HARD dépassent 180 s.
+
+**[Captures du build](docs/proofs/E9.7/chrome.json)** dans Chrome 159.0.8154.113. Le [script](scripts/check-e97.mjs) joue depuis le niveau 1 au clavier ou par contacts tactiles émulés. Les dossiers contiennent aussi le résultat après extinction.
+
+| Mode | Temps restant | Extinction | Coupure et retour |
+| --- | --- | --- | --- |
+| Solo | [25 s](docs/proofs/E9.7/solo/25.png) · [12 s](docs/proofs/E9.7/solo/12.png) · [6 s](docs/proofs/E9.7/solo/6.png) · [2 s](docs/proofs/E9.7/solo/2.png) | [0 s](docs/proofs/E9.7/solo/extinction.png) · [Résultat](docs/proofs/E9.7/solo/result.png) | [Noir](docs/proofs/E9.7/solo/blackout.png) · [Regard](docs/proofs/E9.7/solo/return.png) |
+| HARD | [25 s](docs/proofs/E9.7/hard/25.png) · [12 s](docs/proofs/E9.7/hard/12.png) · [6 s](docs/proofs/E9.7/hard/6.png) · [2 s](docs/proofs/E9.7/hard/2.png) | [0 s](docs/proofs/E9.7/hard/extinction.png) · [Résultat](docs/proofs/E9.7/hard/result.png) | [Noir](docs/proofs/E9.7/hard/blackout.png) · [Regard](docs/proofs/E9.7/hard/return.png) |
+| Téléphone solo | [25 s](docs/proofs/E9.7/phone-solo/25.png) · [12 s](docs/proofs/E9.7/phone-solo/12.png) · [6 s](docs/proofs/E9.7/phone-solo/6.png) · [2 s](docs/proofs/E9.7/phone-solo/2.png) | [0 s](docs/proofs/E9.7/phone-solo/extinction.png) · [Résultat](docs/proofs/E9.7/phone-solo/result.png) | [Noir](docs/proofs/E9.7/phone-solo/blackout.png) · [Regard](docs/proofs/E9.7/phone-solo/return.png) |
+| Téléphone HARD | [25 s](docs/proofs/E9.7/phone-hard/25.png) · [12 s](docs/proofs/E9.7/phone-hard/12.png) · [6 s](docs/proofs/E9.7/phone-hard/6.png) · [2 s](docs/proofs/E9.7/phone-hard/2.png) | [0 s](docs/proofs/E9.7/phone-hard/extinction.png) · [Résultat](docs/proofs/E9.7/phone-hard/result.png) | [Noir](docs/proofs/E9.7/phone-hard/blackout.png) · [Regard](docs/proofs/E9.7/phone-hard/return.png) |
+| Repli 2D solo | [25 s](docs/proofs/E9.7/2d-solo/25.png) · [12 s](docs/proofs/E9.7/2d-solo/12.png) · [6 s](docs/proofs/E9.7/2d-solo/6.png) · [2 s](docs/proofs/E9.7/2d-solo/2.png) | [0 s](docs/proofs/E9.7/2d-solo/extinction.png) · [Résultat](docs/proofs/E9.7/2d-solo/result.png) | [Noir](docs/proofs/E9.7/2d-solo/blackout.png) · [Regard](docs/proofs/E9.7/2d-solo/return.png) |
+
+Le fondu de 110 ms est inclus dans la phase de 480 à 620 ms, comme dans le prototype. [Mesure des 900 images du MP4](docs/proofs/E9.7/noir.json) sur une zone de 1 600 × 570 au-dessus du joueur. Sur cette prise, la phase dure 500 ms. La luminance moyenne baisse de 48 à 1,82 sur 255. Un seul intervalle sous 2, des images 259 à 282 incluses, puis retour avec regard à l’image 283. Le grossissement mesuré est de 1,62. Le recul dépend du temps écoulé depuis la fin précise du regard. À zéro, le joueur ne peut plus avancer. Le pivot dure 250 ms depuis l’orientation courante, y compris si l’œil est déjà de face. La ligne prime à égalité.
+
+**[Son](docs/proofs/E9.7/audio.json).** La dalle et le souffle du prototype pouvaient dépasser le sursaut en valeur efficace. J’ai réduit le gain commun de ces deux effets à 0,8 (−1,94 dB), avec les mêmes fréquences, enveloppes et écho. Le sursaut est inchangé. [Mesure Web Audio](scripts/e97-audio.mjs) à 48 kHz stéréo, 64 tirages par effet audible et par mode, après limiteur. Maximum RMS sur 4 s, puis maximum par tranches de 100 ms.
+
+| Effet | RMS sur 4 s | RMS sur 100 ms |
+| --- | ---: | ---: |
+| Dalle solo | 0,04739 | 0,25069 |
+| Inspiration solo | 0,04785 | 0,16303 |
+| Inspiration HARD | 0,05009 | 0,17014 |
+| Sursaut final | 0,05678 | 0,29404 |
+
+La coupure HARD et l’effet de retour sans regard donnent zéro. L’écho est préparé avant la première coupure. Après `silence()`, aucun résidu des nouveaux sons dans la mesure à partir de 20 ms après l’arrêt. Le jeu continue avec une réverbération refusée dans le test 2D et lors des [trois autres refus audio](docs/proofs/E9.7/refus/erreurs-audio.json).
+
+**Cadence en 1 920 × 1 080.** Chrome, AMD Radeon intégrée, Direct3D 11. [Mesure](scripts/e97-fps.mjs) sur le même parcours au premier niveau, sur les builds [avant](docs/proofs/E9.7/avant.json) et [après](docs/proofs/E9.7/apres.json). Une passe de 16 s par mode et version dont 2 s d’échauffement. À l’arrêt, le reflet sur les dalles est recalculé par paliers de 1 % de lumière. La flamme et l’ombre continuent à évoluer à chaque image.
+
+| Mode | Immobile avant → après | En marche avant → après | Redessins de la pierre à l’arrêt après |
+| --- | ---: | ---: | ---: |
+| Solo | 143,06 → 143,19 i/s | 143,63 → 136,45 i/s | 27 sur 1 245 images |
+| HARD | 142,86 → 142,86 i/s | 143,99 → 138,23 i/s | 25 sur 1 133 images |
+
+La cadence en marche baisse de 5,0 % en solo et de 4,0 % en HARD sur ce poste. Le déplacement impose déjà de redessiner les dalles à chaque image.
+
+**Commandes, visibilité et inactivité.** [21 contrôles de focus](docs/proofs/E9.7/focus/chrome.json), [23 contrôles du clavier HARD](docs/proofs/E9.7/keys/chrome.json), [6 contrôles sur ordinateur et 38 par format tactile](docs/proofs/E9.7/touch/tactile.json) en 360 × 640 et 844 × 390. Changement réel d’onglet pendant le noir et à 5 s de la fin. Barre, ombre, noir, positions et horloge audio figés. Retour du regard et extinction contrôlés à 1 ms près avec l’horloge du jeu pilotée. En temps réel, [résultat du solo immobile](docs/proofs/E9.7/focus/abandon.png) à 27,067 s puis accueil à 67,459 s, saisie du tag comprise dans le délai.
+
+`check-focus.mjs` teste maintenant les 45 s d’absence visible en duel, le solo masqué et l’abandon du solo visible jusqu’à l’accueil. `endurance.mjs` attend aussi le résultat puis l’accueil. Les deux sauts de 46 s de `check-hard-keys.mjs` simulent une seule image tardive et ne font avancer le jeu que de 50 ms chacun. Aucune modification du scénario tactile.
+
+**[Comparaison au moteur de 4cdae6a](docs/proofs/E9.7/comparaison.json).** Paramètres de l’œil identiques sur 100 niveaux. Sur 200 duels à entrées et tirages identiques, mêmes événements et mêmes états de jeu sur 189 623 avances, 508 manches et 189 prises, hors nouveaux champs solo. Mêmes résultats sur 40 000 comparaisons du score et du Nerve. Le test de pondération traverse désormais une vraie coupure avec regard et vérifie aussi les deux compteurs pendant le noir.
+
+**[Endurance](docs/proofs/E9.7/endurance.json).** Sur le build final, `ENDURANCE_MINUTES=20` et serveur de stand local. En 21 min 08,27 s, Chrome a terminé 14 cycles comprenant chacun une partie solo, une partie HARD, un duel et un abandon jusqu’au retour à l’accueil. Les 28 cris des parties au clavier sont détectés. Aucune erreur, requête extérieure ni perte de contexte WebGL. Six contextes aux cinq relevés. Deux premiers essais ont été interrompus pour intégrer la correction du mixage puis celle du recul. Seul l’essai complet sur le build filmé est compté.
+
+**[Vidéo et empreintes](docs/proofs/E9.7/video.json).** Douze prises de 15 s dans `docs/video-raw/`, dont `blackout` (niveau 3 avec regard) et `lantern` (jauge à zéro à l’image 659 puis résultat à l’image 776). Le [script de tournage](scripts/capture.mjs) pilote le temps et les tirages pour montrer les événements voulus. FFprobe confirme 900 images H.264 par prise en 1 920 × 1 080 à 60 i/s et une piste AAC stéréo à 48 kHz. Son décodé sur chaque prise, accueil silencieux. Contrôle visuel d’une image de chaque MP4 et des nouveaux médias du README, [image](docs/proofs/E9.7/gameplay.png) et [GIF](docs/proofs/E9.7/gameplay.gif). Les 103 243 210 octets de MP4 restent hors Git. Les dix anciennes prises sont conservées dans `docs/video-raw/e93/`. Empreintes conformes à E9.3 pour neuf prises et à E9.4 pour `board.mp4`.
+
+**Sortie de `npm test`** (chemin local remplacé par `.`).
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  20 passed (20)
+      Tests  132 passed (132)
+   Start at  00:35:48
+   Duration  5.00s (tests 90%, import 5%, transform 4%, worker 1%)
+```
+
+`npm run build` réussi avec TypeScript et Vite 8.4.1, 44 modules transformés. Les neuf fichiers reconstruits et les douze prises ont les empreintes SHA-256 du manifeste.
+
+### Non vérifié
+
+Pas d’essai manuel sur le matériel du stand ni sur un téléphone physique. Le tactile est émulé dans Chrome. Les simulations ne mesurent pas le comportement du public. Pas de nouvelle validation à l’oreille par Laïd après la réduction de gain. Aucun test de cette version en ligne.
+
+## Jalon E9.7 — 25 secondes par niveau et coupure de lumière — ouvert le 28 décembre 2026
+
+**Le gel est levé par Laïd pour ce jalon.** Il remplace la version du 27 décembre, qui n'a pas été commencée. Laïd a essayé le prototype du superviseur et tranché chaque point ci-dessous.
+
+**Pourquoi.** Un joueur a remarqué qu'on peut durer sans fin. C'est exact : avancer un petit instant à chaque fois que l'œil se détourne, puis s'arrêter, n'est jamais puni. Sur 200 parties simulées en solo avec des pas de 350 ms, toutes sont encore en vie après 15 min, avec un score médian de 9 650, contre 8 700 pour un joueur prudent à 250 ms de réaction. Nos profils ne jouaient pas ainsi. La coupure de lumière répond à un autre retour : les niveaux se ressemblent et le jeu surprend peu.
+
+**Référence locale, hors Git :** `docs/style-ref/e97-prototype.patch`, à appliquer sur `4cdae6a`, et `docs/style-ref/e97-prototype.html` pour l'essayer. C'est une maquette : reprendre son comportement et son rendu, pas forcément son code.
+
+### 1. La lanterne donne le temps
+
+- Solo et HARD, clavier et tactile : **25 s par niveau**, remises à neuf à chaque niveau. Le temps ne s'écoule que pendant `play` et s'arrête page masquée. Le duel ne change pas.
+- À zéro, la lanterne s'éteint, l'œil se retourne en 250 ms et prend le joueur, même immobile. Ensuite, la prise habituelle. Franchir la ligne au même instant l'emporte.
+- **Jauge** dans le HUD, entre le niveau et la distance : flamme dessinée, barre, secondes entières. Rouge sous 8 s. Présente en HARD et sur téléphone, absente en duel.
+- La lumière de la lanterne (flamme, halo, cape, tache au sol, reflet, brume) baisse dès le début du niveau et l'ombre gagne les bords. L'œil reste toujours lisible. Vacillement doux et irrégulier dans les 5 dernières secondes. Repli 2D compris.
+- Solo normal, sous 8 s : `Your light is fading. Hurry!`. Aucun texte en jeu en HARD. Résultat des deux modes : le détail commence par `Your light went out · ` si la lanterne s'est éteinte.
+
+### 2. La coupure de lumière
+
+- Solo et HARD, jamais en duel. **Première coupure garantie au niveau 3, trois au plus aux niveaux multiples de 5, une fois sur deux aux autres à partir du 4.** Jamais sur le premier repos d'un niveau. Tirages et durées comme dans la maquette.
+- Pendant un repos de l'œil, sans annonce par les veines, la crypte s'éteint en 110 ms. Le noir dure 480 à 620 ms, seule la lanterne éclaire. On ne peut pas être pris dans le noir. Le mot d'état et le message disparaissent.
+- Au retour, 72 % du temps, l'œil regarde le joueur, **1,62 fois plus gros**, avec le délai de grâce normal du niveau, puis recule. Sinon, rien n'a bougé.
+- **Un seul noir franc, jamais de clignotement.** Au moins une seconde entre deux coupures.
+- Le temps passé dans le noir ne compte pas dans le Nerve.
+- **Sons.** En solo, une dalle de pierre retombe au loin. En HARD, le vent se tait et rien d'autre. Au retour avec le regard, une grande inspiration toute proche, dans les deux modes. Rien si l'œil n'a pas bougé. Le vent revient ensuite. Reprendre les réglages de la maquette, choisis à l'oreille par Laïd. Aucun de ces sons ne dépasse le sursaut final (contrôler la valeur efficace).
+
+### 3. Ce que la maquette ne règle pas
+
+- Son panneau « Prototype » et le choix du niveau de départ ne doivent pas entrer dans le jeu.
+- L'écho et les bruits sont calculés à la première coupure : les préparer avant, pour éviter un à-coup. Un refus audio du navigateur ne doit pas arrêter la partie. `silence()` doit aussi couper ces sons au retour à l'accueil.
+- Le recul de l'œil dépend du nombre d'images : le calculer sur le temps.
+- La crypte est redessinée à chaque image tant que la lumière baisse. Mesurer la cadence joueur immobile et en marche, et la comparer à la version actuelle. Limiter les redessins si elle baisse.
+- `tests/nerve.test.ts` échoue avec la maquette, qui consomme des tirages en plus. Adapter le test sans affaiblir ce qu'il vérifie.
+
+### 4. Simulation, textes et vidéo
+
+- `scripts/simulation.mjs` : ajouter les joueurs à petits pas (350, 500, 700, 900 et 1 100 ms, réactions de 180 et 250 ms) et le comportement « lâche quand la lumière saute ». Critères : aucune partie à petits pas au-delà de 60 s, moins de 0,5 % des parties normales éteintes, moins de 5 % de prises par coupure pour un joueur averti. Le superviseur obtient 27 s, 0 % et 1 à 3 %.
+- README : règles dans « How to play », nombre de tests, chiffres de la nouvelle simulation, son, et retour automatique. En solo, une partie abandonnée se termine maintenant par la lanterne, puis le résultat revient à l'accueil. Phrases simples, sans tiret long.
+- `scripts/capture.mjs` : la jauge change l'image du jeu, donc toutes les prises sont à refaire. Ajouter `blackout` (coupure avec regard, solo) et `lantern` (fin de la lumière). Même format, sorties dans `docs/video-raw/`. Garder les anciennes dans `docs/video-raw/e93/`.
+- Remplacer dans le README l'image et le GIF de jeu par les nouveaux.
+
+**Ne pas toucher** aux réglages existants de l'œil, à la vitesse, au calcul du score, au duel, au sursaut final ni à l'accueil.
+
+**Preuves attendues**
+
+- Tests : temps, remise à neuf, priorité de la ligne, extinction immobile et en marche, répartition des coupures par niveau, absence en duel, impossibilité d'être pris dans le noir, noir hors Nerve.
+- Captures sur le build à 25, 12, 6 et 2 s, extinction, noir, retour avec regard. Solo, HARD et téléphone.
+- Dans Chrome : partie immobile jusqu'à l'accueil, page masquée pendant le noir et à 5 s de la fin, reprise exacte. Mesure des sons.
+- `npm test`, `npm run build`, `check-touch.mjs`, `check-hard-keys.mjs`, `check-focus.mjs`. Si un script laissait un joueur immobile plus de 25 s, l'adapter et le dire.
+- Endurance de 20 minutes au moins, solo, HARD et duel, sans erreur ni perte de contexte.
+
+Deux commits au plus (jeu, puis captures et textes), sans envoi vers GitHub. Le gel reprend dès la livraison.
+
 ## Audit E9.6 — accepté, le gel reprend — 27 décembre 2026
 
 **E9.6 (`7cedbd0`) est accepté.** Différences relues, 117 tests et build relancés par le superviseur sur une copie propre. La partie survit au changement de fenêtre dans tous les modes, le jeu et le son s'arrêtent page masquée, le retour à l'accueil après 45 s reste en place. À rejouer en ligne après l'envoi par Laïd.
