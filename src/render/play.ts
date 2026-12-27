@@ -1,6 +1,7 @@
 import type { Game } from '../engine/game'
 import { isMoving, meters } from '../engine/game'
-import { BETWEEN, SCARE } from '../engine/settings'
+import { BETWEEN, FADING, LIGHT, SCARE } from '../engine/settings'
+import { lanternForce } from './flame'
 import { playEyePose, fearPose, type EyeRenderer } from './eye'
 import type { Floor } from './corridor'
 import { drawCrypt } from './crypt'
@@ -22,6 +23,8 @@ export class PlayView {
   private lastLevel = 1
   private returnStart = -Infinity
   private fearShown = false
+  private retreatAt = -Infinity
+  private floorFuel = 1
 
   setup(g: Game, tactile = false) {
     byId('scare').querySelectorAll('.walker').forEach(canvas => canvas.remove())
@@ -31,6 +34,7 @@ export class PlayView {
     this.positions = g.players.map(p => p.distance)
     this.lastLevel = g.level
     this.returnStart = -Infinity
+    this.retreatAt = -Infinity
     this.floor = undefined
     this.wake = new MistWake()
     this.fearShown = false
@@ -55,7 +59,26 @@ export class PlayView {
       signal.textContent = solo ? 'Level cleared' : 'P' + (g.winner + 1) + ' wins round ' + g.level
       hint = solo ? 'It is getting faster…' : 'First to two rounds wins.'
     }
+    if (solo && !g.hard && g.stage === 'play' && g.light < 8_000) hint = 'Your light is fading. Hurry!'
+    const out = g.eye.lid === 'dark' && g.stage === 'play'
+    // Le fondu suit le temps de jeu, y compris si l’onglet est masqué en cours de coupure.
+    byId('blackout').style.opacity = out ? String(Math.min(1, g.eye.elapsed / 110) ** 1.7) : '0'
+    if (out) { signal.textContent = ''; hint = '' }
     byId('message').textContent = hint
+    byId('scene').classList.toggle('out', out)
+    const fuel = solo && g.stage !== 'between' ? lanternForce(g.light, g.out, FADING, time) : 1
+    // La jauge donne la même durée que la lanterne, lisible depuis la file.
+    const gauge = byId('fuel')
+    gauge.hidden = !solo
+    if (solo) {
+      const left = g.out ? 0 : g.stage === 'between' ? LIGHT : g.light
+      gauge.classList.toggle('low', left < 8_000)
+      gauge.querySelector('b')!.style.transform = 'scaleX(' + left/LIGHT + ')'
+      gauge.querySelector('span')!.textContent = String(Math.ceil(left/1000))
+    }
+    // À l’arrêt, le reflet sur la pierre ne varie que par paliers de 1 %.
+    const relit = Math.abs(this.floorFuel - fuel) >= .01 || (fuel === 0 && this.floorFuel !== 0)
+    byId('dusk').style.opacity = String(g.stage === 'scare' && !g.out ? 0 : .97*(1-fuel))
     const scareAge = SCARE[g.mode] - g.pause
     const fear = g.stage === 'scare' && scareAge >= petrificationMs
     const startCry = fear && !this.fearShown
@@ -77,9 +100,10 @@ export class PlayView {
     const camera = chaseCamera(this.positions)
     const dark = g.players.map((_,i) => g.stage === 'scare' && g.seen.includes(i))
     const depths = this.positions.map((z,i) => dark[i] ? -1 : z)
-    if (!this.floor || depths.some((z,i) => z !== this.lampDepths[i]) || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight
+    if (!this.floor || relit || depths.some((z,i) => z !== this.lampDepths[i]) || this.floor.w !== canvas.clientWidth || this.floor.h !== canvas.clientHeight
       || this.camera?.follow !== camera.follow || this.camera.back !== camera.back) {
-      this.floor = drawCrypt(canvas,!solo,camera,this.positions,dark,g.hard)
+      this.floor = drawCrypt(canvas,!solo,camera,this.positions,dark,g.hard,fuel)
+      this.floorFuel = fuel
       this.lampDepths = depths
       this.camera = camera
     }
@@ -87,7 +111,7 @@ export class PlayView {
     const frontFeet = g.players.map((p,i) => {
       const stone = g.stage === 'scare' && g.seen.includes(i)
       const moving = g.stage === 'play' && isMoving(g, p, held)
-      return this.walkers[i].draw(floor,this.positions[i],!solo,stone?'stone':moving?'walking':'still',time,camera,g.level)
+      return this.walkers[i].draw(floor,this.positions[i],!solo,stone?'stone':moving?'walking':'still',time,camera,g.level,fuel)
     })
     floor.drawMist?.(time,this.wake.sample(this.positions,time),frontFeet)
     const pause = !solo && g.players[g.winner]?.wins === 2 ? BETWEEN.victory : BETWEEN[g.mode]
@@ -101,8 +125,14 @@ export class PlayView {
     const globe = projectEye(floor.w,floor.h,camera,wound)
     byId('scene').style.setProperty('--wound',String(wound))
     const eye = byId('game-eye')
+    // Au retour de la lumière, l'œil est bien plus près, puis il recule.
+    // L’instant de fin du regard peut tomber entre deux images.
+    if (g.eye.surge && g.stage === 'play') this.retreatAt = time + g.eye.duration - g.eye.elapsed
+    if (g.stage === 'between') this.retreatAt = Math.min(this.retreatAt, time)
+    // Même recul que les 9 % par image du prototype à 60 Hz.
+    const near = 1 + .62 * .91 ** (Math.max(0, time - this.retreatAt) * .06)
     eye.style.top = globe.y + 'px'
-    eye.style.transform = 'translate(-50%,-50%) scale(' + globe.diameter/eye.clientWidth + ')'
+    eye.style.transform = 'translate(-50%,-50%) scale(' + near*globe.diameter/eye.clientWidth + ')'
     eye.style.opacity = String(1-.84*wound)
     const pose = playEyePose(g.eye, direction, time, g.level, g.hard)
     this.renderer.draw(eye, { ...pose, wound })

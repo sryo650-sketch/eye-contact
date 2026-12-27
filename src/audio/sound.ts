@@ -211,8 +211,13 @@ export class Sound {
   }
   update(game: Game, pulse: number) {
     if (!this.ctx || !this.mix) return
-    // Le vent traverse les changements de niveau. Seule la prise le coupe net.
-    if (game.stage === 'play') this.fadeWind(true, 1.2)
+    // Préparer la réverbération dès le départ, jamais au milieu d’une coupure.
+    if (game.mode === 'solo' && this.room === undefined) this.room = safely(() => this.crypt()) ?? null
+    // En HARD, couper aussi la fin du dernier pas et le reliquat de l’écho.
+    const volume = game.hard && game.eye.lid === 'dark' && game.stage === 'play' ? 0 : 1
+    const mix = this.mix
+    safely(() => { if (mix.gain.value !== volume) mix.gain.value = volume })
+    if (game.stage === 'play') this.fadeWind(game.eye.lid !== 'dark', game.eye.lid === 'dark' ? 0 : 1.2)
     else if (game.stage === 'scare') this.fadeWind(false, 0)
     else if (game.stage === 'result') this.fadeWind(false, .35)
     const active = game.stage === 'play' && !game.hard
@@ -236,6 +241,8 @@ export class Sound {
     this.fadeWind(false, this.hidden ? 0 : .35)
     for (const voice of this.bed) if (voice) stopVoice(voice)
     this.bed = []
+    // La queue de réverbération reste sur l’ancien mix, même en cas de relance immédiate.
+    this.room = undefined
     // Les sons brefs déjà engagés finissent sur un bus débranché.
     const { ctx, mix, limiter } = this
     if (ctx && mix && limiter) {
@@ -269,6 +276,71 @@ export class Sound {
     const volume = .93 + Math.random() * .14
     this.hit(156*pitch, 63*pitch, .085, .082*volume, 'triangle', .008, pan)
     this.hit(710*pitch, 245*pitch, .032, .021*volume, 'triangle', .003, pan)
+  }
+  // Écho de pierre et souffle, calculés une fois.
+  private room?: { bus: GainNode; noise: AudioBuffer; ctx: AudioContext } | null
+  private buffers?: { echo: AudioBuffer; noise: AudioBuffer }
+  private prepare(ctx: AudioContext) {
+    // Ne pas avancer la suite de tirages de l’œil pour produire le bruit.
+    let seed = crypto.getRandomValues(new Uint32Array(1))[0]
+    const random = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 2 ** 32)
+    const rate = ctx.sampleRate
+    const echo = ctx.createBuffer(2, Math.round(rate * 2.4), rate)
+    for (let c = 0; c < 2; c++) {
+      const d = echo.getChannelData(c); let low = 0
+      for (let i = 0; i < d.length; i++) {
+        const t = i / rate
+        // Les aigus s'éteignent plus vite que les graves entre des murs de pierre.
+        const k = .55 * Math.exp(-t * 1.6) + .03
+        low += k * ((random() * 2 - 1) - low)
+        d[i] = low * Math.exp(-t * 2.3) * Math.min(1, t / .012)
+      }
+    }
+    const noise = ctx.createBuffer(1, rate * 3, rate), n = noise.getChannelData(0)
+    for (let i = 0; i < n.length; i++) n[i] = random() * 2 - 1
+    return { echo, noise }
+  }
+  private crypt() {
+    const ctx = this.ctx!
+    const { echo, noise } = this.buffers ??= this.prepare(ctx)
+    const bus = ctx.createGain(), wet = ctx.createGain(), room = ctx.createConvolver()
+    room.buffer = echo; wet.gain.value = .9
+    // Marge de 1,94 dB sur les deux effets, avant le limiteur commun.
+    bus.gain.value = .8
+    bus.connect(this.mix!); bus.connect(room).connect(wet).connect(this.mix!)
+    return { bus, noise, ctx }
+  }
+  // Bruit filtré : courbe de volume et courbe de fréquence en [seconde, valeur].
+  private air(type: BiquadFilterType, q: number, hz: [number, number][], vol: [number, number][], wait = 0) {
+    const { bus, noise, ctx } = this.room!, t = ctx.currentTime + wait
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain()
+    src.buffer = noise; f.type = type; f.Q.value = q
+    f.frequency.setValueAtTime(hz[0][1], t); g.gain.setValueAtTime(0.0001, t)
+    for (const [at, v] of hz.slice(1)) f.frequency.exponentialRampToValueAtTime(v, t + at)
+    for (const [at, v] of vol) g.gain.linearRampToValueAtTime(v, t + at)
+    src.connect(f).connect(g).connect(bus)
+    src.start(t, Math.random() * 2); src.stop(t + vol[vol.length - 1][0] + .05)
+  }
+  private boom(from: number, to: number, seconds: number, volume: number, wait = 0) {
+    const { bus, ctx } = this.room!, t = ctx.currentTime + wait
+    const o = ctx.createOscillator(), g = ctx.createGain()
+    o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + seconds * .4)
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(volume, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + seconds)
+    o.connect(g).connect(bus); o.start(t); o.stop(t + seconds)
+  }
+  // Une dalle retombe loin derrière. En HARD, seul le vent se tait.
+  cut(silent: boolean) {
+    if (!this.room || this.muted || silent) return
+    safely(() => this.boom(88, 41, .75, .38))
+    safely(() => this.air('lowpass', .7, [[0, 620], [.22, 130]], [[.006, .50], [.05, .18], [.34, 0]]))
+    safely(() => this.air('bandpass', 1.4, [[0, 430], [.4, 250]], [[.05, .10], [.22, .05], [.45, 0]], .05))
+  }
+  lights(seen: boolean) {
+    if (!this.room || this.muted || !seen) return
+    // Une très grande bouche inspire tout près, puis relâche l'air.
+    safely(() => this.air('bandpass', 1.6, [[0, 300], [.34, 1250]], [[.03, .55], [.24, 1.25], [.37, 0]]))
+    safely(() => this.air('bandpass', 1.1, [[0, 620], [.75, 170]], [[.10, .60], [.35, .32], [.85, 0]], .36))
+    safely(() => this.boom(47, 34, .9, .20))
   }
   scare() {
     if (!this.ctx || this.muted) return

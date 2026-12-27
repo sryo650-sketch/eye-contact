@@ -34,6 +34,36 @@ function context() {
 }
 afterEach(() => vi.unstubAllGlobals())
 
+it('prépare les effets avant le noir et ne retente pas un tampon refusé à la coupure', () => {
+  const audio = context(), sound = new Sound()
+  Object.assign(audio, { sampleRate: 48000 })
+  const game = start('solo', () => .5)
+  sound.unlock()
+  sound.update(game, 0)
+  expect(audio.createBuffer).toHaveBeenCalledWith(2, 115200, 48000)
+  game.eye.lid = 'dark'
+  sound.update(game, 0)
+  sound.cut(false)
+  sound.lights(true)
+  expect(audio.createBuffer).toHaveBeenCalledTimes(2) // Écho et vent.
+  sound.scare()
+  expect(audio.createOscillator).toHaveBeenCalledTimes(7)
+  sound.silence()
+})
+
+it('rend le noir silencieux en HARD et rend le son avec la lumière', () => {
+  const audio = context(), sound = new Sound()
+  const game = start('hard', () => .5)
+  sound.unlock()
+  const mix = audio.createGain.mock.results[0].value.gain
+  game.eye.lid = 'dark'
+  sound.update(game, 0)
+  expect(mix.value).toBe(0)
+  game.eye.lid = 'open'
+  sound.update(game, 0)
+  expect(mix.value).toBe(1)
+})
+
 it('suspend tout le son sans modifier le choix de sourdine', () => {
   const audio = context(), sound = new Sound()
   sound.unlock()

@@ -1,7 +1,7 @@
 import { AFTER_TWITCH, CLOSING, FIRST_SLEEP, LONG_STARE, TWITCH, levelParams, pupilCueParams } from './settings'
 
 export type Random = () => number
-type Lid = 'closed' | 'opening' | 'open' | 'closing' | 'fake'
+type Lid = 'closed' | 'opening' | 'open' | 'closing' | 'fake' | 'dark'
 const sides = ['left', 'right', 'up', 'down'] as const
 export interface Turn { side: typeof sides[number]; tilt: number }
 
@@ -19,12 +19,17 @@ export interface Eye {
   elapsed: number
   duration: number
   longStare?: true
+  cut?: true
+  surge?: true
+  from?: number
   plan?: { fake: boolean; showCue: boolean }
   afterFake?: Eye
   turn?: Turn
 }
 
-function range([min, max]: readonly [number, number], random: Random) {
+const DARK = [480, 620] as const
+const SURGE_CHANCE = .72
+export function range([min, max]: readonly [number, number], random: Random) {
   return min + random() * (max - min)
 }
 export function eye(lid: Lid, duration: number): Eye {
@@ -53,12 +58,19 @@ export function nextEye(current: Eye, level: number, random: Random, allowLongSt
   const p = levelParams(level)
   switch (current.lid) {
     case 'closed': {
+      if (current.cut) return { ...eye('dark', range(DARK, random)), turn: current.turn }
       const turn = chooseTurn(current.turn, random)
       if (!current.plan?.fake) return { ...eye('opening', p.warn), turn }
       const twitch = eye('fake', range(TWITCH, random))
       twitch.turn = turn
       twitch.afterFake = { ...away(range(AFTER_TWITCH, random), level, random), turn }
       return twitch
+    }
+    case 'dark': {
+      const turn = chooseTurn(current.turn, random)
+      return random() < SURGE_CHANCE
+        ? { ...eye('open', range(p.stare, random)), turn, surge: true }
+        : { ...eye('closed', range([900, 1500], random)), plan: { fake: false, showCue: true }, turn: current.turn }
     }
     case 'fake': return current.afterFake!
     case 'opening':
@@ -71,11 +83,11 @@ export function nextEye(current: Eye, level: number, random: Random, allowLongSt
   }
 }
 
-export function openness({ lid, elapsed, duration }: Eye) {
+export function openness({ lid, elapsed, duration, from = 0 }: Eye) {
   const t = elapsed / duration
   switch (lid) {
-    case 'closed': return 0
-    case 'opening': return t ** 1.6
+    case 'closed': case 'dark': return 0
+    case 'opening': return from + (1 - from) * t ** 1.6
     case 'open': return 1
     case 'closing': return 1 - t
     case 'fake': return Math.sin(t * Math.PI) * 0.5

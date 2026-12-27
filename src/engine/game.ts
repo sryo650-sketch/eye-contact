@@ -1,5 +1,5 @@
-import { eye, firstEye, nextEye, type Eye, type Random, type Turn } from './eye'
-import { AFTER_SCARE, BETWEEN, LONG_STARE, SCARE, SPEED, TRACK, levelParams } from './settings'
+import { eye, openness, firstEye, nextEye, range, type Eye, type Random, type Turn } from './eye'
+import { AFTER_SCARE, BETWEEN, LIGHT, LONG_STARE, SCARE, SNATCH, SPEED, TRACK, levelParams } from './settings'
 
 export type Mode = 'solo' | 'duel'
 export type Cue = 'opening' | 'open' | 'closing' | 'scare' | 'level'
@@ -7,6 +7,10 @@ interface Player { key: string; distance: number; wins: number; blocked: boolean
 export interface Game {
   mode: Mode
   hard: boolean
+  cuts: number
+  light: number
+  out: boolean
+  rests: number
   stage: 'play' | 'scare' | 'between' | 'result'
   level: number
   players: Player[]
@@ -25,11 +29,19 @@ export interface Game {
   }
 }
 
+// Coupures prévues à l'entrée d'un niveau. La première est garantie au niveau 3.
+function cutsFor(level: number, random: Random) {
+  if (level < 3) return 0
+  if (level % 5 === 0) return 3
+  return level === 3 || random() < .5 ? 1 : 0
+}
+
 export function start(selection: Mode | 'hard', random: Random, previousTurn?: Turn, duelKeys: readonly [string, string] = ['a', 'l']): Game {
   const hard = selection === 'hard'
   const mode = hard ? 'solo' : selection
   const keys = mode === 'duel' ? duelKeys : [hard ? 'h' : ' ']
-  return { mode, hard, stage: 'play', level: 1, eye: firstEye(random, 1, previousTurn), pause: 0,
+  return { mode, hard, stage: 'play', light: LIGHT, out: false, cuts: 0, rests: 0,
+    level: 1, eye: firstEye(random, 1, previousTurn), pause: 0,
     openingsThisRound: 0, normalStaresDue: 0,
     players: keys.map(key => ({ key, distance: 0, wins: 0, blocked: false })),
     winner: -1, seen: [],
@@ -56,7 +68,7 @@ function moveHeld(g: Game, p: Player, down: ReadonlySet<string>) {
 }
 
 export function isMoving(g: Game, p: Player, down: ReadonlySet<string>) {
-  return !p.blocked && moveHeld(g, p, down)
+  return !g.out && !p.blocked && moveHeld(g, p, down)
 }
 
 export function release(g: Game, key?: string, down?: ReadonlySet<string>): Game {
@@ -76,6 +88,9 @@ function endPause(g: Game, random: Random) {
     g.stage = 'result'
   } else {
     g.level++
+    g.cuts = g.mode === 'solo' ? cutsFor(g.level, random) : 0
+    g.rests = 0
+    g.light = LIGHT
     g.openingsThisRound = 0
     g.stage = 'play'
     g.eye = firstEye(random, g.level, g.eye.turn)
@@ -139,6 +154,8 @@ export function advance(previous: Game, delta: number, down: ReadonlySet<string>
     const finishIn = moving.map(p => (TRACK - p.distance) / SPEED)
     const first = Math.min(...finishIn)
     dt = Math.min(dt, first)
+    const burning = g.mode === 'solo' && !g.out
+    if (burning) dt = Math.min(dt, g.light)
     if (g.mode === 'solo' && (g.eye.lid === 'closed' || g.eye.lid === 'fake')) {
       g.nerve.safeMs += dt
       if (moving.length) g.nerve.movingMs += dt
@@ -146,17 +163,34 @@ export function advance(previous: Game, delta: number, down: ReadonlySet<string>
     for (const p of moving) p.distance += SPEED * dt
     left -= dt
     g.eye.elapsed += dt
+    if (burning) g.light -= dt
     if (dt === first) {
       win(g, g.players.indexOf(moving[finishIn.indexOf(first)]))
       cues.push('level')
+    } else if (burning && g.light <= 0) {
+      // Plus de lumière : l'œil se retourne et prend le joueur, même immobile.
+      g.out = true
+      g.eye = { ...eye('opening', SNATCH), turn: g.eye.turn, from: openness(g.eye) }
+    } else if (g.out && g.eye.elapsed >= g.eye.duration) {
+      g.eye = { ...eye('open', 1000), turn: g.eye.turn }
+      catchPlayers(g, g.players)
+      cues.push('scare')
     } else if (g.eye.elapsed >= g.eye.duration) {
       const eligible = g.mode === 'duel'
         ? g.openingsThisRound + 1 >= LONG_STARE.firstDuelOpening
         : g.level >= LONG_STARE.minLevel
+      const wasDark = g.eye.lid === 'dark'
       g.eye = nextEye(g.eye, g.level, random, eligible && g.normalStaresDue === 0)
       if (g.eye.lid === 'open') {
         g.openingsThisRound++
         g.normalStaresDue = g.eye.longStare ? LONG_STARE.normalOpeningsBetween : Math.max(0, g.normalStaresDue - 1)
+      }
+      if (g.eye.lid === 'closed' && g.cuts > 0 && !wasDark) {
+        // Couper pendant la marche, sans prévenir par les veines.
+        if (++g.rests === 1 || random() < .6) {
+          g.cuts--
+          g.eye = { ...g.eye, duration: range([450, 1000], random), cut: true, plan: { fake: false, showCue: false } }
+        }
       }
       const lid = g.eye.lid
       if (lid === 'opening' || lid === 'open' || lid === 'closing') cues.push(lid)

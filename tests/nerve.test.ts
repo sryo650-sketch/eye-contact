@@ -44,16 +44,19 @@ describe('Score Nerve', () => {
       expect(nervePercent(g)).toBe(33)
       g = run(g, g.pause)
     }
-    // La première feinte est déjà planifiée ; choisir le repos qui la suit.
+    // Après la feinte, imposer 1 000 ms de repos puis une coupure avec regard.
     const draws = [.5, 0, 1, 1]
     g = advance(g, 1200, new Set([' ']), () => draws.shift()!).game
     const still = new Set<string>()
-    g = advance(g, 250 + 1200 + 570 + 285, still, () => 1).game
+    g = advance(g, 250 + 1000, still, () => 1).game
+    expect(g.eye).toMatchObject({ lid: 'dark', duration: 620 })
+    expect(g.nerve).toMatchObject({ safeMs: 2450, movingMs: 1200 })
+    g = advance(g, 620 + 285, still, min).game
     expect(g.eye.lid).toBe('open')
     g = run(g, 1701, true)
     expect(g.stage).toBe('result')
     expect(score(g)).toBe(2 * 1167 + 19)
-    expect(nervePercent(g)).toBe(Math.round(100 * (125 + 1200) / (375 + 1200 + 250 + 1200)))
+    expect(nervePercent(g)).toBe(Math.round(100 * (125 + 1200) / (375 + 1200 + 250 + 1000)))
   })
 
   it('distingue un score E1 sans mesure du Nerve nul ou maximal', () => {

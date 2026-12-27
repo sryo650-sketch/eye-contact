@@ -21,7 +21,7 @@ let tactile = false
 const sound = new Sound()
 const board = liveBoard()
 const eyeRenderer = createEyeRenderer()
-const play = new PlayView(eyeRenderer, pan => sound.step(pan))
+const play = new PlayView(eyeRenderer, pan => { if (game?.eye.lid !== 'dark') sound.step(pan) })
 const attract = attractView(byId('cover-eye'), eyeRenderer)
 installFullscreen()
 const dialog = byId<HTMLDialogElement>('reset')
@@ -124,7 +124,7 @@ function result(g: Game) {
     const position = rank(board.read().top, run.score)
     board.record(run, gameDay)
     byId('result-title').textContent = run.score.toLocaleString('en-US') + ' pts'
-    byId('result-detail').textContent = 'Level ' + g.level + ' · Nerve ' + nerveLabel(run.nerve)
+    byId('result-detail').textContent = (g.out ? 'Your light went out · ' : '') + 'Level ' + g.level + ' · Nerve ' + nerveLabel(run.nerve)
       + (position <= 10 ? ' · #' + position + ' today' : ' · Outside today’s top 10')
     if (position <= 10) {
       pending = run
@@ -147,8 +147,11 @@ function tick(t: number) {
   // Comme la maquette, une image tardive ne fait pas bondir les joueurs.
   const dt = Math.min(50, Math.max(0, t - lastFrame))
   lastFrame = t
+  const lid = game.eye.lid
   const next = advance(game, dt, held(), Math.random)
   game = next.game
+  if (game.stage === 'play' && game.eye.lid === 'dark' && lid !== 'dark') sound.cut(game.hard)
+  if (lid === 'dark' && game.eye.lid !== 'dark') sound.lights(!!game.eye.surge)
   sound.update(game, vascularCue(pupilCue(game.eye, game.level), game.level).pulse)
   if (game.stage === 'result') result(game)
   else if (play.draw(game, held(), t - hiddenDuration, tactile)) sound.scare()

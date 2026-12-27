@@ -63,7 +63,7 @@ function renderer(canvas: HTMLCanvasElement) {
   const mist=groundMist(dust)
   scene.addEventListener('webglcontextlost',()=>{scene.hidden=true;dust.hidden=true})
   const litSeams=new Path2D()
-  return (w:number,h:number,two:boolean,cam?:ChaseCamera,distances:readonly number[]=[],dark:readonly boolean[]=[],hard=false):Floor=>{
+  return (w:number,h:number,two:boolean,cam?:ChaseCamera,distances:readonly number[]=[],dark:readonly boolean[]=[],hard=false,fuel=1):Floor=>{
     if(gl.isContextLost())return drawCorridor(canvas,two,cam)
     const scale=Math.min(1,1920/w)
     const W=Math.max(1,Math.round(w*scale)), H=Math.max(1,Math.round(h*scale))
@@ -77,9 +77,9 @@ function renderer(canvas: HTMLCanvasElement) {
     const offset=.277*25/108*h/(.66*w)
     const depth=(i:number)=>distances[i]!==undefined && !dark[i]?distances[i]/100:-4
     gl.uniform4f(lamps,(two?-.48:0)+offset,depth(0),.48+offset,depth(1))
-    gl.uniform3fv(reflection,hard ? hardLight : [.14,.79,1])
+    gl.uniform3fv(reflection,(hard ? hardLight : [.14,.79,1]).map(v=>v*fuel))
     mist?.place(w,h,cam,(two?-.48:0)+offset,distances[0]===undefined?-4:distances[0]/100,
-      .48+offset,distances[1]===undefined?-4:distances[1]/100,dark,two,hard)
+      .48+offset,distances[1]===undefined?-4:distances[1]/100,dark,two,hard,fuel)
     gl.drawArrays(gl.TRIANGLES,0,mesh.length/7)
     pen.clearRect(0,0,480,270)
     for(const [x,y,z,s] of motes) {
@@ -92,8 +92,8 @@ function renderer(canvas: HTMLCanvasElement) {
   }
 }
 const scenes=new WeakMap<HTMLCanvasElement,ReturnType<typeof renderer>>()
-export function drawCrypt(canvas:HTMLCanvasElement,duel:boolean,camera?:ChaseCamera,distances?:readonly number[],dark?:readonly boolean[],hard=false) {
+export function drawCrypt(canvas:HTMLCanvasElement,duel:boolean,camera?:ChaseCamera,distances?:readonly number[],dark?:readonly boolean[],hard=false,fuel=1) {
   if(!scenes.has(canvas))scenes.set(canvas,renderer(canvas))
   const draw=scenes.get(canvas)
-  return draw ? draw(canvas.clientWidth,canvas.clientHeight,duel,camera,distances,dark,hard) : drawCorridor(canvas,duel,camera)
+  return draw ? draw(canvas.clientWidth,canvas.clientHeight,duel,camera,distances,dark,hard,fuel) : drawCorridor(canvas,duel,camera)
 }

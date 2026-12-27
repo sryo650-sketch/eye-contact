@@ -50,7 +50,7 @@ export function groundMist(host: HTMLCanvasElement) {
   layer.setAttribute('aria-hidden','true')
   host.after(layer)
   return {
-    place(w:number,h:number,cam:ChaseCamera|undefined,x1:number,z1:number,x2:number,z2:number,dark:readonly boolean[],duel:boolean,hard:boolean) {
+    place(w:number,h:number,cam:ChaseCamera|undefined,x1:number,z1:number,x2:number,z2:number,dark:readonly boolean[],duel:boolean,hard:boolean,fuel:number) {
       // La nappe ne contient que des formes diffuses. Garder la pierre en pleine résolution.
       const W=Math.min(640,w),H=Math.max(1,Math.round(h*.58*W/w))
       if(layer.width!==W || layer.height!==H){layer.width=W;layer.height=H}
@@ -63,7 +63,7 @@ export function groundMist(host: HTMLCanvasElement) {
       gl.uniform2f(lanes,duel ? -.48 : 0,.48)
       gl.uniform4f(lamps,x1,z1,x2,z2)
       gl.uniform3fv(glow,hard ? hardLight : [.29,.80,.89])
-      gl.uniform2f(lit,Number(!dark[0]),Number(!dark[1]))
+      gl.uniform2f(lit,Number(!dark[0])*fuel,Number(!dark[1]))
     },
     draw(now:number,wake?:Uint8Array<ArrayBuffer>,frontFeet?:readonly number[]) {
       gl.uniform2f(front,frontFeet?.[0] ?? 2,frontFeet?.[1] ?? 2)

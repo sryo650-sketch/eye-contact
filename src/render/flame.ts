@@ -10,6 +10,16 @@ function noise(t:number) {
   return (1-k)*sample(i)+k*sample(i+1)
 }
 
+// Force de la lanterne du joueur solo : 1 en temps normal, 0 une fois éteinte.
+export function lanternForce(light:number,out:boolean,fading:number,time:number) {
+  if(out)return 0
+  if(light>=fading)return 1
+  const f=.10+.90*(light/fading)**.85
+  // Vacillement irrégulier et doux dans les cinq dernières secondes.
+  const weak=Math.max(0,1-light/5000)
+  return f*(1-weak*(.20+.20*noise(time*.0042)+.10*noise(time*.0105+60)))
+}
+
 export class Flame {
   private lastTime=NaN
   private lastX=0
@@ -20,7 +30,7 @@ export class Flame {
 
   constructor(private readonly player:number) {}
 
-  update(time:number,x:number,moving:boolean,stone:boolean) {
+  update(time:number,x:number,moving:boolean,stone:boolean,fuel=1) {
     const ms=time-this.lastTime
     if(stone || !(ms>=0) || ms>200){
       this.speed=this.tilt=this.rate=this.motion=0
@@ -49,8 +59,8 @@ export class Flame {
     return {
       tip:this.tilt, seconds,
       agitation:.60+.42*this.motion+.55*gust,
-      height:9.5*(1+.055*slow+.035*quick-.07*this.motion-.10*gust),
-      intensity:.905+.035*slow+.018*quick,
+      height:9.5*(.42+.58*fuel)*(1+.055*slow+.035*quick-.07*this.motion-.10*gust),
+      intensity:fuel*(.905+.035*slow+.018*quick),
     }
   }
 }
@@ -58,6 +68,8 @@ export class Flame {
 // Repli 2D : dessiner du bas vers le haut, avec un retard croissant sur
 // chaque tranche. Le repère est vertical et son origine est la mèche.
 export function paintFlame(g:CanvasRenderingContext2D,fire:ReturnType<Flame['update']>,tint:string) {
+  if (!fire.intensity) return
+  g.globalAlpha *= Math.min(1,fire.intensity/.13)
   const {height,tip,seconds,agitation}=fire
   g.beginPath()
   g.moveTo(0,0)
@@ -65,7 +77,7 @@ export function paintFlame(g:CanvasRenderingContext2D,fire:ReturnType<Flame['upd
     const u=side<0 ? i/16 : 1-i/16
     const wave=noise(1.55*seconds-1.25*u)+.38*noise(3.4*seconds-2.3*u+11)
     const axis=tip*u*u+agitation*1.18*u**1.7*wave
-    const radius=3.18*(u+.05)**.52*(1-u)**.8
+    const radius=3.18*Math.min(1,height/7.6)*(u+.05)**.52*(1-u)**.8
     g.lineTo(axis+side*radius,-height*u)
   }
   g.closePath()

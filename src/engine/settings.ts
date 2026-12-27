@@ -8,6 +8,10 @@ export const LONG_STARE = {
   minLevel: 4, firstDuelOpening: 3, chance: 1/8,
   duration: [4000, 5000], normalOpeningsBetween: 3,
 } as const
+// La lanterne donne le temps d'un niveau solo. Elle faiblit pendant FADING.
+export const LIGHT = 25_000
+export const FADING = LIGHT
+export const SNATCH = 250
 export const CLOSING = 250
 export const AFTER_SCARE = 300
 export const SCARE = { solo: 1700, duel: 1100 }

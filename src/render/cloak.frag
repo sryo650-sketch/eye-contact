@@ -148,6 +148,7 @@ vec3 litGlass(vec2 q,vec3 tint,float grain){
   float axis=flameShape.x*u*u+1.18*flameShape.w*pow(u,1.7)*wave;
   float swell=1.+.13*plume(2.5*t-2.2*u,15.3);
   float radius=3.18*swell*pow(u+.05,.52)*pow(max(0.,1.-u),.80);
+  radius*=min(1.,flameShape.y/7.6);
   float d=abs(w.x-axis), blur=.34+.62*u;
   float skin=1.-smoothstep(radius-blur,radius+.55*blur,d);
   skin*=smoothstep(-.05,.10,h)*(1.-smoothstep(.80,1.06,h));
@@ -159,7 +160,7 @@ vec3 litGlass(vec2 q,vec3 tint,float grain){
   light*=1.-.8*wick*(1.-.5*skin);
   light=mix(light,1.08*mix(tint,vec3(1.),.38),.86*skin);
   light=mix(light,vec3(1.,.975,.86)*1.04,min(1.,1.55*core));
-  return mix(light,.62*tint,.55*root);
+  return mix(light,.62*tint,.55*root)*smoothstep(0.,.13,lamp.w);
 }
 
 // Coordonnées de la cage avant sa rotation autour de l’anse.
