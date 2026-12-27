@@ -38,7 +38,7 @@ export class PlayView {
     byId('foot').hidden = byId('sound').hidden = g.hard && !tactile
   }
 
-  draw(g: Game, held: ReadonlySet<string>, tactile = false) {
+  draw(g: Game, held: ReadonlySet<string>, time: number, tactile = false) {
     const solo = g.mode === 'solo'
     const canvas = byId<HTMLCanvasElement>('floor')
     byId('level').textContent = (solo ? 'Level ' : 'Round ') + g.level
@@ -56,7 +56,6 @@ export class PlayView {
       hint = solo ? 'It is getting faster…' : 'First to two rounds wins.'
     }
     byId('message').textContent = hint
-    const time = performance.now()
     const scareAge = SCARE[g.mode] - g.pause
     const fear = g.stage === 'scare' && scareAge >= petrificationMs
     const startCry = fear && !this.fearShown

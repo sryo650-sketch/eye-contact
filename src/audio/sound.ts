@@ -124,6 +124,7 @@ export class Sound {
   private breeze?: ReturnType<typeof wind>
   private windFailed = false
   private blowing = false
+  private hidden = false
   muted = false
 
   unlock() {
@@ -135,7 +136,7 @@ export class Sound {
         const limiter = ctx.createWaveShaper()
         limiter.curve = Float32Array.from({ length: 2049 }, (_, i) => .88 * Math.tanh(1.7 * (i / 1024 - 1)))
         const mix = ctx.createGain(), master = ctx.createGain()
-        master.gain.value = this.muted ? 0 : 1
+        master.gain.value = this.muted || this.hidden ? 0 : 1
         mix.connect(limiter).connect(master).connect(ctx.destination)
         this.ctx = ctx
         this.limiter = limiter
@@ -143,15 +144,25 @@ export class Sound {
         this.master = master
         pending = undefined
       }
-      if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => {})
+      if (!this.hidden && this.ctx.state === 'suspended') void this.ctx.resume().catch(() => {})
     } catch {
       safely(() => pending?.close().catch(() => {}))
     }
   }
   toggle() {
     this.muted = !this.muted
+    this.updateVolume()
+  }
+  private updateVolume() {
     const master = this.master
-    if (master) safely(() => { master.gain.value = this.muted ? 0 : 1 })
+    if (master) safely(() => { master.gain.value = this.muted || this.hidden ? 0 : 1 })
+  }
+  setHidden(hidden: boolean) {
+    this.hidden = hidden
+    // Couper aussi la sortie si le navigateur refuse de suspendre l'horloge audio.
+    this.updateVolume()
+    const ctx = this.ctx
+    if (ctx) safely(() => (hidden ? ctx.suspend() : ctx.resume()).catch(() => {}))
   }
   private voice(hz: number, type: OscillatorType, pan = 0) {
     const ctx = this.ctx!
@@ -222,7 +233,7 @@ export class Sound {
     this.adjust(2, ({ level }) => { level.gain.value = active ? .24 * pulse ** 2 : 0 })
   }
   silence() {
-    this.fadeWind(false, .35)
+    this.fadeWind(false, this.hidden ? 0 : .35)
     for (const voice of this.bed) if (voice) stopVoice(voice)
     this.bed = []
     // Les sons brefs déjà engagés finissent sur un bus débranché.

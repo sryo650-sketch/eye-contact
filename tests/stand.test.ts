@@ -53,6 +53,21 @@ it('consomme la touche de réveil, sa répétition et son relâchement', () => {
   expect(home).not.toHaveBeenCalled()
 })
 
+it('garde le délai initial malgré le changement de fenêtre et une répétition au retour', () => {
+  const {enter, key, warning, home} = fixture()
+  enter('play')
+  vi.advanceTimersByTime(12000)
+  window.dispatchEvent(new Event('blur'))
+  document.dispatchEvent(new Event('visibilitychange'))
+  vi.advanceTimersByTime(30000)
+  document.dispatchEvent(new Event('visibilitychange'))
+  window.dispatchEvent(new Event('focus'))
+  key('keydown','Space',true)
+  expect(warning.hidden).toBe(false)
+  vi.advanceTimersByTime(3000)
+  expect(home).toHaveBeenCalledOnce()
+})
+
 it('laisse le titre en attente et repart de zéro à chaque changement d’écran', () => {
   const {enter,warning,home,holdingMove} = fixture()
   enter('title')

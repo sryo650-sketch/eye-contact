@@ -2,6 +2,72 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.6 — Partie conservée au changement de fenêtre — 27 décembre 2026
+
+Perdre le focus relâche les touches et le contact tactile. La partie reste ouverte. Si la page est masquée, le jeu et le son s’arrêtent ensemble. Le minuteur du stand continue de tourner. Seul le paragraphe « Losing focus » a changé dans le README. Le gel reprend.
+
+### Vérifié
+
+**[18 contrôles dans Chrome 159.0.8154.113](docs/proofs/E9.6/chrome.json)** sur le build local avec [le script de recette](scripts/check-focus.mjs). Profil isolé, aucune erreur de page et aucune requête extérieure du jeu. Chrome a produit les événements de focus et de visibilité en passant à une autre fenêtre ou à un autre onglet. Le script pilote le clavier, la souris et les contacts tactiles par Playwright et CDP. Il contrôle l’horloge du jeu et les tirages pour comparer les états à la milliseconde près. Les essais d’inactivité utilisent les horloges natives.
+
+1. **Fenêtre visible.** En solo, en HARD avec H et Espace et en [duel avec A et L](docs/proofs/E9.6/duel.png), les joueurs restent à 4 m au premier niveau ou à la première manche pendant que l’œil commence à s’ouvrir. Le clic de retour sur la scène et les répétitions ne font avancer personne et ne déclenchent pas le mode tactile. Un nouvel appui fait repartir chaque joueur. Même vérification en relâchant les touches dans l’autre fenêtre, sans événement de relâchement reçu par le jeu.
+2. **Onglet masqué plus de 10 s réelles.** Dans les trois modes au clavier, le pivot reprend à 29,60 m. L’œil est encore en train de tourner après 339 ms de jeu et [entièrement ouvert à 340 ms](docs/proofs/E9.6/retour.png). En solo tactile, le personnage reste à 4 m après 10 s d’absence, puis repart au contact suivant. Même contrôle en HARD tactile sur une absence courte.
+3. **Son.** Le gain de sortie tombe à zéro et le contexte Web Audio passe à `suspended`. Son horloge reste fixe entre les deux relevés. Le champ `peak` conserve le dernier tampon avant suspension. Au retour, le signal reprend, sauf si le joueur avait coupé le son. Vérifié aussi pendant le cri et entre deux niveaux.
+4. **Transitions.** Après le [sursaut interrompu](docs/proofs/E9.6/sursaut.png), le résultat apparaît au terme prévu. La [saisie conserve EY et le focus](docs/proofs/E9.6/saisie.png), puis E et Entrée enregistrent EYE. Après [la fin du niveau 1](docs/proofs/E9.6/niveau.png), le niveau 2 commence à 0 m. Échap et le rechargement ramènent à l’accueil.
+5. **Inactivité.** Après 46 s réelles dans chaque cas, l’accueil est déjà affiché avant de reprendre le focus, page visible puis masquée. Le dernier résultat et le classement sont inchangés. Un test unitaire vérifie aussi qu’une répétition au retour pendant le décompte ne repousse pas l’échéance de 45 s.
+
+Les scripts existants ont tourné dans un dossier temporaire sur une copie de `dist` pour préserver les preuves précédentes. `check-hard-keys.mjs` réussit ses 23 contrôles et `check-touch.mjs` ses 6 contrôles sur ordinateur et 38 par format tactile émulé (360 × 640 et 844 × 390).
+
+**Sortie de `npm test`** (chemin local remplacé par `.`).
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  19 passed (19)
+      Tests  117 passed (117)
+   Start at  18:28:10
+   Duration  4.57s (tests 86%, transform 7%, import 5%, worker 2%)
+```
+
+`npm run build` réussi après les essais (TypeScript et Vite 8.4.1, 44 modules). Les neuf fichiers produits ont les mêmes empreintes SHA-256 que ceux du build testé.
+
+### Non vérifié
+
+Pas d’essai manuel au clavier physique, sur écran tactile réel ou sur le matériel du stand. Le contrôle audio porte sur la sortie Web Audio de Chrome. Aucun envoi vers GitHub ni essai en ligne.
+
+## Jalon E9.6 — Changer de fenêtre ne fait plus perdre la partie — ouvert le 27 décembre 2026
+
+**Exception au gel accordée par Laïd.** Une joueuse a changé de fenêtre en pleine partie et le jeu est revenu à l'accueil. C'est le comportement prévu au clavier (`leavePlay` dans `src/main.ts`). Il convient au stand, mais un juge qui joue chez lui perd sa partie sans explication au premier changement de fenêtre.
+
+**À faire**
+
+1. En solo, en HARD et en duel, au clavier comme au doigt, perdre le focus ou masquer la page **relâche les commandes et garde la partie**. C'est déjà la règle du solo tactile. Au retour, un nouvel appui fait repartir le joueur.
+2. Page visible sans focus : la partie continue, personnages immobiles. Page masquée : le temps du jeu reste arrêté, comme aujourd'hui dans `tick`, et reprend sans saut.
+3. **Son.** `home()` coupait le vent au départ. Ce n'est plus le cas si la partie reste ouverte : tous les sons doivent se taire quand la page est masquée, puis reprendre au retour si le jeu n'est pas en sourdine. Contrôler aussi le solo tactile, qui passe déjà par ce chemin.
+4. Le retour à l'accueil après 45 s sans action reste en place, page visible ou masquée. Perdre ou retrouver le focus ne compte pas comme une action. Échap et le rechargement ne changent pas.
+5. README : corriger seulement le paragraphe « Losing focus during keyboard play… ». Phrases simples, sans tiret long.
+
+**Ne pas toucher** aux règles, réglages, scores, textes affichés dans le jeu, images ni au timbre des sons. Pas de touche pause, pas de message ajouté.
+
+**Preuves attendues, sur le build dans Chrome**
+
+- Pour chaque mode : touche tenue, perte de focus, le joueur s'arrête et la partie reste au même niveau et à la même distance. Au retour, la répétition d'une touche restée enfoncée ne fait pas avancer, un nouvel appui oui.
+- Touche relâchée pendant l'absence : aucune touche bloquée au retour. À vérifier aussi en HARD avec H et Espace, et en duel pour les deux joueurs.
+- Page masquée 10 s puis retour : même distance, même état de l'œil, silence pendant l'absence.
+- Départ pendant le sursaut, entre deux niveaux et pendant la saisie des trois lettres : pas d'erreur, écran correct au retour.
+- Absence de plus de 45 s, page visible puis masquée : accueil, sans score enregistré.
+- Un clic de souris pour revenir dans la fenêtre ne lance rien et ne passe pas en mode tactile.
+- `npm test`, `npm run build` et les scripts `check-touch.mjs` et `check-hard-keys.mjs` réussis.
+
+Une vraie perte de focus se produit en ouvrant une seconde fenêtre ou un second onglet. Si un essai simule l'événement, l'écrire dans la livraison.
+
+Un seul commit, sans envoi vers GitHub. Le gel reprend dès la livraison.
+
 ## Audit E9.5 — accepté, le gel reprend — 27 décembre 2026
 
 **E9.5 (`880ffdc`) est accepté.** Différences relues et tests relancés par le superviseur sur une copie propre : 114 réussis, build réussi. H et la barre espace comptent pour un seul appui, le blocage tient jusqu'au dernier relâchement, règles et scores inchangés. À rejouer en ligne après l'envoi par Laïd.

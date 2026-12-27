@@ -60,7 +60,7 @@ The booth needs a keyboard, a desktop browser with local storage and fullscreen 
 - **Ctrl + Shift + X** in the game opens the reset confirmation with **Cancel** selected. Confirm **Clear board** to erase today's ranking and last game.
 - **Ctrl + C** in the server terminal stops the local server.
 
-Losing focus during keyboard play returns the game to the title. In touch solo, it releases the movement input. Reloading returns to the title. The previous completed result and saved tags stay on the board.
+Losing focus stops all runners. The eye keeps moving while the page is visible. Hiding the page pauses the game and silences the sound. Press your key or touch the screen again to move when you return. The 45-second inactivity timer keeps running even when the page is hidden. Reloading returns to the title. The previous completed result and saved tags stay on the board.
 
 At the title, **Ctrl + Shift + K** switches both duel keys between **A + L** and **D + Right Arrow**. The title shows the selected pair. The browser remembers it for the next launch when local storage is available.
 

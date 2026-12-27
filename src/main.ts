@@ -43,6 +43,8 @@ let previousTurn: Turn | undefined
 let pending: Solo | undefined
 let gameDay = board.today()
 let lastFrame = now()
+let hiddenSince = 0
+let hiddenDuration = 0
 let shownDay = gameDay
 const backdrop = byId('backdrop')
 const cover = backdrop.parentElement!
@@ -99,10 +101,11 @@ function begin(mode: Mode | 'hard') {
   pending = undefined
   game = start(mode, Math.random, game?.eye.turn ?? previousTurn, layouts[layout])
   lastFrame = now()
+  hiddenDuration = 0
   enterStandScreen('play')
   screen('game')
   play.setup(game, tactile)
-  play.draw(game, held(), tactile)
+  play.draw(game, held(), lastFrame, tactile)
 }
 
 function result(g: Game) {
@@ -148,7 +151,7 @@ function tick(t: number) {
   game = next.game
   sound.update(game, vascularCue(pupilCue(game.eye, game.level), game.level).pulse)
   if (game.stage === 'result') result(game)
-  else if (play.draw(game, held(), tactile)) sound.scare()
+  else if (play.draw(game, held(), t - hiddenDuration, tactile)) sound.scare()
 }
 function frame() {
   const t = now()
@@ -207,10 +210,6 @@ window.addEventListener('keyup', e => {
   keyboard.release(key)
   if (game) game = release(game, key, keyboard.down)
 })
-function leavePlay() {
-  if (game && game.stage !== 'result' && !(tactile && game.mode === 'solo')) home()
-  else clearKeys()
-}
 installContact(byId('game'), contact, {
   modality,
   movementKey: () => !dialog.open && game?.mode === 'solo' && (game.stage === 'play' || game.stage === 'between')
@@ -220,8 +219,24 @@ installContact(byId('game'), contact, {
 window.addEventListener('resize', () => {
   if (game?.stage === 'result') attract.drawBackground(0)
 })
-window.addEventListener('blur', leavePlay)
-document.addEventListener('visibilitychange', () => { if (document.hidden) leavePlay(); lastFrame = now(); checkDay() })
+window.addEventListener('blur', clearKeys)
+document.addEventListener('visibilitychange', () => {
+  // Seules les horloges du jeu s'arrêtent. Le stand mesure toujours le temps réel.
+  lastFrame = now()
+  if (document.hidden) {
+    clearKeys()
+    hiddenSince = lastFrame
+  } else {
+    hiddenDuration += lastFrame - hiddenSince
+  }
+  if (!byId('scare').hidden) {
+    for (const animation of byId('scare').getAnimations({ subtree: true })) {
+      if (document.hidden && animation.playState === 'running') animation.pause()
+      else if (!document.hidden && animation.playState === 'paused') animation.play()
+    }
+  }
+  checkDay()
+})
 byId('solo').onclick = () => begin('solo')
 hardButton.onclick = () => begin('hard')
 byId('duel').onclick = () => {
@@ -241,6 +256,8 @@ const enterStandScreen = installStand(dialog, byId('idle-warning'), {
   home, clearBoard: () => board.clear(),
   releaseKeys: () => { clearKeys(); lastFrame = now() },
 })
+// Si le délai du stand a expiré en arrière-plan, couper le vent avant la reprise audio.
+document.addEventListener('visibilitychange', () => sound.setHidden(document.hidden))
 tag.addEventListener('input', () => {
   tag.value = tag.value.replace(/[^a-z]/gi, '').toUpperCase()
 })

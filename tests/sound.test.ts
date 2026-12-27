@@ -20,6 +20,8 @@ function parameter() {
 function context() {
   const audio = {
     currentTime: 0,
+    suspend: vi.fn(async () => {}),
+    resume: vi.fn(async () => {}),
     createBuffer: vi.fn(refuse),
     createWaveShaper: node,
     createGain: vi.fn(() => ({ ...node(), gain: parameter() })),
@@ -31,6 +33,32 @@ function context() {
   return audio
 }
 afterEach(() => vi.unstubAllGlobals())
+
+it('suspend tout le son sans modifier le choix de sourdine', () => {
+  const audio = context(), sound = new Sound()
+  sound.unlock()
+  const output = audio.createGain.mock.results[1].value.gain
+  for (const muted of [false, true]) {
+    if (muted) sound.toggle()
+    sound.setHidden(true)
+    expect(output.value).toBe(0)
+    sound.setHidden(false)
+    expect(output.value).toBe(muted ? 0 : 1)
+    expect(sound.muted).toBe(muted)
+  }
+  expect(audio.suspend).toHaveBeenCalledTimes(2)
+  expect(audio.resume).toHaveBeenCalledTimes(2)
+})
+
+it('coupe la sortie même si le navigateur refuse la suspension audio', () => {
+  const audio = context(), sound = new Sound()
+  audio.suspend.mockImplementation(refuse)
+  sound.unlock()
+  sound.setHidden(true)
+  expect(audio.createGain.mock.results[1].value.gain.value).toBe(0)
+  sound.setHidden(false)
+  expect(audio.createGain.mock.results[1].value.gain.value).toBe(1)
+})
 
 it('abandonne seulement le vent refusé et garde les trois voix, les pas et la peur', () => {
   const audio = context(), sound = new Sound()

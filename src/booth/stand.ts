@@ -37,9 +37,9 @@ export function installStand(dialog: HTMLDialogElement, warning: HTMLElement, ac
     const key = e.code || e.key
     // Un nouvel appui peut suivre un keyup perdu quand la fenêtre perd le focus.
     if (!e.repeat) dismissed.delete(key)
-    if (checkIdle() || !warning.hidden || dismissed.has(key)) {
+    if (checkIdle() || (!warning.hidden && !e.repeat) || dismissed.has(key)) {
       dismissed.add(key)
-      activity()
+      if (!e.repeat) activity()
       e.preventDefault()
       e.stopImmediatePropagation()
       return
