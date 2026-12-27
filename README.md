@@ -74,7 +74,7 @@ TypeScript and Vite produce two static HTML entry points. WebGL shaders render t
 
 Web Audio synthesizes the wind from filtered stereo noise. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
 
-The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 114 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard and booth timeouts. Across six simulated player profiles, 2 of 6,000 solo runs and 0 of 6,000 HARD runs lasted more than three minutes. [Difficulty simulation](docs/proofs/E9.3/simulation.json) · [HARD rendering check](docs/proofs/E9.3/hard.json)
+The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 117 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard and booth timeouts. Across six simulated player profiles, 2 of 6,000 solo runs and 0 of 6,000 HARD runs lasted more than three minutes. [Difficulty simulation](docs/proofs/E9.3/simulation.json) · [HARD rendering check](docs/proofs/E9.3/hard.json)
 
 In a [two-hour offline test](docs/proofs/E9.3/endurance.json) at 1920 × 1080, Chrome completed 91 cycles of solo play, HARD, a duel and the automatic return to the title. The test recorded no errors, external requests or lost WebGL contexts. It detected all 182 solo and HARD scares in the audio output. [Browser memory samples](docs/proofs/E9.3/memoire-processus.json)
 

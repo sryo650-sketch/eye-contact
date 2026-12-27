@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## Audit E9.6 — accepté, le gel reprend — 27 décembre 2026
+
+**E9.6 (`7cedbd0`) est accepté.** Différences relues, 117 tests et build relancés par le superviseur sur une copie propre. La partie survit au changement de fenêtre dans tous les modes, le jeu et le son s'arrêtent page masquée, le retour à l'accueil après 45 s reste en place. À rejouer en ligne après l'envoi par Laïd.
+
+README passé à 117 tests. `AI_SHOWCASE.md` ne présente plus la correction du HARD comme la dernière. Aucun jalon ouvert pour Codex.
+
 ## Livraison E9.6 — Partie conservée au changement de fenêtre — 27 décembre 2026
 
 Perdre le focus relâche les touches et le contact tactile. La partie reste ouverte. Si la page est masquée, le jeu et le son s’arrêtent ensemble. Le minuteur du stand continue de tourner. Seul le paragraphe « Losing focus » a changé dans le README. Le gel reprend.
