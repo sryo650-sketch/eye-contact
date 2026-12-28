@@ -1,0 +1,400 @@
+{
+  "chrome": "159.0.8154.113",
+  "empty": [
+    {
+      "text": "EYE CONTACT",
+      "fontPx": 20.16,
+      "ratio": 17.16
+    },
+    {
+      "text": "M",
+      "fontPx": 16.128,
+      "ratio": 12.9
+    },
+    {
+      "text": "Sound on",
+      "fontPx": 20.16,
+      "ratio": 7.19
+    },
+    {
+      "text": "EYE",
+      "fontPx": 129.6,
+      "ratio": 16.39
+    },
+    {
+      "text": "CONTACT",
+      "fontPx": 129.6,
+      "ratio": 5.46
+    },
+    {
+      "text": "Move while it sleeps.",
+      "fontPx": 36.72,
+      "ratio": 14.77
+    },
+    {
+      "text": "Freeze when it turns.",
+      "fontPx": 36.72,
+      "ratio": 9.01
+    },
+    {
+      "text": "Solo",
+      "fontPx": 60.48,
+      "ratio": 8.53
+    },
+    {
+      "text": "SPACE",
+      "fontPx": 24,
+      "ratio": 11.7
+    },
+    {
+      "text": "Clear as many levels as you can.",
+      "fontPx": 25.92,
+      "ratio": 9.9
+    },
+    {
+      "text": "Duel",
+      "fontPx": 60.48,
+      "ratio": 8.09
+    },
+    {
+      "text": "A",
+      "fontPx": 24,
+      "ratio": 10.36
+    },
+    {
+      "text": "+",
+      "fontPx": 24,
+      "ratio": 10.25
+    },
+    {
+      "text": "L",
+      "fontPx": 24,
+      "ratio": 10.36
+    },
+    {
+      "text": "First to two rounds wins.",
+      "fontPx": 25.92,
+      "ratio": 10.63
+    },
+    {
+      "text": "Today’s top 3",
+      "fontPx": 26.88,
+      "ratio": 14.54
+    },
+    {
+      "text": "No scores yet today.",
+      "fontPx": 25.92,
+      "ratio": 10.72
+    },
+    {
+      "text": "Hold",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    },
+    {
+      "text": "H",
+      "fontPx": 20.736,
+      "ratio": 8.45
+    },
+    {
+      "text": "for",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    },
+    {
+      "text": "HARD solo",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    },
+    {
+      "text": "·",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    },
+    {
+      "text": "×1.5 points",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    }
+  ],
+  "filled": [
+    {
+      "text": "EYE CONTACT",
+      "fontPx": 20.16,
+      "ratio": 17.16
+    },
+    {
+      "text": "M",
+      "fontPx": 16.128,
+      "ratio": 12.9
+    },
+    {
+      "text": "Sound on",
+      "fontPx": 20.16,
+      "ratio": 7.19
+    },
+    {
+      "text": "EYE",
+      "fontPx": 129.6,
+      "ratio": 16.39
+    },
+    {
+      "text": "CONTACT",
+      "fontPx": 129.6,
+      "ratio": 5.46
+    },
+    {
+      "text": "Move while it sleeps.",
+      "fontPx": 36.72,
+      "ratio": 14.77
+    },
+    {
+      "text": "Freeze when it turns.",
+      "fontPx": 36.72,
+      "ratio": 9.01
+    },
+    {
+      "text": "Solo",
+      "fontPx": 60.48,
+      "ratio": 8.53
+    },
+    {
+      "text": "SPACE",
+      "fontPx": 24,
+      "ratio": 11.7
+    },
+    {
+      "text": "Clear as many levels as you can.",
+      "fontPx": 25.92,
+      "ratio": 9.9
+    },
+    {
+      "text": "Duel",
+      "fontPx": 60.48,
+      "ratio": 8.09
+    },
+    {
+      "text": "A",
+      "fontPx": 24,
+      "ratio": 10.36
+    },
+    {
+      "text": "+",
+      "fontPx": 24,
+      "ratio": 10.25
+    },
+    {
+      "text": "L",
+      "fontPx": 24,
+      "ratio": 10.36
+    },
+    {
+      "text": "First to two rounds wins.",
+      "fontPx": 25.92,
+      "ratio": 10.63
+    },
+    {
+      "text": "Today’s top 3",
+      "fontPx": 26.88,
+      "ratio": 14.54
+    },
+    {
+      "text": "Rank",
+      "fontPx": 19.968,
+      "ratio": 10.44
+    },
+    {
+      "text": "Tag",
+      "fontPx": 19.968,
+      "ratio": 10.44
+    },
+    {
+      "text": "Level",
+      "fontPx": 19.968,
+      "ratio": 10.56
+    },
+    {
+      "text": "Nerve",
+      "fontPx": 19.968,
+      "ratio": 10.66
+    },
+    {
+      "text": "Score",
+      "fontPx": 19.968,
+      "ratio": 10.53
+    },
+    {
+      "text": "01",
+      "fontPx": 27.264,
+      "ratio": 14
+    },
+    {
+      "text": "ASH",
+      "fontPx": 27.264,
+      "ratio": 16.99
+    },
+    {
+      "text": "8",
+      "fontPx": 27.264,
+      "ratio": 8.27
+    },
+    {
+      "text": "92%",
+      "fontPx": 27.264,
+      "ratio": 17.16
+    },
+    {
+      "text": "10,485 pts",
+      "fontPx": 27.264,
+      "ratio": 14.14
+    },
+    {
+      "text": "02",
+      "fontPx": 27.264,
+      "ratio": 8.27
+    },
+    {
+      "text": "ION",
+      "fontPx": 27.264,
+      "ratio": 17.16
+    },
+    {
+      "text": "6",
+      "fontPx": 27.264,
+      "ratio": 8.27
+    },
+    {
+      "text": "86%",
+      "fontPx": 27.264,
+      "ratio": 17.16
+    },
+    {
+      "text": "7,920 pts",
+      "fontPx": 27.264,
+      "ratio": 17.16
+    },
+    {
+      "text": "03",
+      "fontPx": 27.264,
+      "ratio": 8.27
+    },
+    {
+      "text": "NYX",
+      "fontPx": 27.264,
+      "ratio": 17.16
+    },
+    {
+      "text": "5",
+      "fontPx": 27.264,
+      "ratio": 8.27
+    },
+    {
+      "text": "79%",
+      "fontPx": 27.264,
+      "ratio": 17.16
+    },
+    {
+      "text": "6,450 pts",
+      "fontPx": 27.264,
+      "ratio": 17.16
+    },
+    {
+      "text": "Hold",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    },
+    {
+      "text": "H",
+      "fontPx": 20.736,
+      "ratio": 8.45
+    },
+    {
+      "text": "for",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    },
+    {
+      "text": "HARD solo",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    },
+    {
+      "text": "·",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    },
+    {
+      "text": "×1.5 points",
+      "fontPx": 25.92,
+      "ratio": 10.92
+    }
+  ],
+  "fps": [
+    {
+      "throttle": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "globePx": 346,
+      "frames": 1385,
+      "ms": 12000.6,
+      "fps": 115.41,
+      "bins": [
+        74.91,
+        77.9,
+        135.08,
+        102.99,
+        137.99,
+        118.18,
+        130,
+        128,
+        108,
+        136.97,
+        114.99
+      ],
+      "gestures": [
+        "turn",
+        "scan",
+        "glance",
+        "feint"
+      ],
+      "alwaysVisible": true
+    },
+    {
+      "throttle": 4,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "globePx": 346,
+      "frames": 1628,
+      "ms": 12000.400000000001,
+      "fps": 135.66,
+      "bins": [
+        144,
+        144,
+        132.99,
+        131.99,
+        129.12,
+        142.97,
+        136,
+        142.99,
+        126.13,
+        139.04,
+        127.97
+      ],
+      "gestures": [
+        "shiver",
+        "glance",
+        "turn",
+        "rest"
+      ],
+      "alwaysVisible": true
+    }
+  ],
+  "external": [],
+  "errors": []
+}

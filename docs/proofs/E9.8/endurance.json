@@ -1,0 +1,260 @@
+{
+  "cycles": 21,
+  "solo": 21,
+  "hard": 21,
+  "duel": 21,
+  "idle": 21,
+  "samples": [
+    {
+      "elapsed": 114,
+      "cycles": 1,
+      "heapBytes": 3835100,
+      "backingStorageBytes": 6123357,
+      "documents": 1,
+      "nodes": 315,
+      "jsEventListeners": 66,
+      "contexts": 6,
+      "sculptures": {
+        "workers": 1,
+        "received": 16,
+        "live": 21
+      },
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 142.93,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 122.53,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 106.41066666666667,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 111.45066666666666,
+          "peak": 0.10634112358093262
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 113.28,
+          "peak": 0.032593078911304474
+        }
+      }
+    },
+    {
+      "elapsed": 518,
+      "cycles": 5,
+      "heapBytes": 4044344,
+      "backingStorageBytes": 6122592,
+      "documents": 1,
+      "nodes": 437,
+      "jsEventListeners": 66,
+      "contexts": 6,
+      "sculptures": {
+        "workers": 1,
+        "received": 78,
+        "live": 45
+      },
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 143.3,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 96.08,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 511.072,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 516.112,
+          "peak": 0.12226410210132599
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 517.9413333333333,
+          "peak": 0.0611906573176384
+        }
+      }
+    },
+    {
+      "elapsed": 950,
+      "cycles": 10,
+      "heapBytes": 4090984,
+      "backingStorageBytes": 6122592,
+      "documents": 1,
+      "nodes": 437,
+      "jsEventListeners": 66,
+      "contexts": 6,
+      "sculptures": {
+        "workers": 1,
+        "received": 153,
+        "live": 45
+      },
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 144.17,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 139.92,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 942.592,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 947.6106666666667,
+          "peak": 0.11317184567451477
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 949.44,
+          "peak": 0.020456314086914062
+        }
+      }
+    },
+    {
+      "elapsed": 1362,
+      "cycles": 15,
+      "heapBytes": 4152292,
+      "backingStorageBytes": 6122598,
+      "documents": 1,
+      "nodes": 444,
+      "jsEventListeners": 66,
+      "contexts": 6,
+      "sculptures": {
+        "workers": 1,
+        "received": 228,
+        "live": 45
+      },
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 144.05,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 141.04,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1355.1013333333333,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1360.1306666666667,
+          "peak": 0.10362964123487473
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1361.96,
+          "peak": 0.06009515002369881
+        }
+      }
+    },
+    {
+      "elapsed": 1858,
+      "cycles": 21,
+      "heapBytes": 4153300,
+      "backingStorageBytes": 6122598,
+      "documents": 1,
+      "nodes": 452,
+      "jsEventListeners": 66,
+      "contexts": 6,
+      "sculptures": {
+        "workers": 1,
+        "received": 318,
+        "live": 45
+      },
+      "losses": 0,
+      "attract": {
+        "drawsPerSecond": 144.09,
+        "canvasWidth": 346
+      },
+      "play": {
+        "drawsPerSecond": 141.02,
+        "canvasWidth": 621
+      },
+      "audio": {
+        "title": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1851.24,
+          "peak": 0
+        },
+        "solo": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1856.272,
+          "peak": 0.09167604148387909
+        },
+        "wind": {
+          "contexts": 1,
+          "state": "running",
+          "rate": 48000,
+          "seconds": 1858.0906666666667,
+          "peak": 0.03106515109539032
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "contextLosses": [],
+  "browser": "159.0.8154.113",
+  "entry": "./assets/index-CW9v9jPa.js",
+  "stylesheet": "./assets/ranking-BPozzNhq.css",
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "cries": {
+    "solo": 21,
+    "hard": 21,
+    "minPeak": 0.6445534825325012,
+    "maxPeak": 0.6813156604766846
+  },
+  "startUTC": "2026-12-28T00:11:20.275Z",
+  "elapsedSeconds": 1858.42,
+  "endUTC": "2026-12-28T00:42:18.690Z"
+}

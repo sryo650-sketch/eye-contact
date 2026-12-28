@@ -1,0 +1,238 @@
+{
+  "chrome": "159.0.8154.113",
+  "log": [
+    {
+      "label": "H",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        4
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "Arrêt",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        4
+      ],
+      "poses": [
+        "still"
+      ]
+    },
+    {
+      "label": "Reprise avec Espace",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        8
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "Espace et H",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        12
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "H reste enfoncé",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        16
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "Espace reste enfoncé",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        20
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "Prise sous Espace",
+      "screen": "scare",
+      "warning": false,
+      "distances": [],
+      "poses": []
+    },
+    {
+      "label": "Répétition pendant la saisie",
+      "screen": "results",
+      "warning": false,
+      "distances": [],
+      "poses": []
+    },
+    {
+      "label": "Répétitions après validation du tag",
+      "screen": "results",
+      "warning": false,
+      "distances": [],
+      "poses": []
+    },
+    {
+      "label": "Relâchement",
+      "screen": "results",
+      "warning": false,
+      "distances": [],
+      "poses": []
+    },
+    {
+      "label": "Nouvel appui",
+      "screen": "title",
+      "warning": false,
+      "distances": [],
+      "poses": []
+    },
+    {
+      "label": "Clic sur HARD",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        0
+      ],
+      "poses": [
+        "still"
+      ]
+    },
+    {
+      "label": "Clic puis Espace",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        8
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "Espace tenu au-delà de 45 s",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        8.8
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "Événement Espace ciblant le bouton HARD",
+      "screen": "hard",
+      "warning": false,
+      "distances": [
+        12.8
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "Inactivité après relâchement",
+      "screen": "title",
+      "warning": false,
+      "distances": [],
+      "poses": []
+    },
+    {
+      "label": "Entrée sur HARD",
+      "screen": "title",
+      "warning": false,
+      "distances": [],
+      "poses": []
+    },
+    {
+      "label": "Espace avec le focus sur HARD",
+      "screen": "solo",
+      "warning": false,
+      "distances": [
+        4
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "Espace à l’accueil",
+      "screen": "solo",
+      "warning": false,
+      "distances": [
+        4
+      ],
+      "poses": [
+        "walking"
+      ]
+    },
+    {
+      "label": "H ignoré en solo",
+      "screen": "solo",
+      "warning": false,
+      "distances": [
+        4
+      ],
+      "poses": [
+        "still"
+      ]
+    },
+    {
+      "label": "A en duel",
+      "screen": "duel",
+      "warning": false,
+      "distances": [
+        4,
+        0
+      ],
+      "poses": [
+        "walking",
+        "still"
+      ]
+    },
+    {
+      "label": "L en duel",
+      "screen": "duel",
+      "warning": false,
+      "distances": [
+        4,
+        4
+      ],
+      "poses": [
+        "still",
+        "walking"
+      ]
+    },
+    {
+      "label": "H et Espace ignorés en duel",
+      "screen": "duel",
+      "warning": false,
+      "distances": [
+        4,
+        4
+      ],
+      "poses": [
+        "still",
+        "still"
+      ]
+    }
+  ],
+  "errors": [],
+  "external": []
+}

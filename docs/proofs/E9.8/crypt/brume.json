@@ -1,0 +1,51 @@
+{
+  "difference": [
+    [
+      -1160,
+      6703,
+      7295
+    ],
+    [
+      2534,
+      934,
+      -415
+    ]
+  ],
+  "unit": "alpha / 255",
+  "frameDelta": {
+    "mean": 0.051323265550239236,
+    "max": 3
+  },
+  "tenSecondDelta": {
+    "mean": 6.760414174641149,
+    "max": 200
+  },
+  "P1": {
+    "opacity": 0,
+    "rgb": null
+  },
+  "P2": {
+    "opacity": 0,
+    "rgb": null
+  },
+  "finish": {
+    "opacity": 0,
+    "rgb": null
+  },
+  "pillar": {
+    "opacity": 0.40784313725490196,
+    "rgb": [
+      83,
+      102,
+      116
+    ]
+  },
+  "far": {
+    "opacity": 0.012862745098039216,
+    "rgb": [
+      103,
+      131,
+      146
+    ]
+  }
+}

@@ -19,7 +19,10 @@ async function contrast(page) {
       const node = nodes.currentNode
       if (!node.textContent.trim() || !node.parentElement.closest('#title,.bar')) continue
       const range = document.createRange()
-      range.selectNodeContents(node)
+      // Les espaces de « Hold » touchent la bordure du raccourci H.
+      // Mesurer le fond du texte, sans la bordure du bouton voisin.
+      range.setStart(node,node.textContent.length-node.textContent.trimStart().length)
+      range.setEnd(node,node.textContent.trimEnd().length)
       const style = getComputedStyle(node.parentElement)
       for (const rect of range.getClientRects()) {
         if (rect.width && rect.height) result.push({text:node.textContent.trim(), color:style.color,

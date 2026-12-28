@@ -1,0 +1,90 @@
+[
+  {
+    "entry": "./assets/index-DmaV-HRU.js",
+    "runs": [
+      {
+        "mode": "solo",
+        "level": 5,
+        "cuts": 2,
+        "score": [
+          "6,012 pts",
+          "Level 5 · Nerve 99% · #1 today"
+        ],
+        "frames": 976,
+        "draws": 170,
+        "inputs": "c0d7ce44ba1a83f705f7a79274f725f3578e78d4f9cbaa3636920d8c98dba6bc",
+        "states": "f7e7c6c3873cfbd203d779e001d4017d86d1b54031c9ceb92d081e6665d4104b"
+      },
+      {
+        "mode": "hard",
+        "level": 5,
+        "cuts": 1,
+        "score": [
+          "9,008 pts",
+          "Level 5 · Nerve 99% · #1 today"
+        ],
+        "frames": 911,
+        "draws": 160,
+        "inputs": "b1fdbeb7ba54917c0bca3c07ba3c86dda1bf8690e4533a50caa45fd31b2459df",
+        "states": "c759df0a6ab3c0aa7b01bd6542c4f3c689e55f3039ebd60a82b4148561181807"
+      },
+      {
+        "mode": "duel",
+        "level": 2,
+        "cuts": 0,
+        "score": [
+          "P1 wins",
+          "Rounds  2 – 0"
+        ],
+        "frames": 432,
+        "draws": 68,
+        "inputs": "0b5a3115831b03c064ec5226e17cacd15be42ef463f58f8365b8d7cd115aa271",
+        "states": "9832661167f27fddccad738f86ef81e692e914ef1c49711b61da79a297e7d2e6"
+      }
+    ]
+  },
+  {
+    "entry": "./assets/index-CW9v9jPa.js",
+    "runs": [
+      {
+        "mode": "solo",
+        "level": 5,
+        "cuts": 2,
+        "score": [
+          "6,012 pts",
+          "Level 5 · Nerve 99% · #1 today"
+        ],
+        "frames": 976,
+        "draws": 170,
+        "inputs": "c0d7ce44ba1a83f705f7a79274f725f3578e78d4f9cbaa3636920d8c98dba6bc",
+        "states": "f7e7c6c3873cfbd203d779e001d4017d86d1b54031c9ceb92d081e6665d4104b"
+      },
+      {
+        "mode": "hard",
+        "level": 5,
+        "cuts": 1,
+        "score": [
+          "9,008 pts",
+          "Level 5 · Nerve 99% · #1 today"
+        ],
+        "frames": 911,
+        "draws": 160,
+        "inputs": "b1fdbeb7ba54917c0bca3c07ba3c86dda1bf8690e4533a50caa45fd31b2459df",
+        "states": "c759df0a6ab3c0aa7b01bd6542c4f3c689e55f3039ebd60a82b4148561181807"
+      },
+      {
+        "mode": "duel",
+        "level": 2,
+        "cuts": 0,
+        "score": [
+          "P1 wins",
+          "Rounds  2 – 0"
+        ],
+        "frames": 432,
+        "draws": 68,
+        "inputs": "0b5a3115831b03c064ec5226e17cacd15be42ef463f58f8365b8d7cd115aa271",
+        "states": "9832661167f27fddccad738f86ef81e692e914ef1c49711b61da79a297e7d2e6"
+      }
+    ]
+  }
+]

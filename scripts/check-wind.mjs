@@ -21,6 +21,12 @@ async function measure(seed) {
   const nativeRandom = crypto.getRandomValues.bind(crypto)
   function seedNoise(seed) {
     crypto.getRandomValues = buffer => {
+      // La réverbération solo tire sa graine avant le vent depuis E9.7.
+      // Lui donner une graine séparée pour comparer le même vent en duel.
+      if (buffer instanceof Uint32Array && buffer.length === 1) {
+        buffer[0] = 0x7357
+        return buffer
+      }
       for (let i = 0; i < buffer.length; i++) {
         seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
         buffer[i] = seed >>> 24

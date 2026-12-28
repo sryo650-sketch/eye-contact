@@ -11,7 +11,7 @@ const server = spawn(process.execPath, ['scripts/stand.mjs'], { windowsHide: tru
 const duration = Number(process.env.ENDURANCE_MINUTES ?? 120) * 60_000
 assert(duration >= 1_200_000)
 const report = { cycles: 0, solo: 0, hard: 0, duel: 0, idle: 0, samples: [], errors: [], external: [], contextLosses: [] }
-const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E9.7/endurance.json', JSON.stringify(report, null, 2) + '\n')
+const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E9.8/endurance.json', JSON.stringify(report, null, 2) + '\n')
 let browser
 try {
   await Promise.race([once(server.stdout, 'data'), once(server, 'exit').then(() => { throw Error('Serveur arrêté') })])
@@ -65,6 +65,27 @@ try {
     const tracked = new WeakSet()
     const getContext = HTMLCanvasElement.prototype.getContext
     window.contextCount = 0
+    window.sculptures = {workers:0, received:0, live:0}
+    const images = new WeakSet()
+    const close = ImageBitmap.prototype.close
+    ImageBitmap.prototype.close = function () {
+      if (images.delete(this)) window.sculptures.live--
+      return close.call(this)
+    }
+    window.Worker = class extends Worker {
+      constructor(...args) {
+        super(...args)
+        window.sculptures.workers++
+        this.addEventListener('message', ({data}) => {
+          if (!data) { window.recordContextLoss({canvas:'statues',utc:new Date().toISOString()}); return }
+          window.sculptures.received++
+          for (const image of data.images) {
+            images.add(image)
+            window.sculptures.live++
+          }
+        })
+      }
+    }
     HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
       const ctx = getContext.call(this, kind, ...args)
       if (ctx && (kind === 'webgl' || kind === 'webgl2') && !tracked.has(ctx)) {
@@ -178,7 +199,7 @@ try {
     const elapsed = Math.round((performance.now() - start) / 1000)
     const contexts = await page.evaluate(() => window.contextCount)
     report.samples.push({ elapsed, cycles: report.cycles, heapBytes: heap.usedSize,
-      backingStorageBytes: heap.backingStorageSize, ...dom, contexts, losses: report.contextLosses.length, attract, play,
+      backingStorageBytes: heap.backingStorageSize, ...dom, contexts, sculptures:await page.evaluate(()=>window.sculptures), losses: report.contextLosses.length, attract, play,
       audio: { title, solo, wind } })
     await save()
     console.log(JSON.stringify(report.samples.at(-1)))

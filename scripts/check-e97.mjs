@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const out='docs/proofs/E9.7'
+const out=process.env.LIGHT_PROOFS || 'docs/proofs/E9.8/light'
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
 const url='http://127.0.0.1:'+server.httpServer.address().port
 const errors=[], runs=[]
@@ -67,8 +67,11 @@ async function play(hard,phone,fallback=false) {
     const el=id=>document.getElementById(id)
     const box=id=>el(id).getBoundingClientRect()
     const signal=el('signal'), message=el('message')
+    const gl=document.querySelector('#scene .crypt-surface')?.getContext('webgl')
+    const program=gl?.getParameter(gl.CURRENT_PROGRAM)
+    const gaze=program&&gl.getUniformLocation(program,'gaze')
     return {
-      level:el('level').textContent,lid:signal.dataset.lid,visible:!el('fuel').hidden,
+      gaze:gaze?gl.getUniform(program,gaze)[0]:undefined,level:el('level').textContent,lid:signal.dataset.lid,visible:!el('fuel').hidden,
       seconds:+el('fuel').textContent,low:el('fuel').classList.contains('low'),
       clear:box('level').right<box('fuel').left && box('fuel').right<box('points').left,
       shade:+el('dusk').style.opacity,dark:+el('blackout').style.opacity,
@@ -117,6 +120,7 @@ async function play(hard,phone,fallback=false) {
     // Sonder au milieu de chaque milliseconde pour éviter l'arrondi du dernier mètre.
     s=await state(i?10:1.5)
     assert.equal(s.lid,'dark')
+    if(!fallback)assert.equal(s.gaze,0)
     assert.equal(s.signal+s.hint,'')
     assert(s.dark>=(curve.at(-1)??0))
     if(i>=11)assert.equal(s.dark,1)
@@ -126,6 +130,7 @@ async function play(hard,phone,fallback=false) {
   const seen=await state(10)
   assert.equal(seen.dark,0)
   assert.equal(seen.lid,'open')
+  if(!fallback)assert.equal(seen.gaze,1)
   assert(Math.abs(seen.width/before.width-1.62)<.001)
   assert.deepEqual(seen.echo,[0,26950])
   await shot('return')

@@ -24,6 +24,10 @@ it.each([
   vi.stubGlobal('document',{createElement:()=>({style:{},dataset:{},getContext})})
   vi.stubGlobal('Path2D',class { constructor(readonly data=''){} })
   vi.resetModules()
+  // Comme dans main.ts, la première demande de contexte précède l’entrée en jeu.
+  const {prepareCloak}=await import('../src/render/cloak')
+  prepareCloak()
+  expect(getContext).toHaveBeenCalledWith('webgl',expect.any(Object))
   const {createWalker}=await import('../src/render/walker')
   const floor={w:1920,h:1080,litSeams:new Path2D()}
   const player=createWalker(index,()=>{},hard)

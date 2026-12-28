@@ -1,0 +1,200 @@
+{
+  "depart": {
+    "frame": 2,
+    "time": 33.333333333333336,
+    "distance": [
+      0
+    ],
+    "phase": "closed",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "signal",
+        "text": "Move",
+        "ratio": 12.825
+      },
+      {
+        "id": "message",
+        "text": "Hold SPACE to move.",
+        "ratio": 13.481
+      },
+      {
+        "id": "level",
+        "text": "Level 1",
+        "ratio": 14.559
+      },
+      {
+        "id": "points",
+        "text": "0 m",
+        "ratio": 14.762
+      },
+      {
+        "id": "sound",
+        "text": "Sound on",
+        "ratio": 8.253
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 17.013
+      }
+    ]
+  },
+  "milieu": {
+    "frame": 254,
+    "time": 4233.333333333321,
+    "distance": [
+      50.13
+    ],
+    "phase": "closed",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "signal",
+        "text": "Move",
+        "ratio": 12.842
+      },
+      {
+        "id": "message",
+        "text": "Hold SPACE to move.",
+        "ratio": 13.567
+      },
+      {
+        "id": "level",
+        "text": "Level 1",
+        "ratio": 13.941
+      },
+      {
+        "id": "points",
+        "text": "50 m",
+        "ratio": 14.277
+      },
+      {
+        "id": "sound",
+        "text": "Sound on",
+        "ratio": 7.887
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 16.368
+      }
+    ]
+  },
+  "duel": {
+    "frame": 98,
+    "time": 1633.333333333335,
+    "distance": [
+      26.13,
+      9.07
+    ],
+    "phase": "opening",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "signal",
+        "text": "…",
+        "ratio": 12.883
+      },
+      {
+        "id": "message",
+        "text": "P1 · A     /     P2 · L",
+        "ratio": 13.725
+      },
+      {
+        "id": "level",
+        "text": "Round 1",
+        "ratio": 14.527
+      },
+      {
+        "id": "points",
+        "text": "P1  0  –  0  P2",
+        "ratio": 14.408
+      },
+      {
+        "id": "sound",
+        "text": "Sound on",
+        "ratio": 7.604
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 17.013
+      }
+    ]
+  },
+  "hard": {
+    "frame": 68,
+    "time": 1133.3333333333328,
+    "distance": [
+      18.13
+    ],
+    "phase": "closed",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "level",
+        "text": "Level 1",
+        "ratio": 13.135
+      },
+      {
+        "id": "points",
+        "text": "18 m",
+        "ratio": 13.238
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 16.231
+      }
+    ]
+  },
+  "ouvert": {
+    "frame": 127,
+    "time": 2116.6666666666697,
+    "distance": [
+      33.87
+    ],
+    "phase": "open",
+    "cue": 0,
+    "contrasts": [
+      {
+        "id": "signal",
+        "text": "Freeze",
+        "ratio": 5.8
+      },
+      {
+        "id": "message",
+        "text": "Hold SPACE to move.",
+        "ratio": 13.725
+      },
+      {
+        "id": "level",
+        "text": "Level 1",
+        "ratio": 15.436
+      },
+      {
+        "id": "points",
+        "text": "33 m",
+        "ratio": 15.436
+      },
+      {
+        "id": "sound",
+        "text": "Sound on",
+        "ratio": 8.576
+      },
+      {
+        "id": "brand",
+        "text": "EYE CONTACT",
+        "ratio": 17.654
+      }
+    ]
+  },
+  "prise": {
+    "frame": 173,
+    "time": 2883.3333333333294,
+    "distance": [],
+    "phase": "open",
+    "cue": 0
+  }
+}

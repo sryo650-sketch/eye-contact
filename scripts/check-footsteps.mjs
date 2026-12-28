@@ -73,7 +73,7 @@ async function measure(mode) {
       p.distance = SPEED * Math.max(0,Math.min(time,end)-begin)
       if (time>=begin && time<end) held.add(p.key)
     })
-    view.draw(game,held)
+    view.draw(game,held,time)
   }
   await audio.resume()
   const buffer = await rendering

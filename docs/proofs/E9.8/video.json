@@ -1,0 +1,549 @@
+{
+  "commit": "deae940faa379654b6d69f838d5053460ad4887c",
+  "dist": {
+    "dist/board.html": "773fd170643a18b39212e7d1de21014f9f873b4b01f193ea2acd9042cda59488",
+    "dist/index.html": "5613d04a765d51219e61bfa80890347b99c1fc7e2828df3ec3d98c767208efc2",
+    "dist/fonts/ArchivoBlack-Regular.ttf": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180",
+    "dist/fonts/OFL.txt": "3785c7e1c353739554d20e5e18cacd68b64ee452fbbac1e68ac881616d3ca860",
+    "dist/assets/board-BxIiQ2ge.css": "381bff2c39c157b98fd0e48aeb0fcff702a99b794885e39e9ec970fcffb2417b",
+    "dist/assets/board-PjmE05LK.js": "6840f4c68a9fb8ae2a07ed7c9515b1ffdc7ca683cf6adcb7157116709cf84bd5",
+    "dist/assets/index-CW9v9jPa.js": "4bfcefd618823f3661c6c924e3a62ff039c1d6b061a51b760192b17559667f19",
+    "dist/assets/ranking-77GKMT4L.js": "f9fd21bd9efe7992af5dafa76203907dbfac9a0eef20450ded42d7e920688052",
+    "dist/assets/ranking-BPozzNhq.css": "619c8c9e40ec9c7583ceed852bd58defd8e0a456c9676f99e69e387e96e841ff",
+    "dist/assets/statue-worker-Dx1KA6sA.js": "1ee034cff1079636375325d982394f519dc32aaccbd0220d5d212660be105ff8"
+  },
+  "chrome": "159.0.8154.113",
+  "startedAt": "2026-12-28T00:12:09.760Z",
+  "finishedAt": "2026-12-28T00:31:45.841Z",
+  "totalBytes": 127580028,
+  "clips": [
+    {
+      "file": "statues.mp4",
+      "bytes": 14099167,
+      "sha256": "c8e9069d5ae70e64116ee52f3745dedc6c033da960f965f070e4bd81f103f1e8",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.560175895690918,
+      "decodedMaxLeftRightDifference": 0.39040058851242065,
+      "startedAt": "2026-12-28T00:12:09.760Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "wound",
+        "opening",
+        "open",
+        "closing",
+        "dark"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "statues": {
+        "tags": [
+          "SKY",
+          "ICE",
+          "SUN"
+        ],
+        "walkingFrames": 32
+      },
+      "finishedAt": "2026-12-28T00:13:09.793Z"
+    },
+    {
+      "file": "solo.mp4",
+      "bytes": 14250496,
+      "sha256": "bd6501af5b4dc0a08f910914230548ec194ba37b8d726079622ee5c38ccc6f8a",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.4320783317089081,
+      "decodedMaxLeftRightDifference": 0.09957487508654594,
+      "startedAt": "2026-12-28T00:13:10.473Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "opening",
+        "open",
+        "closing",
+        "wound"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "finishedAt": "2026-12-28T00:14:08.488Z"
+    },
+    {
+      "file": "turn.mp4",
+      "bytes": 6663399,
+      "sha256": "c739438971097f334afb9d9655650be3516147a13e4536bd530a76709dce7512",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.4176906943321228,
+      "decodedMaxLeftRightDifference": 0.08776958286762238,
+      "startedAt": "2026-12-28T00:14:08.509Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "opening",
+        "open",
+        "closing"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "peakCue": 0.9765538573265076,
+      "finishedAt": "2026-12-28T00:14:58.993Z"
+    },
+    {
+      "file": "hard.mp4",
+      "bytes": 14046398,
+      "sha256": "9f240e74aff01517886777f895c3d560dcb4a0e80d20d8a132ffe1ec411dcf9c",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.17960874736309052,
+      "decodedMaxLeftRightDifference": 0.04653732571750879,
+      "startedAt": "2026-12-28T00:14:59.013Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "opening",
+        "open",
+        "closing",
+        "wound"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "peakCue": 0,
+      "hard": {
+        "closedFrames": 513,
+        "maxShiverRad": 3.7164750443796635e-9,
+        "lamp": {
+          "frame": 180,
+          "tint": [
+            0.3,
+            0.88,
+            0.42
+          ],
+          "x": 1024,
+          "y": 923,
+          "decodedMeanRGB11x17": [
+            134.83,
+            211.64,
+            141.51
+          ]
+        }
+      },
+      "finishedAt": "2026-12-28T00:16:04.466Z"
+    },
+    {
+      "file": "duel.mp4",
+      "bytes": 12370339,
+      "sha256": "cd723bf2217a800487abdaa51d65531dc956045f9174e2878e5b4768d37a3517",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.3800279200077057,
+      "decodedMaxLeftRightDifference": 0.08851005882024765,
+      "startedAt": "2026-12-28T00:16:04.485Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "opening",
+        "open",
+        "closing",
+        "wound"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "finishedAt": "2026-12-28T00:16:44.645Z"
+    },
+    {
+      "file": "idle.mp4",
+      "bytes": 1725123,
+      "sha256": "0830b50dc415b0b0de9da6e6338886d201809f605c072f74c373bb6afd7aaa48",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0,
+      "decodedMaxLeftRightDifference": 0,
+      "startedAt": "2026-12-28T00:16:44.665Z",
+      "seed": 1643,
+      "events": [],
+      "windLoopSamples": [],
+      "gestures": [
+        "scan",
+        "feint",
+        "glance",
+        "shiver",
+        "turn"
+      ],
+      "finishedAt": "2026-12-28T00:17:23.643Z"
+    },
+    {
+      "file": "feint.mp4",
+      "bytes": 6187112,
+      "sha256": "43065ed79977308b43e0840b1b55ec263cf49064f6fbaeb00eb2dffcd7615500",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.46683424711227417,
+      "decodedMaxLeftRightDifference": 0.2836458459496498,
+      "startedAt": "2026-12-28T00:17:23.664Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "wound",
+        "fake",
+        "dark",
+        "open",
+        "closing",
+        "opening"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "finishedAt": "2026-12-28T00:18:25.455Z"
+    },
+    {
+      "file": "caught.mp4",
+      "bytes": 17081797,
+      "sha256": "54c22539ce1461b023c7e067c8b56463a514423296e4d4d9c2be3d261222fe77",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.6870467662811279,
+      "decodedMaxLeftRightDifference": 0.12335608899593353,
+      "startedAt": "2026-12-28T00:18:25.473Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "opening",
+        "open",
+        "closing",
+        "wound",
+        "stone",
+        "scare",
+        "result"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "finishedAt": "2026-12-28T00:19:26.263Z"
+    },
+    {
+      "file": "long-stare.mp4",
+      "bytes": 14242958,
+      "sha256": "90a152c2a621187c56c6f96d33a27f7c3fe10abfd37388919d36896614ef4447",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.30889663100242615,
+      "decodedMaxLeftRightDifference": 0.08837389573454857,
+      "startedAt": "2026-12-28T00:19:26.280Z",
+      "seed": 1677,
+      "events": [
+        "closed",
+        "wound",
+        "opening",
+        "open",
+        "closing"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "longStare": {
+        "seed": 1677,
+        "level": 4,
+        "openingMs": 1550,
+        "startMs": 2067,
+        "endMs": 6150,
+        "closedMs": 6400,
+        "durationMs": 4083,
+        "stillFrames": 245,
+        "levelDistanceM": 25.07,
+        "minYaw": -0.1461927890777588,
+        "maxYaw": 0.14620666205883026
+      },
+      "finishedAt": "2026-12-28T00:20:47.032Z"
+    },
+    {
+      "file": "score.mp4",
+      "bytes": 5738269,
+      "sha256": "81644fd148c4cd6a18b0051f7dc80dd061d4da854eb9ac6ee400bedbdd921d37",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.6740120053291321,
+      "decodedMaxLeftRightDifference": 0.09072981774806976,
+      "startedAt": "2026-12-28T00:20:47.053Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "wound",
+        "opening",
+        "open",
+        "stone",
+        "scare",
+        "result"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "tagEntry": {
+        "resultFrame": 240,
+        "score": "1,537 pts",
+        "input": [
+          {
+            "frame": 330,
+            "key": "e",
+            "value": "E"
+          },
+          {
+            "frame": 375,
+            "key": "y",
+            "value": "EY"
+          },
+          {
+            "frame": 420,
+            "key": "e",
+            "value": "EYE"
+          },
+          {
+            "frame": 495,
+            "key": "Enter",
+            "value": "EYE"
+          }
+        ],
+        "row": [
+          "01",
+          "EYE",
+          "2",
+          "100%",
+          "1,537 pts"
+        ]
+      },
+      "finishedAt": "2026-12-28T00:21:41.070Z"
+    },
+    {
+      "file": "blackout.mp4",
+      "bytes": 14221733,
+      "sha256": "15d6f6143ccb2d6204cf2af7a88a0f594303c97a1793903285df76bb8e8b0263",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.5108434557914734,
+      "decodedMaxLeftRightDifference": 0.34771622717380524,
+      "startedAt": "2026-12-28T00:21:41.085Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "wound",
+        "opening",
+        "open",
+        "closing",
+        "dark"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "blackout": {
+        "first": 253,
+        "returnFrame": 283,
+        "durationMs": 500
+      },
+      "finishedAt": "2026-12-28T00:22:53.867Z"
+    },
+    {
+      "file": "lantern.mp4",
+      "bytes": 6144148,
+      "sha256": "5d6aad9dda921d976ca1de5c0464f2fbcc92310be55ad3dac4757d5633511014",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.6793612241744995,
+      "decodedMaxLeftRightDifference": 0.16394179314374924,
+      "startedAt": "2026-12-28T00:22:53.890Z",
+      "seed": 1643,
+      "events": [
+        "open",
+        "closing",
+        "closed",
+        "opening",
+        "stone",
+        "scare",
+        "result"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "lantern": {
+        "zero": 659,
+        "result": 776
+      },
+      "finishedAt": "2026-12-28T00:23:55.601Z"
+    },
+    {
+      "file": "board.mp4",
+      "bytes": 809089,
+      "sha256": "bfabda1a602951f1c3e53a2dbbb0b20d5004dc93c8737ce421cd987d6c75a320",
+      "frames": 900,
+      "seconds": 15,
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "video": "h264",
+      "audio": "aac",
+      "hz": 48000,
+      "channels": 2,
+      "decodedPeak": 0.6903622150421143,
+      "decodedMaxLeftRightDifference": 0.0699281096458435,
+      "startedAt": "2026-12-28T00:23:55.616Z",
+      "seed": 1643,
+      "events": [
+        "closed",
+        "opening",
+        "open",
+        "stone",
+        "scare",
+        "result"
+      ],
+      "windLoopSamples": [
+        8192,
+        65536,
+        65536
+      ],
+      "tagEntry": {
+        "resultFrame": 397,
+        "score": "38 pts",
+        "input": [
+          {
+            "frame": 487,
+            "key": "e",
+            "value": "E"
+          },
+          {
+            "frame": 532,
+            "key": "y",
+            "value": "EY"
+          },
+          {
+            "frame": 577,
+            "key": "e",
+            "value": "EYE"
+          },
+          {
+            "frame": 652,
+            "key": "Enter",
+            "value": "EYE"
+          }
+        ],
+        "row": [
+          "01",
+          "EYE",
+          "1",
+          "100%",
+          "38 pts"
+        ]
+      },
+      "finishedAt": "2026-12-28T00:31:45.841Z"
+    }
+  ]
+}

@@ -110,10 +110,21 @@ async function replay(browser,outDir,tag,renderer){
   const server=await preview({build:{outDir},preview:{host:'127.0.0.1',port:0}})
   const states={}, samples={}, crops=[], errors=[]
   try{
-    for(const name of ['depart','milieu','hard','duel','pierre','duel-pierre']){
+    for(const name of ['depart','milieu','hard','duel','pierre','duel-pierre','duel-neutre-pierre']){
       const page=await browser.newPage({viewport})
       page.on('pageerror',error=>errors.push(error.message))
       await page.addInitScript(instrument,renderer==='canvas')
+      // Mesurer aussi la couleur propre de la pierre, sans la lumière froide du regard.
+      if(name==='duel-neutre-pierre')await page.addInitScript(()=>{
+        const gl=WebGLRenderingContext.prototype, locate=gl.getUniformLocation, send=gl.uniform1f
+        const gaze=new WeakSet()
+        gl.getUniformLocation=function(program,key){
+          const id=locate.call(this,program,key)
+          if(id && key==='gaze' && this.canvas.className==='cloth-surface')gaze.add(id)
+          return id
+        }
+        gl.uniform1f=function(id,v){return send.call(this,id,gaze.has(id)?0:v)}
+      })
       await page.goto('http://127.0.0.1:'+server.httpServer.address().port)
       states[name]=await page.evaluate(run,name)
       const players=await page.locator('#field .walker').evaluateAll(sample,patches)
@@ -125,7 +136,7 @@ async function replay(browser,outDir,tag,renderer){
       for(const player of players){
         assert.equal(player.renderer,renderer)
         samples[name].push(player.colors)
-        if(name!=='duel-pierre'){
+        if(!name.startsWith('duel-')){
           const crop=await page.screenshot({clip:player.clip})
           crops.push(crop.toString('base64'))
         }
@@ -177,7 +188,7 @@ try{
       report.states ??= states
       assert.deepEqual(states,report.states)
       report[tag][renderer]=samples
-      rows.push({version:tag==='avant'?'E9.1':'E9.1 bis',renderer:renderer==='canvas'?'Canvas':'WebGL',crops})
+      rows.push({version:tag==='avant'?'Avant':'Après',renderer:renderer==='canvas'?'Canvas':'WebGL',crops})
       console.log(tag,renderer,'pan gauche',samples.depart[0].loin.rgb,samples.milieu[0].loin.rgb,
         samples.hard[0].loin.rgb,samples.duel[1].loin.rgb,'pierre',samples['duel-pierre'].map(p=>p.loin.rgb))
     }
@@ -196,7 +207,13 @@ try{
     const [p1,p2]=samples['duel-pierre']
     for(const part of Object.keys(p1)){
       assert.deepEqual(p1[part].rgb,p2[part].rgb)
-      assert(p1[part].chroma<18)
+      const [a,b]=samples['duel-neutre-pierre']
+      assert.deepEqual(a[part].rgb,b[part].rgb)
+      assert(a[part].chroma<18)
+      if(samples===report.apres.webgl){
+        const boost=p1[part].rgb.map((v,i)=>v-a[part].rgb[i])
+        assert(boost[2]>=boost[0] && boost[0]>=0)
+      }
     }
   }
   await sheet(browser,rows)

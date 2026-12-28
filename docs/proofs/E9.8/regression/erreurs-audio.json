@@ -1,0 +1,59 @@
+{
+  "chrome": "159.0.8154.113",
+  "runs": [
+    {
+      "failure": "createBuffer(8000 Hz)",
+      "refusals": 1,
+      "startsHz": [
+        76,
+        46,
+        104,
+        156,
+        710,
+        156,
+        710,
+        156,
+        710,
+        156,
+        710,
+        156,
+        710,
+        96,
+        530,
+        814,
+        1960
+      ],
+      "playPeak": 0.35311734676361084,
+      "scarePeak": 0.6320326924324036,
+      "distance": 41.04,
+      "scare": true,
+      "score": "41 PTS",
+      "homeTag": "EAR",
+      "errors": []
+    },
+    {
+      "failure": "createOscillator",
+      "refusals": 17,
+      "startsHz": [],
+      "playPeak": 0.05948174372315407,
+      "scarePeak": 0,
+      "distance": 41.04,
+      "scare": true,
+      "score": "41 PTS",
+      "homeTag": "EAR",
+      "errors": []
+    },
+    {
+      "failure": "AudioContext",
+      "refusals": 1,
+      "startsHz": [],
+      "playPeak": 0,
+      "scarePeak": 0,
+      "distance": 41.04,
+      "scare": true,
+      "score": "41 PTS",
+      "homeTag": "EAR",
+      "errors": []
+    }
+  ]
+}

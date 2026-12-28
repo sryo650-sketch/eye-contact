@@ -35,8 +35,9 @@ try {
   await page.keyboard.press('a')
   const samples=[]
   for(let i=0;i<65;i++) {
-    if(i===6) await page.keyboard.down('a')
-    if(i===23) await page.keyboard.up('a')
+    // Traverser le premier banc dense, au-delà de la zone éclaircie près de la caméra.
+    if(i===1) await page.keyboard.down('a')
+    if(i===31) await page.keyboard.up('a')
     await page.evaluate(() => { for(let n=0;n<4;n++) window.tick() })
     if([5,20,22,29,39,49,60].includes(i)) {
       const probe=await page.evaluate(() => {
@@ -86,7 +87,7 @@ try {
           }
         }
         window.previousMist=original
-        const boots=[...document.querySelectorAll('#field .walker')].map(e=>{
+        const rawBoots=[...document.querySelectorAll('#field .walker')].map(e=>{
           const rect=e.getBoundingClientRect()
           const x=Math.round((rect.x+rect.width/2)*W/innerWidth)
           const y=Math.round((innerHeight-rect.y-rect.height*122/153)*H/(innerHeight*.58))
@@ -94,7 +95,10 @@ try {
           for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sum+=original[4*((y+dy)*W+x+dx)+3]
           return sum/(25*255)
         })
-        return {boots,meanSideDrift:sidePixels ? sideChange/sidePixels : null,ms:Math.round(performance.now()),points,camera:Array.from(camera),
+        // L'opacité à l'écran inclut celle de la nappe entière.
+        const layer=Number(getComputedStyle(c).opacity)
+        const boots=rawBoots.map(a=>a*layer)
+        return {boots,rawBoots,layer,meanSideDrift:sidePixels ? sideChange/sidePixels : null,ms:Math.round(performance.now()),points,camera:Array.from(camera),
           maxOpening,openedPixels,low:region[Math.floor(region.length*.1)],high:region[Math.floor(region.length*.95)]}
       })
       samples.push(probe)

@@ -1,11 +1,11 @@
-// Exécuter avec le build à contrôler. Pour l'avant, E7_DIST désigne le build E6.2.
+// E7_DIST désigne le build témoin pour --before. CRYPT_BASE et CRYPT_PROOFS sont communs aux deux passes.
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {preview} from 'vite'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const before=process.argv.includes('--before'), base=process.env.CRYPT_BASE || (before?'/eye-contact/':'/')
-const output=process.env.CRYPT_PROOFS || 'docs/proofs/E7', label=before?'avant':'apres'
+const before=process.argv.includes('--before'), base=process.env.CRYPT_BASE || '/'
+const output=process.env.CRYPT_PROOFS || 'docs/proofs/E9.8/crypt', label=before?'avant':'apres'
 const server=await preview({base,build:{outDir:process.env.E7_DIST || 'dist'},preview:{host:'127.0.0.1',port:0}})
 let browser
 try {
@@ -53,13 +53,14 @@ try {
         const distance=[...document.querySelectorAll('#field .walker')].map(e=>Number(e.dataset.distance))
         const phase=document.querySelector('#signal').dataset.lid
         if((name==='depart' && f===1)||(name==='milieu' && distance[0]>=50)||(name==='duel' && distance[0]>=26)
-          ||(name==='hard' && phase==='closed' && window.cue>.70)||(name==='ouvert' && phase==='open')||(name==='prise' && !document.querySelector('#scare').hidden)){
+          ||(name==='hard' && phase==='closed' && f===67)||(name==='ouvert' && phase==='open')||(name==='prise' && !document.querySelector('#scare').hidden)){
           return {frame:f+1,time:performance.now(),distance,phase,cue:window.cue}
         }
       }
       throw Error('Pose manquante '+name)
     },name)
     assert.deepEqual(errors,[])
+    if(name==='hard')assert.equal(state.cue,0) // Le frisson a été retiré du mode HARD en E9.3.
     if(!before)assert(await page.locator('#scene .crypt-surface').count())
     // Figer la poussière et le tremblement CSS à un instant reproductible.
     await page.evaluate(t=>{for(const a of document.getAnimations()){a.pause();a.currentTime=t}},state.time)
@@ -126,7 +127,26 @@ try {
           gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,buffer)
           return buffer
         }
-        const start=pixels(),next=pixels()
+        // Isoler la dérive au repos après dissipation du sillage (1 650 ms).
+        for(let i=0;i<105;i++)window.advanceFrame()
+        const start=pixels()
+        // Depuis la réduction de la brume au premier plan, le pixel sous
+        // une semelle peut être transparent. Comparer les bancs éclairés
+        // et éteints à temps égal de chaque côté, sur toute leur surface.
+        const lights=gl.getUniformLocation(program,'lit')
+        const lit=uniform('lit')
+        gl.uniform2f(lights,0,0)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+        gl.drawArrays(gl.TRIANGLES,0,gl.getBufferParameter(gl.ARRAY_BUFFER,gl.BUFFER_SIZE)/32)
+        const off=new Uint8Array(start.length)
+        gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,off)
+        gl.uniform2fv(lights,lit)
+        const difference=[[0,0,0],[0,0,0]]
+        for(let i=0;i<start.length;i+=4){
+          const half=(i/4)%width<width/2?0:1
+          for(let c=0;c<3;c++)difference[half][c]+=start[i+c]-off[i+c]
+        }
+        const next=pixels()
         for(let i=0;i<598;i++)window.advanceFrame()
         const end=pixels()
         function change(a,b){
@@ -143,14 +163,15 @@ try {
             const offset=((Math.round(v)+y)*width+Math.round(u)+dx)*4
             for(let c=0;c<4;c++)sums[c]+=start[offset+c]
           }
-          return {opacity:sums[3]/(25*255),rgb:sums.slice(0,3).map(n=>Math.round(n*255/sums[3]))}
+          return {opacity:sums[3]/(25*255),rgb:sums[3]?sums.slice(0,3).map(n=>Math.round(n*255/sums[3])):null}
         }
-        return {unit:'alpha / 255',frameDelta:change(start,next),tenSecondDelta:change(start,end),
+        return {difference,unit:'alpha / 255',frameDelta:change(start,next),tenSecondDelta:change(start,end),
           P1:spot(x1,z1),P2:spot(x2,z2),finish:spot(0,1),pillar:spot(.84,.6),far:spot(.2,1.8)}
       })
       assert(fog.frameDelta.max<=3 && fog.tenSecondDelta.mean>fog.frameDelta.mean)
       assert(fog.P1.opacity<fog.far.opacity && fog.P2.opacity<fog.pillar.opacity)
-      assert(fog.P1.rgb[2]>fog.P1.rgb[0] && fog.P2.rgb[0]>fog.P2.rgb[2])
+      const [left,right]=fog.difference
+      assert(left[2]>left[0] && right[0]>right[2])
       await writeFile(output+'/brume.json',JSON.stringify(fog,null,2)+'\n')
     }
     if(name==='duel' && process.argv.includes('--trajectory')){

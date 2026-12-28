@@ -96,8 +96,8 @@ function profiles(mode, play) {
   const blackout = rows.reduce((n,r)=>n+r.blackout,0)
   const cuts = rows.reduce((n,r)=>n+r.cuts,0)
   const safety = {
-    petitsPas: strides.every(row => row.over60 === 0),
-    petitsPasAvecDepart: withInitialStep.every(row => row.over60 === 0),
+    petitsPas: [...strides,...withInitialStep].every(row => row.stride <= 900
+      ? row.over60 === 0 : row.censored900 / row.games <= .005),
     extinction: out / games < .005,
     coupure: cuts > 0 && blackout / cuts < .05 && rows.every(r => r.blackout / r.cuts < .05),
   }
@@ -119,6 +119,6 @@ function profiles(mode, play) {
 }
 
 const report = { stepMs: step, gamesPerProfile: counts, ...await simulate() }
-const output = process.argv[2] ?? 'docs/proofs/E9.7/simulation.json'
+const output = process.argv[2] ?? 'docs/proofs/E9.8/simulation.json'
 await mkdir(dirname(output), { recursive: true })
 await writeFile(output, JSON.stringify(report, null, 2) + '\n')

@@ -2,6 +2,132 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.8 — Le regard et les statues — 28 décembre 2026
+
+**Jeu gelé dans `deae940`.** Deux commits locaux avec les preuves et cette entrée. Aucun envoi vers GitHub. **L’objectif de fluidité reste partiellement atteint.** Sur la Radeon intégrée, l’accueil est prêt en moins d’une seconde, mais certaines images dépassent 50 ms.
+
+### Vérifié
+
+**Rendu.** J’ai reporté les trois références locales sur `ad5f6f2`. La flamme utilise `Flame` et `paintFlame`. Elle garde sa couleur quand la barre et les secondes passent au rouge. La lumière froide suit le pivot et atteint les dalles, le joueur et les statues. Les deux couloirs du duel ont la même intensité lumineuse. Aucun panneau de prototype, sélecteur de niveau, faux classement ou accès `window.raw` dans le jeu.
+
+| Niveau | Solo fermé / ouvert | HARD fermé / ouvert | Téléphone solo fermé / ouvert | Téléphone HARD fermé / ouvert |
+| --- | --- | --- | --- | --- |
+| 1 | [Fermé](docs/proofs/E9.8/solo-1-closed.png) · [Ouvert](docs/proofs/E9.8/solo-1-open.png) | [Fermé](docs/proofs/E9.8/hard-1-closed.png) · [Ouvert](docs/proofs/E9.8/hard-1-open.png) | [Fermé](docs/proofs/E9.8/phone-solo-1-closed.png) · [Ouvert](docs/proofs/E9.8/phone-solo-1-open.png) | [Fermé](docs/proofs/E9.8/phone-hard-1-closed.png) · [Ouvert](docs/proofs/E9.8/phone-hard-1-open.png) |
+| 3 | [Fermé](docs/proofs/E9.8/solo-3-closed.png) · [Ouvert](docs/proofs/E9.8/solo-3-open.png) | [Fermé](docs/proofs/E9.8/hard-3-closed.png) · [Ouvert](docs/proofs/E9.8/hard-3-open.png) | [Fermé](docs/proofs/E9.8/phone-solo-3-closed.png) · [Ouvert](docs/proofs/E9.8/phone-solo-3-open.png) | [Fermé](docs/proofs/E9.8/phone-hard-3-closed.png) · [Ouvert](docs/proofs/E9.8/phone-hard-3-open.png) |
+| 5 | [Fermé](docs/proofs/E9.8/solo-5-closed.png) · [Ouvert](docs/proofs/E9.8/solo-5-open.png) | [Fermé](docs/proofs/E9.8/hard-5-closed.png) · [Ouvert](docs/proofs/E9.8/hard-5-open.png) | [Fermé](docs/proofs/E9.8/phone-solo-5-closed.png) · [Ouvert](docs/proofs/E9.8/phone-solo-5-open.png) | [Fermé](docs/proofs/E9.8/phone-hard-5-closed.png) · [Ouvert](docs/proofs/E9.8/phone-hard-5-open.png) |
+| 8 | [Fermé](docs/proofs/E9.8/solo-8-closed.png) · [Ouvert](docs/proofs/E9.8/solo-8-open.png) | [Fermé](docs/proofs/E9.8/hard-8-closed.png) · [Ouvert](docs/proofs/E9.8/hard-8-open.png) | [Fermé](docs/proofs/E9.8/phone-solo-8-closed.png) · [Ouvert](docs/proofs/E9.8/phone-solo-8-open.png) | [Fermé](docs/proofs/E9.8/phone-hard-8-closed.png) · [Ouvert](docs/proofs/E9.8/phone-hard-8-open.png) |
+
+**[Pivot HARD](docs/proofs/E9.8/hard-frames.json).** Sur 381 images de 0 à 3 800 ms, par pas de 10 ms, comparaison de l’angle du globe et de la lumière envoyée au shader. À 1 850 ms, ouverture de 0,3376 et lumière nulle. Premier éclairage à 1 860 ms pour 0,3531 d’ouverture. La [feinte](docs/proofs/E9.8/checks-feint.json) culmine à 0,12834 pour une borne de 0,12837. [Extinction](docs/proofs/E9.8/checks-end.json), [noir puis retour](docs/proofs/E9.8/light/chrome.json) et [fin des manches](docs/proofs/E9.8/checks-match.json) vérifiés. Dans les 900 images de [blackout](docs/proofs/E9.8/blackout-video.json), un seul intervalle de luminance moyenne sous 4 sur 255 dans la zone mesurée, de l’image 259 à la 282. Retour à l’image 283.
+
+**Duel.** [Fermé](docs/proofs/E9.8/duel-closed.png) · [Ouvert](docs/proofs/E9.8/duel-open.png) · [Joueurs décalés](docs/proofs/E9.8/duel-offset.png). À égalité, les [centres au sol](docs/proofs/E9.8/checks-duel.json) sont à 0,24656 et 0,75344 de la largeur, à la même hauteur. Pas de statues ni de jauge. Le duel comporte au plus trois manches. J’ai joué les trois, gagnées par P1, P2, puis P1. [Manche 2](docs/proofs/E9.8/duel-2-open.png) · [Manche 3](docs/proofs/E9.8/duel-3-open.png).
+
+**Classement.** [Planche des huit poses et neuf tenues](docs/proofs/E9.8/poses.png). La tête de la lampe de poche dépasse du poing sur la première vue, pose 0 et tenue 3. La distance enregistrée est celle du moteur, avant arrondi, y compris 0,64 m au clavier dans le test. La légende reprend les mètres entiers cumulés. Ancien score ou distance invalide, le score reste au tableau sans statue. [Entrée, retrait, effacement et changement de date](docs/proofs/E9.8/checks-ranks.json) testés dans Chrome, éviction au onzième rang dans Vitest.
+
+**Dix joueurs entre 742 et 745,78 m.** Jusqu’à [dix légendes sur ordinateur](docs/proofs/E9.8/crowd-solo-8-open.png) et [quatre à la fois sur téléphone](docs/proofs/E9.8/phone-crowd-hard-8-open.png). Le premier est en or. Les autres s’effacent quand la place manque. Aucune collision entre les rectangles de texte pendant les deux traversées de 212 images. [Ordinateur](docs/proofs/E9.8/checks-memory.json) · [Téléphone](docs/proofs/E9.8/checks-group.json).
+
+### Coût et mémoire
+
+**[Départ immédiat](docs/proofs/E9.8/cold.json).** Chrome 159.0.8154.113, AMD Radeon intégrée 0x13C0, ANGLE Direct3D 11, 1 920 × 1 080, profil vierge, navigateur lancé avant la navigation. Appui dès que le document est prêt. Accueil prêt à recevoir l’appui à 766,5 ms. Le premier appui prend 334,8 ms contre 592,2 ms [avant](docs/proofs/E9.8/baseline.json). Sur les 10,5 s suivantes, six intervalles entre images dépassent 50 ms dans chaque version. Maximum de 178,4 ms contre 128,4 ms avant. La première statue arrive à 3,67 s depuis la navigation. Une statue prête au départ est visible tout de suite. Pour les autres, le [fondu mesuré](docs/proofs/E9.8/checks-arrival.json) va de zéro à pleine opacité en 500 ms de jeu.
+
+Après une partie de préparation et l’effacement du tableau, le [deuxième départ](docs/proofs/E9.8/booth.json) prend 7,6 ms pour traiter l’appui. La première image suit 8,9 ms plus tard. Sur 30,5 s jusqu’au niveau 3, la moyenne est de 129,32 i/s. Un intervalle atteint 62,8 ms. Même après préparation, l’objectif de 50 ms maximum par image n’est donc pas atteint.
+
+Le shader initial compilait en 17 995 ms lors du premier essai. Après regroupement des appels au calcul de distance, [mesure dans le worker](scripts/e98-cold.mjs) de 1 477 ms avec `KHR_parallel_shader_compile`, puis 336 à 786 ms par sculpture, pauses et transferts vers les images compris. Deux éclairages calculés par bandes de 16 lignes en 320 × 320. Une seule commande à la fois. [Refus WebGL, échec de compilation et perte du contexte](docs/proofs/E9.8/checks-fail.json) simulés séparément. Dans les trois cas, le joueur parcourt 16 m en une seconde sans statues.
+
+| [Niveau 8, dix classés](docs/proofs/E9.8/fps.json) | Avant | Après | Écart | Image la plus lente après |
+| --- | ---: | ---: | ---: | ---: |
+| Marche | 135,62 i/s | 124,02 i/s | −8,55 % | 61,2 ms |
+| Regard | 142,79 i/s | 143,28 i/s | +0,34 % | 18,1 ms |
+
+La première version perdait 15,55 % en marche, puis 10,37 % après une première optimisation. J’ai mis les textes en cache et réduit la surface de dessin des statues. [Mesure finale](scripts/e98-fps.mjs) sur le même trajet, au rythme réel du navigateur après sept niveaux accélérés. Deux images au-dessus de 50 ms en marche, aucune sous le regard.
+
+**[Mémoire sur 20 niveaux](docs/proofs/E9.8/memory.json).** Après chaque niveau atteint, attente du worker, collecte du tas et comptage des images reçues et fermées. Seuls le niveau courant et le suivant restent en cache. Pic de 84 images à 32,81 Mio de pixels RGBA au niveau 8. Retour à 54 images dès le niveau 9, soit 21,09 Mio. Au niveau 20, 27 images du niveau 20 et 27 du 21. Le tas JavaScript passe de 3,08 à 3,14 Mo entre les niveaux 9 et 20. Un document, 255 nœuds et 50 écouteurs à la fin.
+
+### Non-régression et vidéo
+
+- [Comparaison](docs/proofs/E9.8/comparison.json) avec `ad5f6f2` sur trois parcours. Les 398 tirages et les 2 319 états affichés concordent. 6 012 points en solo, 9 008 en HARD, P1 gagne 2 à 0 en duel. Les arbres Git de `src/engine` et `src/audio` sont identiques.
+- [Simulation](docs/proofs/E9.8/simulation.json) relancée selon l’audit E9.7. Même sortie que précédemment hors critères. Aucune partie à pas de 900 ms ou moins au-delà d’une minute. Avec départ immédiat à pas de 1 100 ms, deux essais par mode sur 2 000 atteignent la borne de 15 minutes. Leur durée finale reste inconnue. Le script sort avec le code 0.
+- [28 scripts de contrôle](docs/proofs/E9.8/recette.json) réussis, dont [21 contrôles de focus](docs/proofs/E9.8/focus/chrome.json), [23 contrôles du clavier HARD](docs/proofs/E9.8/keys/chrome.json) et [tactile](docs/proofs/E9.8/regression/tactile.json) en 360 × 640 et 844 × 390. Les contrôles historiques ont été lancés sur une copie isolée pour préserver les preuves précédentes. Les témoins de la crypte, de la tenue et de la laine sont ceux d’E9.7. Pour comparer à nouveau les builds, `E98_BEFORE` désigne le dossier de sortie du build de `ad5f6f2` pour `e98-cold.mjs --before`, `e98-fps.mjs` et `e98-compare.mjs`.
+- J’ai actualisé les tests devenus incompatibles avec le jeu actuel. Ils passent l’heure du dessin et préparent le vêtement comme au lancement, isolent la graine du vent de celle de l’écho, mesurent le reflet selon le combustible et excluent les espaces du contraste de « Hold ». La crypte est comparée à E9.7 à image fixe en HARD. La brume est mesurée après dissipation du sillage pour la dérive, sur les deux bancs pour les teintes et avec l’opacité CSS pour les bottes. Le contrôle de la pierre distingue la teinte propre du vêtement de la lumière froide et vérifie l’égalité des deux joueurs dans les deux cas.
+
+**[Endurance](docs/proofs/E9.8/endurance.json).** Sur le serveur de stand, 30 min 58,42 s en temps réel, 21 cycles complets. Chaque cycle comprend un solo, un HARD, un duel et un abandon jusqu’au retour à l’accueil. Les 42 sursauts attendus sont détectés. Aucune erreur, requête extérieure ou perte de contexte. Aux cinq relevés, six contextes WebGL sur la page, un worker de sculpture et 66 écouteurs. Entre les deux derniers relevés, le tas après collecte passe de 4 152 292 à 4 153 300 octets, les stockages annexes restent à 6 122 598 octets, le nombre de nœuds passe de 444 à 452. Les scripts de recette et la capture ont tourné en parallèle pendant une partie de l’endurance. Les mesures comparatives de cadence ont été réalisées séparément.
+
+**[Vidéo](docs/proofs/E9.8/video.json).** Les 12 MP4 d’E9.7 ont été copiés dans `docs/video-raw/e97/` et vérifiés par SHA-256. Les 13 nouvelles prises se trouvent dans `docs/video-raw/`, hors Git comme les précédentes. 127 580 028 octets au total. Chacune dure 15 s, soit 900 images H.264 en 1 920 × 1 080 à 60 i/s et une piste AAC stéréo à 48 kHz. `statues` traverse le niveau 3. SKY, ICE et SUN figurent ensemble sur 32 images en marche. Seuls les profils isolés de tournage et de test reçoivent ces noms. Nouvelle [image](docs/proofs/E9.8/gameplay.png) et nouveau [GIF](docs/proofs/E9.8/gameplay.gif) de 5 s pour le README. Les empreintes des dix fichiers du build et des treize prises correspondent au manifeste.
+
+**Compilation et tests.** `npm run build` réussi. Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  21 passed (21)
+      Tests  139 passed (139)
+   Start at  01:26:27
+   Duration  4.83s (tests 84%, transform 8%, import 6%, worker 2%)
+```
+
+### Non vérifié
+
+Le téléphone est émulé dans Chrome. Je n’ai pas vérifié le clavier physique, les deux écrans ni le matériel du stand sur place. Les octets RGBA décrivent les images du cache, sans mesurer la mémoire interne du pilote. Les relevés sur 30 minutes ne permettent pas d’exclure une fuite lente.
+
+## Jalon E9.8 — Le regard éclaire, les pris restent en pierre — ouvert le 28 décembre 2026
+
+**Dernier ajout au jeu.** Laïd a essayé et validé le prototype du superviseur, fluide sur son poste. Ensuite, gel définitif, vidéo et soumission.
+
+**Pourquoi.** Deux manques à l'image : l'œil semblait posé devant un décor qui ne réagissait pas à lui, et la crypte était vide et identique à chaque niveau. Les statues font aussi entrer le classement dans le jeu : sur un stand, on marche parmi ceux qui sont passés avant soi.
+
+**Références locales, hors Git :** `docs/style-ref/e98-regard-statues.patch`, `docs/style-ref/e98-prototype.html` et `docs/style-ref/e97-jauge-flamme.patch`. Les correctifs ont été écrits sur la maquette, pas sur `ad5f6f2` : les reporter à la main si besoin. Les fichiers nouveaux `statue.frag`, `sculptor.ts` et `statues.ts` se reprennent tels quels. Garder le rendu, corriger tout ce que liste la partie 4.
+
+### 1. Flamme de la jauge
+
+Demande de Laïd oubliée dans E9.7. La flamme de la jauge est celle de la lanterne : même dessin animé (`Flame`, `paintFlame`), même teinte, même déclin. Bleue en solo, verte en HARD, barre et secondes assorties. Barre et secondes rouges sous 8 s, sans changer la flamme.
+
+### 2. Le regard éclaire
+
+- Quand l'œil s'ouvre, un faisceau froid descend jusqu'au joueur et éclaire les dalles autour de lui. Le reste de la crypte s'assombrit. Montée et descente suivent l'ouverture. Actif au retour d'une coupure et à l'extinction, coupé entre deux niveaux.
+- Duel : la maquette n'éclaire que le centre, ce qui est faux. Éclairer les deux couloirs de la même façon, sans avantager un joueur.
+- Aucun clignotement. La feinte ne doit pas produire un éclat plus fort que dans la maquette.
+- HARD : le faisceau ne doit pas annoncer le regard avant que le pivot soit visible. Garder le seuil de la maquette (ouverture de 0,35) et le vérifier image par image.
+
+### 3. Les statues
+
+- Solo et HARD, pas en duel. Victimes anciennes : niveau + 1, au plus 9, en groupes, en isolés, avec des vides. Placement propre à chaque niveau et toujours identique. Le passage du joueur reste libre.
+- **Top 10 du jour** : chaque joueur classé est en pierre à son niveau et à sa distance exacte, avec son pseudo et la distance totale en mètres, comme le compteur. Premier en or. Pas de rang affiché. La statue suit le classement : elle disparaît si le joueur sort du top 10, si l'opérateur efface le tableau ou au changement de jour.
+- Enregistrer la distance dans le résultat solo. La valider à la lecture (nombre fini, de 0 à 100). Un ancien score sans distance reste au tableau et n'a pas de statue.
+- 8 poses, 9 tenues de plusieurs époques, une lanterne éteinte ou une lampe de poche par statue, en main ou tombée. Aucun personnage connu. Le regard éclaire aussi les statues.
+- Les pseudos ne couvrent ni l'œil, ni le joueur, ni les textes. Vérifier quand plusieurs joueurs sont tombés au même endroit : dix au même niveau à moins de 5 m doivent rester lisibles ou s'effacer proprement.
+
+### 4. Ce que la maquette ne règle pas
+
+- Retirer son panneau, le choix du niveau, le faux top 10 et `window.raw`.
+- **Coût.** Chaque statue est calculée par lancer de rayons en 1 040 × 1 040, deux fois. Mesurer la compilation du shader et la sculpture sur la carte graphique intégrée, démarrage à froid. Objectifs : accueil utilisable en moins de 1 s, aucune image de plus de 50 ms pendant une partie, aucune statue qui apparaît d'un coup sous les yeux du joueur. Répartir le calcul, compiler sans bloquer si le navigateur le permet, réduire la définition ou les pas si besoin. Un joueur qui lance la partie tout de suite ne doit rien remarquer.
+- **Mémoire.** Trois images de 520 × 520 par statue. Garder le niveau en cours et le suivant, libérer le reste. Contrôler sur 20 niveaux.
+- Refus de WebGL, contexte perdu ou échec de compilation : le jeu continue sans statues.
+- Format téléphone : statues et pseudos lisibles, jauge et textes dégagés.
+- La lampe de poche tenue en main était presque invisible dans une pose de la maquette. Vérifier la pose 0 avec la tenue 3.
+
+### 5. Preuves, textes et vidéo
+
+- Tests : distance enregistrée et validée, anciens scores, statue présente à l'arrivée au top 10 et retirée à la sortie, effacement, placement identique d'une partie à l'autre, passage libre, duel sans statue. Moteur, tirages, score et réglages identiques à `ad5f6f2`.
+- Planche des 8 poses et des 9 tenues. Captures aux niveaux 1, 3, 5 et 8, œil fermé et ouvert, solo, HARD, duel, téléphone.
+- Cadence avant et après, au niveau 8 avec dix joueurs classés, en marche et sous le regard, sur la carte intégrée. Signaler toute baisse de plus de 10 %.
+- `npm test`, `npm run build`, tous les scripts `check-*` concernés, endurance de 30 minutes, mémoire comprise.
+- README : le regard, les statues et le top 10 dans la crypte, nombre de tests. Phrases simples, sans tiret long. Il doit rester vrai qu'il n'y a ni image ni son enregistrés dans le jeu.
+- `scripts/capture.mjs` : refaire toutes les prises. Ajouter `statues` (niveau 3 ou plus, trois joueurs classés visibles, marche entre eux). Pseudos de démonstration fictifs. Ranger les prises d'E9.7 dans `docs/video-raw/e97/`. Nouvelles image et GIF du README.
+
+**Ne pas toucher** aux règles, durées, sons, scores, commandes ni à l'accueil.
+
+Deux commits au plus, sans envoi vers GitHub. **Gel définitif à la livraison.**
+
+## Audit E9.7 — accepté — 28 décembre 2026
+
+**E9.7 (`1eada9e`, `ad5f6f2`) est accepté.** Moteur et README relus, 132 tests et build relancés par le superviseur sur une copie propre. La baisse de 1,94 dB des deux nouveaux sons est approuvée, tout comme le calcul de la dalle par paliers.
+
+**Réponse sur les pas de 1 100 ms : le résultat convient, ne rien changer.** Le critère de 60 s était trop strict. Le défaut signalé par le joueur était de durer sans risque. Avec des pas de 1 100 ms, on franchit un niveau en 24,7 s, au bord de la limite, et on se fait prendre à chaque hésitation : c'est une façon de jouer, plus une faille. Remplacer le critère par : aucune partie à pas de 900 ms ou moins au-delà de 60 s, et au plus 0,5 % des parties à 1 100 ms au-delà de 15 minutes. Le script doit alors finir sans erreur.
+
 ## Livraison E9.7 — Lanterne et coupure de lumière — 28 décembre 2026
 
 **Jeu livré localement dans `1eada9e`. Une réserve sur les pas de 1 100 ms.** J’ai appliqué `git apply --ignore-whitespace` sur `4cdae6a`, puis retiré le panneau et le choix du niveau. Le jeu commence au niveau 1. Le gel reprend. Aucun envoi vers GitHub.

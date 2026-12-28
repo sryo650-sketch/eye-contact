@@ -57,6 +57,7 @@ function instrument(){
       const p=this.getTransform().transformPoint({x,y})
       window.sampleLamp={
         flameTint:tint(surface,'flameTint'),
+        fuel:1-Number(document.querySelector('#dusk').style.opacity)/.97,
         reflectionTint:tint(document.querySelector('#scene .crypt-surface'),'reflectionTint'),
         glowTint:tint(document.querySelector('#scene .ground-mist'),'glowTint'),
         haloRGB:totals.slice(0,3).map(v=>+(v/totals[3]).toFixed(4)),
@@ -210,7 +211,10 @@ try{
     const expected=green?[.30,.88,.42]:[.25,.79,.90]
     if(!before){
       assert.deepEqual(run.lamp.flameTint,expected)
-      assert.deepEqual(run.lamp.reflectionTint,green?expected:[.14,.79,1])
+      // Depuis E9.7, la dalle suit le combustible par paliers d'un point.
+      const base=green?expected:[.14,.79,1]
+      assert(run.lamp.fuel>0 && run.lamp.fuel<=1)
+      base.forEach((v,i)=>assert(Math.abs(run.lamp.reflectionTint[i]/v-run.lamp.fuel)<.0101))
       assert.deepEqual(run.lamp.glowTint,green?expected:[.29,.80,.89])
     }
     expected.forEach((channel,i)=>assert(Math.abs(run.lamp.haloRGB[i]-channel)<.02,'Teinte WebGL du halo'))

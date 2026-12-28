@@ -1,0 +1,135 @@
+{
+  "browser": "159.0.8154.113",
+  "versions": [
+    {
+      "commit": "ad5f6f214b8a4b0bf70acf155cd36f33b59de74c",
+      "engine": "b267e2dae8ebd5824d5307e5b97b89ae60a9a80b",
+      "audio": "cae282f91e2f8c615131d2521a24c7d8505da43c"
+    },
+    {
+      "commit": "deae940faa379654b6d69f838d5053460ad4887c",
+      "engine": "b267e2dae8ebd5824d5307e5b97b89ae60a9a80b",
+      "audio": "cae282f91e2f8c615131d2521a24c7d8505da43c"
+    }
+  ],
+  "checks": [
+    {
+      "script": "check-audio-errors.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-balance.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-cape.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-crypt.mjs",
+      "exit": 0,
+      "detail": "--before --trajectory sur ad5f6f2 puis --trajectory sur deae940"
+    },
+    {
+      "script": "check-drape.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-e97.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-e98.mjs",
+      "exit": 0,
+      "detail": "solo hard phone green memory group end duel ranks match feint fail pivot arrival"
+    },
+    {
+      "script": "check-focus.mjs",
+      "exit": 0,
+      "detail": "21 contrôles, Chrome par CDP"
+    },
+    {
+      "script": "check-footsteps.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-hard-cues.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-hard-keys.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-hard-lamp.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-lantern.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-long-stare.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-mist-finish.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-mist.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-outfit.mjs",
+      "exit": 0,
+      "detail": "--before --e83 sur ad5f6f2 puis --e83 sur deae940"
+    },
+    {
+      "script": "check-pages.mjs",
+      "exit": 0,
+      "detail": "Serveur local sur /eye-contact/"
+    },
+    {
+      "script": "check-results.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-scare.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-shoulders.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-sleeve.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-stand-idle.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-title.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-touch.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-wake-front.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-wind.mjs",
+      "exit": 0
+    },
+    {
+      "script": "check-wool.mjs",
+      "exit": 0,
+      "detail": "WOOL_BEFORE = dist de ad5f6f2"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ Cross a misty crypt under a giant eye. Hold one key or one finger down to move w
 
 Play solo on a touchscreen or keyboard, or share a keyboard for a two-player duel. The daily board updates live in a second window of the same browser profile. Scores stay on that device.
 
-![A runner holding still beneath the open eye, with the lantern timer above](docs/proofs/E9.7/gameplay.png)
+![The open eye lights a runner among stone figures in the crypt](docs/proofs/E9.8/gameplay.png)
 
 ## How to play
 
@@ -16,7 +16,9 @@ In solo, hold **Space** to start and move. Each 100-metre crossing clears a leve
 
 For HARD solo, press **H** to start, then hold **H** or **Space** to move. Your lantern burns green. Watch the eye itself. There are no warning sounds, pulsing veins, shivers or movement prompts.
 
-In both solo modes, you have **25 seconds per level**. The lantern dims as you go. The timer turns red below eight seconds. If the light goes out, the eye catches you even if you stand still. Reach the line as time runs out and you still clear the level.
+In both solo modes, you have **25 seconds per level**. The flame above the path matches your lantern. Both flames dim as you go. Below eight seconds the bar and digits turn red. If the light goes out, the eye catches you even if you stand still. Reach the line as time runs out and you still clear the level.
+
+As the eye turns towards you, a cold beam lights your cloak and the floor around you. The rest of the crypt gets darker. In a duel, the light follows both runners equally.
 
 The first blackout comes on level 3. **Let go when the crypt goes dark.** You are safe in the dark, but the eye often comes back much closer and already facing you. Wait for it to turn away. Every fifth level can have up to three blackouts. Other levels after level 3 have a 50% chance of one.
 
@@ -26,11 +28,13 @@ In a duel, P1 holds **A** (cyan lantern) and P2 holds **L** (orange lantern). Ei
 
 After a top-ten solo score, enter three letters and press **Enter** or tap **Save tag**. **Back to title**, **Space** or **Esc** takes you back. After a duel, press both players' keys together for a rematch.
 
+In solo and HARD, you walk past stone figures. Some are players from today's top ten. Each stands at the exact spot where their run ended. Their three letters and total distance in metres appear above them. The leader's name is gold. In a tight group, some names fade to keep the others legible. The duel lanes stay clear.
+
 From level 4 in either solo mode, or from the third full stare of a duel round, the eye can watch you for four to five seconds. Its gaze sweeps sideways and its pupil narrows. Stay still until the whole eye starts to turn away.
 
 The wind stops when you get caught or the lights go out. In solo, you hear a stone slab fall in the distance. In HARD, the crypt goes silent. If the eye is looking at you when the light returns, you hear a sharp breath in both modes. Use **M** or the sound button to mute the game.
 
-![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.7/gameplay.gif)
+![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.8/gameplay.gif)
 
 ## Run locally
 
@@ -71,21 +75,25 @@ At the title, **Ctrl + Shift + K** switches both duel keys between **A + L** and
 
 The automated Chrome check held **A + L + X**, then **D + Right Arrow + X** after changing the layout. Both runners moved with the third key down. Before opening the booth, repeat the check on its physical keyboard. If either runner stalls, switch layouts and check again.
 
-The idle title shows both modes and today's top three together. The second window shows the ten best solo scores and the latest finished game, including duels. The ranking follows the PC's local date. If browser storage is unavailable, scores stay in the game window's memory until it closes.
+The idle title shows both modes and today's top three together. The second window shows the ten best solo scores and the latest finished game, including duels. The ranking follows the PC's local date. A statue disappears when its score leaves the top ten, when you clear the board or when a new day starts. Older scores without a saved distance still count on the board. If browser storage is unavailable, scores stay in the game window's memory until it closes.
 
 ## How it was built
 
 TypeScript and Vite produce two static HTML entry points. WebGL shaders render the eye and its branching vessels, the stone vaults and the banks of mist. Each runner's cloak hangs from the shoulders on a simulated 3D mesh that moves around the arms and legs. A shared shader lights the cloth, glove and lantern and turns the runner to cracked stone when caught.
 
+A worker uses WebGL to sculpt the figures in small strips. It renders two lighting conditions for each pose and outfit. The game keeps images for the current level and the next. If the graphics context is unavailable, you can still play without statues. [Poses and outfits](docs/proofs/E9.8/poses.png)
+
 Web Audio synthesizes the wind from filtered stereo noise. Filtered noise, low tones and a short echo produce the falling slab and the breath. The game prepares the noise and echo before the first blackout. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
 
-The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 132 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard and booth timeouts.
+The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 139 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard, statue placement and booth timeouts.
 
-In the [difficulty simulation](docs/proofs/E9.7/simulation.json), six player profiles released the key when the lights went out. None of their 12,000 runs ended because the lantern ran out. The eye caught them on 273 of 19,573 blackouts in solo (1.39%) and 204 of 14,833 in HARD (1.38%). Twelve of 6,000 solo runs and two of 6,000 HARD runs lasted over three minutes.
+In the [difficulty simulation](docs/proofs/E9.8/simulation.json), six player profiles released the key when the lights went out. None of their 12,000 runs ended because the lantern ran out. The eye caught them on 273 of 19,573 blackouts in solo (1.39%) and 204 of 14,833 in HARD (1.38%). Twelve of 6,000 solo runs and two of 6,000 HARD runs lasted over three minutes.
 
-Players who waited for the eye to turn away before taking each short step lasted 26.95 seconds in all 20,000 runs. We repeated the tests with an extra step at the start of each level. Steps of up to 900 ms gave the same result. With 1,100 ms steps, 722 of 2,000 runs in each mode lasted over a minute. The 25-second limit applies to each level.
+Players who waited for the eye to turn away before taking each short step lasted 26.95 seconds in all 20,000 runs. We repeated the tests with an extra step at the start of each level. Steps of up to 900 ms gave the same result. With 1,100 ms steps, 722 of 2,000 runs in each mode lasted over a minute. Two of those 2,000 runs per mode reached the 15-minute simulation limit. The 25-second limit applies to each level.
 
-With the lantern timer and blackouts in place, Chrome completed [14 cycles in 21 minutes](docs/proofs/E9.7/endurance.json) at 1920 × 1080. Each cycle covered solo, HARD, a duel and an unattended run that returned to the title. The test recorded no errors, external requests or lost WebGL contexts.
+Chrome completed [21 cycles in just under 31 minutes](docs/proofs/E9.8/endurance.json) at 1920 × 1080. Each cycle covered solo, HARD, a duel and an unattended run that returned to the title. The test recorded no errors, external requests or lost WebGL contexts.
+
+With ten scores less than four metres apart on level 8, the [integrated Radeon test](docs/proofs/E9.8/fps.json) averaged 124 fps while walking and 143 fps under the gaze. Some frames took longer than 50 ms, especially on a [cold start](docs/proofs/E9.8/cold.json). The [20-level check](docs/proofs/E9.8/memory.json) counted up to 84 statue images in memory.
 
 An earlier [two-hour offline test](docs/proofs/E9.3/endurance.json) covered 91 cycles. [Browser memory samples](docs/proofs/E9.3/memoire-processus.json)
 
@@ -113,9 +121,9 @@ npx playwright install chromium
 node scripts/capture.mjs
 ```
 
-The script serves the local build and writes twelve 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. It records stereo game audio at 48 kHz. The idle title is silent. The takes are `idle`, `solo`, `turn`, `feint`, `caught`, `hard`, `duel`, `long-stare`, `score`, `board`, `blackout` and `lantern`. To repeat a selection, run a command such as `node scripts/capture.mjs score board`.
+The script serves the local build and writes thirteen 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. It records stereo game audio at 48 kHz. The idle title is silent. The takes are `idle`, `solo`, `turn`, `feint`, `caught`, `hard`, `duel`, `long-stare`, `score`, `board`, `blackout`, `lantern` and `statues`. The last take uses three fictional tags in a temporary browser profile. To repeat a selection, run a command such as `node scripts/capture.mjs score board`.
 
-Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manifest](docs/proofs/E9.7/video.json) and README media from a Git checkout, put `ffprobe` on the system path and set `CAPTURE_PROOFS` to an output directory. The `turn` take supplies the still image and `solo` supplies the five-second GIF. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
+Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manifest](docs/proofs/E9.8/video.json) and README media from a Git checkout, put `ffprobe` on the system path and set `CAPTURE_PROOFS` to an output directory. The `turn` take supplies the still image and `solo` supplies the five-second GIF. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
 
 ## JetBrains tools
 
@@ -131,7 +139,7 @@ Codex wrote most of the code in its own desktop app. On December 26 I connected 
 
 The game is my idea, and I play each version and decide what changes. Claude writes the briefs, builds quick prototypes and checks the deliveries. Codex writes and tests the code. They both report in [SUIVI.md](SUIVI.md), which is in French. [AI_SHOWCASE.md](AI_SHOWCASE.md) tells the story with examples.
 
-The game itself doesn't use AI, and it contains no generated images or sounds. The eye, the crypt, the cloak and the audio are all computed in the browser.
+The game itself uses no AI, stored images or recorded sounds. The browser draws the eye, the crypt, the statues and the runners. It also synthesizes the audio.
 
 ## License
 

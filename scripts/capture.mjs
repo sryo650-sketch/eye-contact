@@ -12,7 +12,7 @@ import assert from 'node:assert/strict'
 import { preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const names = ['idle','solo','turn','feint','caught','hard','duel','board','long-stare','score','blackout','lantern']
+const names = ['idle','solo','turn','feint','caught','hard','duel','board','long-stare','score','blackout','lantern','statues']
 const selected = process.argv.length > 2 ? process.argv.slice(2) : names
 for (const name of selected) assert(names.includes(name), 'Séquence inconnue : '+name)
 const fps = 60, seconds = 15, rate = 48000
@@ -38,6 +38,40 @@ async function buildFiles(){
 function installClock({ name, rate, seed }) {
   let time=0, queue=[], held=new Set()
   const animations=new WeakMap()
+  // Profils de tournage vierges. Attendre la fin des sculptures sans avancer l'horloge du jeu.
+  window.sculpting=0
+  window.Worker=class extends Worker{
+    constructor(...args){
+      super(...args)
+      this.addEventListener('message',e=>{
+        if(!e.data)throw Error('Sculpture indisponible')
+        window.sculpting--
+      })
+    }
+    postMessage(...args){window.sculpting++;super.postMessage(...args)}
+  }
+  let visible=[]
+  if(name==='statues'){
+    const date=new Date()
+    const day=new Date(+date-date.getTimezoneOffset()*60000).toISOString().slice(0,10)
+    const top=['SKY','ICE','SUN'].map((tag,i)=>({tag,id:tag,mode:'solo',level:3,
+      distance:[64,46,27][i],score:900-i*100}))
+    localStorage.setItem('the-eye:day:'+day,JSON.stringify({top}))
+    const proto=CanvasRenderingContext2D.prototype
+    const {drawImage,clearRect,fillText}=proto, labels=new WeakMap()
+    proto.fillText=function(text,...args){
+      if(top.some(s=>s.tag===text))labels.set(this.canvas,text)
+      return fillText.call(this,text,...args)
+    }
+    proto.clearRect=function(...args){
+      if(this.canvas.id==='statues')visible=[]
+      return clearRect.apply(this,args)
+    }
+    proto.drawImage=function(tile,...args){
+      if(this.canvas.id==='statues'&&labels.has(tile)&&this.globalAlpha>.65)visible.push(labels.get(tile))
+      return drawImage.call(this,tile,...args)
+    }
+  }
   Object.defineProperty(performance,'now',{value:()=>time})
   window.requestAnimationFrame=callback=>queue.push(callback)
   Math.random=()=>{
@@ -169,7 +203,7 @@ function installClock({ name, rate, seed }) {
         if(!by('results').hidden)events.add('result')
         if(by('cover-eye').dataset.gesture)gestures.add(by('cover-eye').dataset.gesture)
       }
-      return {phase,level,distance,pose:player?.dataset.pose,yaw,
+      return {phase,level,distance,visible:name==='statues'?visible:undefined,pose:player?.dataset.pose,yaw,
         seconds:Number(by('fuel').textContent),dark:+by('blackout').style.opacity,
         out:!by('results').hidden && by('result-detail').textContent.startsWith('Your light went out · '),
         tag:!by('results').hidden && !by('tag-form').hidden}
@@ -302,13 +336,17 @@ async function shoot(browser,url,name){
     await game.evaluate(()=>document.fonts.ready)
     assert(await game.locator('#cover-eye canvas').count(),'WebGL requis pour le tournage')
     const cdp=await context.newCDPSession(board||game)
-    if(['turn','feint','long-stare','score','blackout','lantern'].includes(name)){
+    const readyArt=()=>game.waitForFunction(()=>window.sculpting===0,undefined,{polling:100,timeout:60000})
+    await readyArt()
+    if(['turn','feint','long-stare','score','blackout','lantern','statues'].includes(name)){
       let ready=false
-      const level=['feint','blackout'].includes(name)?'Level 3':name==='score'?'Level 2':'Level 4'
+      const level=['feint','blackout','statues'].includes(name)?'Level 3':name==='score'?'Level 2':'Level 4'
       for(let i=0;i<3600&&!ready;i++){
         const s=await game.evaluate(i=>window.film.frame(i,true),i)
+        if(i%30===0)await readyArt()
         ready=name==='turn'?s.distance>=60:name==='lantern'?s.seconds===11:s.level===level&&s.phase==='closed'
       }
+      await readyArt()
       assert(ready,'Prélude non atteint : '+name)
     }
     const start=Math.round(await game.evaluate(()=>window.film.time)*rate/1000)
@@ -353,7 +391,12 @@ async function shoot(browser,url,name){
       assert(hard.maxShiverRad<1e-7 && hard.lamp,'Frisson en HARD ou lanterne absente')
     }
     if(name==='feint')assert(events.includes('fake'))
-    let blackout,lantern
+    let blackout,lantern,statues
+    if(name==='statues'){
+      const together=frames.filter(f=>f.level==='Level 3'&&f.pose==='walking'&&new Set(f.visible).size===3&&f.phase!=='dark')
+      assert(together.length>=30 && frames.some(f=>f.level==='Level 3'&&f.distance>70),'Traversée du groupe manquante')
+      statues={tags:together[0].visible,walkingFrames:together.length}
+    }
     if(name==='blackout'){
       const first=frames.findIndex(f=>f.phase==='dark')
       const end=frames.findIndex((f,i)=>i>first && f.phase!=='dark')
@@ -388,7 +431,7 @@ async function shoot(browser,url,name){
       if(hard)hard.lamp.decodedMeanRGB11x17=checkGreen(clip,hard.lamp)
       report={...await checkClip(clip,name),startedAt,seed,events,windLoopSamples:windLoops,
         peakCue:name==='turn'||name==='hard'?peakCue:undefined,gestures:name==='idle'?gestures:undefined,
-        longStare,hard,tagEntry,blackout,lantern}
+        longStare,hard,tagEntry,blackout,lantern,statues}
       if(name==='turn'){
         assert(screenshot,'Capture du README absente')
         await writeFile(join(proofs,'gameplay.png'),screenshot)
