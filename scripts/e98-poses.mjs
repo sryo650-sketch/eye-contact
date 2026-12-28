@@ -18,7 +18,7 @@ try {
       const pose=i%8,outfit=i<8?[3,1,2,0,4,5,6,7][i]:[8,3,3,3][i-8],turn=i<8?0:i%3
       const {images}=await new Promise((resolve,reject)=>{
         worker.onmessage=e=>resolve(e.data); worker.onerror=reject
-        worker.postMessage({id:String(i),pose,outfit,turn,side:1,seed:Math.PI})
+        worker.postMessage({statue:{id:String(i),pose,outfit,turn,side:1,seed:Math.PI},detail:512})
       })
       const x=300*(i%4),y=400*Math.floor(i/4)
       g.drawImage(images[0],x-40,y,380,380)

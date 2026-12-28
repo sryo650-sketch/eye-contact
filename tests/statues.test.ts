@@ -81,14 +81,16 @@ describe('Joueurs pétrifiés', () => {
   it('ne peuple aucun couloir en duel',()=>{
     expect(garden(3,[run(1,20)],true)).toEqual([])
   })
-  it('ferme les images évincées et les commandes livrées après un changement de mode',()=>{
-    const jobs:Statue[]=[]
+  it('affine le niveau en cours et ferme les images évincées et les commandes livrées après un changement de mode',()=>{
+    const jobs:{statue:Statue;detail:number}[]=[]
+    const details:number[]=[]
     const close=vi.fn()
     class Queue {
       onmessage!: (e:unknown)=>void
-      postMessage(s:Statue){ jobs.push(s) }
+      postMessage(job:{statue:Statue;detail:number}){ jobs.push(job); details.push(job.detail) }
       finish(){
-        this.onmessage({data:{id:jobs.shift()!.id,images:[{close},{close},{close}]}})
+        const {statue,detail}=jobs.shift()!
+        this.onmessage({data:{id:statue.id,detail,images:[{close},{close},{close}]}})
       }
     }
     const queue=new Queue()
@@ -97,11 +99,14 @@ describe('Joueurs pétrifiés', () => {
       const cache=new Statues()
       cache.refresh([],1)
       while(jobs.length) queue.finish()
-      cache.refresh([],2)
+      // Cinq ébauches pour deux niveaux, puis les deux statues du niveau en cours affinées.
+      expect(details).toEqual([320,320,320,320,320,512,512])
       expect(close).toHaveBeenCalledTimes(6)
+      cache.refresh([],2)
+      expect(close).toHaveBeenCalledTimes(12)
       cache.clear()
       queue.finish()
-      expect(close).toHaveBeenCalledTimes(18)
+      expect(close).toHaveBeenCalledTimes(24)
       expect(jobs).toHaveLength(0)
     } finally { vi.unstubAllGlobals() }
   })

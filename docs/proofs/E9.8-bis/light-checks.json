@@ -1,0 +1,82 @@
+[
+  {
+    "script": "check-crypt.mjs",
+    "args": [
+      "--before",
+      "--trajectory"
+    ],
+    "exit": 0
+  },
+  {
+    "script": "check-crypt.mjs",
+    "args": [
+      "--trajectory"
+    ],
+    "exit": 0
+  },
+  {
+    "script": "check-e97.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-hard-lamp.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-hard-cues.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-lantern.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-wool.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-mist.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-mist-finish.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-wake-front.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-title.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-results.mjs",
+    "args": [],
+    "exit": 0
+  },
+  {
+    "script": "check-outfit.mjs",
+    "args": [
+      "--before",
+      "--e83"
+    ],
+    "exit": 0
+  },
+  {
+    "script": "check-outfit.mjs",
+    "args": [
+      "--e83"
+    ],
+    "exit": 0
+  }
+]

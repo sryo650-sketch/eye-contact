@@ -4,10 +4,10 @@ import { writeFile } from 'node:fs/promises'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
 const { chromium }=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const out='docs/proofs/E9.8/'
+const out='docs/proofs/E9.8-bis/'
 const before=process.argv.includes('--before')
 const booth=process.argv.includes('--booth')
-const server=await preview({build:{outDir:before?(process.env.E98_BEFORE||'node_modules/.cache/avant-e98'):'dist'},preview:{host:'127.0.0.1',port:0}})
+const server=await preview({build:{outDir:before?(process.env.E98_BEFORE||'node_modules/.cache/avant-e98bis'):'dist'},preview:{host:'127.0.0.1',port:0}})
 let browser
 function probe(){
   const gl=WebGLRenderingContext.prototype
@@ -48,7 +48,7 @@ try {
       constructor(...a){
         super(...a)
         this.addEventListener('error',e=>console.log(e.message,e.lineno))
-        this.addEventListener('message',e=>jobs.push({ms:performance.now(),...e.data?.measure}))
+        this.addEventListener('message',e=>jobs.push({ms:performance.now(),detail:e.data?.detail,...e.data?.measure}))
       }
     }
     Math.random=()=>.5
@@ -74,10 +74,11 @@ try {
     send(true)
     const inputMs=performance.now()-start
     let moving=true, t=performance.now(), first=t
-    const frames=[]
+    const frames=[],over50=[]
     let walked=0
     while(t-first<(booth?30500:10500)){
       const next=await new Promise(r=>requestAnimationFrame(()=>r(performance.now())))
+      if(next-t>50)over50.push({i:frames.length,dt:next-t,ms:next,distance:document.querySelector('#points').textContent})
       frames.push(next-t)
       t=next
       if(booth)walked=Math.max(walked,parseInt(document.querySelector('#points').textContent)||0)
@@ -85,7 +86,7 @@ try {
       if(go!==moving){send(go);moving=go}
     }
     return {walked:booth?walked:undefined,playing:!document.querySelector('#game').hidden,titleMs:booth?undefined:start,inputMs,firstFrameMs:frames[0],maxMs:Math.max(...frames),fps:frames.length*1000/(t-first),
-      over50:frames.flatMap((dt,i)=>dt>50?[{i,dt}]:[]),jobs,level:document.getElementById('level').textContent}
+      over50,jobs,level:document.getElementById('level').textContent}
   },booth)
   if (!before && !result.jobs.length) {
     await page.waitForFunction(()=>jobs.length>0,undefined,{timeout:45000}).catch(()=>{})

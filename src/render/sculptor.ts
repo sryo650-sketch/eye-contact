@@ -2,10 +2,10 @@ import fragment from './statue.frag?raw'
 
 import { poses, outfits, view, type Statue } from './statue-model'
 
-// Chaque statue est sculptée une fois, en deux lumières, puis gardée en image.
+// Chaque définition est sculptée en deux lumières, puis gardée en image.
 const pause = () => new Promise(resolve => setTimeout(resolve, 1))
 export async function sculptor() {
-  const raw = 320
+  let raw = 320
   const canvas = new OffscreenCanvas(raw, raw)
   const gl = canvas.getContext('webgl', { powerPreference: 'low-power', alpha: true, antialias: false, depth: false, preserveDrawingBuffer: true, premultipliedAlpha: true })
   if (!gl) return null
@@ -32,7 +32,14 @@ export async function sculptor() {
   const pixel = new Uint8Array(4)
   const air = new OffscreenCanvas(raw,raw)
   const pen = air.getContext('2d')!
-  return async ({pose,turn,side,seed,outfit}:Statue) => {
+  return async ({pose,turn,side,seed,outfit}:Statue, detail:number) => {
+    if (raw !== detail) {
+      raw = canvas.width = canvas.height = air.width = air.height = detail
+      gl.viewport(0,0,raw,raw)
+    }
+    // Même nombre de pixels par bande à toutes les définitions.
+    const band = 5120/raw
+    gl.uniform1f(loc('pixel'), 1.15*view.w/raw)
     const s = poses[pose]
     gl.uniform3fv(loc('J'), s.joints.flat())
     gl.uniform4f(loc('form'), s.low, s.cut, Number(!!s.broken), seed)
@@ -43,9 +50,9 @@ export async function sculptor() {
     for (const gaze of [0,1]) {
       gl.uniform4f(loc('view'), Math.cos(yaw), Math.sin(yaw), gaze, side)
       // Fractionner aussi la charge GPU. Un worker seul ne suffit pas à libérer la carte.
-      for (let y=0;y<raw;y+=16) {
+      for (let y=0;y<raw;y+=band) {
         if (gl.isContextLost()) throw Error('Sculpture interrompue')
-        gl.scissor(0,y,raw,16)
+        gl.scissor(0,y,raw,band)
         gl.drawArrays(gl.TRIANGLES,0,3)
         // Attendre cette bande dans le worker, sans saturer la file de la carte.
         gl.readPixels(0,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)

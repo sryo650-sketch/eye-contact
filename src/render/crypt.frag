@@ -20,11 +20,10 @@ vec2 ray(vec2 screen,vec2 eye,vec2 foot){
   float across=(screen.x-axis)/wide;
   float dustGrain=.72+.56*texture2D(stone,vec2(screen.x*1.3,screen.y*.7+t*.2)).r;
   float beam=exp(-across*across*1.5)*smoothstep(-.02,.10,t)*(1.-smoothstep(1.02,1.22,t));
-  float pool=0.;
-  if(material>.5 && material<1.5){
-    vec2 d=(screen-foot-vec2(0.,.045))*vec2(size.x/size.y,2.9);
-    pool=exp(-dot(d,d)*7.5);
-  }
+  vec2 d=(screen-foot-vec2(0.,.045))*vec2(size.x/size.y,2.9);
+  // Les marches et le bas des murs reçoivent aussi la lumière, de moins en moins en montant.
+  float pool=exp(-dot(d,d)*7.5);
+  if(material<.5 || material>1.5)pool*=1.-smoothstep(-.02,.30,world.y);
   return vec2(beam*dustGrain,pool);
 }
 

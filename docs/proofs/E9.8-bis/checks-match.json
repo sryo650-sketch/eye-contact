@@ -1,0 +1,63 @@
+{
+  "errors": [],
+  "checks": {
+    "round1": {
+      "beam": 0,
+      "round": 1,
+      "winner": "P1 wins round 1",
+      "hidden": true
+    },
+    "duel-2-closed": {
+      "level": 2,
+      "lid": "closed",
+      "beam": 0,
+      "labels": [],
+      "clashes": 0,
+      "gauge": "",
+      "seconds": "",
+      "statues": false
+    },
+    "duel-2-open": {
+      "level": 2,
+      "lid": "open",
+      "beam": 1,
+      "labels": [],
+      "clashes": 0,
+      "gauge": "",
+      "seconds": "",
+      "statues": false
+    },
+    "round2": {
+      "beam": 0,
+      "round": 2,
+      "winner": "P2 wins round 2",
+      "hidden": true
+    },
+    "duel-3-closed": {
+      "level": 3,
+      "lid": "closed",
+      "beam": 0,
+      "labels": [],
+      "clashes": 0,
+      "gauge": "",
+      "seconds": "",
+      "statues": false
+    },
+    "duel-3-open": {
+      "level": 3,
+      "lid": "open",
+      "beam": 1,
+      "labels": [],
+      "clashes": 0,
+      "gauge": "",
+      "seconds": "",
+      "statues": false
+    },
+    "round3": {
+      "beam": 0,
+      "round": 3,
+      "winner": "P1 wins round 3",
+      "hidden": true
+    }
+  }
+}

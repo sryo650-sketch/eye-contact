@@ -1,0 +1,246 @@
+{
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "seed": 1209,
+  "solo": {
+    "key": "Space",
+    "tag": "SOL",
+    "score": "68 PTS",
+    "ms": 6800,
+    "distanceM": 63.36,
+    "stance": "still",
+    "lamp": {
+      "flameTint": [
+        0.25,
+        0.79,
+        0.9
+      ],
+      "fuel": 0.7871546391752577,
+      "reflectionTint": [
+        0.11029,
+        0.62236,
+        0.7878
+      ],
+      "glowTint": [
+        0.29,
+        0.8,
+        0.89
+      ],
+      "haloRGB": [
+        0.2506,
+        0.7889,
+        0.8971
+      ],
+      "x": 1024,
+      "y": 923,
+      "groundY": 999
+    },
+    "rendered": {
+      "glass": {
+        "x": 1019,
+        "y": 915,
+        "w": 11,
+        "h": 17,
+        "rgb": [
+          113.64,
+          178.35,
+          183.82
+        ]
+      },
+      "halo": {
+        "x": 1043,
+        "y": 915,
+        "w": 14,
+        "h": 17,
+        "rgb": [
+          176.11,
+          211.66,
+          218.79
+        ]
+      },
+      "litCloth": {
+        "x": 976,
+        "y": 916,
+        "w": 16,
+        "h": 15,
+        "rgb": [
+          39.05,
+          75.16,
+          88.3
+        ]
+      },
+      "back": {
+        "x": 929,
+        "y": 883,
+        "w": 35,
+        "h": 30,
+        "rgb": [
+          35.19,
+          63.63,
+          75.13
+        ]
+      },
+      "floor": {
+        "x": 1043,
+        "y": 989,
+        "w": 48,
+        "h": 18,
+        "rgb": [
+          146.4,
+          217.08,
+          226.93
+        ]
+      }
+    }
+  },
+  "hard": {
+    "key": "h",
+    "tag": "HEX",
+    "score": "2,285 PTS",
+    "ms": 6800,
+    "distanceM": 63.36,
+    "stance": "still",
+    "lamp": {
+      "flameTint": [
+        0.3,
+        0.88,
+        0.42
+      ],
+      "fuel": 0.7871546391752577,
+      "reflectionTint": [
+        0.23634,
+        0.69326,
+        0.33087
+      ],
+      "glowTint": [
+        0.3,
+        0.88,
+        0.42
+      ],
+      "haloRGB": [
+        0.2997,
+        0.8821,
+        0.4215
+      ],
+      "x": 1024,
+      "y": 923,
+      "groundY": 999
+    },
+    "rendered": {
+      "glass": {
+        "x": 1019,
+        "y": 915,
+        "w": 11,
+        "h": 17,
+        "rgb": [
+          119.68,
+          189.28,
+          125.57
+        ]
+      },
+      "halo": {
+        "x": 1043,
+        "y": 915,
+        "w": 14,
+        "h": 17,
+        "rgb": [
+          177.5,
+          214.14,
+          205.54
+        ]
+      },
+      "litCloth": {
+        "x": 976,
+        "y": 916,
+        "w": 16,
+        "h": 15,
+        "rgb": [
+          40,
+          76.9,
+          79.17
+        ]
+      },
+      "back": {
+        "x": 929,
+        "y": 883,
+        "w": 35,
+        "h": 30,
+        "rgb": [
+          35.48,
+          64.05,
+          72.66
+        ]
+      },
+      "floor": {
+        "x": 1043,
+        "y": 989,
+        "w": 48,
+        "h": 18,
+        "rgb": [
+          156.25,
+          221.01,
+          185.52
+        ]
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "name": "hard-classement",
+      "selector": "#result-mode .hard-badge",
+      "text": "HARD",
+      "ink": "#4de06b",
+      "background": "#12171b",
+      "pixels": 295,
+      "minimum": 10.471676263646312
+    },
+    {
+      "name": "hard-classement",
+      "selector": "#result-board .hard-badge",
+      "text": "HARD",
+      "ink": "#4de06b",
+      "background": "#181f25",
+      "pixels": 304,
+      "minimum": 9.662839309155066
+    },
+    {
+      "name": "hard-accueil",
+      "selector": ".hard-hint kbd",
+      "text": "H",
+      "ink": "#4de06b",
+      "background": "#242934",
+      "pixels": 110,
+      "minimum": 8.454939838494754
+    },
+    {
+      "name": "hard-accueil",
+      "selector": "#home-board .hard-badge",
+      "text": "HARD",
+      "ink": "#4de06b",
+      "background": "#0b0f13",
+      "pixels": 434,
+      "minimum": 11.163502037929792
+    },
+    {
+      "name": "hard-board",
+      "selector": "#ranking .hard-badge",
+      "text": "HARD",
+      "ink": "#4de06b",
+      "background": "#2b363d",
+      "pixels": 699,
+      "minimum": 7.1800833114590885
+    },
+    {
+      "name": "hard-board",
+      "selector": "#detail .hard-badge",
+      "text": "HARD",
+      "ink": "#4de06b",
+      "background": "#090d10",
+      "pixels": 698,
+      "minimum": 11.322093930338879
+    }
+  ]
+}

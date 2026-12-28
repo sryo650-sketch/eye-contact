@@ -236,6 +236,7 @@ float crack(vec3 p){
     if(d<m){s=m;m=d;}else if(d<s)s=d;}
   return sqrt(s)-sqrt(m);
 }
+uniform float pixel; // largeur d'un pixel dans l'espace de la statue
 void main(){
   vec2 uv=frame.xy+plane*frame.zw;
   // Léger surplomb, comme la caméra de poursuite.
@@ -246,6 +247,7 @@ void main(){
   // Un seul appel à body dans le shader compilé. ANGLE dupliquait toute
   // la sculpture pour chaque échantillon de normale et d'ombre.
   vec3 sl=rot*normalize(view.z<.5?vec3(-.35*view.w,.55,-.75):vec3(-.62*view.w,.55,-.62));
+  float best=1.,cover=1.;vec3 edge=ro;
   float t=0.,ao=1.,shade=1.,st=.012;
   vec3 p=ro,n=vec3(0.);
   int phase=0,j=0;
@@ -255,8 +257,14 @@ void main(){
     vec3 at=phase==0?p:phase==1?p+k*.0013:phase==2?p+n*h:p+n*.004+sl*st;
     float d=body(at);
     if(phase==0){
+      if(d<best){best=d;edge=p;}
       if(d<.0009||t>3.2||i==149){
-        if(d>.004){gl_FragColor=vec4(0.);return;}
+        if(d>.004){
+          // Le rayon frôle la statue : couvrir une part du pixel au lieu de le perdre.
+          cover=1.-best/pixel;
+          if(cover<=.02){gl_FragColor=vec4(0.);return;}
+          p=edge;
+        }
         phase=1;
       }else{t+=d*.60;p=ro+rd*t;}
     }else if(phase==1){
@@ -293,5 +301,5 @@ void main(){
     col=stone*vec3(.70,1.02,1.06)*(shade*(1.35*direct+.55*rim)+.05);
   }
   col*=ao*(1.-.94*voidness);
-  gl_FragColor=vec4(col,1.);
+  gl_FragColor=vec4(col*cover,cover);
 }

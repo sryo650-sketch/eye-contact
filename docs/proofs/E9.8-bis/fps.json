@@ -1,0 +1,110 @@
+{
+  "results": [
+    {
+      "chrome": "159.0.8154.113",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "entry": "index-CW9v9jPa.js",
+      "slow": [
+        {
+          "ms": 85.20000004768372,
+          "dt": 64.59999990463257,
+          "m": "700 m",
+          "state": "closed"
+        },
+        {
+          "ms": 396.5,
+          "dt": 67.29999995231628,
+          "m": "705 m",
+          "state": "closed"
+        }
+      ],
+      "replacements": [],
+      "cleared": true,
+      "level": 8,
+      "cache": {
+        "jobs": 29,
+        "pending": 0,
+        "images": 84,
+        "peak": 84,
+        "bytes": 34406400,
+        "peakBytes": 34406400,
+        "levels": {
+          "8": 57,
+          "9": 27
+        },
+        "errors": 0
+      },
+      "walk": {
+        "frames": 781,
+        "fps": 124.28,
+        "p95ms": 12.400000095367432,
+        "maxMs": 67.29999995231628,
+        "over50": 2
+      },
+      "gaze": {
+        "frames": 741,
+        "fps": 142.54,
+        "p95ms": 7.1000001430511475,
+        "maxMs": 34.90000009536743,
+        "over50": 0
+      },
+      "other": 0
+    },
+    {
+      "chrome": "159.0.8154.113",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "entry": "index-B3xcDnRP.js",
+      "slow": [
+        {
+          "ms": 78.59999990463257,
+          "dt": 58.5,
+          "m": "700 m",
+          "state": "closed"
+        },
+        {
+          "ms": 389.40000009536743,
+          "dt": 63.40000009536743,
+          "m": "705 m",
+          "state": "closed"
+        }
+      ],
+      "replacements": [],
+      "cleared": true,
+      "level": 8,
+      "cache": {
+        "jobs": 48,
+        "pending": 0,
+        "images": 84,
+        "peak": 87,
+        "bytes": 70828032,
+        "peakBytes": 72056832,
+        "levels": {
+          "8": 57,
+          "9": 27
+        },
+        "errors": 0
+      },
+      "walk": {
+        "frames": 754,
+        "fps": 120.07,
+        "p95ms": 12.099999904632568,
+        "maxMs": 63.40000009536743,
+        "over50": 2
+      },
+      "gaze": {
+        "frames": 742,
+        "fps": 142.91,
+        "p95ms": 7.099999904632568,
+        "maxMs": 13.200000047683716,
+        "over50": 0
+      },
+      "other": 0
+    }
+  ],
+  "delta": {
+    "walk": -3.39,
+    "gaze": 0.26
+  }
+}

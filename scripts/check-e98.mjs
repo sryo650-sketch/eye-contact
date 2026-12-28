@@ -10,17 +10,21 @@ function observe() {
   const captions=new WeakMap()
   window.labels=[]
   window.appearance=[]
+  window.placements=[]
   window.clashes=[]
   proto.fillText=function(text,...args){
     if(/^[A-Z]{3}$/.test(text))captions.set(this.canvas,{text,color:this.fillStyle})
     return fillText.call(this,text,...args)
   }
   proto.clearRect=function(...args){
-    if(this.canvas.id==='statues'){window.labels=[];window.appearance=[]}
+    if(this.canvas.id==='statues'){window.labels=[];window.appearance=[];window.placements=[]}
     return clearRect.apply(this,args)
   }
   proto.drawImage=function(tile,x,y,w,h,...rest){
-    if(this.canvas.id==='statues'&&tile instanceof ImageBitmap)window.appearance.push(this.globalAlpha)
+    if(this.canvas.id==='statues'&&tile instanceof ImageBitmap){
+      window.appearance.push(this.globalAlpha)
+      window.placements.push({size:tile.width,x,y,w,h,alpha:this.globalAlpha})
+    }
     if(this.canvas.id==='statues'&&captions.has(tile)){
       for(const b of labels)if(Math.min(x+w,b.x+b.w)-Math.max(x,b.x)>.01&&Math.min(y+h,b.y+b.h)-Math.max(y,b.y)>.01)
         clashes.push(b.text)
@@ -80,7 +84,9 @@ async function sequence(opts){
       assert.equal(cache.errors,0)
       for(const i of [n,n+1])assert.equal(cache.levels[i],3*(Math.min(9,i+1)+(i===8?10:0)))
       assert.equal(Object.keys(cache.levels).length,2)
-      assert(cache.peak<=84)
+      // Lors d'un remplacement, les trois nouvelles images précèdent la fermeture des anciennes.
+      assert(cache.images<=84 && cache.peak<=87)
+      assert(cache.peakBytes<=100*1024**2)
       memory.push({n,cache,heap,dom:await cdp.send('Memory.getDOMCounters')})
       await save('memory',memory)
       console.log('Mémoire',n,cache.images,cache.bytes,heap.usedSize)
@@ -221,6 +227,69 @@ async function arrival(){
   checks.arrival={first,stepMs:50,opacity}
   await page.close()
 }
+// Figer le jeu pendant le travail réel du GPU, d'abord à mi-fondu puis à pleine opacité.
+async function refinement(){
+  const page=await start({mode:'solo',immediate:true,empty:true})
+  const wait=jobs=>page.waitForFunction(n=>cache.jobs>=n&&cache.images===15,jobs,{polling:20,timeout:60000})
+  const frame=ms=>page.evaluate(ms=>{step(ms);return placements},ms)
+  await wait(6)
+  await frame(0)
+  const a=await frame(250)
+  await wait(7)
+  const b=await frame(0)
+  const c=await frame(350)
+  await settled(page)
+  const d=await frame(0)
+  const geometry=rows=>rows.map(({size,...box})=>box)
+  for(const [before,after,opacity] of [[a,b,.5],[c,d,1]]){
+    assert.deepEqual(geometry(before),geometry(after))
+    assert(after.some((img,i)=>img.size===512 && before[i].size===320 && img.alpha===opacity))
+  }
+  checks.refinement={halfway:[a,b],complete:[c,d]}
+  await page.close()
+}
+async function closeup(){
+  const page=await start({mode:'solo',immediate:true,empty:true})
+  await page.setViewportSize({width:1920,height:1080})
+  await page.evaluate(()=>{
+    window.holdIce=true
+    const top=['SKY','ICE','SUN'].map((tag,i)=>({tag,id:tag,mode:'solo',level:3,
+      distance:[64,46,27][i],score:900-i*100}))
+    localStorage.setItem(day,JSON.stringify({top}))
+    dispatchEvent(new StorageEvent('storage',{key:day}))
+  })
+  await go(page,2)
+  await go(page,3)
+  await page.evaluate(()=>{
+    for(let i=0;i<350&&parseInt(document.querySelector('#points').textContent)<251;i++){
+      move(!['open','dark'].includes(lid()))
+      step()
+    }
+    move(false)
+  })
+  await page.waitForFunction(()=>window.deliverIce!==undefined,undefined,{polling:50,timeout:120000})
+  const view=async name=>{
+    const state=await page.evaluate(()=>{
+      step(0)
+      return {distance:document.querySelector('#points').textContent,placements,labels}
+    })
+    await page.screenshot({path:out+name+'.png',clip:{x:1490,y:560,width:390,height:520}})
+    return state
+  }
+  await page.evaluate(()=>{step(0);for(let i=0;i<11;i++)step()})
+  const draft=await view('ice-320')
+  await page.evaluate(()=>deliverIce())
+  const fine=await view('ice-512')
+  assert.equal(draft.distance,'251 m')
+  assert(draft.labels.some(l=>l.text==='ICE'))
+  assert.deepEqual(draft.labels,fine.labels)
+  const changed=fine.placements.filter((box,i)=>box.size!==draft.placements[i].size)
+  assert(changed.length && changed.every(box=>box.size===512))
+  const geometry=rows=>rows.map(({size,...box})=>box)
+  assert.deepEqual(geometry(draft.placements),geometry(fine.placements))
+  checks.closeup={draft,fine}
+  await page.close()
+}
 async function ranks() {
   const page=await start({mode:'solo',empty:true})
   const tags=()=>page.evaluate(()=>{
@@ -309,7 +378,7 @@ async function match(){
 }
 try {
   const tests={
-    ranks,feint,match,pivot,arrival,
+    ranks,feint,match,pivot,arrival,refinement,closeup,
     solo:()=>sequence({mode:'solo'}),hard:()=>sequence({mode:'hard'}),
     phone:()=>sequence({mode:'solo',phone:true}),green:()=>sequence({mode:'hard',phone:true}),
     memory:()=>sequence({mode:'solo',crowd:true,memory:true}),

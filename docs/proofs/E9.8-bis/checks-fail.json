@@ -1,0 +1,47 @@
+{
+  "errors": [],
+  "checks": {
+    "2d": {
+      "hidden": true,
+      "metres": "16 m",
+      "cache": {
+        "jobs": 0,
+        "pending": 0,
+        "images": 0,
+        "peak": 0,
+        "bytes": 0,
+        "peakBytes": 0,
+        "levels": {},
+        "errors": 0
+      }
+    },
+    "shader": {
+      "hidden": true,
+      "metres": "16 m",
+      "cache": {
+        "jobs": 1,
+        "pending": 1,
+        "images": 0,
+        "peak": 0,
+        "bytes": 0,
+        "peakBytes": 0,
+        "levels": {},
+        "errors": 1
+      }
+    },
+    "lost": {
+      "hidden": true,
+      "metres": "16 m",
+      "cache": {
+        "jobs": 1,
+        "pending": 1,
+        "images": 0,
+        "peak": 0,
+        "bytes": 0,
+        "peakBytes": 0,
+        "levels": {},
+        "errors": 1
+      }
+    }
+  }
+}

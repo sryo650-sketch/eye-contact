@@ -3,7 +3,8 @@ import { projectWorld, type ChaseCamera } from './chase'
 import type { Floor } from './corridor'
 import { garden, view, type Statue } from './statue-model'
 
-type Sculpture = { images:ImageBitmap[]; start?:number }
+type Sculpture = { images:ImageBitmap[]; detail:number; start?:number }
+const rough = 320, fine = 512
 type Label = { s:Statue; x:number; at:number; px:number; fade:number }
 type Box = { x:number; y:number; w:number; h:number }
 
@@ -34,6 +35,7 @@ export class Statues {
   private wanted = new Map<string,Statue>()
   private cache = new Map<string,Sculpture>()
   private last = ''
+  private follow = 0
   private labelOpacity = new Map<string,number>()
   private firstFrame = true
   private lastTime = 0
@@ -70,16 +72,23 @@ export class Statues {
 
   private next() {
     if (this.failed || this.pending) return
-    const job = [...this.wanted.values()].find(s => !this.cache.has(s.id))
-    if (!job) return
+    // Une ébauche pour tous d'abord. Puis affiner le niveau en cours, du plus proche au plus lointain.
+    const draft = [...this.wanted.values()].find(s => !this.cache.has(s.id))
+    const statue = draft ?? this.list.filter(s => s.z > this.follow-.12 && this.cache.get(s.id)!.detail < fine)
+      .sort((a,b) => a.z-b.z)[0]
+    if (!statue) return
     try {
       if (!this.worker) {
         this.worker = new Worker(new URL('./statue-worker.ts', import.meta.url), {type:'module'})
         this.worker.onerror = e => { e.preventDefault(); this.disable() }
         this.worker.onmessage = ({data}) => {
           if (!data) { this.disable(); return }
-          const { id, images }:Sculpture & {id:string} = data
-          if (this.wanted.has(id)) this.cache.set(id,{images})
+          const { id, images, detail }:Sculpture & {id:string} = data
+          const previous = this.cache.get(id)
+          if (this.wanted.has(id)) {
+            this.cache.set(id,{images,detail,start:previous?.start})
+            for (const image of previous?.images ?? []) image.close()
+          }
           else for (const image of images) image.close()
           this.pending = false
           this.last = ''
@@ -87,7 +96,7 @@ export class Statues {
         }
       }
       this.pending = true
-      this.worker.postMessage(job)
+      this.worker.postMessage({statue, detail:draft ? rough : fine})
     } catch { this.disable() }
   }
 
@@ -95,6 +104,7 @@ export class Statues {
     if (this.failed) return
     this.podium = top
     this.firstFrame = this.level !== level || this.lastTime === 0
+    if (this.level !== level) this.follow = 0
     this.level = level
     this.list = garden(level,top)
     const jobs = [...this.list].reverse().concat(garden(level+1,top).reverse())
@@ -105,6 +115,7 @@ export class Statues {
 
   draw(canvas:HTMLCanvasElement, floor:Floor, cam:ChaseCamera, level:number, gaze:number, time:number, radius:number, eyeY:number) {
     if (level !== this.level) this.refresh(this.podium,level)
+    this.follow = cam.follow
     const {w,h} = floor
     const dpr = Math.min(1.5,devicePixelRatio,1280/w)
     const key = [w,h,dpr,cam.follow,gaze,radius,eyeY].join()

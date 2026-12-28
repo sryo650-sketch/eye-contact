@@ -1,0 +1,105 @@
+{
+  "chrome": "159.0.8154.113",
+  "errors": [],
+  "playing": true,
+  "titleMs": 792.5999999046326,
+  "inputMs": 398.5,
+  "firstFrameMs": 28.90000009536743,
+  "maxMs": 232.29999995231628,
+  "fps": 115.35935581298811,
+  "over50": [
+    {
+      "i": 1,
+      "dt": 225.79999995231628,
+      "ms": 1445.7999999523163,
+      "distance": "1 m"
+    },
+    {
+      "i": 2,
+      "dt": 135.29999995231628,
+      "ms": 1581.0999999046326,
+      "distance": "2 m"
+    },
+    {
+      "i": 33,
+      "dt": 162.79999995231628,
+      "ms": 1953.5,
+      "distance": "6 m"
+    },
+    {
+      "i": 241,
+      "dt": 232.29999995231628,
+      "ms": 3819.5,
+      "distance": "33 m"
+    },
+    {
+      "i": 479,
+      "dt": 77,
+      "ms": 5719,
+      "distance": "42 m"
+    },
+    {
+      "i": 1078,
+      "dt": 70.20000004768372,
+      "ms": 10703.799999952316,
+      "distance": "100 m"
+    },
+    {
+      "i": 1176,
+      "dt": 83.29999995231628,
+      "ms": 11454.599999904633,
+      "distance": "100 m"
+    }
+  ],
+  "jobs": [
+    {
+      "ms": 4277.200000047684,
+      "detail": 320,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parallel": true,
+      "compile": 1976.0999999046326,
+      "carve": 706.5
+    },
+    {
+      "ms": 4686.900000095367,
+      "detail": 320,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parallel": true,
+      "compile": 1976.0999999046326,
+      "carve": 409.5
+    },
+    {
+      "ms": 5055.799999952316,
+      "detail": 320,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parallel": true,
+      "compile": 1976.0999999046326,
+      "carve": 368.7000000476837
+    },
+    {
+      "ms": 5737.900000095367,
+      "detail": 320,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parallel": true,
+      "compile": 1976.0999999046326,
+      "carve": 681.7999999523163
+    },
+    {
+      "ms": 6635.599999904633,
+      "detail": 320,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parallel": true,
+      "compile": 1976.0999999046326,
+      "carve": 896.4000000953674
+    },
+    {
+      "ms": 9590.099999904633,
+      "detail": 640,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parallel": true,
+      "compile": 1976.0999999046326,
+      "carve": 2952.7999999523163
+    }
+  ],
+  "level": "Level 1"
+}

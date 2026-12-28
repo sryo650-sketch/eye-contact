@@ -1,0 +1,153 @@
+{
+  "results": [
+    {
+      "chrome": "159.0.8154.113",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "entry": "index-CW9v9jPa.js",
+      "slow": [
+        {
+          "ms": 87.10000014305115,
+          "dt": 68,
+          "m": "700 m",
+          "state": "closed"
+        },
+        {
+          "ms": 408,
+          "dt": 73.79999995231628,
+          "m": "705 m",
+          "state": "closed"
+        }
+      ],
+      "replacements": [],
+      "cleared": true,
+      "level": 8,
+      "cache": {
+        "jobs": 29,
+        "pending": 0,
+        "images": 84,
+        "peak": 84,
+        "bytes": 34406400,
+        "peakBytes": 34406400,
+        "levels": {
+          "8": 57,
+          "9": 27
+        },
+        "errors": 0
+      },
+      "walk": {
+        "frames": 772,
+        "fps": 122.62,
+        "p95ms": 11.700000047683716,
+        "maxMs": 73.79999995231628,
+        "over50": 2
+      },
+      "gaze": {
+        "frames": 738,
+        "fps": 142.58,
+        "p95ms": 7.1000001430511475,
+        "maxMs": 33.799999952316284,
+        "over50": 0
+      },
+      "other": 0
+    },
+    {
+      "chrome": "159.0.8154.113",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "entry": "index-B3xcDnRP.js",
+      "slow": [
+        {
+          "ms": 97.39999985694885,
+          "dt": 84.29999995231628,
+          "m": "700 m",
+          "state": "closed"
+        },
+        {
+          "ms": 438,
+          "dt": 66.90000009536743,
+          "m": "705 m",
+          "state": "closed"
+        }
+      ],
+      "replacements": [
+        {
+          "ms": 2123.0999999046326,
+          "dt": 6.8999998569488525,
+          "m": "727 m",
+          "state": "open"
+        },
+        {
+          "ms": 2998.0999999046326,
+          "dt": 6.8999998569488525,
+          "m": "727 m",
+          "state": "open"
+        },
+        {
+          "ms": 4602.399999856949,
+          "dt": 6,
+          "m": "745 m",
+          "state": "closed"
+        },
+        {
+          "ms": 6206.599999904633,
+          "dt": 6.8999998569488525,
+          "m": "762 m",
+          "state": "open"
+        },
+        {
+          "ms": 7116.299999952316,
+          "dt": 6.799999952316284,
+          "m": "762 m",
+          "state": "open"
+        },
+        {
+          "ms": 8963.700000047684,
+          "dt": 4.1000001430511475,
+          "m": "787 m",
+          "state": "closed"
+        },
+        {
+          "ms": 10334.200000047684,
+          "dt": 9.400000095367432,
+          "m": "798 m",
+          "state": "open"
+        }
+      ],
+      "cleared": true,
+      "level": 8,
+      "cache": {
+        "jobs": 37,
+        "pending": 0,
+        "images": 84,
+        "peak": 87,
+        "bytes": 49741824,
+        "peakBytes": 50970624,
+        "levels": {
+          "8": 57,
+          "9": 27
+        },
+        "errors": 0
+      },
+      "walk": {
+        "frames": 679,
+        "fps": 107.62,
+        "p95ms": 21.200000047683716,
+        "maxMs": 84.29999995231628,
+        "over50": 2
+      },
+      "gaze": {
+        "frames": 743,
+        "fps": 143.52,
+        "p95ms": 7.099999904632568,
+        "maxMs": 25.800000190734863,
+        "over50": 0
+      },
+      "other": 0
+    }
+  ],
+  "delta": {
+    "walk": -12.23,
+    "gaze": 0.66
+  }
+}

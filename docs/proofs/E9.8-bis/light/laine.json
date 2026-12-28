@@ -1,0 +1,2438 @@
+{
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "patches": {
+    "capuche": [
+      -5,
+      -101,
+      5,
+      -91
+    ],
+    "pelerine": [
+      -12,
+      -85,
+      8,
+      -79
+    ],
+    "manche": [
+      13,
+      -69,
+      16,
+      -63
+    ],
+    "cape": [
+      -10,
+      -69,
+      7,
+      -46
+    ],
+    "loin": [
+      -12,
+      -66,
+      -8,
+      -45
+    ],
+    "ourlet": [
+      -15,
+      -17,
+      -5,
+      -11
+    ]
+  },
+  "avant": {
+    "webgl": {
+      "depart": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              30,
+              52,
+              62
+            ],
+            "chroma": 32
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              34,
+              60,
+              71
+            ],
+            "chroma": 37
+          },
+          "manche": {
+            "count": 98,
+            "rgb": [
+              27,
+              49,
+              58
+            ],
+            "chroma": 31
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              31,
+              56,
+              67
+            ],
+            "chroma": 36
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              31,
+              55,
+              66
+            ],
+            "chroma": 35
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              27,
+              50,
+              59.5
+            ],
+            "chroma": 32.5
+          }
+        }
+      ],
+      "milieu": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              30,
+              52,
+              62
+            ],
+            "chroma": 32
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              34,
+              59,
+              71
+            ],
+            "chroma": 37
+          },
+          "manche": {
+            "count": 98,
+            "rgb": [
+              25.5,
+              45,
+              54
+            ],
+            "chroma": 28.5
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              33,
+              58,
+              69
+            ],
+            "chroma": 36
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              33,
+              58,
+              69
+            ],
+            "chroma": 36
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              24,
+              43,
+              51.5
+            ],
+            "chroma": 27.5
+          }
+        }
+      ],
+      "hard": [
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              30,
+              52.5,
+              62
+            ],
+            "chroma": 32
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              34,
+              60,
+              71
+            ],
+            "chroma": 37
+          },
+          "manche": {
+            "count": 105,
+            "rgb": [
+              23,
+              42,
+              48
+            ],
+            "chroma": 25
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              32,
+              57,
+              67
+            ],
+            "chroma": 35
+          },
+          "loin": {
+            "count": 480,
+            "rgb": [
+              30,
+              53,
+              62
+            ],
+            "chroma": 32
+          },
+          "ourlet": {
+            "count": 336,
+            "rgb": [
+              32,
+              57,
+              66
+            ],
+            "chroma": 34
+          }
+        }
+      ],
+      "duel": [
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              30,
+              52,
+              63
+            ],
+            "chroma": 33
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              34,
+              60,
+              71
+            ],
+            "chroma": 37
+          },
+          "manche": {
+            "count": 105,
+            "rgb": [
+              23,
+              42,
+              50
+            ],
+            "chroma": 27
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              32,
+              57,
+              68
+            ],
+            "chroma": 36
+          },
+          "loin": {
+            "count": 480,
+            "rgb": [
+              30,
+              53,
+              63
+            ],
+            "chroma": 33
+          },
+          "ourlet": {
+            "count": 336,
+            "rgb": [
+              32,
+              57,
+              68
+            ],
+            "chroma": 36
+          }
+        },
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              72,
+              44,
+              32
+            ],
+            "chroma": 40
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              82.5,
+              51,
+              36
+            ],
+            "chroma": 46.5
+          },
+          "manche": {
+            "count": 100,
+            "rgb": [
+              57,
+              35,
+              25
+            ],
+            "chroma": 32
+          },
+          "cape": {
+            "count": 2171,
+            "rgb": [
+              80,
+              50,
+              36
+            ],
+            "chroma": 44
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              74,
+              47,
+              34
+            ],
+            "chroma": 40
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              76,
+              49.5,
+              37
+            ],
+            "chroma": 39
+          }
+        }
+      ],
+      "pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              104,
+              115.5,
+              120
+            ],
+            "chroma": 16
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              101,
+              113,
+              117
+            ],
+            "chroma": 16
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              86,
+              98,
+              103
+            ],
+            "chroma": 17
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              125,
+              138,
+              142
+            ],
+            "chroma": 17
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              128,
+              142,
+              146
+            ],
+            "chroma": 18
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              130,
+              144,
+              149
+            ],
+            "chroma": 19
+          }
+        }
+      ],
+      "duel-pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              104,
+              115.5,
+              120
+            ],
+            "chroma": 16
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              101,
+              113,
+              117
+            ],
+            "chroma": 16
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              86,
+              98,
+              103
+            ],
+            "chroma": 17
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              125,
+              138,
+              142
+            ],
+            "chroma": 17
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              128,
+              142,
+              146
+            ],
+            "chroma": 18
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              130,
+              144,
+              149
+            ],
+            "chroma": 19
+          }
+        },
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              104,
+              115.5,
+              120
+            ],
+            "chroma": 16
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              101,
+              113,
+              117
+            ],
+            "chroma": 16
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              86,
+              98,
+              103
+            ],
+            "chroma": 17
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              125,
+              138,
+              142
+            ],
+            "chroma": 17
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              128,
+              142,
+              146
+            ],
+            "chroma": 18
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              130,
+              144,
+              149
+            ],
+            "chroma": 19
+          }
+        }
+      ],
+      "duel-neutre-pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              99,
+              107,
+              111
+            ],
+            "chroma": 12
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              96,
+              104,
+              107
+            ],
+            "chroma": 11
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              81,
+              89,
+              93.5
+            ],
+            "chroma": 12.5
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              120,
+              129,
+              133
+            ],
+            "chroma": 13
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              124,
+              133,
+              137
+            ],
+            "chroma": 13
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              125,
+              136,
+              139
+            ],
+            "chroma": 14
+          }
+        },
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              99,
+              107,
+              111
+            ],
+            "chroma": 12
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              96,
+              104,
+              107
+            ],
+            "chroma": 11
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              81,
+              89,
+              93.5
+            ],
+            "chroma": 12.5
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              120,
+              129,
+              133
+            ],
+            "chroma": 13
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              124,
+              133,
+              137
+            ],
+            "chroma": 13
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              125,
+              136,
+              139
+            ],
+            "chroma": 14
+          }
+        }
+      ]
+    },
+    "canvas": {
+      "depart": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              44,
+              76,
+              91
+            ],
+            "chroma": 47
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              54,
+              94,
+              111
+            ],
+            "chroma": 57
+          },
+          "manche": {
+            "count": 98,
+            "rgb": [
+              43,
+              77,
+              93
+            ],
+            "chroma": 50
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              40,
+              73,
+              89
+            ],
+            "chroma": 49
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              27,
+              52,
+              63
+            ],
+            "chroma": 36
+          }
+        }
+      ],
+      "milieu": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              44,
+              76,
+              91
+            ],
+            "chroma": 47
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              55,
+              94,
+              111
+            ],
+            "chroma": 56
+          },
+          "manche": {
+            "count": 98,
+            "rgb": [
+              43,
+              77,
+              93
+            ],
+            "chroma": 50
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              40,
+              73,
+              89
+            ],
+            "chroma": 49
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              27,
+              52,
+              63
+            ],
+            "chroma": 36
+          }
+        }
+      ],
+      "hard": [
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              44,
+              76,
+              91
+            ],
+            "chroma": 47
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              54,
+              93,
+              110
+            ],
+            "chroma": 56
+          },
+          "manche": {
+            "count": 105,
+            "rgb": [
+              43,
+              77,
+              93
+            ],
+            "chroma": 50
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "loin": {
+            "count": 480,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "ourlet": {
+            "count": 336,
+            "rgb": [
+              27,
+              52,
+              63
+            ],
+            "chroma": 36
+          }
+        }
+      ],
+      "duel": [
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              44,
+              76,
+              91
+            ],
+            "chroma": 47
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              54,
+              93,
+              110
+            ],
+            "chroma": 56
+          },
+          "manche": {
+            "count": 105,
+            "rgb": [
+              43,
+              77,
+              93
+            ],
+            "chroma": 50
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "loin": {
+            "count": 480,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "ourlet": {
+            "count": 336,
+            "rgb": [
+              27,
+              52,
+              63
+            ],
+            "chroma": 36
+          }
+        },
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              104,
+              64,
+              46
+            ],
+            "chroma": 58
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              128,
+              79,
+              54.5
+            ],
+            "chroma": 73.5
+          },
+          "manche": {
+            "count": 100,
+            "rgb": [
+              107,
+              63,
+              44
+            ],
+            "chroma": 63
+          },
+          "cape": {
+            "count": 2171,
+            "rgb": [
+              101,
+              60,
+              42
+            ],
+            "chroma": 59
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              101,
+              59,
+              42
+            ],
+            "chroma": 59
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              69,
+              42,
+              31
+            ],
+            "chroma": 38
+          }
+        }
+      ],
+      "pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        }
+      ],
+      "duel-pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        },
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        }
+      ],
+      "duel-neutre-pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        },
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        }
+      ]
+    }
+  },
+  "states": {
+    "depart": {
+      "frame": 2,
+      "ms": 33,
+      "distance": [
+        0
+      ],
+      "pose": [
+        "still"
+      ],
+      "signal": "closed"
+    },
+    "milieu": {
+      "frame": 254,
+      "ms": 4233,
+      "distance": [
+        50.13
+      ],
+      "pose": [
+        "walking"
+      ],
+      "signal": "closed"
+    },
+    "hard": {
+      "frame": 98,
+      "ms": 1633,
+      "distance": [
+        26.13
+      ],
+      "pose": [
+        "walking"
+      ],
+      "signal": "opening"
+    },
+    "duel": {
+      "frame": 98,
+      "ms": 1633,
+      "distance": [
+        26.13,
+        9.07
+      ],
+      "pose": [
+        "walking",
+        "walking"
+      ],
+      "signal": "opening"
+    },
+    "pierre": {
+      "frame": 149,
+      "ms": 2483,
+      "distance": [
+        39.61
+      ],
+      "pose": [
+        "stone"
+      ],
+      "signal": "open"
+    },
+    "duel-pierre": {
+      "frame": 149,
+      "ms": 2483,
+      "distance": [
+        39.47,
+        39.47
+      ],
+      "pose": [
+        "stone",
+        "stone"
+      ],
+      "signal": "open"
+    },
+    "duel-neutre-pierre": {
+      "frame": 149,
+      "ms": 2483,
+      "distance": [
+        39.47,
+        39.47
+      ],
+      "pose": [
+        "stone",
+        "stone"
+      ],
+      "signal": "open"
+    }
+  },
+  "apres": {
+    "webgl": {
+      "depart": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              30,
+              52,
+              62
+            ],
+            "chroma": 32
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              34,
+              60,
+              71
+            ],
+            "chroma": 37
+          },
+          "manche": {
+            "count": 98,
+            "rgb": [
+              27,
+              49,
+              58
+            ],
+            "chroma": 31
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              31,
+              56,
+              67
+            ],
+            "chroma": 36
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              31,
+              55,
+              66
+            ],
+            "chroma": 35
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              27,
+              50,
+              59.5
+            ],
+            "chroma": 32.5
+          }
+        }
+      ],
+      "milieu": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              30,
+              52,
+              62
+            ],
+            "chroma": 32
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              34,
+              59,
+              71
+            ],
+            "chroma": 37
+          },
+          "manche": {
+            "count": 98,
+            "rgb": [
+              25.5,
+              45,
+              54
+            ],
+            "chroma": 28.5
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              33,
+              58,
+              69
+            ],
+            "chroma": 36
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              33,
+              58,
+              69
+            ],
+            "chroma": 36
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              24,
+              43,
+              51.5
+            ],
+            "chroma": 27.5
+          }
+        }
+      ],
+      "hard": [
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              30,
+              52.5,
+              62
+            ],
+            "chroma": 32
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              34,
+              60,
+              71
+            ],
+            "chroma": 37
+          },
+          "manche": {
+            "count": 105,
+            "rgb": [
+              23,
+              42,
+              48
+            ],
+            "chroma": 25
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              32,
+              57,
+              67
+            ],
+            "chroma": 35
+          },
+          "loin": {
+            "count": 480,
+            "rgb": [
+              30,
+              53,
+              62
+            ],
+            "chroma": 32
+          },
+          "ourlet": {
+            "count": 336,
+            "rgb": [
+              32,
+              57,
+              66
+            ],
+            "chroma": 34
+          }
+        }
+      ],
+      "duel": [
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              30,
+              52,
+              63
+            ],
+            "chroma": 33
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              34,
+              60,
+              71
+            ],
+            "chroma": 37
+          },
+          "manche": {
+            "count": 105,
+            "rgb": [
+              23,
+              42,
+              50
+            ],
+            "chroma": 27
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              32,
+              57,
+              68
+            ],
+            "chroma": 36
+          },
+          "loin": {
+            "count": 480,
+            "rgb": [
+              30,
+              53,
+              63
+            ],
+            "chroma": 33
+          },
+          "ourlet": {
+            "count": 336,
+            "rgb": [
+              32,
+              57,
+              68
+            ],
+            "chroma": 36
+          }
+        },
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              72,
+              44,
+              32
+            ],
+            "chroma": 40
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              82.5,
+              51,
+              36
+            ],
+            "chroma": 46.5
+          },
+          "manche": {
+            "count": 100,
+            "rgb": [
+              57,
+              35,
+              25
+            ],
+            "chroma": 32
+          },
+          "cape": {
+            "count": 2171,
+            "rgb": [
+              80,
+              50,
+              36
+            ],
+            "chroma": 44
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              74,
+              47,
+              34
+            ],
+            "chroma": 40
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              76,
+              49.5,
+              37
+            ],
+            "chroma": 39
+          }
+        }
+      ],
+      "pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              104,
+              115.5,
+              120
+            ],
+            "chroma": 16
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              101,
+              113,
+              117
+            ],
+            "chroma": 16
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              86,
+              98,
+              103
+            ],
+            "chroma": 17
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              125,
+              138,
+              142
+            ],
+            "chroma": 17
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              128,
+              142,
+              146
+            ],
+            "chroma": 18
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              130,
+              144,
+              149
+            ],
+            "chroma": 19
+          }
+        }
+      ],
+      "duel-pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              104,
+              115.5,
+              120
+            ],
+            "chroma": 16
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              101,
+              113,
+              117
+            ],
+            "chroma": 16
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              86,
+              98,
+              103
+            ],
+            "chroma": 17
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              125,
+              138,
+              142
+            ],
+            "chroma": 17
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              128,
+              142,
+              146
+            ],
+            "chroma": 18
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              130,
+              144,
+              149
+            ],
+            "chroma": 19
+          }
+        },
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              104,
+              115.5,
+              120
+            ],
+            "chroma": 16
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              101,
+              113,
+              117
+            ],
+            "chroma": 16
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              86,
+              98,
+              103
+            ],
+            "chroma": 17
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              125,
+              138,
+              142
+            ],
+            "chroma": 17
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              128,
+              142,
+              146
+            ],
+            "chroma": 18
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              130,
+              144,
+              149
+            ],
+            "chroma": 19
+          }
+        }
+      ],
+      "duel-neutre-pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              99,
+              107,
+              111
+            ],
+            "chroma": 12
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              96,
+              104,
+              107
+            ],
+            "chroma": 11
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              81,
+              89,
+              93.5
+            ],
+            "chroma": 12.5
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              120,
+              129,
+              133
+            ],
+            "chroma": 13
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              124,
+              133,
+              137
+            ],
+            "chroma": 13
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              125,
+              136,
+              139
+            ],
+            "chroma": 14
+          }
+        },
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              99,
+              107,
+              111
+            ],
+            "chroma": 12
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              96,
+              104,
+              107
+            ],
+            "chroma": 11
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              81,
+              89,
+              93.5
+            ],
+            "chroma": 12.5
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              120,
+              129,
+              133
+            ],
+            "chroma": 13
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              124,
+              133,
+              137
+            ],
+            "chroma": 13
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              125,
+              136,
+              139
+            ],
+            "chroma": 14
+          }
+        }
+      ]
+    },
+    "canvas": {
+      "depart": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              44,
+              76,
+              91
+            ],
+            "chroma": 47
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              54,
+              94,
+              111
+            ],
+            "chroma": 57
+          },
+          "manche": {
+            "count": 98,
+            "rgb": [
+              43,
+              77,
+              93
+            ],
+            "chroma": 50
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              40,
+              73,
+              89
+            ],
+            "chroma": 49
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              27,
+              52,
+              63
+            ],
+            "chroma": 36
+          }
+        }
+      ],
+      "milieu": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              44,
+              76,
+              91
+            ],
+            "chroma": 47
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              55,
+              94,
+              111
+            ],
+            "chroma": 56
+          },
+          "manche": {
+            "count": 98,
+            "rgb": [
+              43,
+              77,
+              93
+            ],
+            "chroma": 50
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              40,
+              73,
+              89
+            ],
+            "chroma": 49
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              27,
+              52,
+              63
+            ],
+            "chroma": 36
+          }
+        }
+      ],
+      "hard": [
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              44,
+              76,
+              91
+            ],
+            "chroma": 47
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              54,
+              93,
+              110
+            ],
+            "chroma": 56
+          },
+          "manche": {
+            "count": 105,
+            "rgb": [
+              43,
+              77,
+              93
+            ],
+            "chroma": 50
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "loin": {
+            "count": 480,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "ourlet": {
+            "count": 336,
+            "rgb": [
+              27,
+              52,
+              63
+            ],
+            "chroma": 36
+          }
+        }
+      ],
+      "duel": [
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              44,
+              76,
+              91
+            ],
+            "chroma": 47
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              54,
+              93,
+              110
+            ],
+            "chroma": 56
+          },
+          "manche": {
+            "count": 105,
+            "rgb": [
+              43,
+              77,
+              93
+            ],
+            "chroma": 50
+          },
+          "cape": {
+            "count": 2160,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "loin": {
+            "count": 480,
+            "rgb": [
+              40,
+              73,
+              88
+            ],
+            "chroma": 48
+          },
+          "ourlet": {
+            "count": 336,
+            "rgb": [
+              27,
+              52,
+              63
+            ],
+            "chroma": 36
+          }
+        },
+        {
+          "capuche": {
+            "count": 576,
+            "rgb": [
+              104,
+              64,
+              46
+            ],
+            "chroma": 58
+          },
+          "pelerine": {
+            "count": 658,
+            "rgb": [
+              128,
+              79,
+              54.5
+            ],
+            "chroma": 73.5
+          },
+          "manche": {
+            "count": 100,
+            "rgb": [
+              107,
+              63,
+              44
+            ],
+            "chroma": 63
+          },
+          "cape": {
+            "count": 2171,
+            "rgb": [
+              101,
+              60,
+              42
+            ],
+            "chroma": 59
+          },
+          "loin": {
+            "count": 441,
+            "rgb": [
+              101,
+              59,
+              42
+            ],
+            "chroma": 59
+          },
+          "ourlet": {
+            "count": 322,
+            "rgb": [
+              69,
+              42,
+              31
+            ],
+            "chroma": 38
+          }
+        }
+      ],
+      "pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        }
+      ],
+      "duel-pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        },
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        }
+      ],
+      "duel-neutre-pierre": [
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        },
+        {
+          "capuche": {
+            "count": 552,
+            "rgb": [
+              147,
+              154,
+              147
+            ],
+            "chroma": 7
+          },
+          "pelerine": {
+            "count": 669,
+            "rgb": [
+              139,
+              145,
+              140
+            ],
+            "chroma": 6
+          },
+          "manche": {
+            "count": 104,
+            "rgb": [
+              146,
+              150,
+              146
+            ],
+            "chroma": 4
+          },
+          "cape": {
+            "count": 2161,
+            "rgb": [
+              141,
+              146,
+              143
+            ],
+            "chroma": 5
+          },
+          "loin": {
+            "count": 457,
+            "rgb": [
+              141,
+              145,
+              142
+            ],
+            "chroma": 4
+          },
+          "ourlet": {
+            "count": 323,
+            "rgb": [
+              114,
+              119,
+              118
+            ],
+            "chroma": 5
+          }
+        }
+      ]
+    }
+  }
+}

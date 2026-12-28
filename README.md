@@ -8,7 +8,7 @@ Cross a misty crypt under a giant eye. Hold one key or one finger down to move w
 
 Play solo on a touchscreen or keyboard, or share a keyboard for a two-player duel. The daily board updates live in a second window of the same browser profile. Scores stay on that device.
 
-![The open eye lights a runner among stone figures in the crypt](docs/proofs/E9.8/gameplay.png)
+![The open eye lights a runner among stone figures in the crypt](docs/proofs/E9.8-bis/gameplay.png)
 
 ## How to play
 
@@ -18,7 +18,7 @@ For HARD solo, press **H** to start, then hold **H** or **Space** to move. Your 
 
 In both solo modes, you have **25 seconds per level**. The flame above the path matches your lantern. Both flames dim as you go. Below eight seconds the bar and digits turn red. If the light goes out, the eye catches you even if you stand still. Reach the line as time runs out and you still clear the level.
 
-As the eye turns towards you, a cold beam lights your cloak and the floor around you. The rest of the crypt gets darker. In a duel, the light follows both runners equally.
+As the eye turns towards you, a cold beam lights your cloak and the floor around you. It reaches the steps and fades up the walls. The rest of the crypt gets darker. In a duel, the light follows both runners equally.
 
 The first blackout comes on level 3. **Let go when the crypt goes dark.** You are safe in the dark, but the eye often comes back much closer and already facing you. Wait for it to turn away. Every fifth level can have up to three blackouts. Other levels after level 3 have a 50% chance of one.
 
@@ -34,7 +34,7 @@ From level 4 in either solo mode, or from the third full stare of a duel round, 
 
 The wind stops when you get caught or the lights go out. In solo, you hear a stone slab fall in the distance. In HARD, the crypt goes silent. If the eye is looking at you when the light returns, you hear a sharp breath in both modes. Use **M** or the sound button to mute the game.
 
-![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.8/gameplay.gif)
+![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.8-bis/gameplay.gif)
 
 ## Run locally
 
@@ -81,7 +81,7 @@ The idle title shows both modes and today's top three together. The second windo
 
 TypeScript and Vite produce two static HTML entry points. WebGL shaders render the eye and its branching vessels, the stone vaults and the banks of mist. Each runner's cloak hangs from the shoulders on a simulated 3D mesh that moves around the arms and legs. A shared shader lights the cloth, glove and lantern and turns the runner to cracked stone when caught.
 
-A worker uses WebGL to sculpt the figures in small strips. It renders two lighting conditions for each pose and outfit. The game keeps images for the current level and the next. If the graphics context is unavailable, you can still play without statues. [Poses and outfits](docs/proofs/E9.8/poses.png)
+A worker uses WebGL to sculpt each figure in small strips under two lighting conditions. It starts with 320 × 320 images for this level and the next. It then refines the figures on the current level to 512 × 512, starting with the nearest. If the graphics context is unavailable, you can still play without statues. [Poses and outfits](docs/proofs/E9.8-bis/poses.png)
 
 Web Audio synthesizes the wind from filtered stereo noise. Filtered noise, low tones and a short echo produce the falling slab and the breath. The game prepares the noise and echo before the first blackout. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
 
@@ -91,9 +91,9 @@ In the [difficulty simulation](docs/proofs/E9.8/simulation.json), six player pro
 
 Players who waited for the eye to turn away before taking each short step lasted 26.95 seconds in all 20,000 runs. We repeated the tests with an extra step at the start of each level. Steps of up to 900 ms gave the same result. With 1,100 ms steps, 722 of 2,000 runs in each mode lasted over a minute. Two of those 2,000 runs per mode reached the 15-minute simulation limit. The 25-second limit applies to each level.
 
-Chrome completed [21 cycles in just under 31 minutes](docs/proofs/E9.8/endurance.json) at 1920 × 1080. Each cycle covered solo, HARD, a duel and an unattended run that returned to the title. The test recorded no errors, external requests or lost WebGL contexts.
+Chrome completed [six cycles in 10 minutes and 55 seconds](docs/proofs/E9.8-bis/endurance.json) at 1920 × 1080. Each cycle covered solo, HARD, a duel and an unattended run that returned to the title. The test recorded no errors, external requests or lost WebGL contexts.
 
-With ten scores less than four metres apart on level 8, the [integrated Radeon test](docs/proofs/E9.8/fps.json) averaged 124 fps while walking and 143 fps under the gaze. Some frames took longer than 50 ms, especially on a [cold start](docs/proofs/E9.8/cold.json). The [20-level check](docs/proofs/E9.8/memory.json) counted up to 84 statue images in memory.
+With ten scores less than four metres apart on level 8, the [integrated Radeon test](docs/proofs/E9.8-bis/fps.json) averaged 120 fps while walking and 143 fps under the gaze once the figures were ready. During [refinement](docs/proofs/E9.8-bis/refining.json), it averaged 110 and 144 fps respectively. Some frames took longer than 50 ms, especially on a [cold start](docs/proofs/E9.8-bis/cold.json). In the [20-level check](docs/proofs/E9.8-bis/memory.json), the statue images peaked at 68.72 MiB, including the brief overlap when one set replaced another.
 
 An earlier [two-hour offline test](docs/proofs/E9.3/endurance.json) covered 91 cycles. [Browser memory samples](docs/proofs/E9.3/memoire-processus.json)
 

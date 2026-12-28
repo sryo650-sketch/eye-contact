@@ -336,7 +336,7 @@ async function shoot(browser,url,name){
     await game.evaluate(()=>document.fonts.ready)
     assert(await game.locator('#cover-eye canvas').count(),'WebGL requis pour le tournage')
     const cdp=await context.newCDPSession(board||game)
-    const readyArt=()=>game.waitForFunction(()=>window.sculpting===0,undefined,{polling:100,timeout:60000})
+    const readyArt=()=>game.waitForFunction(()=>window.sculpting===0,undefined,{polling:100,timeout:180000})
     await readyArt()
     if(['turn','feint','long-stare','score','blackout','lantern','statues'].includes(name)){
       let ready=false
@@ -457,7 +457,11 @@ try{
   const clips=new Map()
   const manifest=proofs && join(proofs,'video.json')
   const dist=manifest && await buildFiles()
-  const commit=manifest && execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim()
+  // Si le tournage précède le commit unique, distinguer la base des fichiers réellement filmés.
+  const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true})
+  const baseCommit=manifest && git('rev-parse','HEAD').trim()
+  const changes=manifest && git('diff','--no-ext-diff','HEAD','--','src','public','index.html','board.html')
+  const version=changes?{baseCommit,sourceDiffSha256:sha256(changes)}:{commit:baseCommit}
   if(manifest && selected.length<names.length){
     try {
       const prior=JSON.parse(await readFile(manifest,'utf8'))
@@ -473,7 +477,7 @@ try{
       const list=[...clips.values()]
       const totalBytes=list.reduce((sum,c)=>sum+c.bytes,0)
       const startedAt=list.map(c=>c.startedAt).sort()[0], finishedAt=list.map(c=>c.finishedAt).sort().at(-1)
-      await writeFile(manifest,JSON.stringify({commit,dist,chrome:browser.version(),startedAt,finishedAt,totalBytes,clips:list},null,2)+'\n')
+      await writeFile(manifest,JSON.stringify({...version,dist,chrome:browser.version(),startedAt,finishedAt,totalBytes,clips:list},null,2)+'\n')
     }
   }
 }finally{await browser?.close();await server.close()}

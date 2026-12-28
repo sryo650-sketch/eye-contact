@@ -1,0 +1,80 @@
+{
+  "results": [
+    {
+      "chrome": "159.0.8154.113",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "entry": "index-CW9v9jPa.js",
+      "cleared": true,
+      "level": 8,
+      "cache": {
+        "jobs": 29,
+        "pending": 0,
+        "images": 84,
+        "peak": 84,
+        "bytes": 34406400,
+        "peakBytes": 34406400,
+        "levels": {
+          "8": 57,
+          "9": 27
+        },
+        "errors": 0
+      },
+      "walk": {
+        "frames": 768,
+        "fps": 122.02,
+        "p95ms": 11.700000047683716,
+        "maxMs": 67.59999990463257,
+        "over50": 2
+      },
+      "gaze": {
+        "frames": 740,
+        "fps": 143.34,
+        "p95ms": 7.099999904632568,
+        "maxMs": 12.100000143051147,
+        "over50": 0
+      },
+      "other": 0
+    },
+    {
+      "chrome": "159.0.8154.113",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000013C0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "entry": "index-C3UF8oIY.js",
+      "cleared": true,
+      "level": 8,
+      "cache": {
+        "jobs": 48,
+        "pending": 0,
+        "images": 84,
+        "peak": 87,
+        "bytes": 104448000,
+        "peakBytes": 105676800,
+        "levels": {
+          "8": 57,
+          "9": 27
+        },
+        "errors": 0
+      },
+      "walk": {
+        "frames": 740,
+        "fps": 117.78,
+        "p95ms": 12,
+        "maxMs": 63.700000047683716,
+        "over50": 2
+      },
+      "gaze": {
+        "frames": 742,
+        "fps": 143.06,
+        "p95ms": 7.099999904632568,
+        "maxMs": 17.90000009536743,
+        "over50": 0
+      },
+      "other": 0
+    }
+  ],
+  "delta": {
+    "walk": -3.47,
+    "gaze": -0.2
+  }
+}

@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { preview } from 'vite'
 export const { chromium }=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 export const chrome={executablePath:process.env.CHROME_PATH,args:['--enable-gpu','--use-gl=angle','--use-angle=d3d11','--force_low_power_gpu']}
-export const out='docs/proofs/E9.8/'
+export const out='docs/proofs/E9.8-bis/'
 export const save=(file,data)=>writeFile(out+file+'.json',JSON.stringify(data,null,2)+'\n')
 export const serve=async (outDir='dist')=>{
   const server=await preview({build:{outDir},preview:{host:'127.0.0.1',port:0}})
@@ -57,7 +57,7 @@ export function clock({mode='solo',crowd=false,refuse=false,empty=false}){
   }
   window.beam=()=>uniform('#scene .crypt-surface','gaze')[0]
   const live=new WeakMap()
-  window.cache={jobs:0,pending:0,images:0,peak:0,bytes:0,levels:{},errors:0}
+  window.cache={jobs:0,pending:0,images:0,peak:0,bytes:0,peakBytes:0,levels:{},errors:0}
   const close=ImageBitmap.prototype.close
   ImageBitmap.prototype.close=function(){
     if(live.has(this)){
@@ -71,7 +71,8 @@ export function clock({mode='solo',crowd=false,refuse=false,empty=false}){
   window.Worker=class extends Worker{
     constructor(...args){
       super(...args)
-      this.addEventListener('message',({data})=>{
+      this.addEventListener('message',event=>{
+        const {data}=event
         if(!data){cache.errors++;return}
         cache.pending--
         const level=data.id.split(',')[0]
@@ -81,7 +82,13 @@ export function clock({mode='solo',crowd=false,refuse=false,empty=false}){
           cache.bytes+=img.width*img.height*4
           cache.levels[level]=(cache.levels[level]??0)+1
         }
+        cache.peakBytes=Math.max(cache.peakBytes,cache.bytes)
         cache.peak=Math.max(cache.peak,cache.images)
+        // Pour la comparaison en gros plan, présenter les deux versions à temps de jeu identique.
+        if(window.holdIce && data.id.startsWith('3,1,') && data.detail>320){
+          event.stopImmediatePropagation()
+          window.deliverIce=()=>this.onmessage(event)
+        }
       })
     }
     postMessage(data,...rest){cache.jobs++;cache.pending++;super.postMessage(data,...rest)}
@@ -94,7 +101,7 @@ export function clock({mode='solo',crowd=false,refuse=false,empty=false}){
   }
 }
 
-export const settled=page=>page.waitForFunction(()=>cache.pending===0||cache.errors,undefined,{polling:100,timeout:90000})
+export const settled=page=>page.waitForFunction(()=>cache.pending===0||cache.errors,undefined,{polling:100,timeout:180000})
 export async function go(page,n) {
   const pos=await page.evaluate(n=>travel(520,n),n)
   if(pos[0]!==n)throw Error('Niveau '+n+' non atteint : '+pos)

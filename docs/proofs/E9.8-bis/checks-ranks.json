@@ -1,0 +1,14 @@
+{
+  "errors": [],
+  "checks": {
+    "ranks": {
+      "before": [],
+      "arrival": [
+        "ICE"
+      ],
+      "exit": [],
+      "cleared": [],
+      "nextDay": []
+    }
+  }
+}

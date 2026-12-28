@@ -2,6 +2,85 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.8 bis — Statues de près et lumière du duel — 28 décembre 2026
+
+**Jeu gelé.** Correctif `docs/style-ref/e98-bis.patch` appliqué sur `7d9245e` avec `git apply --ignore-whitespace`. **Affinage livré à 512 × 512.** À 640, la marche perdait 3,47 % et le pic transitoire des images atteignait 100,78 Mio. À 512, la mémoire passe sous la limite. La perte en marche dépasse encore 3 % sur ce poste, surtout lorsque le calcul continue pendant la traversée. Je me suis arrêté à la définition de repli prévue. Aucun changement pour les pics acceptés dans l’audit. Un seul commit local, sans envoi vers GitHub.
+
+### Vérifié sur le build de livraison
+
+- **ICE à 6 s dans `statues.mp4`** · [Avant](docs/proofs/E9.8-bis/ice-avant.png) · [Après](docs/proofs/E9.8-bis/ice-apres.png). Même image à 251 m, niveau 3. Le bord du chapeau, les doigts et la lampe sont mieux dessinés. Le shader couvre partiellement les pixels en bord de silhouette. Le jeu prépare les ébauches à 320 pour deux niveaux, puis affine les statues proches du niveau courant en premier.
+- **Remplacement** · [Ébauche à 320](docs/proofs/E9.8-bis/ice-320.png) · [Version à 512](docs/proofs/E9.8-bis/ice-512.png). À 251 m, j’ai retenu la livraison de l’image fine d’ICE le temps de prendre la première capture. [Position, dimensions, opacité et légende identiques](docs/proofs/E9.8-bis/checks-closeup.json) lors du remplacement au même instant de jeu. Aucun saut constaté. Dans le rectangle de 220 × 367 pixels autour d’ICE, [écart absolu moyen](docs/proofs/E9.8-bis/ice-delta.json) de 0,43 sur 255 par canal. Sur deux autres statues, l’[opacité](docs/proofs/E9.8-bis/checks-refinement.json) reste à 0,5 à mi-fondu et à 1 après le fondu, sans reprise à zéro.
+- **Duel, œil ouvert** · [Avant](docs/proofs/E9.8-bis/duel-avant.png) · [Après](docs/proofs/E9.8-bis/duel-open.png). La lumière se poursuit sur les marches et diminue en montant. Même calcul pour les deux couloirs et [centres symétriques](docs/proofs/E9.8-bis/checks-duel.json). Dans deux [zones en miroir](docs/proofs/E9.8-bis/duel-light.json) de 70 × 30 pixels, le gain de luminosité est de 27,57 et 29,83 sur 255 en bas, de 1,06 et 0,95 plus haut, puis nul des deux côtés. Les textures et les couleurs des lanternes diffèrent.
+
+### Mesures sur la Radeon intégrée
+
+Chrome 159.0.8154.113, AMD Radeon 0x13C0, ANGLE Direct3D 11, 1 920 × 1 080. [Cadence](scripts/e98-fps.mjs) au niveau 8 avec dix classés entre 742 et 745,78 m. Chaque ligne compare une traversée du témoin `7d9245e` à une traversée du correctif sur le même trajet. La carte n’exécutait ni le tournage ni l’endurance pendant les mesures de cadence et de démarrage.
+
+| État des statues | Marche témoin → bis | Écart | Regard témoin → bis |
+| --- | ---: | ---: | ---: |
+| [640, prêtes](docs/proofs/E9.8-bis/fps-640.json) | 122,02 → 117,78 i/s | −3,47 % | 143,34 → 143,06 i/s |
+| [512, prêtes](docs/proofs/E9.8-bis/fps.json) | 124,28 → 120,07 i/s | −3,39 % | 142,54 → 142,91 i/s |
+| [512, pendant l’affinage, essai 1](docs/proofs/E9.8-bis/refining-first.json) | 122,62 → 107,62 i/s | −12,23 % | 142,58 → 143,52 i/s |
+| [512, pendant l’affinage, essai 2](docs/proofs/E9.8-bis/refining.json) | 124,99 → 109,61 i/s | −12,30 % | 142,76 → 143,51 i/s |
+
+Les trois traversées à 512 comportent deux intervalles de plus de 50 ms, à 700 et 705 m. Le témoin les présente aux mêmes distances. Aucun autre dépassement mesuré sur ces traversées, y compris au moment des remplacements. Le premier essai pendant l’affinage déduisait une livraison du départ de la commande suivante et manquait donc la dernière. Le second compte les livraisons directement. Les huit remplacements relevés correspondent à des intervalles de 3,2 à 7 ms. Pour partir dès que les ébauches sont disponibles, ajouter `--refine` à `node scripts/e98-fps.mjs`. La variable `E98_BEFORE` désigne le build témoin.
+
+**Départ à froid.** Avec un profil Chrome vierge, appui dès que le document est prêt. [À 640](docs/proofs/E9.8-bis/cold-640.json), accueil à 792,6 ms et sculpture fine en 2 952,8 ms. [À 512](docs/proofs/E9.8-bis/cold.json), accueil à 899,4 ms, traitement de l’appui en 394,5 ms, compilation du shader dans le worker en 1 735,2 ms, première ébauche à 4,11 s. Les deux sculptures fines prennent 2 399,5 et 1 160,9 ms en arrière-plan, deux éclairages et préparation des images compris. L’intervalle le plus long entre images est de 330,7 ms au démarrage, avant le premier affinage.
+
+**[Mémoire sur 20 niveaux](docs/proofs/E9.8-bis/memory.json).** Sur 333 commandes, aucune erreur du worker. À chaque niveau, après calcul et collecte du tas JavaScript, seules les images du niveau courant et du suivant restent en cache. Au niveau 8, 84 images occupent 67,55 Mio. Le pic de 87 images atteint 68,72 Mio au moment où les trois nouvelles images précèdent la fermeture des anciennes. Du niveau 9 au niveau 20, le cache revient à 54 images pour 37,55 Mio après chaque affinage. Le tas passe de 3 102 468 à 3 131 176 octets sur cet intervalle. Au dernier relevé, un document, 255 nœuds et 50 écouteurs.
+
+### Contrôles et tournage
+
+- [Endurance](docs/proofs/E9.8-bis/endurance.json) sur le serveur de stand pendant 10 min 55,18 s. Six cycles complets, chacun avec solo, HARD, duel et abandon jusqu’au retour à l’accueil. Les douze sursauts sont détectés. Aucune erreur, requête extérieure ou perte de contexte. Les cinq relevés comptent six contextes WebGL sur la page, un worker de sculpture et 66 écouteurs. Le tas après collecte passe de 3,84 à 4,10 Mo tandis que le classement se remplit. Le tournage et les contrôles d’image ont tourné en parallèle pendant cette épreuve.
+- [Douze scripts liés à l’éclairage](docs/proofs/E9.8-bis/light-checks.json), quatorze exécutions réussies en incluant les deux passages témoins. Copie isolée du build pour préserver les preuves antérieures. [Crypte](docs/proofs/E9.8-bis/light/apres.json) · [Coupure et retour du regard](docs/proofs/E9.8-bis/light/chrome.json) · [Lanterne HARD](docs/proofs/E9.8-bis/light/hard.json) · [Éclairage des deux tenues](docs/proofs/E9.8-bis/light/laine.json).
+- `node scripts/check-e98.mjs` exécuté par groupes. Seize scénarios réussis, dont le [seuil du regard HARD](docs/proofs/E9.8-bis/checks-pivot.json), les [trois manches de duel](docs/proofs/E9.8-bis/checks-match.json), le [classement](docs/proofs/E9.8-bis/checks-ranks.json) et le [jeu sans statues](docs/proofs/E9.8-bis/checks-fail.json) en cas de refus de WebGL, de compilation impossible ou de perte du contexte. Aucune collision de légendes sur 212 images par traversée, avec jusqu’à dix noms [sur ordinateur](docs/proofs/E9.8-bis/checks-memory.json) et quatre [sur téléphone émulé](docs/proofs/E9.8-bis/checks-group.json). [Planche des poses](docs/proofs/E9.8-bis/poses.png).
+- [Treize nouvelles prises](docs/proofs/E9.8-bis/video.json) dans `docs/video-raw/`, anciennes prises dans `docs/video-raw/e98/`, hors Git. Total de 127 696 968 octets pour les nouvelles. Chaque MP4 dure 15 s et comporte 900 images H.264 en 1 920 × 1 080 à 60 i/s et une piste AAC stéréo à 48 kHz. SKY, ICE et SUN sont visibles ensemble pendant 32 images de marche. [Image du README](docs/proofs/E9.8-bis/gameplay.png) et [GIF de 5 s](docs/proofs/E9.8-bis/gameplay.gif) refaits. Empreintes SHA-256 vérifiées pour les deux séries de treize vidéos et les dix fichiers du build final. Le manifeste identifie la base et les modifications filmées avant le commit unique.
+
+**Compilation et tests.** `npm run build` réussi. Sortie de `npm test`
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  21 passed (21)
+      Tests  139 passed (139)
+   Start at  10:56:30
+   Duration  5.25s (tests 84%, transform 8%, import 6%, worker 2%)
+```
+
+### Non vérifié
+
+Les chiffres de mémoire des statues comptent les pixels RGBA des images reçues, sans la mémoire interne du pilote. Le téléphone est émulé. Je n’ai pas fait d’essai sur le matériel du stand ni de test de perception avec des joueurs. Les contrôles de remplacement mesurent la continuité du dessin et du fondu.
+
+## Jalon E9.8 bis — Deux retouches d'image — ouvert le 28 décembre 2026
+
+**Rien d'autre n'est à reprendre.** Correctif écrit et essayé par le superviseur, à appliquer sur `7d9245e` : `docs/style-ref/e98-bis.patch` avec `git apply --ignore-whitespace`. Sur la copie du superviseur, 139 tests et le build réussissent.
+
+1. **Statues pixelisées de près.** À 320 × 320, le chapeau et les mains d'une statue proche sont déchiquetés en 1080p (`statues.mp4` à 6 s, ICE). Le shader couvre maintenant une part du pixel quand le rayon frôle la statue. Chaque statue reçoit d'abord une ébauche à 320, puis celles du niveau en cours sont refaites à 640, de la plus proche à la plus lointaine. Même nombre de pixels par bande, donc même charge par commande.
+2. **Lumière du duel coupée net au bord des dalles** (`duel-open.png`, à gauche et à droite). La lumière atteint aussi les marches et le bas des murs, en faiblissant avec la hauteur.
+
+**À vérifier**
+
+- Sur la Radeon intégrée : durée d'une statue à 640, cadence au niveau 8 avec dix classés, départ à froid. Si la cadence en marche perd plus de 3 % par rapport à `7d9245e`, ou si une image de plus de 50 ms apparaît en jeu à cause de l'affinage, réduire à 512 et le dire.
+- Le remplacement de l'ébauche ne doit pas se voir : ni saut, ni fondu qui recommence.
+- Mémoire sur 20 niveaux. Un pic de 100 Mio est accepté.
+- Duel : même lumière pour les deux joueurs.
+- Captures aux mêmes instants que les deux défauts, avant et après.
+- `npm test`, `npm run build`, `check-e98.mjs` et les scripts touchés par la lumière. Endurance de 10 minutes.
+- Refaire les treize prises vidéo, l'image et le GIF du README. Corriger dans le README les chiffres de cadence et de mémoire s'ils changent.
+
+Un seul commit, sans envoi vers GitHub. **Gel définitif ensuite.**
+
+## Audit E9.8 — accepté sous réserve du bis — 28 décembre 2026
+
+**E9.8 (`deae940`, `7d9245e`) est accepté**, sauf les deux défauts d'image ci-dessus. 139 tests et build relancés par le superviseur sur une copie propre. `src/engine` et `src/audio` identiques à E9.7. Compilation du shader ramenée de 18 s à 1,5 s et sculpture dans un worker : bonnes décisions.
+
+**Images de plus de 50 ms : acceptées, ne rien changer.** Elles existaient déjà en E9.7. À froid, elles tombent au premier lancement de la journée. Après préparation, il reste une image de 63 ms au passage de la ligne, pendant l'écran entre deux niveaux, quand le joueur n'a aucune décision à prendre.
+
 ## Livraison E9.8 — Le regard et les statues — 28 décembre 2026
 
 **Jeu gelé dans `deae940`.** Deux commits locaux avec les preuves et cette entrée. Aucun envoi vers GitHub. **L’objectif de fluidité reste partiellement atteint.** Sur la Radeon intégrée, l’accueil est prêt en moins d’une seconde, mais certaines images dépassent 50 ms.
