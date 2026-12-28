@@ -22,12 +22,16 @@ Not everything came from playing. While looking into another problem, Claude not
 
 For the difficulty we used simulated players: six profiles, 1,000 games each. That is how we checked that HARD mode would still be playable with no warning before the eye turns.
 
+Those simulations had a blind spot, and it took a real player to find it: you could go on forever by taking your time. Claude simulated someone who only took tiny steps, and after 15 minutes every one of those games was still running. Their median score was higher than a careful player's. None of our six profiles played like that. Each level now has a 25-second limit, shown by the lantern burning down.
+
+The stone figures in the crypt went through several versions in one day. The first ones were all the same. I asked for different poses and clothes, got them, and told Claude they looked like Playmobil. The next ones had real hands and creased coats. I noticed that none of them carried a light, which made no sense in a dark crypt, so they now hold a dead lantern or a flashlight. Then I asked for today's top ten to stand where each player was caught.
+
 ## WebStorm
 
-I use WebStorm to run the game, run the tests and push the code. For most of the project, Codex worked outside of it, in its own desktop app.
+I use WebStorm to run the game, run the tests and push the code. At first, Codex worked outside of it, in its own desktop app.
 
-On December 26 I connected Codex to the agent chat in WebStorm, using my ChatGPT account. The last development pass was done in that session. Codex ran WebStorm's code inspection on the 89 files in `src`, `tests` and `scripts` and got 328 reports back. It went through all of them. 291 were false positives, 29 were not worth changing, and the 8 real ones were fixed, mostly dead code and small cleanups.
+On December 26 I connected Codex to the agent chat in WebStorm, using my ChatGPT account, and it has worked there ever since. In the first session, Codex ran WebStorm's code inspection on the 89 files in `src`, `tests` and `scripts` and got 328 reports back. It went through all of them. 291 were false positives, 29 were not worth changing, and the 8 real ones were fixed, mostly dead code and small cleanups.
 
 We took ten screenshots before and after to make sure the game had not changed. They match pixel for pixel. The [inspection report](docs/jetbrains/inspection.md) has the full list, with the reason for each decision.
 
-The daily board for the second screen was also finished in that session. Codex made a later fix from WebStorm too: in HARD, Space now moves the runner as well as H.
+The daily board for the second screen was also finished in that session. Everything after that was built from WebStorm too: the lantern timer, the blackouts, the light that comes from the eye, and the statues.

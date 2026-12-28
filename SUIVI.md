@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## Audit E9.8 bis — accepté, gel définitif — 28 décembre 2026
+
+**E9.8 bis (`9bfe1c6`) est accepté.** Différences relues, 139 tests et build relancés par le superviseur sur une copie propre. Le passage à 512 est approuvé. La baisse de 3,39 % en marche et les 110 i/s pendant l'affinage aussi : l'écart avec la limite de 3 % ne se voit pas.
+
+Vidéo remontée à partir des nouvelles prises : 78,7 s, 1080p60. Textes de soumission mis à jour. **Le jeu ne change plus**, sauf défaut bloquant ou retour des deux derniers essais sur le sursaut.
+
 ## Livraison E9.8 bis — Statues de près et lumière du duel — 28 décembre 2026
 
 **Jeu gelé.** Correctif `docs/style-ref/e98-bis.patch` appliqué sur `7d9245e` avec `git apply --ignore-whitespace`. **Affinage livré à 512 × 512.** À 640, la marche perdait 3,47 % et le pic transitoire des images atteignait 100,78 Mio. À 512, la mémoire passe sous la limite. La perte en marche dépasse encore 3 % sur ce poste, surtout lorsque le calcul continue pendant la traversée. Je me suis arrêté à la définition de repli prévue. Aucun changement pour les pics acceptés dans l’audit. Un seul commit local, sans envoi vers GitHub.

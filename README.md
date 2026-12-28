@@ -129,7 +129,9 @@ Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manif
 
 I run EYE CONTACT from WebStorm. The `dev` script in `package.json` starts the game so I can play it, and `test` runs the Vitest suite. I push to GitHub from the built-in terminal. The project settings are in `.idea/`.
 
-Codex wrote most of the code in its own desktop app. On December 26 I connected it to WebStorm's agent chat, and the last development pass was done there. Codex ran WebStorm's code inspection on the 89 files in `src`, `tests` and `scripts`. Of the 328 reports, 8 led to a fix. The [inspection report](docs/jetbrains/inspection.md) explains what happened to the others.
+Codex wrote the first versions in its own desktop app. On December 26 I connected it to WebStorm's agent chat, and it has worked there ever since. The lantern timer, the blackouts, the light from the eye and the statues were all built from WebStorm.
+
+In its first session there, Codex ran WebStorm's code inspection on the 89 files in `src`, `tests` and `scripts`. Of the 328 reports, 8 led to a fix. The [inspection report](docs/jetbrains/inspection.md) explains what happened to the others.
 
 ![The test suite passing in WebStorm's Run window, earlier in development](docs/jetbrains/webstorm-tests-public.png)
 
