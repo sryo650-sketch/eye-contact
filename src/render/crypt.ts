@@ -31,11 +31,11 @@ function renderer(canvas: HTMLCanvasElement) {
   for(const [kind,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const) {
     const shader=gl.createShader(kind)!
     gl.shaderSource(shader,source);gl.compileShader(shader)
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader) ?? 'GLSL')
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))return null
     gl.attachShader(program,shader);gl.deleteShader(shader)
   }
   gl.linkProgram(program)
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program) ?? 'GLSL')
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null
   gl.useProgram(program)
   const mesh=cryptMesh()
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
@@ -51,7 +51,7 @@ function renderer(canvas: HTMLCanvasElement) {
   gl.enable(gl.DEPTH_TEST)
   const loc=(name:string)=>gl.getUniformLocation(program,name)
   const camera=loc('camera'), horizon=loc('horizon'), size=loc('size'), lamps=loc('lamps'), duel=loc('duel')
-  const reflection=loc('reflectionTint')
+  const reflection=loc('reflectionTint'), beam=loc('gaze'), targets=loc('targets')
   const dust=document.createElement('canvas')
   dust.width=480;dust.height=270;dust.className='crypt-dust'
   const pen=dust.getContext('2d')!
@@ -61,9 +61,13 @@ function renderer(canvas: HTMLCanvasElement) {
   scene.className='crypt-surface';scene.setAttribute('aria-hidden','true')
   canvas.after(scene,dust)
   const mist=groundMist(dust)
-  scene.addEventListener('webglcontextlost',()=>{scene.hidden=true;dust.hidden=true})
+  scene.addEventListener('webglcontextlost',()=>{
+    scene.hidden=true;dust.hidden=true
+    const statues=canvas.parentElement?.querySelector<HTMLCanvasElement>('#statues')
+    if(statues)statues.hidden=true
+  })
   const litSeams=new Path2D()
-  return (w:number,h:number,two:boolean,cam?:ChaseCamera,distances:readonly number[]=[],dark:readonly boolean[]=[],hard=false,fuel=1):Floor=>{
+  return (w:number,h:number,two:boolean,cam?:ChaseCamera,distances:readonly number[]=[],dark:readonly boolean[]=[],hard=false,fuel=1,gaze=0,sweep=0):Floor=>{
     if(gl.isContextLost())return drawCorridor(canvas,two,cam)
     const scale=Math.min(1,1920/w)
     const W=Math.max(1,Math.round(w*scale)), H=Math.max(1,Math.round(h*scale))
@@ -77,6 +81,11 @@ function renderer(canvas: HTMLCanvasElement) {
     const offset=.277*25/108*h/(.66*w)
     const depth=(i:number)=>distances[i]!==undefined && !dark[i]?distances[i]/100:-4
     gl.uniform4f(lamps,(two?-.48:0)+offset,depth(0),.48+offset,depth(1))
+    gl.uniform2f(beam,gaze,sweep)
+    if(two){
+      const a=back/(back+distances[0]/100-follow), b=back/(back+distances[1]/100-follow)
+      gl.uniform4f(targets,.5-.66*.48*a,.5-.425*a,.5+.66*.48*b,.5-.425*b)
+    }
     gl.uniform3fv(reflection,(hard ? hardLight : [.14,.79,1]).map(v=>v*fuel))
     mist?.place(w,h,cam,(two?-.48:0)+offset,distances[0]===undefined?-4:distances[0]/100,
       .48+offset,distances[1]===undefined?-4:distances[1]/100,dark,two,hard,fuel)
@@ -88,12 +97,15 @@ function renderer(canvas: HTMLCanvasElement) {
       pen.fillStyle='rgba(190,205,202,'+(.15+.29*s)+')'
       pen.fillRect(480*(.5+.66*x*k),270*((cam ? .5 : .47)+((cam ? .425 : .47)-y)*k+bob/h),.35+.60*k,.5+.55*k)
     }
-    return {w,h,litSeams,drawMist:mist?.draw}
+    return {w,h,get webgl(){return !scene.hidden},litSeams,drawMist:mist?.draw}
   }
 }
 const scenes=new WeakMap<HTMLCanvasElement,ReturnType<typeof renderer>>()
-export function drawCrypt(canvas:HTMLCanvasElement,duel:boolean,camera?:ChaseCamera,distances?:readonly number[],dark?:readonly boolean[],hard=false,fuel=1) {
-  if(!scenes.has(canvas))scenes.set(canvas,renderer(canvas))
+export function drawCrypt(canvas:HTMLCanvasElement,duel:boolean,camera?:ChaseCamera,distances?:readonly number[],dark?:readonly boolean[],hard=false,fuel=1,gaze=0,sweep=0) {
+  if(!scenes.has(canvas)){
+    try { scenes.set(canvas,renderer(canvas)) }
+    catch { scenes.set(canvas,null) }
+  }
   const draw=scenes.get(canvas)
-  return draw ? draw(canvas.clientWidth,canvas.clientHeight,duel,camera,distances,dark,hard,fuel) : drawCorridor(canvas,duel,camera)
+  return draw ? draw(canvas.clientWidth,canvas.clientHeight,duel,camera,distances,dark,hard,fuel,gaze,sweep) : drawCorridor(canvas,duel,camera)
 }

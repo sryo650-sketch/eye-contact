@@ -9,6 +9,24 @@ uniform vec3 camera;
 uniform vec4 lamps;
 uniform vec3 reflectionTint;
 uniform float duel;
+uniform vec2 gaze;
+uniform vec4 targets;
+
+// Une même lumière par couloir. Le maximum évite de doubler le halo au croisement.
+vec2 ray(vec2 screen,vec2 eye,vec2 foot){
+  float t=clamp((eye.y-screen.y)/(eye.y-foot.y),0.,1.3);
+  float axis=mix(eye.x,foot.x,t);
+  float wide=mix(.050,.135,t)*mix(1.,1.7*size.y/size.x,.55);
+  float across=(screen.x-axis)/wide;
+  float dustGrain=.72+.56*texture2D(stone,vec2(screen.x*1.3,screen.y*.7+t*.2)).r;
+  float beam=exp(-across*across*1.5)*smoothstep(-.02,.10,t)*(1.-smoothstep(1.02,1.22,t));
+  float pool=0.;
+  if(material>.5 && material<1.5){
+    vec2 d=(screen-foot-vec2(0.,.045))*vec2(size.x/size.y,2.9);
+    pool=exp(-dot(d,d)*7.5);
+  }
+  return vec2(beam*dustGrain,pool);
+}
 
 vec3 poolLight(vec2 pos, vec3 tint, float wet, float ripple) {
   vec2 d = vec2(world.x-pos.x, (world.z-pos.y)*3.9);
@@ -78,6 +96,15 @@ void main() {
   col=mix(col,vec3(.115,.151,.164)+vec3(.047,.063,.071)*shaft,haze);
   col+=vec3(.31,.41,.47)*halo*smoothstep(.40,2.4,distance)*(.72+.28*recess);
   col+=vec3(.075,.097,.107)*shaft*(.36+.64*fog)*smoothstep(.23,.98,screen.y);
+  if(gaze.x>.001){
+    vec2 light;
+    if(duel>.5)light=max(ray(screen,lightPos,targets.xy),ray(screen,lightPos,targets.zw));
+    else light=ray(screen,lightPos,vec2(.5+.17*gaze.y,.075));
+    vec3 cold=vec3(.47,.80,.84);
+    vec3 lit=col*(1.+2.7*light.y)+cold*(.085*light.x+.10*light.y);
+    lit*=1.-.52*(1.-clamp(1.15*light.x+1.3*light.y,0.,1.));
+    col=mix(col,lit,gaze.x);
+  }
   float edge=smoothstep(.18,.75,length((screen-vec2(.5,.53))*vec2(1.,.74)));
   gl_FragColor=vec4(col*(1.-.65*edge),1.);
 }

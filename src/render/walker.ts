@@ -43,7 +43,7 @@ export function createWalker(index: number, onContact: () => void, hard=false) {
   const extension=[0,0], startFeet=[0,0]
   const airborne = [false, false]
   let supportingLeg=0
-  function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number, camera: ChaseCamera, level=1, fuel=1) {
+  function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number, camera: ChaseCamera, level=1, fuel=1, gaze=0) {
     const lane=duel ? (index===0 ? -.48 : .48) : 0
     const {x,y,scale}=projectWorld(floor.w,floor.h,lane,0,distance/100,camera)
     const h=floor.h*.277*scale
@@ -228,7 +228,7 @@ export function createWalker(index: number, onContact: () => void, hard=false) {
       cloth.fillStyle=reflection; cloth.fillRect(-6,0,11,4)
     }
     cloth.restore()
-    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,tint:lampTint,stone,...fire},mesh) ?? mask
+    const surface=shader?.draw(mask,pose,{lampX,lampY,player:index,tint:lampTint,stone,gaze,...fire},mesh) ?? mask
     g.drawImage(surface,bounds.x,bounds.y,bounds.width,bounds.height)
     g.restore()
     return (y+unit*Math.min(feet[0].y,feet[1].y))/floor.h

@@ -281,17 +281,18 @@ html:has(#game:not([hidden])),body:has(#game:not([hidden])) {
   #tag-form label {margin-bottom:6px}
   .play-copy {bottom:3vh}
 }
+#statues{position:absolute;inset:32% 0 0;width:100%;height:68%;z-index:1;pointer-events:none}
 #blackout{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse 13% 15% at 52.6% 84%,#02040899 0,#020408d9 45%,#010204fb 100%)}
 #scene.out #field{filter:brightness(.62)}
 
 /* La nuit gagne la crypte par les bords quand la lanterne faiblit. L'œil reste lisible. */
 #dusk{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(ellipse 40% 74% at 50% 46%,transparent 34%,#010204d0 78%,#010204f5 100%)}
 
-#fuel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;color:#ffd699;font:700 clamp(20px,2.1vw,40px)/1 var(--mono,ui-monospace,monospace);text-shadow:0 2px 6px #05090c}
+#fuel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;color:color-mix(in srgb,var(--tint) 62%,white);font:700 clamp(20px,2.1vw,40px)/1 var(--mono,ui-monospace,monospace);text-shadow:0 2px 6px #05090c}
 #fuel[hidden]{display:none}
-#fuel div{width:clamp(130px,27vw,520px);height:clamp(9px,1.5vh,16px);border:1px solid #ffd69970;border-radius:9px;background:#05090ccc;overflow:hidden}
-#fuel b{display:block;height:100%;background:linear-gradient(90deg,#ff9b45,#ffe0a3);transform-origin:0 50%}
-#fuel i{width:.62em;height:.92em;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 74%,#fffbe6 18%,#ffc864 52%,#ff8636 80%)}
+#fuel div{width:clamp(130px,27vw,520px);height:clamp(9px,1.5vh,16px);border:1px solid color-mix(in srgb,var(--tint) 55%,transparent);border-radius:9px;background:#05090ccc;overflow:hidden}
+#fuel b{display:block;height:100%;background:linear-gradient(90deg,var(--tint),color-mix(in srgb,var(--tint) 45%,white));transform-origin:0 50%}
+#fuel canvas{width:clamp(30px,3vw,56px);aspect-ratio:4/5;margin:-.5em -8px -.3em 0}
 #fuel span{min-width:2ch;text-align:left;font-variant-numeric:tabular-nums}
 #fuel.low{color:#ff5262}#fuel.low div{border-color:#ff526299}#fuel.low b{background:#ff5262}
 @media(max-width:560px){#fuel{gap:8px}#fuel div{width:min(30vw,calc(94vw - 215px))}}

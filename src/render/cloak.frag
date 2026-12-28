@@ -8,6 +8,7 @@ uniform vec4 bounds, lamp, arm, pattern;
 uniform vec3 gait, flameTint;
 uniform vec4 hand, flameShape;
 uniform vec2 seams;
+uniform float gaze;
 uniform float stone, trailing;
 
 float hash(vec2 p){
@@ -282,6 +283,7 @@ void main(){
     col=mix(col,dye*value,.95);
     if(pass>1.5)col*=1.+.21*clamp(woolNormal.w,-1.55,1.05);
   }
+  col+=vec3(.055,.105,.115)*gaze*(.32+.68*backlight);
   vec3 ray=vec3(lamp.xy-p,13.-z);
   float d2=dot(ray,ray);
   vec3 l=ray*inversesqrt(max(d2,.01));

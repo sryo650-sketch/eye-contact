@@ -1,4 +1,5 @@
 import './render/style.css'
+import { prepareCloak } from './render/cloak'
 import { advance, isMoving, nervePercent, release, score, start, type Game, type Mode } from './engine/game'
 import { Keyboard, startMode } from './engine/keyboard'
 import type { Turn } from './engine/eye'
@@ -21,6 +22,7 @@ let tactile = false
 const sound = new Sound()
 const board = liveBoard()
 const eyeRenderer = createEyeRenderer()
+prepareCloak()
 const play = new PlayView(eyeRenderer, pan => { if (game?.eye.lid !== 'dark') sound.step(pan) })
 const attract = attractView(byId('cover-eye'), eyeRenderer)
 installFullscreen()
@@ -103,6 +105,8 @@ function begin(mode: Mode | 'hard') {
   lastFrame = now()
   hiddenDuration = 0
   enterStandScreen('play')
+  if (game.mode === 'solo' && document.querySelector('.crypt-surface')) play.statues.refresh(board.read().top, 1)
+  else play.statues.clear()
   screen('game')
   play.setup(game, tactile)
   play.draw(game, held(), lastFrame, tactile)
@@ -120,7 +124,7 @@ function result(g: Game) {
   addHardBadge(byId('result-mode'), g.hard)
   form.hidden = true
   if (g.mode === 'solo') {
-    const run: Solo = { mode: 'solo', id, tag: '', score: score(g), level: g.level, nerve: nervePercent(g), ...(g.hard && { hard: true }) }
+    const run: Solo = { mode: 'solo', id, tag: '', score: score(g), level: g.level, distance: g.players[0].distance, nerve: nervePercent(g), ...(g.hard && { hard: true }) }
     const position = rank(board.read().top, run.score)
     board.record(run, gameDay)
     byId('result-title').textContent = run.score.toLocaleString('en-US') + ' pts'
@@ -276,6 +280,7 @@ form.addEventListener('submit', e => {
 })
 
 function refreshRanks() {
+  if ((!game || game.mode === 'solo') && document.querySelector('.crypt-surface')) play.statues.refresh(board.read().top, game?.level ?? 1)
   if (!game) showRanks(byId('home-board'), board, '', 3)
   else if (game.stage === 'result') showRanks(byId('result-board'), board)
 }

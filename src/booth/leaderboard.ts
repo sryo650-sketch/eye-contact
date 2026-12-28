@@ -1,4 +1,4 @@
-export interface Solo { mode: 'solo'; id: string; tag: string; score: number; level: number; nerve?: number; hard?: boolean }
+export interface Solo { mode: 'solo'; id: string; tag: string; score: number; level: number; nerve?: number; hard?: boolean; distance?: number }
 export interface Duel { mode: 'duel'; id: string; rounds: [number, number] }
 export type Result = Solo | Duel
 interface Board { top: Solo[]; last: Result | null }
@@ -16,14 +16,24 @@ function isSolo(item: Partial<Solo> | null): item is Solo {
     && Number.isSafeInteger(item.score) && Number.isSafeInteger(item.level)
 }
 
+export function validDistance(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100
+}
+
+function checked(run: Solo): Solo {
+  // Un score dont seule la distance est abîmée reste classé.
+  if (!validDistance(run.distance)) delete run.distance
+  return run
+}
+
 function decode(raw: string | null): Board {
   if (!raw) return empty()
   try {
     const { top, last } = JSON.parse(raw)
     const duel = last?.mode === 'duel' && Array.isArray(last.rounds) && last.rounds.length === 2
       && last.rounds.every(Number.isSafeInteger)
-    return { top: Array.isArray(top) ? top.filter(isSolo).slice(0, 10) : [],
-      last: duel || isSolo(last) ? last : null }
+    return { top: Array.isArray(top) ? top.filter(isSolo).slice(0, 10).map(checked) : [],
+      last: duel ? last : isSolo(last) ? checked(last) : null }
   } catch { return empty() }
 }
 

@@ -7,17 +7,18 @@ import fragment from './cloak.frag?raw'
 // À droite, réserver la place du halo jusqu'au bout du balancement.
 export const clothBounds={x:-32,y:-112,width:84,height:136,scale:2.5}
 type Light = ReturnType<Flame['update']> & {
-  lampX:number; lampY:number; player:number; stone:boolean; tint:[number,number,number]
+  gaze:number; lampX:number; lampY:number; player:number; stone:boolean; tint:[number,number,number]
 }
 
-function setup() {
-  const {x,y,width,height,scale}=clothBounds
+function compile() {
+  const {width,height,scale}=clothBounds
   const surface=document.createElement('canvas')
   surface.className='cloth-surface'
   surface.width=width*scale; surface.height=height*scale
   const gl=surface.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,
     premultipliedAlpha:true,powerPreference:'low-power'})
   if(!gl)return null
+  gl.getExtension('KHR_parallel_shader_compile')
   const program=gl.createProgram()!
   const vertex=`
     attribute vec3 p;
@@ -37,11 +38,24 @@ function setup() {
   for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const){
     const shader=gl.createShader(type)!
     gl.shaderSource(shader,source);gl.compileShader(shader)
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader) ?? 'GLSL')
     gl.attachShader(program,shader);gl.deleteShader(shader)
   }
   gl.linkProgram(program)
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program) ?? 'GLSL')
+  gl.flush()
+  return {surface, gl, program}
+}
+
+// Lancer l'édition de liens pendant que la crypte se prépare.
+let pending:ReturnType<typeof compile>
+export function prepareCloak() {
+  try { pending = compile() } catch { pending = null }
+}
+function setup() {
+  const built = pending
+  if (!built) return null
+  const {surface, gl, program} = built
+  const {x,y,width,height,scale}=clothBounds
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null
   gl.useProgram(program)
   const triangle=gl.createBuffer(), vertices=gl.createBuffer(), indices=gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER,triangle)
@@ -61,6 +75,7 @@ function setup() {
   gl.uniform4f(uniform('pattern'),restElbow.x,restElbow.y,restWrist.x,restWrist.y)
   gl.uniform2f(uniform('seams'),shoulder.y,hem)
   const arm=uniform('arm'),flameShape=uniform('flameShape'),flameTint=uniform('flameTint')
+  const gaze=uniform('gaze')
   const stone=uniform('stone'),trailing=uniform('trailing')
   return {
     available:()=>!gl.isContextLost(),
@@ -72,6 +87,7 @@ function setup() {
       gl.uniform3fv(flameTint,light.tint)
       gl.uniform4f(hand,pose.wrist.x,pose.wrist.y,pose.pendulum,pose.pendulum+pose.lean)
       gl.uniform4f(arm,pose.elbow.x,pose.elbow.y,pose.upper,pose.forearm)
+      gl.uniform1f(gaze,light.gaze)
       gl.uniform1f(stone,Number(light.stone));gl.uniform1f(trailing,pose.trailing)
       // Habiller le masque commun, puis interpoler les fibres et les normales
       // sur les triangles de la cape, uniquement là où le tissu est visible.

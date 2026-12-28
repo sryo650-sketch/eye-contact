@@ -16,11 +16,11 @@ export function groundMist(host: HTMLCanvasElement) {
   for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const) {
     const shader=gl.createShader(type)!
     gl.shaderSource(shader,source);gl.compileShader(shader)
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader) ?? 'GLSL')
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))return
     gl.attachShader(program,shader);gl.deleteShader(shader)
   }
   gl.linkProgram(program)
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program) ?? 'GLSL')
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))return
   gl.useProgram(program)
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
   const mesh=mistBanks()
