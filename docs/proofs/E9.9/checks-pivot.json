@@ -1,0 +1,27 @@
+{
+  "errors": [],
+  "checks": {
+    "pivot": {
+      "flame": {
+        "tint": "rgb(77,224,107)",
+        "animated": true,
+        "lowTint": "rgb(77,224,107)",
+        "lowColor": "rgb(255, 82, 98)"
+      },
+      "first": {
+        "ms": 1860,
+        "lid": "opening",
+        "angle": 2.0322253704071045,
+        "openness": 0.3531225736459027,
+        "gaze": 0.0005678519373759627
+      },
+      "last": {
+        "ms": 3660,
+        "lid": "closing",
+        "angle": 2.0106194019317627,
+        "openness": 0.3599999670121793,
+        "gaze": 0.0028968185652047396
+      }
+    }
+  }
+}

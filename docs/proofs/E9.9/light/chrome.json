@@ -1,0 +1,2969 @@
+{
+  "chrome": "159.0.8154.113",
+  "errors": [],
+  "runs": [
+    {
+      "name": "solo",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "checkpoints": [
+        {
+          "ms": 0,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 18,
+          "low": false,
+          "clear": true,
+          "shade": 0,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Hold SPACE to move.",
+          "distance": 0,
+          "lamp": 0.9435073137283325,
+          "flameTime": 0,
+          "bar": "scaleX(1)",
+          "reflection": [
+            0.14000000059604645,
+            0.7900000214576721,
+            1
+          ],
+          "elapsed": 0,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 8620,
+          "gaze": 0.7120648622512817,
+          "level": "Level 1",
+          "lid": "closing",
+          "visible": true,
+          "seconds": 12,
+          "low": false,
+          "clear": true,
+          "shade": 0.254504,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Hold SPACE to move.",
+          "distance": 0,
+          "lamp": 0.6695957183837891,
+          "flameTime": 8.619999885559082,
+          "bar": "scaleX(0.666667)",
+          "reflection": [
+            0.10326741635799408,
+            0.5827232599258423,
+            0.7376244068145752
+          ],
+          "elapsed": 6000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 15930,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": false,
+          "clear": true,
+          "shade": 0.529868,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Hold SPACE to move.",
+          "distance": 0,
+          "lamp": 0.4134507179260254,
+          "flameTime": 15.930000305175781,
+          "bar": "scaleX(0.333333)",
+          "reflection": [
+            0.06394483894109726,
+            0.360831618309021,
+            0.4567488729953766
+          ],
+          "elapsed": 12000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 15931,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": true,
+          "clear": true,
+          "shade": 0.529917,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "lamp": 0.4133760929107666,
+          "flameTime": 15.930999755859375,
+          "bar": "scaleX(0.333278)",
+          "reflection": [
+            0.06394483894109726,
+            0.360831618309021,
+            0.4567488729953766
+          ],
+          "elapsed": 12001,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 19240,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 4,
+          "low": true,
+          "clear": true,
+          "shade": 0.629901,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "lamp": 0.31292828917503357,
+          "flameTime": 19.239999771118164,
+          "bar": "scaleX(0.222222)",
+          "reflection": [
+            0.049897536635398865,
+            0.2815646529197693,
+            0.3564109802246094
+          ],
+          "elapsed": 14000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 21240,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 2,
+          "low": true,
+          "clear": true,
+          "shade": 0.757988,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "lamp": 0.1999671906232834,
+          "flameTime": 21.239999771118164,
+          "bar": "scaleX(0.111111)",
+          "reflection": [
+            0.030181773006916046,
+            0.17031142115592957,
+            0.21558408439159393
+          ],
+          "elapsed": 16000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 24550,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "opening",
+          "visible": true,
+          "seconds": 0,
+          "low": true,
+          "clear": true,
+          "shade": 0.97,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "…",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "lamp": 0,
+          "flameTime": 24.549999237060547,
+          "bar": "scaleX(0)",
+          "reflection": [
+            0,
+            0,
+            0
+          ],
+          "elapsed": 18000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        }
+      ],
+      "stares": [
+        {
+          "first": {
+            "ms": 2190,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Freeze",
+            "hint": "Hold SPACE to move.",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 2.190000057220459,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.12684465944766998,
+              0.7157663106918335,
+              0.9060332775115967
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "last": {
+            "ms": 3499,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Freeze",
+            "hint": "Hold SPACE to move.",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 3.499000072479248,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.12684465944766998,
+              0.7157663106918335,
+              0.9060332775115967
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "closing": {
+            "ms": 3500,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Move",
+            "hint": "Hold SPACE to move.",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 3.5,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.12684465944766998,
+              0.7157663106918335,
+              0.9060332775115967
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "after": {
+            "ms": 3501,
+            "gaze": 0.9913952350616455,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911898,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Move",
+            "hint": "Hold SPACE to move.",
+            "distance": 0,
+            "lamp": 0.841033935546875,
+            "flameTime": 3.500999927520752,
+            "bar": "scaleX(0.878278)",
+            "reflection": [
+              0.1268385946750641,
+              0.7157320380210876,
+              0.905989944934845
+            ],
+            "elapsed": 2191,
+            "echo": [
+              0
+            ],
+            "svg": false
+          }
+        },
+        {
+          "first": {
+            "ms": 22530,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Freeze",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 22.530000686645508,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.01956520788371563,
+              0.11040367186069489,
+              0.13975147902965546
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "last": {
+            "ms": 23839,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Freeze",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 23.839000701904297,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.01956520788371563,
+              0.11040367186069489,
+              0.13975147902965546
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "closing": {
+            "ms": 23840,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Move",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 23.84000015258789,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.01956520788371563,
+              0.11040367186069489,
+              0.13975147902965546
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "after": {
+            "ms": 23841,
+            "gaze": 0.9913952350616455,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834256,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Move",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "lamp": 0.12420718371868134,
+            "flameTime": 23.840999603271484,
+            "bar": "scaleX(0.0393889)",
+            "reflection": [
+              0.019591940566897392,
+              0.1105545237660408,
+              0.13994243741035461
+            ],
+            "elapsed": 17291,
+            "echo": [
+              0
+            ],
+            "svg": false
+          }
+        }
+      ],
+      "before": {
+        "gaze": 0,
+        "level": "Level 3",
+        "lid": "closed",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.127194,
+        "dark": 0,
+        "width": 339.96343994140625,
+        "signal": "Move",
+        "hint": "Hold SPACE to move.",
+        "distance": 0.8,
+        "lamp": 0.7891793251037598,
+        "flameTime": 51.82400131225586,
+        "bar": "scaleX(0.830889)",
+        "reflection": [
+          0.1217888817191124,
+          0.6872372627258301,
+          0.869920551776886
+        ],
+        "elapsed": 3044,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "curve": [
+        0.000104203,
+        0.0184355,
+        0.0574929,
+        0.112965,
+        0.182939,
+        0.266212,
+        0.361923,
+        0.469412,
+        0.588146,
+        0.717687,
+        0.857659,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seen": {
+        "gaze": 1,
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 550.7408447265625,
+        "signal": "Freeze",
+        "hint": "Hold SPACE to move.",
+        "distance": 0.8,
+        "lamp": 0.7886266112327576,
+        "flameTime": 52.3754997253418,
+        "bar": "scaleX(0.800278)",
+        "reflection": [
+          0.11826179176568985,
+          0.6673343777656555,
+          0.844727098941803
+        ],
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "surge": {
+        "gaze": 1,
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 550.7408447265625,
+        "signal": "Freeze",
+        "hint": "Hold SPACE to move.",
+        "distance": 0.8,
+        "lamp": 0.7886266112327576,
+        "flameTime": 53.7755012512207,
+        "bar": "scaleX(0.800278)",
+        "reflection": [
+          0.11826179176568985,
+          0.6673343777656555,
+          0.844727098941803
+        ],
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "retreat": {
+        "gaze": 0,
+        "level": "Level 3",
+        "lid": "closing",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.15917,
+        "dark": 0,
+        "width": 407.7420654296875,
+        "signal": "Move",
+        "hint": "Hold SPACE to move.",
+        "distance": 0.8,
+        "lamp": 0.7844449877738953,
+        "flameTime": 54.00550079345703,
+        "bar": "scaleX(0.789139)",
+        "reflection": [
+          0.11721190810203552,
+          0.6614100337028503,
+          0.8372278809547424
+        ],
+        "elapsed": 3795,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      }
+    },
+    {
+      "name": "hard",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "checkpoints": [
+        {
+          "ms": 0,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 18,
+          "low": false,
+          "clear": true,
+          "shade": 0,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.9435073137283325,
+          "flameTime": 0,
+          "bar": "scaleX(1)",
+          "reflection": [
+            0.30000001192092896,
+            0.8799999952316284,
+            0.41999998688697815
+          ],
+          "elapsed": 0,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 8620,
+          "gaze": 0.7120648622512817,
+          "level": "Level 1",
+          "lid": "closing",
+          "visible": true,
+          "seconds": 12,
+          "low": false,
+          "clear": true,
+          "shade": 0.254504,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.6695957183837891,
+          "flameTime": 8.619999885559082,
+          "bar": "scaleX(0.666667)",
+          "reflection": [
+            0.2212873250246048,
+            0.6491094827651978,
+            0.30980226397514343
+          ],
+          "elapsed": 6000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 15930,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": false,
+          "clear": true,
+          "shade": 0.529868,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.4134507179260254,
+          "flameTime": 15.930000305175781,
+          "bar": "scaleX(0.333333)",
+          "reflection": [
+            0.1370246559381485,
+            0.4019390046596527,
+            0.19183452427387238
+          ],
+          "elapsed": 12000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 15931,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": true,
+          "clear": true,
+          "shade": 0.529917,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.4133760929107666,
+          "flameTime": 15.930999755859375,
+          "bar": "scaleX(0.333278)",
+          "reflection": [
+            0.1370246559381485,
+            0.4019390046596527,
+            0.19183452427387238
+          ],
+          "elapsed": 12001,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 19240,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 4,
+          "low": true,
+          "clear": true,
+          "shade": 0.629901,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.31292828917503357,
+          "flameTime": 19.239999771118164,
+          "bar": "scaleX(0.222222)",
+          "reflection": [
+            0.10692328959703445,
+            0.31364166736602783,
+            0.1496926099061966
+          ],
+          "elapsed": 14000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 21240,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 2,
+          "low": true,
+          "clear": true,
+          "shade": 0.757988,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.1999671906232834,
+          "flameTime": 21.239999771118164,
+          "bar": "scaleX(0.111111)",
+          "reflection": [
+            0.0646752268075943,
+            0.1897139996290207,
+            0.09054531902074814
+          ],
+          "elapsed": 16000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 24550,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "opening",
+          "visible": true,
+          "seconds": 0,
+          "low": true,
+          "clear": true,
+          "shade": 0.97,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0,
+          "flameTime": 24.549999237060547,
+          "bar": "scaleX(0)",
+          "reflection": [
+            0,
+            0,
+            0
+          ],
+          "elapsed": 18000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        }
+      ],
+      "stares": [
+        {
+          "first": {
+            "ms": 2190,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 2.190000057220459,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.27180999517440796,
+              0.7973092794418335,
+              0.38053396344184875
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "last": {
+            "ms": 3499,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 3.499000072479248,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.27180999517440796,
+              0.7973092794418335,
+              0.38053396344184875
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "closing": {
+            "ms": 3500,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 3.5,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.27180999517440796,
+              0.7973092794418335,
+              0.38053396344184875
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "after": {
+            "ms": 3501,
+            "gaze": 0.9913952350616455,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911898,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.841033935546875,
+            "flameTime": 3.500999927520752,
+            "bar": "scaleX(0.878278)",
+            "reflection": [
+              0.27179697155952454,
+              0.7972711324691772,
+              0.38051578402519226
+            ],
+            "elapsed": 2191,
+            "echo": [
+              0
+            ],
+            "svg": false
+          }
+        },
+        {
+          "first": {
+            "ms": 22530,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 22.530000686645508,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.041925445199012756,
+              0.12298130989074707,
+              0.05869562551379204
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "last": {
+            "ms": 23839,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 23.839000701904297,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.041925445199012756,
+              0.12298130989074707,
+              0.05869562551379204
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "closing": {
+            "ms": 23840,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 23.84000015258789,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.041925445199012756,
+              0.12298130989074707,
+              0.05869562551379204
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "after": {
+            "ms": 23841,
+            "gaze": 0.9913952350616455,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834256,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.12420718371868134,
+            "flameTime": 23.840999603271484,
+            "bar": "scaleX(0.0393889)",
+            "reflection": [
+              0.041982728987932205,
+              0.1231493428349495,
+              0.058775823563337326
+            ],
+            "elapsed": 17291,
+            "echo": [
+              0
+            ],
+            "svg": false
+          }
+        }
+      ],
+      "before": {
+        "gaze": 0,
+        "level": "Level 3",
+        "lid": "closed",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.127194,
+        "dark": 0,
+        "width": 339.96343994140625,
+        "signal": "",
+        "hint": "",
+        "distance": 0.8,
+        "lamp": 0.7891793251037598,
+        "flameTime": 51.82400131225586,
+        "bar": "scaleX(0.830889)",
+        "reflection": [
+          0.2609761655330658,
+          0.7655301094055176,
+          0.3653666377067566
+        ],
+        "elapsed": 3044,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "curve": [
+        0.000104203,
+        0.0184355,
+        0.0574929,
+        0.112965,
+        0.182939,
+        0.266212,
+        0.361923,
+        0.469412,
+        0.588146,
+        0.717687,
+        0.857659,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seen": {
+        "gaze": 1,
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 550.7408447265625,
+        "signal": "",
+        "hint": "",
+        "distance": 0.8,
+        "lamp": 0.7886266112327576,
+        "flameTime": 52.3754997253418,
+        "bar": "scaleX(0.800278)",
+        "reflection": [
+          0.25341811776161194,
+          0.7433598637580872,
+          0.35478538274765015
+        ],
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "surge": {
+        "gaze": 1,
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 550.7408447265625,
+        "signal": "",
+        "hint": "",
+        "distance": 0.8,
+        "lamp": 0.7886266112327576,
+        "flameTime": 53.7755012512207,
+        "bar": "scaleX(0.800278)",
+        "reflection": [
+          0.25341811776161194,
+          0.7433598637580872,
+          0.35478538274765015
+        ],
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "retreat": {
+        "gaze": 0,
+        "level": "Level 3",
+        "lid": "closing",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.15917,
+        "dark": 0,
+        "width": 407.7420654296875,
+        "signal": "",
+        "hint": "",
+        "distance": 0.8,
+        "lamp": 0.7844449877738953,
+        "flameTime": 54.00550079345703,
+        "bar": "scaleX(0.789139)",
+        "reflection": [
+          0.2511683702468872,
+          0.7367605566978455,
+          0.35163572430610657
+        ],
+        "elapsed": 3795,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      }
+    },
+    {
+      "name": "phone-solo",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "checkpoints": [
+        {
+          "ms": 0,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 18,
+          "low": false,
+          "clear": true,
+          "shade": 0,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "Move",
+          "hint": "Hold the screen to move.",
+          "distance": 0,
+          "lamp": 0.9435073137283325,
+          "flameTime": 0,
+          "bar": "scaleX(1)",
+          "reflection": [
+            0.14000000059604645,
+            0.7900000214576721,
+            1
+          ],
+          "elapsed": 0,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 8620,
+          "gaze": 0.7120648622512817,
+          "level": "Level 1",
+          "lid": "closing",
+          "visible": true,
+          "seconds": 12,
+          "low": false,
+          "clear": true,
+          "shade": 0.254504,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "Move",
+          "hint": "Hold the screen to move.",
+          "distance": 0,
+          "lamp": 0.6695957183837891,
+          "flameTime": 8.619999885559082,
+          "bar": "scaleX(0.666667)",
+          "reflection": [
+            0.10326741635799408,
+            0.5827232599258423,
+            0.7376244068145752
+          ],
+          "elapsed": 6000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 15930,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": false,
+          "clear": true,
+          "shade": 0.529868,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "Move",
+          "hint": "Hold the screen to move.",
+          "distance": 0,
+          "lamp": 0.4134507179260254,
+          "flameTime": 15.930000305175781,
+          "bar": "scaleX(0.333333)",
+          "reflection": [
+            0.06394483894109726,
+            0.360831618309021,
+            0.4567488729953766
+          ],
+          "elapsed": 12000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 15931,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": true,
+          "clear": true,
+          "shade": 0.529917,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "lamp": 0.4133760929107666,
+          "flameTime": 15.930999755859375,
+          "bar": "scaleX(0.333278)",
+          "reflection": [
+            0.06394483894109726,
+            0.360831618309021,
+            0.4567488729953766
+          ],
+          "elapsed": 12001,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 19240,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 4,
+          "low": true,
+          "clear": true,
+          "shade": 0.629901,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "lamp": 0.31292828917503357,
+          "flameTime": 19.239999771118164,
+          "bar": "scaleX(0.222222)",
+          "reflection": [
+            0.049897536635398865,
+            0.2815646529197693,
+            0.3564109802246094
+          ],
+          "elapsed": 14000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 21240,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 2,
+          "low": true,
+          "clear": true,
+          "shade": 0.757988,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "lamp": 0.1999671906232834,
+          "flameTime": 21.239999771118164,
+          "bar": "scaleX(0.111111)",
+          "reflection": [
+            0.030181773006916046,
+            0.17031142115592957,
+            0.21558408439159393
+          ],
+          "elapsed": 16000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 24550,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "opening",
+          "visible": true,
+          "seconds": 0,
+          "low": true,
+          "clear": true,
+          "shade": 0.97,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "…",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "lamp": 0,
+          "flameTime": 24.549999237060547,
+          "bar": "scaleX(0)",
+          "reflection": [
+            0,
+            0,
+            0
+          ],
+          "elapsed": 18000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        }
+      ],
+      "stares": [
+        {
+          "first": {
+            "ms": 2190,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "Freeze",
+            "hint": "Hold the screen to move.",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 2.190000057220459,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.12684465944766998,
+              0.7157663106918335,
+              0.9060332775115967
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "last": {
+            "ms": 3499,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "Freeze",
+            "hint": "Hold the screen to move.",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 3.499000072479248,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.12684465944766998,
+              0.7157663106918335,
+              0.9060332775115967
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "closing": {
+            "ms": 3500,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "Move",
+            "hint": "Hold the screen to move.",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 3.5,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.12684465944766998,
+              0.7157663106918335,
+              0.9060332775115967
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "after": {
+            "ms": 3501,
+            "gaze": 0.9913952350616455,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911898,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "Move",
+            "hint": "Hold the screen to move.",
+            "distance": 0,
+            "lamp": 0.841033935546875,
+            "flameTime": 3.500999927520752,
+            "bar": "scaleX(0.878278)",
+            "reflection": [
+              0.1268385946750641,
+              0.7157320380210876,
+              0.905989944934845
+            ],
+            "elapsed": 2191,
+            "echo": [
+              0
+            ],
+            "svg": false
+          }
+        },
+        {
+          "first": {
+            "ms": 22530,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "Freeze",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 22.530000686645508,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.01956520788371563,
+              0.11040367186069489,
+              0.13975147902965546
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "last": {
+            "ms": 23839,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "Freeze",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 23.839000701904297,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.01956520788371563,
+              0.11040367186069489,
+              0.13975147902965546
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "closing": {
+            "ms": 23840,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "Move",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 23.84000015258789,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.01956520788371563,
+              0.11040367186069489,
+              0.13975147902965546
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "after": {
+            "ms": 23841,
+            "gaze": 0.9913952350616455,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834256,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "Move",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "lamp": 0.12420718371868134,
+            "flameTime": 23.840999603271484,
+            "bar": "scaleX(0.0393889)",
+            "reflection": [
+              0.019591940566897392,
+              0.1105545237660408,
+              0.13994243741035461
+            ],
+            "elapsed": 17291,
+            "echo": [
+              0
+            ],
+            "svg": false
+          }
+        }
+      ],
+      "before": {
+        "gaze": 0,
+        "level": "Level 3",
+        "lid": "closed",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.127194,
+        "dark": 0,
+        "width": 160.10394287109375,
+        "signal": "Move",
+        "hint": "Hold the screen to move.",
+        "distance": 0.8,
+        "lamp": 0.7891793251037598,
+        "flameTime": 51.82400131225586,
+        "bar": "scaleX(0.830889)",
+        "reflection": [
+          0.1217888817191124,
+          0.6872372627258301,
+          0.869920551776886
+        ],
+        "elapsed": 3044,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "curve": [
+        0.000104203,
+        0.0184355,
+        0.0574929,
+        0.112965,
+        0.182939,
+        0.266212,
+        0.361923,
+        0.469412,
+        0.588146,
+        0.717687,
+        0.857659,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seen": {
+        "gaze": 1,
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 259.368408203125,
+        "signal": "Freeze",
+        "hint": "Hold the screen to move.",
+        "distance": 0.8,
+        "lamp": 0.7886266112327576,
+        "flameTime": 52.3754997253418,
+        "bar": "scaleX(0.800278)",
+        "reflection": [
+          0.11826179176568985,
+          0.6673343777656555,
+          0.844727098941803
+        ],
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "surge": {
+        "gaze": 1,
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 259.368408203125,
+        "signal": "Freeze",
+        "hint": "Hold the screen to move.",
+        "distance": 0.8,
+        "lamp": 0.7886266112327576,
+        "flameTime": 53.7755012512207,
+        "bar": "scaleX(0.800278)",
+        "reflection": [
+          0.11826179176568985,
+          0.6673343777656555,
+          0.844727098941803
+        ],
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "retreat": {
+        "gaze": 0,
+        "level": "Level 3",
+        "lid": "closing",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.15917,
+        "dark": 0,
+        "width": 192.02386474609375,
+        "signal": "Move",
+        "hint": "Hold the screen to move.",
+        "distance": 0.8,
+        "lamp": 0.7844449877738953,
+        "flameTime": 54.00550079345703,
+        "bar": "scaleX(0.789139)",
+        "reflection": [
+          0.11721190810203552,
+          0.6614100337028503,
+          0.8372278809547424
+        ],
+        "elapsed": 3795,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      }
+    },
+    {
+      "name": "phone-hard",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "checkpoints": [
+        {
+          "ms": 0,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 18,
+          "low": false,
+          "clear": true,
+          "shade": 0,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.9435073137283325,
+          "flameTime": 0,
+          "bar": "scaleX(1)",
+          "reflection": [
+            0.30000001192092896,
+            0.8799999952316284,
+            0.41999998688697815
+          ],
+          "elapsed": 0,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 8620,
+          "gaze": 0.7120648622512817,
+          "level": "Level 1",
+          "lid": "closing",
+          "visible": true,
+          "seconds": 12,
+          "low": false,
+          "clear": true,
+          "shade": 0.254504,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.6695957183837891,
+          "flameTime": 8.619999885559082,
+          "bar": "scaleX(0.666667)",
+          "reflection": [
+            0.2212873250246048,
+            0.6491094827651978,
+            0.30980226397514343
+          ],
+          "elapsed": 6000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 15930,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": false,
+          "clear": true,
+          "shade": 0.529868,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.4134507179260254,
+          "flameTime": 15.930000305175781,
+          "bar": "scaleX(0.333333)",
+          "reflection": [
+            0.1370246559381485,
+            0.4019390046596527,
+            0.19183452427387238
+          ],
+          "elapsed": 12000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 15931,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": true,
+          "clear": true,
+          "shade": 0.529917,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.4133760929107666,
+          "flameTime": 15.930999755859375,
+          "bar": "scaleX(0.333278)",
+          "reflection": [
+            0.1370246559381485,
+            0.4019390046596527,
+            0.19183452427387238
+          ],
+          "elapsed": 12001,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 19240,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 4,
+          "low": true,
+          "clear": true,
+          "shade": 0.629901,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.31292828917503357,
+          "flameTime": 19.239999771118164,
+          "bar": "scaleX(0.222222)",
+          "reflection": [
+            0.10692328959703445,
+            0.31364166736602783,
+            0.1496926099061966
+          ],
+          "elapsed": 14000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 21240,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 2,
+          "low": true,
+          "clear": true,
+          "shade": 0.757988,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0.1999671906232834,
+          "flameTime": 21.239999771118164,
+          "bar": "scaleX(0.111111)",
+          "reflection": [
+            0.0646752268075943,
+            0.1897139996290207,
+            0.09054531902074814
+          ],
+          "elapsed": 16000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        },
+        {
+          "ms": 24550,
+          "gaze": 0,
+          "level": "Level 1",
+          "lid": "opening",
+          "visible": true,
+          "seconds": 0,
+          "low": true,
+          "clear": true,
+          "shade": 0.97,
+          "dark": 0,
+          "width": 159.52174377441406,
+          "signal": "",
+          "hint": "",
+          "distance": 0,
+          "lamp": 0,
+          "flameTime": 24.549999237060547,
+          "bar": "scaleX(0)",
+          "reflection": [
+            0,
+            0,
+            0
+          ],
+          "elapsed": 18000,
+          "echo": [
+            0
+          ],
+          "svg": false
+        }
+      ],
+      "stares": [
+        {
+          "first": {
+            "ms": 2190,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 2.190000057220459,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.27180999517440796,
+              0.7973092794418335,
+              0.38053396344184875
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "last": {
+            "ms": 3499,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 3.499000072479248,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.27180999517440796,
+              0.7973092794418335,
+              0.38053396344184875
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "closing": {
+            "ms": 3500,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.8412078022956848,
+            "flameTime": 3.5,
+            "bar": "scaleX(0.878333)",
+            "reflection": [
+              0.27180999517440796,
+              0.7973092794418335,
+              0.38053396344184875
+            ],
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "after": {
+            "ms": 3501,
+            "gaze": 0.9913952350616455,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911898,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.841033935546875,
+            "flameTime": 3.500999927520752,
+            "bar": "scaleX(0.878278)",
+            "reflection": [
+              0.27179697155952454,
+              0.7972711324691772,
+              0.38051578402519226
+            ],
+            "elapsed": 2191,
+            "echo": [
+              0
+            ],
+            "svg": false
+          }
+        },
+        {
+          "first": {
+            "ms": 22530,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 22.530000686645508,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.041925445199012756,
+              0.12298130989074707,
+              0.05869562551379204
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "last": {
+            "ms": 23839,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 23.839000701904297,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.041925445199012756,
+              0.12298130989074707,
+              0.05869562551379204
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "closing": {
+            "ms": 23840,
+            "gaze": 1,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.12406084686517715,
+            "flameTime": 23.84000015258789,
+            "bar": "scaleX(0.0394444)",
+            "reflection": [
+              0.041925445199012756,
+              0.12298130989074707,
+              0.05869562551379204
+            ],
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": false
+          },
+          "after": {
+            "ms": 23841,
+            "gaze": 0.9913952350616455,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834256,
+            "dark": 0,
+            "width": 159.52174377441406,
+            "signal": "",
+            "hint": "",
+            "distance": 0,
+            "lamp": 0.12420718371868134,
+            "flameTime": 23.840999603271484,
+            "bar": "scaleX(0.0393889)",
+            "reflection": [
+              0.041982728987932205,
+              0.1231493428349495,
+              0.058775823563337326
+            ],
+            "elapsed": 17291,
+            "echo": [
+              0
+            ],
+            "svg": false
+          }
+        }
+      ],
+      "before": {
+        "gaze": 0,
+        "level": "Level 3",
+        "lid": "closed",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.127194,
+        "dark": 0,
+        "width": 160.10394287109375,
+        "signal": "",
+        "hint": "",
+        "distance": 0.8,
+        "lamp": 0.7891793251037598,
+        "flameTime": 51.82400131225586,
+        "bar": "scaleX(0.830889)",
+        "reflection": [
+          0.2609761655330658,
+          0.7655301094055176,
+          0.3653666377067566
+        ],
+        "elapsed": 3044,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "curve": [
+        0.000104203,
+        0.0184355,
+        0.0574929,
+        0.112965,
+        0.182939,
+        0.266212,
+        0.361923,
+        0.469412,
+        0.588146,
+        0.717687,
+        0.857659,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seen": {
+        "gaze": 1,
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 259.368408203125,
+        "signal": "",
+        "hint": "",
+        "distance": 0.8,
+        "lamp": 0.7886266112327576,
+        "flameTime": 52.3754997253418,
+        "bar": "scaleX(0.800278)",
+        "reflection": [
+          0.25341811776161194,
+          0.7433598637580872,
+          0.35478538274765015
+        ],
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "surge": {
+        "gaze": 1,
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 259.368408203125,
+        "signal": "",
+        "hint": "",
+        "distance": 0.8,
+        "lamp": 0.7886266112327576,
+        "flameTime": 53.7755012512207,
+        "bar": "scaleX(0.800278)",
+        "reflection": [
+          0.25341811776161194,
+          0.7433598637580872,
+          0.35478538274765015
+        ],
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      },
+      "retreat": {
+        "gaze": 0,
+        "level": "Level 3",
+        "lid": "closing",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.15917,
+        "dark": 0,
+        "width": 192.02386474609375,
+        "signal": "",
+        "hint": "",
+        "distance": 0.8,
+        "lamp": 0.7844449877738953,
+        "flameTime": 54.00550079345703,
+        "bar": "scaleX(0.789139)",
+        "reflection": [
+          0.2511683702468872,
+          0.7367605566978455,
+          0.35163572430610657
+        ],
+        "elapsed": 3795,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": false
+      }
+    },
+    {
+      "name": "2d-solo",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "checkpoints": [
+        {
+          "ms": 0,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 18,
+          "low": false,
+          "clear": true,
+          "shade": 0,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Hold SPACE to move.",
+          "distance": 0,
+          "bar": "scaleX(1)",
+          "elapsed": 0,
+          "echo": [
+            0
+          ],
+          "svg": true
+        },
+        {
+          "ms": 8620,
+          "level": "Level 1",
+          "lid": "closing",
+          "visible": true,
+          "seconds": 12,
+          "low": false,
+          "clear": true,
+          "shade": 0.254504,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Hold SPACE to move.",
+          "distance": 0,
+          "bar": "scaleX(0.666667)",
+          "elapsed": 6000,
+          "echo": [
+            0
+          ],
+          "svg": true
+        },
+        {
+          "ms": 15930,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": false,
+          "clear": true,
+          "shade": 0.529868,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Hold SPACE to move.",
+          "distance": 0,
+          "bar": "scaleX(0.333333)",
+          "elapsed": 12000,
+          "echo": [
+            0
+          ],
+          "svg": true
+        },
+        {
+          "ms": 15931,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 6,
+          "low": true,
+          "clear": true,
+          "shade": 0.529917,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "bar": "scaleX(0.333278)",
+          "elapsed": 12001,
+          "echo": [
+            0
+          ],
+          "svg": true
+        },
+        {
+          "ms": 19240,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 4,
+          "low": true,
+          "clear": true,
+          "shade": 0.629901,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "bar": "scaleX(0.222222)",
+          "elapsed": 14000,
+          "echo": [
+            0
+          ],
+          "svg": true
+        },
+        {
+          "ms": 21240,
+          "level": "Level 1",
+          "lid": "closed",
+          "visible": true,
+          "seconds": 2,
+          "low": true,
+          "clear": true,
+          "shade": 0.757988,
+          "dark": 0,
+          "width": 340.275390625,
+          "signal": "Move",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "bar": "scaleX(0.111111)",
+          "elapsed": 16000,
+          "echo": [
+            0
+          ],
+          "svg": true
+        },
+        {
+          "ms": 24550,
+          "level": "Level 1",
+          "lid": "opening",
+          "visible": true,
+          "seconds": 0,
+          "low": true,
+          "clear": true,
+          "shade": 0.97,
+          "dark": 0,
+          "width": 338.727294921875,
+          "signal": "…",
+          "hint": "Your light is fading. Hurry!",
+          "distance": 0,
+          "bar": "scaleX(0)",
+          "elapsed": 18000,
+          "echo": [
+            0
+          ],
+          "svg": true
+        }
+      ],
+      "stares": [
+        {
+          "first": {
+            "ms": 2190,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Freeze",
+            "hint": "Hold SPACE to move.",
+            "distance": 0,
+            "bar": "scaleX(0.878333)",
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": true
+          },
+          "last": {
+            "ms": 3499,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Freeze",
+            "hint": "Hold SPACE to move.",
+            "distance": 0,
+            "bar": "scaleX(0.878333)",
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": true
+          },
+          "closing": {
+            "ms": 3500,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911477,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Move",
+            "hint": "Hold SPACE to move.",
+            "distance": 0,
+            "bar": "scaleX(0.878333)",
+            "elapsed": 2190,
+            "echo": [
+              0
+            ],
+            "svg": true
+          },
+          "after": {
+            "ms": 3501,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 16,
+            "low": false,
+            "clear": true,
+            "shade": 0.0911898,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Move",
+            "hint": "Hold SPACE to move.",
+            "distance": 0,
+            "bar": "scaleX(0.878278)",
+            "elapsed": 2191,
+            "echo": [
+              0
+            ],
+            "svg": true
+          }
+        },
+        {
+          "first": {
+            "ms": 22530,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Freeze",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "bar": "scaleX(0.0394444)",
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": true
+          },
+          "last": {
+            "ms": 23839,
+            "level": "Level 1",
+            "lid": "open",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Freeze",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "bar": "scaleX(0.0394444)",
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": true
+          },
+          "closing": {
+            "ms": 23840,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834441,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Move",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "bar": "scaleX(0.0394444)",
+            "elapsed": 17290,
+            "echo": [
+              0
+            ],
+            "svg": true
+          },
+          "after": {
+            "ms": 23841,
+            "level": "Level 1",
+            "lid": "closing",
+            "visible": true,
+            "seconds": 1,
+            "low": true,
+            "clear": true,
+            "shade": 0.834256,
+            "dark": 0,
+            "width": 338.727294921875,
+            "signal": "Move",
+            "hint": "Your light is fading. Hurry!",
+            "distance": 0,
+            "bar": "scaleX(0.0393889)",
+            "elapsed": 17291,
+            "echo": [
+              0
+            ],
+            "svg": true
+          }
+        }
+      ],
+      "before": {
+        "level": "Level 3",
+        "lid": "closed",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.127194,
+        "dark": 0,
+        "width": 339.96343994140625,
+        "signal": "Move",
+        "hint": "Hold SPACE to move.",
+        "distance": 0.8,
+        "bar": "scaleX(0.830889)",
+        "elapsed": 3044,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": true
+      },
+      "curve": [
+        0.000104203,
+        0.0184355,
+        0.0574929,
+        0.112965,
+        0.182939,
+        0.266212,
+        0.361923,
+        0.469412,
+        0.588146,
+        0.717687,
+        0.857659,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seen": {
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 550.7408447265625,
+        "signal": "Freeze",
+        "hint": "Hold SPACE to move.",
+        "distance": 0.8,
+        "bar": "scaleX(0.800278)",
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": true
+      },
+      "surge": {
+        "level": "Level 3",
+        "lid": "open",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.150615,
+        "dark": 0,
+        "width": 550.7408447265625,
+        "signal": "Freeze",
+        "hint": "Hold SPACE to move.",
+        "distance": 0.8,
+        "bar": "scaleX(0.800278)",
+        "elapsed": 3595,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": true
+      },
+      "retreat": {
+        "level": "Level 3",
+        "lid": "closing",
+        "visible": true,
+        "seconds": 15,
+        "low": false,
+        "clear": true,
+        "shade": 0.15917,
+        "dark": 0,
+        "width": 407.7420654296875,
+        "signal": "Move",
+        "hint": "Hold SPACE to move.",
+        "distance": 0.8,
+        "bar": "scaleX(0.789139)",
+        "elapsed": 3795,
+        "echo": [
+          0,
+          26500
+        ],
+        "svg": true
+      }
+    }
+  ]
+}

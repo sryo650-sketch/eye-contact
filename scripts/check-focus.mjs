@@ -10,7 +10,7 @@ import { setTimeout as wait } from 'node:timers/promises'
 import { preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const out = process.env.FOCUS_PROOFS || 'docs/proofs/E9.7/focus'
+const out = process.env.FOCUS_PROOFS || 'docs/proofs/E9.9/focus'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = 'http://127.0.0.1:' + server.httpServer.address().port
 const errors = [], external = [], checks = []
@@ -315,10 +315,25 @@ try {
   await record('Niveau 2 puis rechargement', {})
 
   await keys.press('Space')
-  await advance(20000)
+  // Tirage médian : 13 s de combustion et trois regards de 1 310 ms.
+  await advance(13000+3*1310)
   assert.equal((await lamp()).seconds,'5')
   await hide('Cinq secondes avant extinction',1500)
-  await advance(4999)
+  await advance(5800)
+  assert.equal((await state()).lid,'open')
+  const frozen=await lamp()
+  await shot('regard')
+  await hide('Onglet masqué sous le regard à 710 ms de lumière',1800)
+  await advance(1109)
+  assert.equal((await state()).lid,'open')
+  assert.deepEqual(await lamp(),frozen)
+  await advance(1)
+  assert.equal((await state()).lid,'closing')
+  assert.deepEqual(await lamp(),frozen)
+  await advance(1)
+  assert.notEqual((await lamp()).bar,frozen.bar)
+  await shot('reprise')
+  await advance(708)
   assert.equal((await lamp()).seconds,'1')
   await advance(1)
   assert.equal((await lamp()).seconds,'0')
@@ -340,7 +355,7 @@ try {
   await keys.up('Space')
   assert.equal((await state()).level,'Level 3')
   // Avec les tirages à 0,5 le noir débute à 4 475 ms et dure 550 ms.
-  const elapsed = await page.evaluate(() => Math.round(25000*(1-new DOMMatrix(
+  const elapsed = await page.evaluate(() => Math.round(18000*(1-new DOMMatrix(
     document.querySelector('#fuel b').style.transform).a)))
   // Sonder au milieu de la milliseconde pour éviter l’arrondi de la distance à la ligne.
   await advance(4475+180.5-elapsed)

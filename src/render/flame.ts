@@ -15,8 +15,8 @@ export function lanternForce(light:number,out:boolean,fading:number,time:number)
   if(out)return 0
   if(light>=fading)return 1
   const f=.10+.90*(light/fading)**.85
-  // Vacillement irrégulier et doux dans les cinq dernières secondes.
-  const weak=Math.max(0,1-light/5000)
+  // Vacillement irrégulier et doux dans les quatre dernières secondes.
+  const weak=Math.max(0,1-light/4000)
   return f*(1-weak*(.20+.20*noise(time*.0042)+.10*noise(time*.0105+60)))
 }
 
@@ -30,7 +30,7 @@ export class Flame {
 
   constructor(private readonly player:number) {}
 
-  update(time:number,x:number,moving:boolean,stone:boolean,fuel=1) {
+  update(time:number,x:number,moving:boolean,stone:boolean,fuel=1,burnTime=time) {
     const ms=time-this.lastTime
     if(stone || !(ms>=0) || ms>200){
       this.speed=this.tilt=this.rate=this.motion=0
@@ -54,7 +54,8 @@ export class Flame {
     if(stone)return {tip:0,height:0,seconds:0,agitation:0,intensity:0}
 
     const seconds=time*.001+37.39*this.player
-    const slow=noise(1.7*seconds), quick=noise(4.3*seconds+9)
+    const lit=burnTime*.001+37.39*this.player
+    const slow=noise(1.7*lit), quick=noise(4.3*lit+9)
     const gust=.9*Math.max(0,noise(.55*seconds+40)-.25)
     return {
       tip:this.tilt, seconds,

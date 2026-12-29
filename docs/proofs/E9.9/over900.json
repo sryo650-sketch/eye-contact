@@ -1,0 +1,78 @@
+{
+  "stepMs": 25,
+  "strideMs": 1100,
+  "onStart": true,
+  "stopMs": 900025,
+  "solo": [
+    {
+      "reaction": 180,
+      "games": 1000,
+      "beyond900": 161,
+      "stillPlaying": 161,
+      "lowestLevel": 38,
+      "highestLevel": 42,
+      "first": {
+        "remaining": [],
+        "t": 900.025,
+        "level": 40,
+        "out": false,
+        "blackout": false,
+        "cuts": 33,
+        "censored": true
+      }
+    },
+    {
+      "reaction": 250,
+      "games": 1000,
+      "beyond900": 134,
+      "stillPlaying": 134,
+      "lowestLevel": 37,
+      "highestLevel": 40,
+      "first": {
+        "remaining": [],
+        "t": 900.025,
+        "level": 38,
+        "out": false,
+        "blackout": false,
+        "cuts": 30,
+        "censored": true
+      }
+    }
+  ],
+  "hard": [
+    {
+      "reaction": 180,
+      "games": 1000,
+      "beyond900": 161,
+      "stillPlaying": 161,
+      "lowestLevel": 38,
+      "highestLevel": 42,
+      "first": {
+        "remaining": [],
+        "t": 900.025,
+        "level": 40,
+        "out": false,
+        "blackout": false,
+        "cuts": 33,
+        "censored": true
+      }
+    },
+    {
+      "reaction": 250,
+      "games": 1000,
+      "beyond900": 134,
+      "stillPlaying": 134,
+      "lowestLevel": 37,
+      "highestLevel": 40,
+      "first": {
+        "remaining": [],
+        "t": 900.025,
+        "level": 38,
+        "out": false,
+        "blackout": false,
+        "cuts": 30,
+        "censored": true
+      }
+    }
+  ]
+}

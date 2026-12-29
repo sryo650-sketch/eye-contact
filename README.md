@@ -8,7 +8,7 @@ Cross a misty crypt under a giant eye. Hold one key or one finger down to move w
 
 Play solo on a touchscreen or keyboard, or share a keyboard for a two-player duel. The daily board updates live in a second window of the same browser profile. Scores stay on that device.
 
-![The open eye lights a runner among stone figures in the crypt](docs/proofs/E9.8-bis/gameplay.png)
+![The open eye lights a runner among stone figures in the crypt](docs/proofs/E9.9/gameplay.png)
 
 ## How to play
 
@@ -16,7 +16,9 @@ In solo, hold **Space** to start and move. Each 100-metre crossing clears a leve
 
 For HARD solo, press **H** to start, then hold **H** or **Space** to move. Your lantern burns green. Watch the eye itself. There are no warning sounds, pulsing veins, shivers or movement prompts.
 
-In both solo modes, you have **25 seconds per level**. The flame above the path matches your lantern. Both flames dim as you go. Below eight seconds the bar and digits turn red. If the light goes out, the eye catches you even if you stand still. Reach the line as time runs out and you still clear the level.
+In solo and HARD, the lantern has **18 seconds of fuel per level**. It stops burning as soon as the eye is fully open, even during a long stare or a stare after a blackout. The flame keeps moving. The timer resumes as soon as the eye starts to turn away. It also runs while the eye rests, turns towards you or feints, and during blackouts.
+
+Below six seconds the bar and digits turn red. In normal solo, you also see “Your light is fading. Hurry!” Below four seconds the light flickers. If it goes out, the eye catches you even if you stand still. Reach the line as time runs out and you still clear the level.
 
 As the eye turns towards you, a cold beam lights your cloak and the floor around you. It reaches the steps and fades up the walls. The rest of the crypt gets darker. In a duel, the light follows both runners equally.
 
@@ -34,7 +36,7 @@ From level 4 in either solo mode, or from the third full stare of a duel round, 
 
 The wind stops when you get caught or the lights go out. In solo, you hear a stone slab fall in the distance. In HARD, the crypt goes silent. If the eye is looking at you when the light returns, you hear a sharp breath in both modes. Use **M** or the sound button to mute the game.
 
-![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.8-bis/gameplay.gif)
+![Five seconds of solo play showing the eye turning and the runner stopping](docs/proofs/E9.9/gameplay.gif)
 
 ## Run locally
 
@@ -85,15 +87,17 @@ A worker uses WebGL to sculpt each figure in small strips under two lighting con
 
 Web Audio synthesizes the wind from filtered stereo noise. Filtered noise, low tones and a short echo produce the falling slab and the breath. The game prepares the noise and echo before the first blackout. Oscillators produce the footsteps, eye cues and scare. Boot contact triggers each step, with separate stereo positions for the two runners in a duel. If the browser rejects an audio operation, play continues. All runtime assets ship with the build.
 
-The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 139 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard, statue placement and booth timeouts.
+The rules engine accepts elapsed time, held keys and a random source so tests can run without a browser. The 146 tests cover gameplay, scoring, eye movement, cloth and walking, sound, touch input, the leaderboard, statue placement and booth timeouts.
 
-In the [difficulty simulation](docs/proofs/E9.8/simulation.json), six player profiles released the key when the lights went out. None of their 12,000 runs ended because the lantern ran out. The eye caught them on 273 of 19,573 blackouts in solo (1.39%) and 204 of 14,833 in HARD (1.38%). Twelve of 6,000 solo runs and two of 6,000 HARD runs lasted over three minutes.
+In the [difficulty simulation](docs/proofs/E9.9/simulation.json), six player profiles released the key when the lights went out. Cautious players with a 250 ms reaction time finished levels with a median of 8.74 seconds left in solo and 10.47 seconds in HARD. None of the 12,000 runs across all profiles ended because the lantern ran out. The eye caught them on 273 of 19,573 blackouts in solo (1.39%) and 204 of 14,833 in HARD (1.38%). Twelve of 6,000 solo runs and two of 6,000 HARD runs lasted over three minutes.
 
-Players who waited for the eye to turn away before taking each short step lasted 26.95 seconds in all 20,000 runs. We repeated the tests with an extra step at the start of each level. Steps of up to 900 ms gave the same result. With 1,100 ms steps, 722 of 2,000 runs in each mode lasted over a minute. Two of those 2,000 runs per mode reached the 15-minute simulation limit. The 25-second limit applies to each level.
+We also simulated 40,000 runs with short steps. Players who waited for the first stare to end before moving never cleared level 1. Their longest run lasted 27.25 seconds. Taking a step at the start of each level gave the same result for steps up to 900 ms.
 
-Chrome completed [six cycles in 10 minutes and 55 seconds](docs/proofs/E9.8-bis/endurance.json) at 1920 × 1080. Each cycle covered solo, HARD, a duel and an unattended run that returned to the title. The test recorded no errors, external requests or lost WebGL contexts.
+With an initial step and 1,100 ms steps, 345 of 2,000 runs in each mode lasted over a minute. Of those, [295 were still going after 15 minutes](docs/proofs/E9.9/over900.json). That is 14.75% of the 2,000 runs, above the 0.5% target.
 
-With ten scores less than four metres apart on level 8, the [integrated Radeon test](docs/proofs/E9.8-bis/fps.json) averaged 120 fps while walking and 143 fps under the gaze once the figures were ready. During [refinement](docs/proofs/E9.8-bis/refining.json), it averaged 110 and 144 fps respectively. Some frames took longer than 50 ms, especially on a [cold start](docs/proofs/E9.8-bis/cold.json). In the [20-level check](docs/proofs/E9.8-bis/memory.json), the statue images peaked at 68.72 MiB, including the brief overlap when one set replaced another.
+Chrome completed [six cycles in 10 minutes and 31 seconds](docs/proofs/E9.9/endurance.json) at 1920 × 1080. Each cycle covered solo, HARD, a duel and an unattended run that returned to the title. The test recorded no errors, external requests or lost WebGL contexts.
+
+On the previous build, the [integrated Radeon test](docs/proofs/E9.8-bis/fps.json) placed ten scores less than four metres apart on level 8. It averaged 120 fps while walking and 143 fps under the gaze once the figures were ready. During [refinement](docs/proofs/E9.8-bis/refining.json), it averaged 110 and 144 fps respectively. Some frames took longer than 50 ms, especially on a [cold start](docs/proofs/E9.8-bis/cold.json). In the [20-level check](docs/proofs/E9.8-bis/memory.json), the statue images peaked at 68.72 MiB, including the brief overlap when one set replaced another.
 
 An earlier [two-hour offline test](docs/proofs/E9.3/endurance.json) covered 91 cycles. [Browser memory samples](docs/proofs/E9.3/memoire-processus.json)
 
@@ -123,7 +127,7 @@ node scripts/capture.mjs
 
 The script serves the local build and writes thirteen 15-second MP4 clips to `docs/video-raw/` at 1920 × 1080 and 60 fps. It records stereo game audio at 48 kHz. The idle title is silent. The takes are `idle`, `solo`, `turn`, `feint`, `caught`, `hard`, `duel`, `long-stare`, `score`, `board`, `blackout`, `lantern` and `statues`. The last take uses three fictional tags in a temporary browser profile. To repeat a selection, run a command such as `node scripts/capture.mjs score board`.
 
-Use `CAPTURE_OUTPUT` to change the video directory. To reproduce the [clip manifest](docs/proofs/E9.8/video.json) and README media from a Git checkout, put `ffprobe` on the system path and set `CAPTURE_PROOFS` to an output directory. The `turn` take supplies the still image and `solo` supplies the five-second GIF. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
+Use `CAPTURE_OUTPUT` to change the video directory. We re-recorded the [ten clips showing the lantern timer](docs/proofs/E9.9/video.json). To check the clips and generate the README media from a Git checkout, put `ffprobe` on the system path and set `CAPTURE_PROOFS` to an output directory. The `turn` take supplies the still image and `solo` supplies the five-second GIF. For an external Playwright installation or an existing Chrome executable, set `PLAYWRIGHT_PATH` or `CHROME_PATH`. For a subpath build, set `CAPTURE_BASE` to the same path.
 
 ## JetBrains tools
 

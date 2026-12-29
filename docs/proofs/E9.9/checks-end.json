@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "checks": {
+    "run": {
+      "anim": true,
+      "color": "rgb(255, 82, 98)",
+      "tint": "rgb(64,201,230)",
+      "extinction": 0,
+      "seized": 1,
+      "saved": {
+        "mode": "solo",
+        "id": "63f56f23-2543-4a8b-8c6b-e9faa011ed78",
+        "tag": "ICE",
+        "score": 0,
+        "level": 1,
+        "distance": 0.64,
+        "nerve": 0
+      }
+    }
+  }
+}

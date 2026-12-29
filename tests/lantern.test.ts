@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { advance, start, type Game } from '../src/engine/game'
 import { eye, nextEye, openness, pupilCue } from '../src/engine/eye'
-import { levelParams } from '../src/engine/settings'
-import { lanternForce } from '../src/render/flame'
+import { LIGHT, levelParams } from '../src/engine/settings'
+import { Flame, lanternForce } from '../src/render/flame'
 
 const mid = () => .5
 const run = (g:Game, ms:number, move=false, random=mid) =>
@@ -19,8 +19,10 @@ function level(n:number, random=mid, mode:'solo'|'hard'='solo') {
 }
 
 describe.each(['solo','hard'] as const)('Lanterne en %s', mode => {
-  it('donne 25 secondes à l’arrêt et réserve 250 ms au retournement', () => {
-    let g=run(start(mode,mid),24999)
+  it('donne 18 secondes de combustion et réserve 250 ms au retournement', () => {
+    // Cinq regards de 1 310 ms avec le tirage médian.
+    expect(start(mode,mid).light).toBe(18000)
+    let g=run(start(mode,mid),17999 + 5*1310)
     expect(g).toMatchObject({stage:'play',light:1,out:false})
     g=run(g,1)
     expect(g).toMatchObject({light:0,out:true,eye:{lid:'opening',duration:250}})
@@ -30,14 +32,40 @@ describe.each(['solo','hard'] as const)('Lanterne en %s', mode => {
     expect(run(g,1700)).toMatchObject({stage:'result',out:true,light:0})
   })
 
-  it('arrête le mouvement à zéro, même si le regard était déjà de face', () => {
+  it('consume la lumière et arrête le mouvement à zéro dans toutes les autres phases', () => {
     const g=start(mode,mid)
-    for (const lid of ['closed','opening','open','closing','fake','dark'] as const) {
+    for (const lid of ['closed','opening','closing','fake','dark'] as const) {
       const out=run({...g,light:125,eye:eye(lid,500)},125,true)
       expect(out).toMatchObject({out:true,stage:'play',players:[{distance:2}]})
       expect(openness(out.eye)).toBe(openness({...eye(lid,500),elapsed:125}))
       expect(run(out,250,true)).toMatchObject({stage:'scare',players:[{distance:2}]})
     }
+  })
+
+  it('arrête et reprend la combustion à la fraction de milliseconde, même dans une seule image',()=>{
+    const g={...start(mode,mid),light:100,eye:eye('opening',12.25)}
+    const open=run(g,12.25)
+    expect(open).toMatchObject({light:87.75,eye:{lid:'open',duration:1310,elapsed:0}})
+    expect(run(open,200,true)).toMatchObject({light:87.75,out:false,stage:'play'})
+    const closing=run(open,1310)
+    expect(closing).toMatchObject({light:87.75,out:false,eye:{lid:'closing',elapsed:0}})
+    const resumed=run(closing,1.5)
+    expect(resumed.light).toBe(86.25)
+    expect(run(g,12.25+1310+1.5)).toEqual(resumed)
+  })
+
+  it('ne peut pas éteindre la dernière fraction de seconde pendant un regard long',()=>{
+    const g={...level(4,mid,mode),light:1.5,eye:eye('opening',1)}
+    const open=run(g,1,false,()=>0)
+    expect(open.eye).toMatchObject({lid:'open',longStare:true,duration:4000})
+    const closing=run(open,4000)
+    expect(closing).toMatchObject({stage:'play',light:.5,out:false,eye:{lid:'closing'}})
+    expect(run(closing,.5)).toMatchObject({out:true,light:0})
+  })
+
+  it('ne suspend pas la combustion si le noir débouche sur du repos',()=>{
+    const g={...level(3,mid,mode),light:900,eye:eye('dark',550)}
+    expect(run(g,575,false,()=>.9)).toMatchObject({light:325,eye:{lid:'closed',elapsed:25}})
   })
 
   it('accorde la ligne à égalité, suspend le temps et remplit la lampe au départ suivant', () => {
@@ -46,8 +74,8 @@ describe.each(['solo','hard'] as const)('Lanterne en %s', mode => {
     const win=run({...g,light:125},125,true)
     expect(win).toMatchObject({stage:'between',out:false,light:0})
     expect(run(win,1499).light).toBe(0)
-    expect(run(win,1500)).toMatchObject({stage:'play',light:25000,level:2})
-    expect(run(win,1501).light).toBe(24999)
+    expect(run(win,1500)).toMatchObject({stage:'play',light:18000,level:2})
+    expect(run(win,1501).light).toBe(17999)
     expect(run({...g,light:124},125,true).out).toBe(true)
   })
 
@@ -63,6 +91,8 @@ describe.each(['solo','hard'] as const)('Lanterne en %s', mode => {
     expect(seen.players[0].distance).toBeCloseTo(8.8)
     expect(seen.nerve).toEqual(dark.nerve)
     expect(seen.light).toBe(dark.light-550)
+    expect(run(seen,seen.eye.duration)).toMatchObject({light:seen.light,out:false,eye:{lid:'closing'}})
+    expect(run(dark,550+seen.eye.duration+9).light).toBe(seen.light-9)
     expect(run(seen,285,true).stage).toBe('play')
     expect(run(seen,286,true).stage).toBe('scare')
     expect(run(seen,286).stage).toBe('play')
@@ -80,7 +110,7 @@ it('ne change ni le temps ni les repos du duel, même à la troisième manche', 
   let current=next
   for (let i=0;i<700;i++) {
     current=run(current,50)
-    expect(current).toMatchObject({stage:'play',light:25000,cuts:0,out:false})
+    expect(current).toMatchObject({stage:'play',light:LIGHT,cuts:0,out:false})
     expect(current.eye.lid).not.toBe('dark')
   }
 })
@@ -128,11 +158,22 @@ it('ne réenchaîne jamais deux noirs et donne le même résultat entre deux gra
   expect(levelParams(5).grace).toBe(195)
 })
 
-it('fait faiblir la flamme dès le départ et vaciller seulement sous cinq secondes', () => {
-  const force=(light:number,time:number)=>lanternForce(light,false,25000,time)
-  expect(force(25000,0)).toBe(1)
-  expect(force(24950,0)).toBeLessThan(1)
-  expect(force(5000,0)).toBe(force(5000,100))
+it('fait faiblir la flamme dès le départ et vaciller seulement sous quatre secondes', () => {
+  const force=(light:number,time:number)=>lanternForce(light,false,LIGHT,time)
+  expect(force(LIGHT,0)).toBe(1)
+  expect(force(LIGHT-50,0)).toBeLessThan(1)
+  expect(force(4000,0)).toBe(force(4000,100))
+  expect(force(3999,0)).not.toBe(force(3999,100))
   expect(force(2000,0)).not.toBe(force(2000,100))
-  expect(lanternForce(0,true,25000,100)).toBe(0)
+  expect(lanternForce(0,true,LIGHT,100)).toBe(0)
+})
+
+it('anime la flamme sans modifier l’intensité quand la combustion est suspendue',()=>{
+  const flame=new Flame(0)
+  const burnTime=LIGHT-750
+  const fuel=lanternForce(750,false,LIGHT,burnTime)
+  const a=flame.update(21000,0,false,false,fuel,burnTime)
+  const b=flame.update(21200,0,false,false,fuel,burnTime)
+  expect(b.intensity).toBe(a.intensity)
+  expect(b.seconds).toBeGreaterThan(a.seconds)
 })

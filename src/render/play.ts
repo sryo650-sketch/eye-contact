@@ -2,7 +2,7 @@ import { openness } from '../engine/eye'
 import { Statues } from './statues'
 import type { Game } from '../engine/game'
 import { isMoving, meters } from '../engine/game'
-import { BETWEEN, FADING, LIGHT, SCARE } from '../engine/settings'
+import { BETWEEN, FADING, LIGHT, LOW_LIGHT, SCARE } from '../engine/settings'
 import { Flame, hardLight, lanternForce, paintFlame } from './flame'
 import { playEyePose, fearPose, type EyeRenderer } from './eye'
 import type { Floor } from './corridor'
@@ -31,14 +31,14 @@ export class PlayView {
   private gaugeFire = new Flame(3)
   readonly statues = new Statues()
 
-  private drawFire(gauge:HTMLElement, hard:boolean, fuel:number, time:number) {
+  private drawFire(gauge:HTMLElement, hard:boolean, fuel:number, time:number, burnTime:number) {
     // La même flamme que dans la lanterne : même mouvement, même teinte, même déclin.
     const tint = (hard ? hardLight : [.25,.79,.90]).map(v => Math.round(255*v))
     gauge.style.setProperty('--tint', 'rgb(' + tint + ')')
     const canvas = gauge.querySelector('canvas')!, pen = canvas.getContext('2d')!
     pen.setTransform(1,0,0,1,0,0)
     pen.clearRect(0,0,96,120)
-    const fire = this.gaugeFire.update(time, 0, false, false, fuel)
+    const fire = this.gaugeFire.update(time, 0, false, false, fuel, burnTime)
     if (fuel > 0) {
       const halo = pen.createRadialGradient(48,72,2,48,72,46)
       halo.addColorStop(0,'rgba(' + tint + ',' + .55*fire.intensity + ')')
@@ -95,21 +95,23 @@ export class PlayView {
       signal.textContent = solo ? 'Level cleared' : 'P' + (g.winner + 1) + ' wins round ' + g.level
       hint = solo ? 'It is getting faster…' : 'First to two rounds wins.'
     }
-    if (solo && !g.hard && g.stage === 'play' && g.light < 8_000) hint = 'Your light is fading. Hurry!'
+    if (solo && !g.hard && g.stage === 'play' && g.light < LOW_LIGHT) hint = 'Your light is fading. Hurry!'
     const out = g.eye.lid === 'dark' && g.stage === 'play'
     // Le fondu suit le temps de jeu, y compris si l’onglet est masqué en cours de coupure.
     byId('blackout').style.opacity = out ? String(Math.min(1, g.eye.elapsed / 110) ** 1.7) : '0'
     if (out) { signal.textContent = ''; hint = '' }
     byId('message').textContent = hint
     byId('scene').classList.toggle('out', out)
-    const fuel = solo && g.stage !== 'between' ? lanternForce(g.light, g.out, FADING, time) : 1
+    // La lumière suit le combustible, le mouvement de la flamme suit le temps du jeu.
+    const burnTime = solo && g.stage !== 'between' ? LIGHT - g.light : time
+    const fuel = solo && g.stage !== 'between' ? lanternForce(g.light, g.out, FADING, burnTime) : 1
     // La jauge donne la même durée que la lanterne, lisible depuis la file.
     const gauge = byId('fuel')
     gauge.hidden = !solo
     if (solo) {
       const left = g.out ? 0 : g.stage === 'between' ? LIGHT : g.light
-      this.drawFire(gauge, g.hard, fuel, time)
-      gauge.classList.toggle('low', left < 8_000)
+      this.drawFire(gauge, g.hard, fuel, time, burnTime)
+      gauge.classList.toggle('low', left < LOW_LIGHT)
       gauge.querySelector('b')!.style.transform = 'scaleX(' + left/LIGHT + ')'
       gauge.querySelector('span')!.textContent = String(Math.ceil(left/1000))
     }
@@ -152,7 +154,7 @@ export class PlayView {
     const frontFeet = g.players.map((p,i) => {
       const stone = g.stage === 'scare' && g.seen.includes(i)
       const moving = g.stage === 'play' && isMoving(g, p, held)
-      return this.walkers[i].draw(floor,this.positions[i],!solo,stone?'stone':moving?'walking':'still',time,camera,g.level,fuel,gaze)
+      return this.walkers[i].draw(floor,this.positions[i],!solo,stone?'stone':moving?'walking':'still',time,camera,g.level,fuel,gaze,burnTime)
     })
     floor.drawMist?.(time,this.wake.sample(this.positions,time),frontFeet)
     const pause = !solo && g.players[g.winner]?.wins === 2 ? BETWEEN.victory : BETWEEN[g.mode]

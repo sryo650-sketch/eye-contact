@@ -11,7 +11,7 @@ const server = spawn(process.execPath, ['scripts/stand.mjs'], { windowsHide: tru
 const duration = Number(process.env.ENDURANCE_MINUTES ?? 120) * 60_000
 assert(duration >= 600_000)
 const report = { cycles: 0, solo: 0, hard: 0, duel: 0, idle: 0, samples: [], errors: [], external: [], contextLosses: [] }
-const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E9.8-bis/endurance.json', JSON.stringify(report, null, 2) + '\n')
+const save = () => writeFile(process.env.ENDURANCE_REPORT || 'docs/proofs/E9.9/endurance.json', JSON.stringify(report, null, 2) + '\n')
 let browser
 try {
   await Promise.race([once(server.stdout, 'data'), once(server, 'exit').then(() => { throw Error('Serveur arrêté') })])

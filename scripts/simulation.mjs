@@ -21,6 +21,7 @@ async function simulate() {
     function play(mode, reaction, prudent, index, stride = 0, onStart = false) {
       const eyes = random(0x20e40000 + Math.imul(index, 7919))
       const player = random(0x51700000 + Math.imul(index, 104729))
+      const remaining = []
       let game = start(mode, eyes)
       const moving = new Set([game.players[0].key])
       let held = true, intent = true, due = 0, t = 0
@@ -53,10 +54,11 @@ async function simulate() {
         previous = game.stage === 'play' ? eye.lid : game.stage
         const next = advance(game, step, held ? moving : still, eyes)
         if (next.cues.includes('scare') && next.game.eye.surge) blackout = true
+        if (!stride && next.cues.includes('level')) remaining.push(next.game.light / 1000)
         game = next.game
         t += step
       }
-      return { t: t / 1000, level: game.level, out: game.out, blackout, cuts, censored: game.stage !== 'result' }
+      return { remaining, t: t / 1000, level: game.level, out: game.out, blackout, cuts, censored: game.stage !== 'result' }
     }
     return { solo: profiles('solo', play), hard: profiles('hard', play) }
   } finally { await loader.close() }
@@ -65,12 +67,14 @@ async function simulate() {
 function profiles(mode, play) {
   const rows = []
   const mediumRuns = [], strides = [], withInitialStep = []
-  const median = a => { a.sort((x, y) => x - y); const mid = a.length / 2; return (a[mid - 1] + a[mid]) / 2 }
+  const median = a => { a.sort((x, y) => x - y); const mid = Math.floor(a.length / 2); return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2 }
   for (const reaction of [180, 250, 350]) {
     for (const prudent of [true, false]) {
       const runs = Array.from({ length: counts }, (_, i) => play(mode, reaction, prudent, i))
       if (reaction === 250) mediumRuns.push(...runs)
+      const remaining = runs.flatMap(r => r.remaining)
       rows.push({ reaction, style: prudent ? 'prudent' : 'audacieux', games: counts,
+        cleared: remaining.length, medianRemainingSec: remaining.length ? +median(remaining).toFixed(2) : null,
         medianSec: +median(runs.map(r => r.t)).toFixed(2), medianLevel: median(runs.map(r => r.level)),
         out: runs.filter(r => r.out).length, blackout: runs.filter(r => r.blackout).length,
         cuts: runs.reduce((n,r) => n+r.cuts,0),
@@ -88,7 +92,7 @@ function profiles(mode, play) {
       const table = onStart ? withInitialStep : strides
       table.push({reaction, stride, games:counts, medianSec:median(runs.map(r=>r.t)), maxSec:Math.max(...runs.map(r=>r.t)),
         secondLevel:runs.filter(r=>r.level>1).length, out:runs.filter(r=>r.out).length,
-        over60:runs.filter(r=>r.t>60).length,censored900:runs.filter(r=>r.censored).length,
+        over60:runs.filter(r=>r.t>60).length,over180:runs.filter(r=>r.t>180).length,censored900:runs.filter(r=>r.censored).length,
         firstOver60:runs.findIndex(r=>r.t>60)})
     }
   }
@@ -119,6 +123,6 @@ function profiles(mode, play) {
 }
 
 const report = { stepMs: step, gamesPerProfile: counts, ...await simulate() }
-const output = process.argv[2] ?? 'docs/proofs/E9.8/simulation.json'
+const output = process.argv[2] ?? 'docs/proofs/E9.9/simulation.json'
 await mkdir(dirname(output), { recursive: true })
 await writeFile(output, JSON.stringify(report, null, 2) + '\n')

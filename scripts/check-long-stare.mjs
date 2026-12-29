@@ -5,7 +5,7 @@ import {createRequire} from 'node:module'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {preview} from 'vite'
 
-const output='docs/proofs/E8'
+const output='docs/proofs/E9.9/long'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
 let browser
@@ -66,7 +66,9 @@ try {
       const program=gl.getParameter(gl.CURRENT_PROGRAM)
       const get=name=>gl.getUniform(program,gl.getUniformLocation(program,name))
       return {ms:i*50,lid:document.querySelector('#signal').dataset.lid,yaw:get('rotation')[0],
-        orbit:get('turn')[1],pupil:get('pupil'),cue:get('cue')}
+        orbit:get('turn')[1],pupil:get('pupil'),cue:get('cue'),
+        seconds:document.querySelector('#fuel span').textContent,
+        bar:document.querySelector('#fuel b').style.transform,shade:document.querySelector('#dusk').style.opacity}
     },i)
     samples.push(sample)
     frames.push(await page.screenshot({clip}))
@@ -77,6 +79,8 @@ try {
   const closing=samples.find(s=>s.lid==='closing')
   assert(samples[0].lid==='open' && samples.at(-1).lid==='closed')
   assert(closing && closing.ms>=4000 && closing.ms<=5000)
+  assert(open.every(s=>s.seconds===open[0].seconds && s.bar===open[0].bar && s.shade===open[0].shade))
+  assert.notEqual(samples.at(-1).bar,open[0].bar)
   assert(open.every(s=>s.orbit===0 && s.cue===0))
   assert(open.filter(s=>s.ms<2600).every(s=>s.yaw===0))
   assert(Math.max(...open.map(s=>s.yaw))>.1 && Math.min(...open.map(s=>s.yaw))<-.1)

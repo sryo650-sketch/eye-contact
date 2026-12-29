@@ -1,0 +1,93 @@
+{
+  "excluded": "fuel in solo and HARD",
+  "builds": [
+    {
+      "entry": "./assets/index-B3xcDnRP.js",
+      "runs": [
+        {
+          "mode": "solo",
+          "level": 5,
+          "cuts": 2,
+          "score": [
+            "6,012 pts",
+            "Level 5 · Nerve 99% · #1 today"
+          ],
+          "frames": 976,
+          "draws": 170,
+          "inputs": "c0d7ce44ba1a83f705f7a79274f725f3578e78d4f9cbaa3636920d8c98dba6bc",
+          "states": "0704e6fef32cbed19b819be3dbc4bca37d72aefa7cef70d07fafbd27d30873e5"
+        },
+        {
+          "mode": "hard",
+          "level": 5,
+          "cuts": 1,
+          "score": [
+            "9,008 pts",
+            "Level 5 · Nerve 99% · #1 today"
+          ],
+          "frames": 911,
+          "draws": 160,
+          "inputs": "b1fdbeb7ba54917c0bca3c07ba3c86dda1bf8690e4533a50caa45fd31b2459df",
+          "states": "26c1b518453e69dc6aa0cf05a92a60937a8c38bd13266ddd0a9bf5cc4985a217"
+        },
+        {
+          "mode": "duel",
+          "level": 2,
+          "cuts": 0,
+          "score": [
+            "P1 wins",
+            "Rounds  2 – 0"
+          ],
+          "frames": 432,
+          "draws": 68,
+          "inputs": "0b5a3115831b03c064ec5226e17cacd15be42ef463f58f8365b8d7cd115aa271",
+          "states": "9832661167f27fddccad738f86ef81e692e914ef1c49711b61da79a297e7d2e6"
+        }
+      ]
+    },
+    {
+      "entry": "./assets/index-Cwr3k_Zm.js",
+      "runs": [
+        {
+          "mode": "solo",
+          "level": 5,
+          "cuts": 2,
+          "score": [
+            "6,012 pts",
+            "Level 5 · Nerve 99% · #1 today"
+          ],
+          "frames": 976,
+          "draws": 170,
+          "inputs": "c0d7ce44ba1a83f705f7a79274f725f3578e78d4f9cbaa3636920d8c98dba6bc",
+          "states": "0704e6fef32cbed19b819be3dbc4bca37d72aefa7cef70d07fafbd27d30873e5"
+        },
+        {
+          "mode": "hard",
+          "level": 5,
+          "cuts": 1,
+          "score": [
+            "9,008 pts",
+            "Level 5 · Nerve 99% · #1 today"
+          ],
+          "frames": 911,
+          "draws": 160,
+          "inputs": "b1fdbeb7ba54917c0bca3c07ba3c86dda1bf8690e4533a50caa45fd31b2459df",
+          "states": "26c1b518453e69dc6aa0cf05a92a60937a8c38bd13266ddd0a9bf5cc4985a217"
+        },
+        {
+          "mode": "duel",
+          "level": 2,
+          "cuts": 0,
+          "score": [
+            "P1 wins",
+            "Rounds  2 – 0"
+          ],
+          "frames": 432,
+          "draws": 68,
+          "inputs": "0b5a3115831b03c064ec5226e17cacd15be42ef463f58f8365b8d7cd115aa271",
+          "states": "9832661167f27fddccad738f86ef81e692e914ef1c49711b61da79a297e7d2e6"
+        }
+      ]
+    }
+  ]
+}

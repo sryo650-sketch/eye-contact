@@ -43,7 +43,7 @@ export function createWalker(index: number, onContact: () => void, hard=false) {
   const extension=[0,0], startFeet=[0,0]
   const airborne = [false, false]
   let supportingLeg=0
-  function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number, camera: ChaseCamera, level=1, fuel=1, gaze=0) {
+  function draw(floor: Floor, distance: number, duel: boolean, stance: Stance, time: number, camera: ChaseCamera, level=1, fuel=1, gaze=0, burnTime=time) {
     const lane=duel ? (index===0 ? -.48 : .48) : 0
     const {x,y,scale}=projectWorld(floor.w,floor.h,lane,0,distance/100,camera)
     const h=floor.h*.277*scale
@@ -73,7 +73,7 @@ export function createWalker(index: number, onContact: () => void, hard=false) {
     const {step,impact,shift,lean,bodyY,trailing,pendulum,wrist:{x:handX,y:handY}}=pose
     const lampX=handX-16.5*Math.sin(pendulum),lampY=handY+16.5*Math.cos(pendulum)
     const cageX=shift+lampX*Math.cos(lean)-(lampY+33)*Math.sin(lean)
-    const fire=flame.update(time,cageX,moving,stone,fuel)
+    const fire=flame.update(time,cageX,moving,stone,fuel,burnTime)
     const flicker=fire.intensity
     const lamp=shift+handX-22*Math.sin(pendulum)-handY*Math.sin(lean)
     if(!stone){

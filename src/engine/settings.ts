@@ -9,7 +9,8 @@ export const LONG_STARE = {
   duration: [4000, 5000], normalOpeningsBetween: 3,
 } as const
 // La lanterne donne le temps d'un niveau solo. Elle faiblit pendant FADING.
-export const LIGHT = 25_000
+export const LIGHT = 18_000
+export const LOW_LIGHT = 6_000
 export const FADING = LIGHT
 export const SNATCH = 250
 export const CLOSING = 250

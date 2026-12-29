@@ -2,6 +2,95 @@
 
 Entrées les plus récentes en haut.
 
+## Livraison E9.9 — La lanterne s’arrête sous le regard — 29 décembre 2026
+
+**Les 18 secondes sont conservées. Le critère des petits pas échoue avec un pas au départ.** À 1 100 ms par pas, 295 parties sur 2 000 dans chaque mode dépassent 15 minutes, soit 14,75 % pour un maximum de 0,5 %. Sans pas initial, toutes finissent au premier niveau. Aucun ajustement après simulation. Un seul commit local sur `f853c09`, sans envoi vers GitHub. Le gel définitif reprend.
+
+### Vérifié dans le moteur et dans Chrome
+
+1. **Temps de combustion.** En solo et en HARD, chaque niveau donne 18 000 ms. Seule la phase `open` suspend la consommation. Les tests traversent en une seule image 12,25 ms de pivot, un regard entier et 1,5 ms de fermeture. Ils vérifient aussi un regard long avec seulement 0,5 ms de réserve, le repos, la feinte, le noir, les deux retours de coupure et l’arrivée à égalité avec l’extinction. Le duel reste sans minuteur.
+2. **[Jauge et lumière](docs/proofs/E9.9/light/chrome.json).** Sur le build, `check-e97.mjs` compare la barre, les secondes, l’ombre, l’intensité de la lampe et son reflet pendant deux regards, dont un à 710 ms de réserve, puis au retour du noir. La flamme reste animée. La barre repart dès la première milliseconde de fermeture. Au [niveau 5](docs/proofs/E9.9/long/sequence.json), 85 relevés espacés de 50 ms donnent la même barre, 12 secondes et la même ombre pendant le regard long. Le premier relevé en fermeture est à 4 250 ms.
+3. **Seuils.** À 6 000 ms la jauge garde sa couleur. À 5 999 ms elle est rouge dans les deux modes. Le [message d’urgence](docs/proofs/E9.9/light/phone-solo/alerte.png) reste réservé au solo normal, comme en E9.7. [HARD](docs/proofs/E9.9/light/phone-hard/regard-faible-fin.png) reste sans texte d’aide. Le test du vacillement distingue 4 000 de 3 999 ms. Contrôles sur ordinateur, [écrans tactiles émulés](docs/proofs/E9.9/tactile.json) dont 360 × 640 et 844 × 390, et solo sans WebGL.
+4. **[Onglet masqué et abandon](docs/proofs/E9.9/focus/chrome.json).** Dans Chrome, onglet masqué près de 2 s sous le regard avec 710 ms de réserve. À la reprise, la lampe reste fixe pendant les 1 110 ms de regard restantes. Les phases sont pilotées à la milliseconde. En temps réel, un solo immobile affiche le résultat à 26,625 s puis revient seul à l’accueil à 66,597 s. Les contrôles d’inactivité [du stand](docs/proofs/E9.9/stand.json) passent aussi.
+5. **[Comparaison avec le build précédent](docs/proofs/E9.9/comparison.json).** Avec les mêmes entrées et tirages, `e98-compare.mjs <ancien-dist> --e99` exclut uniquement le compteur de la lanterne en solo et en HARD. Mêmes phases de l’œil, coupures, positions, poses et scores sur 976 images solo, 911 HARD et 432 en duel. Au niveau 5, 6 012 et 9 008 points, Nerve à 99 % dans les deux modes. Même victoire 2 à 0 en duel. Les sources de l’œil, des statues, des sons et de l’accueil ainsi que `AI_SHOWCASE.md` sont intactes.
+
+### Simulation et réserve
+
+[Simulation](docs/proofs/E9.9/simulation.json) par tranches de 25 ms, 1 000 parties par combinaison. **`node scripts/simulation.mjs` sort avec le code 1** à cause des pas de 1 100 ms avec départ immédiat. Les seuils de l’audit E9.7 sont inchangés.
+
+Sur 12 000 parties des profils habituels, aucune extinction. Pour le profil prudent à 250 ms, il reste en médiane 8,74 s sur 6 253 niveaux franchis en solo et 10,47 s sur 4 863 en HARD. À 250 ms, les deux profils réunis durent en médiane 71,69 s en solo et 56,33 s en HARD. Le repère de 60 à 120 s s’applique au solo normal. En HARD il reste indicatif. Douze parties solo et deux HARD sur 6 000 par mode dépassent trois minutes. L’œil a pris le joueur au retour de 273 coupures sur 19 573 en solo (1,39 %) et de 204 sur 14 833 en HARD (1,38 %). Les résultats des six profils par mode coïncident avec E9.8 sur tous les indicateurs communs.
+
+Sur 40 000 parties à petits pas, les chiffres suivants sont **par mode**. Les deux modes donnent les mêmes résultats.
+
+| Départ et durée du pas | Réaction | Parties | Niveau 2 atteint | Plus de 60 s | Plus de 3 min | Plus de 15 min |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Attente, de 350 à 1 100 ms | 180 et 250 ms | 10 000 | 0 | 0 | 0 | 0 |
+| Pas initial, de 350 à 900 ms | 180 et 250 ms | 8 000 | 0 | 0 | 0 | 0 |
+| Pas initial, 1 100 ms | 180 ms | 1 000 | 255 | 186 | 161 | 161 |
+| Pas initial, 1 100 ms | 250 ms | 1 000 | 231 | 159 | 134 | 134 |
+
+Les deux premières lignes ont une médiane de 26,45 s et un maximum de 27,25 s. Pour lever le doute à la borne de 900 s, j’ai [rejoué les deux dernières lignes jusqu’à 900,025 s](docs/proofs/E9.9/over900.json). Les 295 parties sont encore en cours, aux niveaux 37 à 42. [Premier tirage rejoué dans Chrome](docs/proofs/E9.9/pas.json) à 180 ms de réaction, en solo et HARD. Sans pas au départ, résultat à 26,70 s et 83,36 m. Avec ce pas, à 61 s le joueur est au niveau 3 avec 12 s affichées.
+
+### Recette et médias
+
+`check-e98.mjs pivot end feint match duel` passe sur le [pivot HARD](docs/proofs/E9.9/checks-pivot.json), l’[extinction](docs/proofs/E9.9/checks-end.json), la feinte et les duels, dont [trois manches](docs/proofs/E9.9/checks-match.json). Les [17 exécutions complémentaires](docs/proofs/E9.9/light-checks.json) passent sur des copies isolées pour préserver les preuves précédentes. Elles couvrent notamment les [touches HARD](docs/proofs/E9.9/hard-keys.json), la [lampe verte](docs/proofs/E9.9/hard-lamp.json), les indices de l’œil, la crypte, le personnage, la brume, l’accueil et les résultats.
+
+[Endurance](docs/proofs/E9.9/endurance.json) sur le serveur de stand et la Radeon intégrée. En 10 min 31,43 s, Chrome a terminé six cycles comprenant chacun solo, HARD, duel et abandon jusqu’à l’accueil. Les douze sursauts ont été détectés. Aucune erreur, requête extérieure ou perte de contexte WebGL. Les cinq relevés donnent six contextes sur la page, un worker de sculpture et 66 écouteurs. Les prises vidéo et les contrôles ont eu lieu en parallèle.
+
+[Dix prises refaites](docs/proofs/E9.9/video.json) avec la jauge, 15 s chacune, 1 920 × 1 080 à 60 images/s, H.264 et AAC stéréo à 48 kHz. Dans [`lantern`](docs/proofs/E9.9/lantern.png), la jauge affiche 8 sur les images 37 à 125, la fermeture commence à 126, le zéro arrive à 740 et le résultat à 857. Image et GIF de cinq secondes du README régénérés depuis `turn` et `solo`. Les treize anciennes prises sont rangées dans `docs/video-raw/e98/`, la série antérieure dans `e98/7d9245e/`. Empreintes SHA-256 contrôlées. `idle`, `board` et `duel` restent identiques. Les MP4 restent locaux, hors Git.
+
+`npm run build` réussi. Les dix fichiers du build reconstruit ont les mêmes empreintes que lors du tournage. Voici la sortie de `npm test`.
+
+```text
+> eye-contact@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/GIT/Cloud9
+
+
+ Test Files  21 passed (21)
+      Tests  146 passed (146)
+   Start at  11:43:42
+   Duration  5.97s (tests 76%, transform 18%, import 5%, worker 1%)
+```
+
+**Non vérifié.** Pas d’essai sur téléphone physique ni sur le matériel du stand. La durée finale des parties encore en cours à 900,025 s est inconnue.
+
+## Jalon E9.9 — Le temps s'arrête sous le regard — ouvert le 29 décembre 2026
+
+**Dernier changement de règle, décidé par Laïd** après le retour d'un joueur : perdre du temps pendant que l'œil fixe revient à punir celui qui s'arrête bien. Le sursaut est validé, il ne change plus.
+
+**La règle.** En solo et en HARD, la lanterne ne se consume pas tant que l'œil est ouvert et regarde (`lid === 'open'`), regard long et retour de coupure compris. Elle se consume pendant le repos, le pivot, la fermeture, la feinte et le noir. **La limite passe de 25 à 18 s par niveau.** Sans cette baisse, la faille des petits pas revient.
+
+Repères simulés par le superviseur, sans pas au départ du niveau :
+
+| Réglage | Reste médian, prudent à 250 ms | Parties normales éteintes | Pas de 1 100 ms au-delà de 3 min |
+| --- | ---: | ---: | ---: |
+| Actuel, 25 s | 11,1 s | 0 à 0,2 % | 0 % |
+| Arrêt sous le regard, 25 s | 15,7 s | 0 % | 70 % |
+| Arrêt sous le regard, 18 s | 8,7 s | 0 % | 0 % |
+
+Un joueur absent est pris au bout de 27 s environ, comme aujourd'hui.
+
+**À faire**
+
+1. Moteur : règle ci-dessus et `LIGHT` à 18 000. La découpe du temps reste exacte aux frontières : l'arrêt et la reprise tombent au changement de phase, pas à l'image suivante.
+2. Affichage : barre, secondes, lumière et ombre restent fixes sous le regard. La flamme continue de bouger. Rouge et message `Your light is fading. Hurry!` sous 6 s, vacillement dans les 4 dernières secondes.
+3. Simulation : relancer les profils et les petits pas, avec et sans pas au départ du niveau. Mêmes critères que dans l'audit E9.7. Si un critère échoue, livrer les chiffres sans changer le réglage.
+4. README : règle, limite, seuil, chiffres de simulation et nombre de tests. Phrases simples, sans tiret long. Ne pas toucher à `AI_SHOWCASE.md`, le superviseur s'en charge.
+5. Prises vidéo : refaire celles où la jauge apparaît, et l'image et le GIF du README. Dans `lantern`, montrer au moins un regard pendant lequel les secondes ne bougent pas, puis l'extinction. Ranger les anciennes dans `docs/video-raw/e98/`.
+
+**Ne pas toucher** à l'œil, aux coupures, aux statues, au score, au Nerve, aux sons, au duel ni à l'accueil.
+
+**Preuves attendues**
+
+- Tests : temps arrêté pendant un regard normal, un regard long et un retour de coupure, temps écoulé dans les autres phases, reprise exacte, extinction impossible sous le regard, HARD, duel sans minuteur.
+- Dans Chrome : partie immobile jusqu'à l'accueil, page masquée sous le regard puis reprise, téléphone.
+- `npm test`, `npm run build`, scripts de contrôle concernés, endurance de 10 minutes.
+
+Un seul commit, sans envoi vers GitHub. **Gel définitif ensuite : seuls les défauts bloquants seront corrigés.**
+
 ## Audit E9.8 bis — accepté, gel définitif — 28 décembre 2026
 
 **E9.8 bis (`9bfe1c6`) est accepté.** Différences relues, 139 tests et build relancés par le superviseur sur une copie propre. Le passage à 512 est approuvé. La baisse de 3,39 % en marche et les 110 i/s pendant l'affinage aussi : l'écart avec la limite de 3 % ne se voit pas.

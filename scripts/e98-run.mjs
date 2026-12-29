@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { preview } from 'vite'
 export const { chromium }=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 export const chrome={executablePath:process.env.CHROME_PATH,args:['--enable-gpu','--use-gl=angle','--use-angle=d3d11','--force_low_power_gpu']}
-export const out='docs/proofs/E9.8-bis/'
+export const out='docs/proofs/E9.9/'
 export const save=(file,data)=>writeFile(out+file+'.json',JSON.stringify(data,null,2)+'\n')
 export const serve=async (outDir='dist')=>{
   const server=await preview({build:{outDir},preview:{host:'127.0.0.1',port:0}})

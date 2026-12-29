@@ -204,7 +204,8 @@ function installClock({ name, rate, seed }) {
         if(by('cover-eye').dataset.gesture)gestures.add(by('cover-eye').dataset.gesture)
       }
       return {phase,level,distance,visible:name==='statues'?visible:undefined,pose:player?.dataset.pose,yaw,
-        seconds:Number(by('fuel').textContent),dark:+by('blackout').style.opacity,
+        seconds:Number(by('fuel').textContent),bar:by('fuel').querySelector('b').style.transform,
+        shade:by('dusk').style.opacity,dark:+by('blackout').style.opacity,
         out:!by('results').hidden && by('result-detail').textContent.startsWith('Your light went out · '),
         tag:!by('results').hidden && !by('tag-form').hidden}
     },
@@ -344,7 +345,7 @@ async function shoot(browser,url,name){
       for(let i=0;i<3600&&!ready;i++){
         const s=await game.evaluate(i=>window.film.frame(i,true),i)
         if(i%30===0)await readyArt()
-        ready=name==='turn'?s.distance>=60:name==='lantern'?s.seconds===11:s.level===level&&s.phase==='closed'
+        ready=name==='turn'?s.distance>=60:name==='lantern'?s.seconds===8:s.level===level&&s.phase==='closed'
       }
       await readyArt()
       assert(ready,'Prélude non atteint : '+name)
@@ -406,7 +407,15 @@ async function shoot(browser,url,name){
       blackout={first,returnFrame:end,durationMs:Math.round((end-first)*1000/fps)}
     }
     if(name==='lantern'){
-      lantern={zero:frames.findIndex(f=>f.seconds===0),result:frames.findIndex(f=>f.out)}
+      // Un regard entier avant la panne, avec reprise à la fermeture.
+      const first=frames.findIndex((f,i)=>i>0 && f.phase==='open' && frames[i-1].phase==='opening' && f.seconds>0)
+      const closing=frames.findIndex((f,i)=>i>first && f.phase==='closing')
+      assert(first>0 && closing-first>=60)
+      const {seconds,bar,shade}=frames[first]
+      assert(frames.slice(first,closing).every(f=>f.phase==='open' && f.seconds===seconds && f.bar===bar && f.shade===shade))
+      assert(frames[closing+1].bar!==bar)
+      lantern={first,closing,seconds,bar,shade,zero:frames.findIndex(f=>f.seconds===0),result:frames.findIndex(f=>f.out)}
+      assert(closing<lantern.zero)
       assert(lantern.zero>0 && lantern.result>lantern.zero && events.includes('scare'))
     }
     if(name==='caught')assert(events.includes('stone')&&events.includes('scare'))

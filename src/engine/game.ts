@@ -154,7 +154,8 @@ export function advance(previous: Game, delta: number, down: ReadonlySet<string>
     const finishIn = moving.map(p => (TRACK - p.distance) / SPEED)
     const first = Math.min(...finishIn)
     dt = Math.min(dt, first)
-    const burning = g.mode === 'solo' && !g.out
+    // Le segment se termine au changement de paupière, même en cours d’image.
+    const burning = g.mode === 'solo' && !g.out && g.eye.lid !== 'open'
     if (burning) dt = Math.min(dt, g.light)
     if (g.mode === 'solo' && (g.eye.lid === 'closed' || g.eye.lid === 'fake')) {
       g.nerve.safeMs += dt

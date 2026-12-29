@@ -1,0 +1,41 @@
+{
+  "errors": [],
+  "checks": {
+    "duel-closed": {
+      "level": 1,
+      "lid": "closed",
+      "beam": 0,
+      "labels": [],
+      "clashes": 0,
+      "gauge": "",
+      "seconds": "",
+      "statues": false
+    },
+    "targets": [
+      0.2465600073337555,
+      0.1599999964237213,
+      0.7534400224685669,
+      0.1599999964237213
+    ],
+    "duel-open": {
+      "level": 1,
+      "lid": "open",
+      "beam": 1,
+      "labels": [],
+      "clashes": 0,
+      "gauge": "",
+      "seconds": "",
+      "statues": false
+    },
+    "duel-offset": {
+      "level": 1,
+      "lid": "open",
+      "beam": 1,
+      "labels": [],
+      "clashes": 0,
+      "gauge": "",
+      "seconds": "",
+      "statues": false
+    }
+  }
+}

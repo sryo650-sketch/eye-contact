@@ -193,7 +193,7 @@ async function end(){
     for(let i=0;i<360;i++)step()
     const color=getComputedStyle(document.querySelector('#fuel')).color
     const tint=document.querySelector('#fuel').style.getPropertyValue('--tint')
-    for(let i=0;i<140;i++)step()
+    for(let i=0;i<140&&document.querySelector('#fuel span').textContent!=='0';i++)step()
     return {anim,color,tint,extinction:beam()}
   })
   assert(r.anim && r.color==='rgb(255, 82, 98)')

@@ -5,6 +5,8 @@ import { chromium, chrome, serve, save, clock } from './e98-run.mjs'
 
 const browser=await chromium.launch(chrome)
 const log=[]
+// E9.9 change uniquement la jauge solo dans les états comparés.
+const newTimer=process.argv.includes('--e99')
 try {
   for(const dir of [process.argv[2]||process.env.E98_BEFORE||'node_modules/.cache/avant-e98','dist']){
     const {url,stop}=await serve(dir)
@@ -19,7 +21,7 @@ try {
         })
         await page.goto(url)
         const entry=await page.locator('script[type=module]').getAttribute('src')
-        const {frames,draws,score,cuts,level}=await page.evaluate(mode=>{
+        const {frames,draws,score,cuts,level}=await page.evaluate(({mode,newTimer})=>{
           Math.random=()=>{
             seed=(Math.imul(seed,1664525)+1013904223)>>>0
             draws.push(seed)
@@ -39,11 +41,11 @@ try {
             step()
             const players=Array.from(document.querySelectorAll('.walker'),el=>[el.dataset.distance,el.dataset.pose])
             frames.push([levelNo(),lid(),by('signal').textContent,by('points').textContent,
-              by('fuel').textContent,by('blackout').style.opacity,players,draws.length])
+              newTimer && !duel ? null : by('fuel').textContent,by('blackout').style.opacity,players,draws.length])
           }
           if(by('results').hidden)throw Error('Partie inachevée')
           return {frames,draws,cuts,level:levelNo(),score:[by('result-title').textContent,by('result-detail').textContent]}
-        },mode)
+        },{mode,newTimer})
         assert(mode==='duel'?level===2:level===5&&cuts>0)
         const hash=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex')
         runs.push({mode,level,cuts,score,frames:frames.length,draws:draws.length,inputs:hash(draws),states:hash(frames)})
@@ -54,5 +56,5 @@ try {
     } finally {await stop()}
   }
   assert.deepEqual(log[1].runs,log[0].runs)
-  await save('comparison',log)
+  await save('comparison',newTimer ? {excluded:'fuel in solo and HARD',builds:log} : log)
 } finally {await browser.close()}
