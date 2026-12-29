@@ -2,6 +2,14 @@
 
 Entrées les plus récentes en haut.
 
+## Audit E9.9 — accepté, gel définitif — 29 décembre 2026
+
+**E9.9 (`5baddca`) est accepté.** Différences relues, 146 tests et build relancés par le superviseur sur une copie propre.
+
+**Réserve sur les pas de 1 100 ms : le réglage reste à 18 s.** Le critère de 0,5 % visait des joueurs qui durent sans risque. À partir du niveau 12, l'œil se détourne 1,05 s en moyenne : un pas de 1,1 s occupe tout ce temps. C'est jouer normalement, sans jamais se déconcentrer, ce que fait le joueur simulé. Contre-essai du superviseur avec 8 % d'inattentions au départ du pas, 200 parties par réglage : 0 à 3 % dépassent 10 minutes. Les pas de 1 s ou moins restent bloqués. Une limite qui baisserait à chaque niveau fermerait aussi ce cas, mais elle ne vaut pas une règle de plus à expliquer.
+
+Phrase du README sur l'objectif de 0,5 % remplacée, `AI_SHOWCASE.md` complété. Vidéo remontée. **Seuls les défauts bloquants seront corrigés.**
+
 ## Livraison E9.9 — La lanterne s’arrête sous le regard — 29 décembre 2026
 
 **Les 18 secondes sont conservées. Le critère des petits pas échoue avec un pas au départ.** À 1 100 ms par pas, 295 parties sur 2 000 dans chaque mode dépassent 15 minutes, soit 14,75 % pour un maximum de 0,5 %. Sans pas initial, toutes finissent au premier niveau. Aucun ajustement après simulation. Un seul commit local sur `f853c09`, sans envoi vers GitHub. Le gel définitif reprend.

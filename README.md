@@ -18,7 +18,7 @@ For HARD solo, press **H** to start, then hold **H** or **Space** to move. Your 
 
 In solo and HARD, the lantern has **18 seconds of fuel per level**. It stops burning as soon as the eye is fully open, even during a long stare or a stare after a blackout. The flame keeps moving. The timer resumes as soon as the eye starts to turn away. It also runs while the eye rests, turns towards you or feints, and during blackouts.
 
-Below six seconds the bar and digits turn red. In normal solo, you also see “Your light is fading. Hurry!” Below four seconds the light flickers. If it goes out, the eye catches you even if you stand still. Reach the line as time runs out and you still clear the level.
+Below six seconds the bar and digits turn red. In normal solo, you also see "Your light is fading. Hurry!" Below four seconds the light flickers. If it goes out, the eye catches you even if you stand still. Reach the line as time runs out and you still clear the level.
 
 As the eye turns towards you, a cold beam lights your cloak and the floor around you. It reaches the steps and fades up the walls. The rest of the crypt gets darker. In a duel, the light follows both runners equally.
 
@@ -93,7 +93,7 @@ In the [difficulty simulation](docs/proofs/E9.9/simulation.json), six player pro
 
 We also simulated 40,000 runs with short steps. Players who waited for the first stare to end before moving never cleared level 1. Their longest run lasted 27.25 seconds. Taking a step at the start of each level gave the same result for steps up to 900 ms.
 
-With an initial step and 1,100 ms steps, 345 of 2,000 runs in each mode lasted over a minute. Of those, [295 were still going after 15 minutes](docs/proofs/E9.9/over900.json). That is 14.75% of the 2,000 runs, above the 0.5% target.
+With an initial step and 1,100 ms steps, 345 of 2,000 runs in each mode lasted over a minute. Of those, [295 were still going after 15 minutes](docs/proofs/E9.9/over900.json). At later levels, a step that long takes up most of the time the eye looks away, so we kept the 18-second limit.
 
 Chrome completed [six cycles in 10 minutes and 31 seconds](docs/proofs/E9.9/endurance.json) at 1920 × 1080. Each cycle covered solo, HARD, a duel and an unattended run that returned to the title. The test recorded no errors, external requests or lost WebGL contexts.
 
