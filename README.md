@@ -2,7 +2,7 @@
 
 **Move while it sleeps. Freeze when it turns.**
 
-[Play EYE CONTACT](https://sryo650-sketch.github.io/eye-contact/) · [Open the daily board](https://sryo650-sketch.github.io/eye-contact/board.html) · [Watch the video](https://youtu.be/KNY4C4vWf7U)
+[Play EYE CONTACT](https://sryo650-sketch.github.io/eye-contact/) · [Open the daily board](https://sryo650-sketch.github.io/eye-contact/board.html) · [Watch the video](https://youtu.be/mEvten1bcoY)
 
 Cross a misty crypt under a giant eye. Hold one key or one finger down to move while the eye looks away. Release as it turns toward you. A few extra steps can win you the race or turn you to stone.
 

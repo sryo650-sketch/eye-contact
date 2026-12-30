@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## Vidéo finale — 30 décembre 2026
+
+Vidéo publiée : https://youtu.be/mEvten1bcoY, publique, 80 s, tournée sur E9.9. Elle remplace celle du 26 décembre. Lien du README mis à jour.
+
 ## Audit E9.9 — accepté, gel définitif — 29 décembre 2026
 
 **E9.9 (`5baddca`) est accepté.** Différences relues, 146 tests et build relancés par le superviseur sur une copie propre.
